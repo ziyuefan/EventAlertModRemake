@@ -42,6 +42,26 @@ local function appendLimitation(rule, code)
     append(rule.limitations, code)
 end
 
+local function hasLimitation(rule, code)
+    local limitations = rule and rule.limitations
+    if type(limitations) ~= "table" then
+        return false
+    end
+    for index = 1, #limitations do
+        if limitations[index] == code then
+            return true
+        end
+    end
+    return false
+end
+
+local VALID_ACTIVE_SELF_DEBUFF_MODES = {
+    ALL = true,
+    TYPED_DISPEL = true,
+    PLAYER_DISPELLABLE = true,
+    BOSS_OR_PRIORITY = true,
+}
+
 local function sanitizeKey(value)
     return (string.gsub(value, "[^%w_]", "_"))
 end
@@ -175,6 +195,7 @@ local function buildBaseRule(record, capability, defaultSound, soundEnabled, db)
     local stableID = sanitizeKey(record.alertID)
     local config = db and db.config
     local globalShowName = not config or config.showSpellName ~= false
+    local globalShowCasterName = config and config.showCasterName == true or false
     local globalShowCountdown = not config or config.showTimeVal ~= false
     local showName = globalShowName
     if record.showName ~= nil then
@@ -249,6 +270,7 @@ local function buildBaseRule(record, capability, defaultSound, soundEnabled, db)
         style = {
             showStacks = showStacks,
             showName = showName,
+            showCasterName = globalShowCasterName,
             showCountdown = showCountdown,
             showPandemic = record.showPandemic,
             showApplicationBar = showApplicationBar,
@@ -397,6 +419,7 @@ local function buildContainerFingerprint(plan)
         append(parts, rule.filterString or "-")
         append(parts, tostring(rule.style and rule.style.showStacks == true))
         append(parts, tostring(rule.style and rule.style.showName == true))
+        append(parts, tostring(rule.style and rule.style.showCasterName == true))
         append(parts, tostring(rule.style and rule.style.showCountdown == true))
         append(parts, tostring(rule.style and rule.style.showPandemic == true))
         append(parts, tostring(rule.style and rule.style.showApplicationBar == true))
@@ -425,6 +448,10 @@ local function buildContainerFingerprint(plan)
             table.sort(rankKeys)
             append(parts, "ranks:" .. table.concat(rankKeys, ","))
         end
+        append(parts, tostring(rule.maxFrameCount or "-"))
+        append(parts, tostring(rule.selfDebuffMode or "-"))
+        append(parts, tostring(rule.layout and rule.layout.forceNewLine == true))
+        append(parts, tostring(rule.layout and rule.layout.layoutIndex or "-"))
     end
     return table.concat(parts, "|")
 end
@@ -472,6 +499,8 @@ local function buildVisualFingerprint(db)
     local spellNameColorStr = string.format("%.2f:%.2f:%.2f:%.2f", spellNameColor[1] or 1, spellNameColor[2] or 1, spellNameColor[3] or 1, spellNameColor[4] or 1)
     local swipeColor = config and config.cooldownSwipeColor or nil
     local colorStr = (swipeColor and string.format("%.2f:%.2f:%.2f", swipeColor.r or 0, swipeColor.g or 0, swipeColor.b or 0)) or "0:0:0"
+    local edgeColor = config and config.cooldownEdgeColor or nil
+    local edgeColorStr = (edgeColor and string.format("%.2f:%.2f:%.2f", edgeColor.r or 1.0, edgeColor.g or 0.82, edgeColor.b or 0.0)) or "1.00:0.82:0.00"
     local timerFontSize = timer and timer.fontSize or (config and config.fontSizeTimeVal) or 14
     local appFontSize = applications and applications.fontSize or (config and config.fontSizeStack) or 12
     local spellNameFontSize = spellName and spellName.fontSize or (config and config.fontSizeSpellName) or 12
@@ -505,9 +534,13 @@ local function buildVisualFingerprint(db)
         tostring(spellNamePlacement),
         spellNameColorStr,
         tostring(config and config.showSpellName ~= false),
+        tostring(config and config.showCasterName == true),
         tostring(config and config.showTimeVal ~= false),
+        tostring(config and config.showAuraCooldownSwipe ~= false),
         tostring(config and config.cooldownSwipeAlpha or 0.5),
         colorStr,
+        tostring(config and config.showCooldownEdge == true),
+        edgeColorStr,
         tostring(config and config.iconAlpha or 1.0),
         tostring(config and config.nativeAuraDualCountdownProbe == true),
         tostring(config and config.showApplicationBar == true or (config and config.auraStackBar == true)),
@@ -537,6 +570,126 @@ local function buildDefaultSound(db)
         added.throttleSeconds = tonumber(config.audioThrottle)
     end
     return { added = added }
+end
+
+local function buildPlayerDebuffGroupRule(db, layout)
+    local config = db and db.config
+    local mode = config and config.selfDebuffGroupMode
+    if type(mode) ~= "string" or not VALID_ACTIVE_SELF_DEBUFF_MODES[mode] then
+        return nil
+    end
+    local moduleController = EAM.Modules and EAM.Modules.ModuleController
+    if moduleController and moduleController.isAuraUnitEnabled and not moduleController.isAuraUnitEnabled("player") then
+        return nil
+    end
+
+    local maxCount = tonumber(config.selfDebuffMaxCount) or (Constants.SELF_DEBUFF_MAX_COUNT_DEFAULT or 8)
+    maxCount = math.floor(maxCount)
+    local maxLimit = Constants.SELF_DEBUFF_MAX_COUNT_LIMIT or 10
+    if maxCount < 1 then
+        maxCount = 1
+    elseif maxCount > maxLimit then
+        maxCount = maxLimit
+    end
+
+    -- 暴雪 CustomAuraContainerUtil.CanApplyIdentityCandidateFilters 禁止對玩家自身減益使用 includeSpellIDs；
+    -- 不帶 includeSpellIDs 的 AuraGroup 會在脫戰下由 CreateFrameBatch 預先初始化全部按鈕並合法渲染所有戰鬥減益。
+    local filterString = "HARMFUL"
+    local candidateFilters = nil
+    if mode == "TYPED_DISPEL" then
+        candidateFilters = {
+            includeDispelTypes = {
+                Magic = true,
+                Curse = true,
+                Disease = true,
+                Poison = true,
+            },
+        }
+    elseif mode == "PLAYER_DISPELLABLE" then
+        local capService = EAM.Services and EAM.Services.AuraCapabilityService
+        local validDispelFilter = true
+        if capService and type(capService.isValidFilterString) == "function" then
+            validDispelFilter = capService.isValidFilterString("HARMFUL|RAID_PLAYER_DISPELLABLE") == true
+        end
+        if validDispelFilter then
+            filterString = "HARMFUL|RAID_PLAYER_DISPELLABLE"
+        else
+            candidateFilters = {
+                includeDispelTypes = {
+                    Magic = true,
+                    Curse = true,
+                    Disease = true,
+                    Poison = true,
+                },
+            }
+        end
+    elseif mode == "BOSS_OR_PRIORITY" then
+        candidateFilters = {
+            isBossOrRoleAura = true,
+        }
+    end
+
+    local showApplicationBar = false
+    if config.showApplicationBar ~= nil then
+        showApplicationBar = config.showApplicationBar == true
+    elseif config.auraStackBar ~= nil then
+        showApplicationBar = config.auraStackBar == true
+    end
+    local groupLineSpacing = layout and layout.groupLineSpacing or 6
+    if Util.isSafePositiveNumber(config.verticalSpacing) and config.verticalSpacing > groupLineSpacing then
+        groupLineSpacing = config.verticalSpacing
+    end
+    local debuffLayout = {
+        elementWidth = layout and layout.elementWidth or 40,
+        elementHeight = layout and layout.elementHeight or 40,
+        elementSpacing = layout and layout.elementSpacing or 6,
+        lineSpacing = layout and layout.lineSpacing or 6,
+        groupSpacing = layout and layout.groupSpacing or 6,
+        groupLineSpacing = groupLineSpacing,
+        forceNewLine = config.selfDebuffNewLine ~= false,
+        layoutIndex = 50,
+        selfPoint = layout and layout.selfPoint or "CENTER",
+        selfX = layout and layout.selfX or 0,
+        selfY = layout and layout.selfY or 120,
+        targetPoint = layout and layout.targetPoint or "CENTER",
+        targetX = layout and layout.targetX or 0,
+        targetY = layout and layout.targetY or 200,
+    }
+
+    return {
+        alertID = "auto:player:debuffs",
+        alertIDs = { "auto:player:debuffs" },
+        backend = Constants.AURA_RULE_NATIVE_GROUP,
+        priority = 0,
+        unit = "player",
+        spellID = nil,
+        groupKey = "EAM_GROUP_PLAYER_DEBUFF_AUTO",
+        maxFrameCount = maxCount,
+        selfDebuffMode = mode,
+        filterString = filterString,
+        candidateFilters = candidateFilters,
+        layout = debuffLayout,
+        style = {
+            showStacks = true,
+            showName = config.showSpellName ~= false,
+            showCasterName = false,
+            showCountdown = config.showTimeVal ~= false,
+            showPandemic = false,
+            showApplicationBar = showApplicationBar,
+            applicationBarMax = tonumber(config.applicationBarMax) or 5,
+            applicationBarMin = tonumber(config.applicationBarMin) or tonumber(config.minApplications) or 1,
+            showDurationBar = config.showDurationBar == true,
+            hideOutsideCombat = config.hideAuraOutsideCombat == true,
+            dispelMode = "HARMFUL",
+            dispelShowAlways = false,
+            dispelStealableFilter = nil,
+            dispelStyle = "BORDER_WITH_ICON",
+            customName = nil,
+            customIcon = nil,
+        },
+        sound = nil,
+        limitations = {},
+    }
 end
 
 function AuraRuleCompiler.compile(db, capability)
@@ -588,7 +741,7 @@ function AuraRuleCompiler.compile(db, capability)
         local groups = {}
         for index = 1, #nativeRules do
             local rule = nativeRules[index]
-            if not slotsByUnit[rule.unit] then
+            if not slotsByUnit[rule.unit] and not hasLimitation(rule, "secretIdentityFilterMayBeRejected") then
                 slotsByUnit[rule.unit] = true
                 append(plan.rules, rule)
                 plan.nativeSlotCount = plan.nativeSlotCount + 1
@@ -598,6 +751,7 @@ function AuraRuleCompiler.compile(db, capability)
                     .. "_" .. tostring(rule.candidateFilters.isFromPlayerOrPlayerPet == true)
                     .. "_" .. tostring(rule.style.showStacks)
                     .. "_" .. tostring(rule.style.showName)
+                    .. "_" .. tostring(rule.style.showCasterName == true)
                     .. "_" .. tostring(rule.style.showCountdown)
                     .. "_" .. tostring(rule.style.showPandemic)
                     .. "_" .. tostring(rule.style.showApplicationBar)
@@ -626,6 +780,11 @@ function AuraRuleCompiler.compile(db, capability)
         table.sort(groupIDs)
         for index = 1, #groupIDs do
             append(plan.rules, buildGroup(groupIDs[index], groups[groupIDs[index]], layout))
+            plan.nativeGroupCount = plan.nativeGroupCount + 1
+        end
+        local autoDebuffGroup = buildPlayerDebuffGroupRule(db, layout)
+        if autoDebuffGroup then
+            append(plan.rules, autoDebuffGroup)
             plan.nativeGroupCount = plan.nativeGroupCount + 1
         end
     end

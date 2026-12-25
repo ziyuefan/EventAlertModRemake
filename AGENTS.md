@@ -5,11 +5,11 @@
 
 ## 固定邊界
 
-- Git 專案根目錄：`D:\Project_EventAlertMod`
-- WoW 插件唯一來源：`D:\Project_EventAlertMod\EventAlertMod`
-- AI 治理與測試：`D:\Project_EventAlertMod\.AI`
-- 部署工具：`D:\Project_EventAlertMod\Deploy`
-- 本機發布產物：`D:\Project_EventAlertMod\Dist`
+- Git 專案根目錄：`D:\Project\AGY\EventAlertMod`
+- WoW 插件唯一來源：`D:\Project\AGY\EventAlertMod\EventAlertMod`
+- AI 治理與測試：`D:\Project\AGY\EventAlertMod\.AI`
+- 部署工具：`D:\Project\AGY\EventAlertMod\Deploy`
+- 本機發布產物：`D:\Project\AGY\EventAlertMod\Dist`
 - 舊目錄 `D:\EventAlertMod` 已停用：不得讀取、寫入、比較、同步或當成 fallback。
 - WoW 各客戶端的 `Interface\AddOns\EventAlertMod` 若為 SymbolicLink／Junction／Reparse Point，任何部署或清理都必須立即停止；不得追蹤、覆蓋、刪除或重建連結。
 

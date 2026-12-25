@@ -1,7 +1,7 @@
 <!-- EAM_DOCUMENTATION_SOURCE: zh-TW -->
 # EventAlertMod 專案接續記憶
 
-> 最後更新：2026-11-08（Asia/Taipei）
+> 最後更新：2026-12-25（Asia/Taipei）
 > 用途：提供 Codex／AI Agent 在對話中斷、內容壓縮或工作轉交後的最短接續路徑。
 > 證據界線：本檔只做索引與工作狀態摘要，不可取代程式碼、測試報告、實機報告或結構化事實檔。
 
@@ -15,11 +15,11 @@
 
 ## 固定路徑與禁止事項
 
-- Git／專案根目錄：`D:\Project_EventAlertMod`。
-- 唯一 AddOn 原始碼：`D:\Project_EventAlertMod\EventAlertMod`。
-- AI 治理、測試、文件、爬蟲資料：`D:\Project_EventAlertMod\.AI`。
-- 部署工具：`D:\Project_EventAlertMod\Deploy`。
-- 本機套件輸出：`D:\Project_EventAlertMod\Dist`，不得提交 Git。
+- Git／專案根目錄：`D:\Project\AGY\EventAlertMod`。
+- 唯一 AddOn 原始碼：`D:\Project\AGY\EventAlertMod\EventAlertMod`。
+- AI 治理、測試、文件、爬蟲資料：`D:\Project\AGY\EventAlertMod\.AI`。
+- 部署工具：`D:\Project\AGY\EventAlertMod\Deploy`。
+- 本機套件輸出：`D:\Project\AGY\EventAlertMod\Dist`，不得提交 Git。
 - WoW 主目錄候選：`D:\World of Warcraft`；每次部署前仍須由登錄檔與使用者確認。
 - 舊專案 `D:\EventAlertMod` 已停用，禁止讀取、寫入、比較、同步或作 fallback。
 - 任一部署目標若是 SymbolicLink、Junction 或其他 Reparse Point，必須 fail-closed；不得追蹤、覆蓋、刪除或重建。
@@ -31,8 +31,13 @@
 - 🚨 開發完成主動執行故障預測與威脅推論原則（Proactive Failure Prediction & Threat Inference）：
   任何功能開發、修復或架構重構完成時，嚴禁僅回報代碼完成與測試通過；必須主動進行深度故障預測與威脅推論，完整分析：1. 高機率邊緣異常（時序/競態/施法延遲/彈道時間/目標狀態突變）；2. 中機率引擎與視覺邊界異常（次像素外框/縮放比例/音效節流/元表嚴格模式）；3. 低機率致命風險（戰鬥 Taint 擴散/Action Blocked/Secret 越界/GC 記憶體洩漏）；4. 實機排查技巧與立即對策指引。
 - 🚨 部署腳本異動通報義務：若因應需求修改 `Deploy/` 目錄下任何腳本（如 `Deploy-EventAlertMod.ps1`、`Build-Package.ps1`、`Upload-CurseForge.ps1` 等），必須主動明確向少年欸報告具體改動內容。
+- 🚨 正式服 (Retail 12.1.7) 與 PTR (12.2.0) 部署包／分支強制隔離鐵律（Strict Retail vs. PTR Isolation Rule）：
+  - `main` 分支僅服務現行正式服（Retail 12.1.7 / `120107`）與永恆服（Forever 1.60.1 / `16001`）；**嚴禁**在 `main` 混入未上線 PTR 12.2.0 (`120200`) 內容。
+  - 啟動 12.2.0 PTR 開發時必須於獨立分支（如 `ptr/12.2.0` 或獨立 worktree）作業，且打包必須明確加註 PTR 標籤（如 `-PackageLabel PTR1220`）形成獨立 PTR 部署包，與正式服 `EventAlertMod_MN_*.zip` 徹底分離。
+  - **零誤裝紅線**：含 PTR 12.2.0 內容之來源或套件**嚴禁**部署至 `_retail_`（正式服 12.1.7）、`_forever_`（永恆服 1.60.1）或以 `-Action All` 批次部署，亦不得誤推至 CurseForge 正式服 12.1.7 通道；正式動工前須於 `Deploy/Deploy-EventAlertMod.ps1` 與 `Deploy/Build-Package.ps1` 落地 fail-closed 防呆守衛。
 - 🚨 每輪任務結束必做建議：每輪任務完成時，必須主動向少年欸推薦當前情境可使用的 Antigravity 內建斜線指令（如 `/goal`, `/plan`, `/boost`, `/learn` 等）或適用之 Agent SKILL。
-- 🚨 每輪需求與 Subagent 派工必查 Wiki：主代理每輪規劃與派發涉及 API/架構之子代理時，必須主動檢索 `https://warcraft.wiki.gg/wiki/Patch_12.1.5/API_changes` 掌握最新 PTR Build 演進（當前基準：PTR 3 Build 69952）。
+- 🚨 每輪需求與 Subagent 派工必查 Wiki：主代理每輪規劃與派發涉及 API/架構之子代理時，必須主動檢索 `https://warcraft.wiki.gg/wiki/Patch_12.1.7/API_changes` 與 `https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes`（並對照 `Patch_12.1.5/API_changes`）掌握最新正式服與 PTR Build 演進（當前正式服基準：Retail `12.1.7` Build `71263`；PTR 基準：`12.2.0` Build `71601`，Wiki Blue Post 至 PTR 3 `71509`）。
+- 🚨 每輪工作結果自動寄送摘要信件至 `ziyuefan@gmail.com`：每輪開發、整理或分析工作完成時，除於對話回覆少年欸外，一律透過已連線之 `gmail` 插件 CLI（`gmail mutate send --to "ziyuefan@gmail.com" --subject "..." --md --body-file <UTF-8 scratch .md>`，Windows 避免於 `--subject` 使用 `%` / `"` / 裸 `&`）另寄一份結構化工作結果摘要信件至 `ziyuefan@gmail.com`（不得夾帶機密 Token 或私人 WTF 帳密資料）。
 - 🚨 工具鏈執行環境評估與優先級原則（Toolchain Evaluation & Runtime Precedence）：
   - **腳本環境評估鐵律**：現有及未來新增之 Python 腳本，必須依據是否含第三方依賴、標準庫純度與隔離需求逐一評估最佳執行環境（含第三方依賴者一律採 `uv run` + PEP 723 宣告極速隔離；純標準庫者由輕量 Python 即開即跑）。
   - **Node.js 最佳化選擇與建置環境評估原則**：
@@ -68,7 +73,26 @@
    - 建立 50 條核心開發與路由規範（[`.AI/Docs/35_WOW_MCP_TOOL_ROUTING_POLICY.md`](.AI/Docs/35_WOW_MCP_TOOL_ROUTING_POLICY.md) 及專屬技能 `wow-mcp-tool-routing`）。
    - 確立「禁止相信模型記憶」原則、Evidence Ladder 實證層級、強制 Lint/驗證管線與標準報告結構。
 7. 本輪文件、Continuity JSON 與 `.AI/docs_html/` 同步。依規範嚴格限制零自動部署（鐵律 R1）。
-10. 2026-11-13 完成 **# Project Governance v1.4 雙軌動態模型調度升級與 Track B 正式切換**：
+15. 2026-12-18 ~ 2026-12-25 完成 **自身減益預渲染原生群組 (`EAM_GROUP_PLAYER_DEBUFF_AUTO`)、單筆光環極性切換與 Retail 12.1.7 & Forever 1.60.1 Alpha 9.1 雙平台（GitHub + CurseForge）正式發布**：
+    - 依據本機 WoW CASC（Build `71423`）實證暴雪 `CustomAuraContainer` 政策限制，實裝脫戰 `CreateFrameBatch()` 預渲染 8~10 顆原生自身減益槽位（5 模式循環 + 獨立換行 `layoutIndex = 50`）、固定槽位防劫持守衛、單筆條件光環極性切換 (`auraFilter`)、`/eam add <unit> <spellID> [buff|debuff]`、5 語系 +15 詞條與 `ProfileCodec` 支援，離線門禁推進至 Deep Suites 31/31、Lua Syntax 80/80、Flow 113/113、Validation Contracts 508/508 全數綠燈。
+    - 實時向 CurseForge `/api/game/versions` 核實並更新 `Deploy/Upload-CurseForge.ps1` 預設版本 ID 為 Retail `12.1.7/12.1.5/12.1.0/12.0.7` (`17314, 16984, 16519, 16238`) ＋ Forever `1.60.1` (`17053`)，全平台同步 Alpha 9.1 文檔並完成 GitHub `alpha-9.1` Pre-Release 與 CurseForge 上傳（下次開發週期依斷點規則自動推進至 Alpha 9.2）。
+14. 2026-12-08 ~ 2026-12-24 完成 **Patch 12.2.0 (TOC `120200`, Midnight: Eclipse PTR 1 `71269` → PTR 2 `71330` → PTR 3 `71509` → Build `71601`) Wiki＋C++ 源碼實證複審，確立「暫停開發、持續追蹤 PTR 1 ~ PTR N」與正式服隔離鎖定**：
+    - 結合 `wow-api-nighthawk` 與 `Gethe/wow-ui-source@12.2.0`（最新 Build `71601`, `a8c7d2407d7189ef471eba5a8b6057f14c15d174`）C++ 生成契約完成全 84 支現役 Lua 複審：`71601` 將 `Enum.SecretTag.Quantity`/`hassecrettag` 全面重整為 6 位元能力遮罩 **`Enum.SecretCapability`（`Scalar`/`Index`/`Format`/`Toggle`/`Color`/`Asset`）＋ `hasallsecretcaps`/`hasanysecretcaps`/`secretwrapwithcaps`**，並為 **`SpellChargeInfo.currentCharges`、`UnitStat`、`UnitArmor`、`UnitSpellHaste`、`GetUnitSpeed` 與 `PlayerScript` 屬性全面補上 `SecretCaps={ "Scalar", "Format" }`**（`CooldownService` 與 `PlayerStatService` 獲 `Scalar` 放行，未來改採 `hasanysecretcaps(..., Enum.SecretCapability.Scalar)` 門禁）；受保護 Tooltip 契約、`CombatFlash`、`SetFormattedText` `<invalid format string>` 預警與 `SetDesaturated`/`SetSVG` `AllowedWhenUntainted` 維持不變；`CooldownViewer.xml` 改用 `preventProtectedDependents="true"`，`C_Navigation` 收緊為 `SecureOnly`（全庫 0 命中）。同步寫入 `.AI/Docs/25_RETAIL_API_CHANGE_INTELLIGENCE.md`、`02_RETAIL_API_BOUNDARIES.md`、`15_DEVELOPMENT_ISSUE_LOG.md` 與 `eam-api-change-intel/SKILL.md`。
+    - **暫停開發與持續追蹤原則**：因暴雪尚未開放 PTR 12.2.0 上線，暫停此版本代碼實作，維持 `main` 純淨 Retail `12.1.7` (`120107`) ＋ Forever `1.60.1`（繁中：永恆 / 簡中：無限，`16001`）；後續定期探訪 `Patch_12.2.0/API_changes` 與 `Gethe/wow-ui-source` 隨 PTR 1 ~ PTR N 不斷校正至最新狀態。未來重啟時嚴格執行 `ptr/12.2.0` 分支／`-PackageLabel PTR1220` 部署包／`_retail_` 零誤裝 fail-closed 隔離。
+13. 2026-12-03 完成 **Retail 12.1.7 (`120107`) API Diff 全量盤點與雙引擎相容升級（完整保留 Forever 1.60.1 / `16001`）＋ Dual-Track SVG 藍圖系統**：
+    - 依 Warcraft Wiki（`revid=6919765` / `6919762`）、`Gethe/wow-ui-source`（Build `71263`）與 `Ketho/BlizzardInterfaceResources`（Build `71087`）完成 12.1.7 檢查：零 P0 阻斷（移除符號 0 命中；`QueryTimerDuration` / `SecretAspect.FrameStrata` / `C_LossOfControl` Secret 化 / GUID 混淆均安全）。
+    - 更新 `EventAlertMod.toc`（`120007, 120100, 120105, 120107, 16001`）、`Core/Env.lua`、`Core/Constants.lua`（`TARGET_INTERFACE = 120107`、`INTERFACE_120107 = 120107`）、`WeaponEnchantService.lua` (`enchantIconID > 0` 防禦守衛) 與 `DebugCenterPanel.lua` 動態版本回報，並原封保留 `Forever 16001` 路由與條件載入。
+    - 建置 `.AI/Diagrams/`（`eam-governance-hierarchy.svg`、`eam-runtime-architecture.svg`）與 `.AI/Tools/Render-Diagrams.ps1` 離線生圖／雙雜湊驗證，擴充 `Test-ValidationContracts.ps1` 至 508 項並更新連續性快照 `2026-12-03.01`。
+12. 2026-12-02 完成 **Retail 12.1.5 & Forever 1.60.1 Alpha 9.1 功能收斂與全平台發布資訊整備**：
+    - 補齊 `showAuraCooldownSwipe`、`showCooldownSwipe`、`showCooldownEdge`、`cooldownEdgeColor` 與目標圖示 `showCasterName`（預設 `false`）設定及 5 語系與 8 大 Profile 編解碼向後相容。
+    - 將 `Options.lua` `createFrame` 重構為 8 個 `do...end` 作用域（局部變數 `203 -> 84`）消除 Lua 5.1 200 local 上限風險，並於 `ForeverCatalog.lua` 補齊 `443` 個唯一等級 SpellID（含魯莽／虛弱詛咒與 8 大團隊減益多階法術）。
+    - 新增 `.AI/Tests/test_native_apis.py` Suite 1 `MAXVARS <= 200` 契約斷言與 Suite 28／29，修正 `.AI/Schemas/EAM_ProjectContinuity.schema.json`（`maxItems: 4`、`FOREVER_1_60_1`）及 `.AI/Tools/Build-MiliUIDoc.py` 動態 `<details>` 數量斷言。
+    - 全面同步 Alpha 9.1 跨檔版本、`changelog*`、`README*`、CurseForge、MiliUI HTML5、巴哈姆特 BBCode、`Dist/RELEASE_NOTES_Alpha_9.1.md`、`Dist/GITHUB_RELEASE_NOTES_alpha-9.1.md`、`.AI/Docs/00_INDEX*.md` 與連續性快照（`2026-12-02.01`）。
+11. 2026-11-24 完成 **AI Governance v1.6 移除 Argon / Flash 模型治理，確立 Neon Extra High ＋ Hydrogen 動態雙模型與 AGY Orchestrator (Neon) 優先原則**：
+    - 因應 `Flash` 已從 AGY 移除、`Argon` 即將從 AGY 移除且不再獨立額度池，全面移除舊 Argon / Flash 模型治理規範與 `eam-dual-track-orchestration` 技能。
+    - 確立新雙模型治理架構：若於 AGY 選用 **`Orchestrator (Neon)`**，則以 **AGY 內建雙模型調度為主**；手動分工下由 **`Gemini 4 Neon (Extra High)`** 擔任主要規劃、派工與冷面審核模型，由 **`Gemini 4 Hydrogen`** 依任務複雜度採動態思考強度（`LOW / MEDIUM / HIGH / XHIGH`）作為執行派工模型。
+    - `.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml` 升級至 **v1.6**（`<dual_model_governance architecture="NEON_XHIGH_AND_HYDROGEN_DYNAMIC">` 與 `<eam_ticket>`），並同步所有治理、索引與連續性文件。
+10. 2026-11-13 完成 **# Project Governance v1.4（歷史紀錄，已於 2026-11-24 升級至 Neon + Hydrogen v1.6）**：
     - 補完 Level 3 閉合 `<argon_ticket>` XML 派工契約標準（含 `<meta>`、`<scope>/<allowed_files>`、`<immutable_files>`、`<invariants>`、`<execution_plan>`、`<verification>` 與 `<cold_context_review>` 冷面漂移審查），並同步更新 `.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml` 至 **v1.4**（對齊 `Data/` 靜態隔離、`FOLDER_INDEX.html` 與 `Forever 1.60.1` 非 `Classic Era` 紅線）。
     - 因 `Gemini 4 Argon` 額度僅餘 `1%`，正式切換作用中架構至 **Track B（`Gemini 4 Hydrogen (XHigh)` 首席仲裁 ＋ `Hydrogen` 四階動態強度 `LOW/MEDIUM/HIGH/XHIGH`）**，保留 Track A（`Gemini 4 Argon (High)` 仲裁）供未來額度恢復後依明確指示切回。
     - 新增 `.AI/skills/eam-dual-track-orchestration/SKILL.md`，同步更新 `.AI/AGENTS.md`、`17_SUBAGENT_WORKFLOW.md`、`32_EAM_SKILL_ECOSYSTEM_AND_PHILOSOPHY.md(.en)`、`33_AI_GOVERNANCE_DIRECTIVE.md(.en)`、`00_INDEX.md(.en)`、雙語 `README` 與 `eam-project-continuity-governor`/`eam-docs-site-builder` 技能。
@@ -144,7 +168,7 @@
 ## 接續檢查清單
 
 1. 執行 `git status --short --branch`，只辨識變更，不還原未知修改。
-2. 確認工作目錄是 `D:\Project_EventAlertMod`，且命令與文件沒有把舊根目錄當來源。
+2. 確認工作目錄是 `D:\Project\AGY\EventAlertMod`，且命令與文件沒有把舊根目錄當來源。
 3. 讀取部署工具目前版本與尚未完成的驗證，不重做已完成的搬移。
 4. 修改前依 `.AI/AGENTS.md` 備份；不存在的新檔不可建立空備份冒充原件。
 5. 完成後更新本檔的「目前主要工作／最近離線證據／阻擋與風險」，並同步詳細 Continuity 文件與 JSON。
@@ -185,7 +209,7 @@
 - 暫存 fixture 備份／修改／還原通過；未寫入真實 WoW 目錄。最新離線證據為 Lua 62/62、Flow all 77/77、Flow boundary 56/56、Validation Contracts 459/459。
 ## 2026-08-23.6 最新接續記憶
 
-- canonical root 仍為 D:\Project_EventAlertMod；只可修改 EventAlertMod、.AI、Deploy 與必要公開文件，不得回到 D:\EventAlertMod。
+- canonical root 仍為 D:\Project\AGY\EventAlertMod；只可修改 EventAlertMod、.AI、Deploy 與必要公開文件，不得回到 D:\EventAlertMod。
 - Alpha 7 玩家資源離線 gate 已固定為 Lua 62/62、Flow all 77/77、boundary 56/56、Validation Contracts 461/461；最新 artifact 是 EAM_FlowValidation_all_20260823_081553.json 與 EAM_FlowValidation_boundary_20260823_081542.json。
 - PlayerResourceProbe 的 missing-event check 由 Scheduler 延遲一次執行，且 Flow 明確驗證 restart；service 對 UNIT_DISPLAYPOWER、形態與脫戰只刷新 foreground metadata。
 - SavedVariables 不可寫入 frozen Catalog map；Options 對初始化未完成的 SavedVariables method 需 fail-closed。
@@ -194,7 +218,7 @@
 
 ## 2026-08-23.7 最終接續記憶
 
-- canonical root 仍為 D:\Project_EventAlertMod；本輪沒有回到舊根、沒有部署、沒有 GitHub push／release。
+- canonical root 仍為 D:\Project\AGY\EventAlertMod；本輪沒有回到舊根、沒有部署、沒有 GitHub push／release。
 - 最新離線 gate：Lua 62/62、Flow all 77/77、boundary 56/56、Validation Contracts 464/464；artifact 為 EAM_FlowValidation_all_20260823_083630.json 與 EAM_FlowValidation_boundary_20260823_083631.json。
 - ProjectContinuity.json snapshot 為 2026-08-23.7，privacy contract 通過；公開 fact 只保留程式／文件相對路徑。
 - 根 README 與 EventAlertMod/README.md 完全同步，SHA-256 為 635C545E7B535B85730AA28D24176E291299A86F47D5036682C1FE5877935AB3；README 已包含現行 Alpha 7 /eam 命令、使用時機、離線驗證、部署與通道備份／還原說明。
@@ -202,7 +226,7 @@
 
 ## 2026-08-23.8 最新接續記憶
 
-- canonical root 是 D:\Project_EventAlertMod；本輪未讀寫舊根、WoW 或 WTF，未執行 GitHub push/release。
+- canonical root 是 D:\Project\AGY\EventAlertMod；本輪未讀寫舊根、WoW 或 WTF，未執行 GitHub push/release。
 - 充能技能已有安全 current/max 顯示；無 timer 時 CooldownFrame 清理 edge／bling；Glow 預設使用 .AI 治理的內嵌 LibButtonGlow-1.0，自訂顏色或戰鬥首次建框走 EAM fallback。
 - wow-addon-dev Skill 位於 .AI/skills/wow-addon-dev，TOC validator 通過；TOC 載入順序為 LibStub、LibButtonGlow，再進入 Core。
 - 最新離線 gate：Lua 62/62、Flow all 78/78、boundary 57/57、Validation Contracts 472/472；runtime 視覺、Secret sink、taint 與 blocked action 仍待玩家部署。
@@ -210,7 +234,7 @@
 
 ## 2026-08-23.10 充能次數與環形版面接續記憶
 
-- canonical root 仍為 `D:\Project_EventAlertMod`；本輪只修改新根，未部署 WoW、未讀寫舊根或遊戲資料，未執行 GitHub push／release。
+- canonical root 仍為 `D:\Project\AGY\EventAlertMod`；本輪只修改新根，未部署 WoW、未讀寫舊根或遊戲資料，未執行 GitHub push／release。
 - 充能首次啟動只接受玩家 `UNIT_SPELLCAST_SUCCEEDED`，但匹配儲存 spellID、base ID 與目前 override ID；其他 cooldown／charge／regen／形態事件不得開啟未施放技能。
 - `SpellChargeInfo` 必須逐欄判讀。安全 `maxCharges`／`isActive` 可保存；`currentCharges` 可為 Secret，只能最後直送 `StatusBar:SetValue`，不可比較、字串化、序列化、存入自訂表或讀回。
 - 充能 StatusBar 的 fill／段數只代表 current/max，不再由 `GetSpellChargeDuration` 或恢復時間驅動。恢復 `DurationObject` 只供技能 cooldown swipe／倒數。
@@ -221,7 +245,7 @@
 
 ## 2026-08-23.11 Alpha 7.4 接續記憶
 
-- canonical root 仍是 `D:\Project_EventAlertMod`；不得回舊根。插件來源是 `EventAlertMod/`，Dist 不進 Git；尚未部署到任何 WoW 通道，也未讀寫 WTF。
+- canonical root 仍是 `D:\Project\AGY\EventAlertMod`；不得回舊根。插件來源是 `EventAlertMod/`，Dist 不進 Git；尚未部署到任何 WoW 通道，也未讀寫 WTF。
 - Alpha 7.4 核心：充能 spent→full 完成 latch 與 TGA ring grid；DK Runes 六槽 `GetRuneCount`／`GetRuneCooldown` + `RUNE_POWER_UPDATE(index, added)`；GroundEffect Base／Override／SpellInfo family cold compile、exact-ID 優先與 Secret fail-closed。
 - Rune Flow 曾顯示核心 6/6→5/6→6/6 正確但多一次 slot read，根因是 `Util.isSafeBoolean(added) and added or nil` 吃掉 false；改為明確 if 後 boundary 收斂。
 - 最新離線 gate：Lua 64/64、Flow all 82/82、boundary 61/61、Validation Contracts 493/493。最新 artifacts：`EAM_FlowValidation_all_20260823_180735.json`、`EAM_FlowValidation_boundary_20260823_180735.json`。

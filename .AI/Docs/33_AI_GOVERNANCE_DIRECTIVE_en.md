@@ -10,7 +10,7 @@
 The **.xml governance directive** established in this specification is fundamentally distinct from the FrameXML used in World of Warcraft AddOn UI layouts:
 
 - ❌ **Not AddOn Runtime XML**: Does not render in-game frames; not loaded by `EventAlertMod.toc`.
-- ✅ **Agentic AI Governance XML**: Serves as a high-fidelity, zero-ambiguity structured directive for Large Language Models (LLMs such as Claude, Gemini Pro, Codex) and Subagent clusters. The physical XML file is maintained at [`.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml`](file:///d:/Project_EventAlertMod_AGY/.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml).
+- ✅ **Agentic AI Governance XML**: Serves as a high-fidelity, zero-ambiguity structured directive for Large Language Models (LLMs such as Claude, Gemini Pro, Codex) and Subagent clusters. The physical XML file is maintained at [`.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml`](file:///d:/Project/AGY/EventAlertMod/.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml).
 
 ---
 
@@ -31,24 +31,24 @@ The architecture framework delegates the timing and triggers for establishing an
 
 | Trigger ID | Scenario | Required Action |
 | :--- | :--- | :--- |
-| **C1_CROSS_MODEL_CONTINUITY** | **Model Switch / Context Window Truncation** | **Mandatory Ingestion**. When an agent experiences memory reset or switches between Track A / Track B, ingesting `AI_GOVERNANCE_DIRECTIVE.xml` restores architectural alignment immediately. |
+| **C1_CROSS_MODEL_CONTINUITY** | **Session Handoff / Context Window Truncation** | **Mandatory Ingestion**. When an agent experiences memory reset or starts a new session, ingesting `AI_GOVERNANCE_DIRECTIVE.xml` restores architectural alignment immediately. |
 | **C2_SUBAGENT_PROMPT_INJECTION** | **Subagent Task Delegation** | **Dynamic Slicing**. Extract corresponding XML nodes based on subagent duties (including `<level3_closed_xml_ticket_standard>` for high-risk Level 3 tickets) and inject into prompts. |
-| **C3_COMPLEX_MODULE_REFACTOR** | **Major Module Refactoring** | **Structured Expansion**. Update state machine and pool boundaries within `<architecture_contracts>` and issue a closed `<argon_ticket>` XML dispatch contract. |
+| **C3_COMPLEX_MODULE_REFACTOR** | **Major Module Refactoring** | **Structured Expansion**. Update state machine and pool boundaries within `<architecture_contracts>` and issue a closed `<eam_ticket>` XML dispatch contract. |
 | **C4_PROTECTED_API_INCIDENT** | **Blizzard API Change / Taint Incident** | **Immediate Lockdown**. Append forbidden operations into `<secret_values_sentinel>` as an unbreakable firewall. |
-| **C5_DUAL_TRACK_SWITCH** | **Arbiter Quota Shift (Track A ↔ Track B)** | **Track State Synchronization**. Switch `active_track` (`TRACK_B`: `Gemini 4 Hydrogen (XHigh)` Arbiter + `Hydrogen` dynamic; `TRACK_A`: `Gemini 4 Argon (High)` Arbiter + `Hydrogen` dynamic) per explicit user directive and sync continuity docs + `eam-dual-track-orchestration`. |
+| **C5_MEMORY_DRIFT_DETECTION** | **Semantic Drift / Markdown Ambiguity** | **Hard Semantic Reset**. When context truncation or ambiguity occurs, re-ingest `AI_GOVERNANCE_DIRECTIVE.xml` as the deterministic single source of truth. |
 
 ---
 
-## 🎯 4. Active Dual-Track Orchestration & Level 3 Closed XML Schema
+## 🎯 4. Dual-Model Governance & Level 3 Closed XML Schema
 
-- **Active Orchestration Track (`2026-11-13`)**: **Track B** (`Gemini 4 Hydrogen (XHigh)` Chief Arbiter & Cold-Context Drift Auditor + `Gemini 4 Hydrogen` 4-Tier Dynamic Workers `LOW / MEDIUM / HIGH / XHIGH`). Track A (`Gemini 4 Argon (High)` Chief Arbiter) remains on standby for explicit restoration.
-- **4-Tier Self-Routing & Reply Header**: Every user response begins with `【任務階段：＜階段名稱＞｜建議模型與檔位：Hydrogen (LOW / MEDIUM / HIGH / EXTRA) 或 Argon｜治理模式：輕量 / L1+L2 / 完整 XML】`.
-- **Level 3 Closed `<argon_ticket>` XML**: Node #13 defines the complete closed schema (`<meta>`, `<scope>/<allowed_files>`, `<immutable_files>`, `<invariants>`, `<execution_plan>`, `<verification>`, `<cold_context_review>`) for high-risk core engine or multi-module refactors.
+- **AGY Built-in Orchestrator Precedence**: When **`Orchestrator (Neon)`** is selected in AGY, AGY's built-in dual-model orchestration takes precedence.
+- **Manual Dual-Model Architecture (`2026-11-24`)**: **`Gemini 4 Neon (Extra High)`** serves as the primary planning, dispatch, and Cold-Context Drift Audit review model, paired with **`Gemini 4 Hydrogen`** dynamic thinking intensity (`LOW / MEDIUM / HIGH / XHIGH`) as execution workers. Legacy Argon/Flash model governance has been removed.
+- **4-Tier Self-Routing & Reply Header**: Every user response begins with `【任務階段：＜階段名稱＞｜建議模型與檔位：Neon (Extra High) / Hydrogen (LOW / MEDIUM / HIGH / XHIGH) / Orchestrator (Neon)｜治理模式：輕量 / L1+L2 / 完整 XML】`.
+- **Level 3 Closed `<eam_ticket>` XML**: Node #13 defines the complete closed schema (`<meta>`, `<scope>/<allowed_files>`, `<immutable_files>`, `<invariants>`, `<execution_plan>`, `<verification>`, `<cold_context_review>`) for high-risk core engine or multi-module refactors.
 
 ---
 
 ## 📌 5. Physical File Reference
 
-- **Physical AI Governance XML Directive**: [`.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml`](file:///d:/Project_EventAlertMod_AGY/.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml) (`v1.4`, updated `2026-11-13`)
-- **Related Skill**: [`.AI/skills/eam-dual-track-orchestration/SKILL.md`](file:///d:/Project_EventAlertMod_AGY/.AI/skills/eam-dual-track-orchestration/SKILL.md)
-- **Validation**: Validated with Python `xml.etree.ElementTree` parser across all 13 top-level structural nodes (including `<dual_track_model_routing>` and `<level3_closed_xml_ticket_standard>`).
+- **Physical AI Governance XML Directive**: [`.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml`](file:///d:/Project/AGY/EventAlertMod/.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml) (`v1.6`, updated `2026-11-24`)
+- **Validation**: Validated with Python `xml.etree.ElementTree` parser across all 13 top-level structural nodes (including `<dual_model_governance>` and `<level3_closed_xml_ticket_standard>`).

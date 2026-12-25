@@ -128,7 +128,9 @@ local function configureContainer(container, unit, plan)
             container:AddAuraSlot(rule.slotKey, rule.filterString, options)
         elseif rule.unit == unit and rule.backend == Constants.AURA_RULE_NATIVE_GROUP then
             local options = buildCommonOptions(rule, container, nil)
-            options.maxFrameCount = #rule.alertIDs
+            options.maxFrameCount = (type(rule.maxFrameCount) == "number" and rule.maxFrameCount > 0)
+                and rule.maxFrameCount
+                or #rule.alertIDs
             options.layout = rule.layout
             container:AddAuraGroup(rule.groupKey, rule.filterString, options)
             container:SetAuraGroupLayout(rule.groupKey, rule.layout)

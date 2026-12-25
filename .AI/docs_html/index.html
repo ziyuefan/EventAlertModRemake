@@ -517,11 +517,11 @@
         <!-- EAM_DOCUMENTATION_SOURCE: zh-TW -->
 <h1 id="eventalertmod-remake-documentation-hub">EventAlertMod Remake 說明文件導航中心 / Documentation Hub</h1>
 <p><a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="GitHub" src="https://img.shields.io/badge/source-GitHub-181717" /></a>
-<a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img alt="Release" src="https://img.shields.io/badge/release-Alpha%209.0-orange" /></a>
-<a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Retail" src="https://img.shields.io/badge/WoW-Retail%2012.1.5%20%7C%20Forever%201.60.1-blue" /></a>
-<a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Interface" src="https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%2016001-brightgreen" /></a></p>
+<a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img alt="Release" src="https://img.shields.io/badge/release-Alpha%209.1-orange" /></a>
+<a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Retail" src="https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue" /></a>
+<a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Interface" src="https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen" /></a></p>
 <blockquote>
-<p>🚀 <strong>專為《魔獸世界：正式服 (Retail 12.1.5 / 12.1 / 12.0+)》與《魔獸世界：永恆 / 無限 (Forever 1.60.1)》（繁中客戶端為「永恆」、簡中客戶端為「無限」）打造的超輕量、零污染、純事件驅動法術監控與戰鬥告警插件！</strong></p>
+<p>🚀 <strong>專為《魔獸世界：正式服 (Retail 12.1.7 / 12.1.5 / 12.1 / 12.0+)》與《魔獸世界：永恆 / 無限 (Forever 1.60.1)》（繁中客戶端為「永恆」、簡中客戶端為「無限」）打造的超輕量、零污染、純事件驅動法術監控與戰鬥告警插件！</strong></p>
 </blockquote>
 <p>歡迎使用 EventAlertMod (EAM) 正式服重構版本說明文件中心。本中心為<strong>插件使用者 (Players &amp; Users)</strong> 以及<strong>代理開發者 (AI &amp; Human Developers)</strong> 提供完整的資訊導覽與架構參考。</p>
 <hr />
@@ -570,6 +570,15 @@
 <hr />
 <h2 id="recent-release-milestones">🔥 近期版本重大里程碑 (Recent Release Milestones)</h2>
 <ul>
+<li>🌟 <strong>[Retail 12.1.7 &amp; Forever 1.60.1 Alpha 9.1] - 2026.12.25</strong><ul>
+<li><strong>正式服 12.1.7 (<code>120107</code>) 相容更新與雙引擎保護</strong>：完成 Wiki（<code>revid=6919765</code>）、<code>Gethe/wow-ui-source</code>（Build <code>71263</code>）與 <code>Ketho/BlizzardInterfaceResources</code>（Build <code>71087</code>）全量比對；TOC 納入 <code>120107</code> 並完整保留 <code>16001</code>，<code>Constants.lua</code> 推進至 <code>TARGET_INTERFACE = 120107</code>，<code>WeaponEnchantService</code> 增設 <code>enchantIconID &gt; 0</code> 防禦守衛，<code>DebugCenterPanel</code> 動態顯示實際客戶端版號。</li>
+<li><strong>自身減益預渲染原生群組 (<code>EAM_GROUP_PLAYER_DEBUFF_AUTO</code>) 與單筆光環極性切換 (<code>auraFilter</code>) [雙版本共通]</strong>：於脫戰預先建立 8~10 顆原生自身減益槽位由暴雪引擎在戰鬥／副本／首領戰中零污染自動填入，提供 5 種模式循環與獨立換行顯示，並於單筆條件新增光環極性切換、<code>/eam add &lt;unit&gt; &lt;spellID&gt; [buff|debuff]</code>、固定槽位防劫持守衛與 <code>ProfileCodec</code> 支援。</li>
+<li><strong>光環與冷卻獨立倒數陰影、掃描指針開關與調色盤 (<code>showAuraCooldownSwipe</code> / <code>showCooldownSwipe</code> / <code>showCooldownEdge</code>) [雙版本共通]</strong>：於 Tab 4 拆分為光環與冷卻獨立倒數陰影開關，並新增「顯示倒數掃描指針」（預設關閉）與「指針顏色」調色盤（預設經典金色 <code>#FFD100</code>）；支援 <code>0%</code> 陰影透明度純指針模式，完整貫穿原生光環、通用渲染器、圖騰模組、即時預覽與 <code>ProfileCodec</code>。</li>
+<li><strong>目標光環施法者名稱開關 (<code>showCasterName</code>) [雙版本共通]</strong>：於 Tab 3 新增「顯示目標光環施法者名稱」（預設關閉），僅於開啟時綁定 <code>SetCasterName</code> 並觸發原生光環容器安全重建。</li>
+<li><strong>主設定面板編譯期上限修復 (<code>Options.lua:1979</code>)、永恆團本 DEBUFF 與獵人遠程屬性校準</strong>：以 8 組 <code>do ... end</code> 隔離將 <code>createFrame()</code> 區域變數峰值由 <code>203</code> 降至 <code>84</code>，於 <code>test_native_apis.py</code> 補齊 <code>MAXVARS &lt;= 200</code> 靜態門禁；修復 <code>ForeverCatalog</code> 魯莽／虛弱詛咒與 8 組團本 DEBUFF（443 個唯一 ID）；新增 Forever 遠程攻強／遠程攻速並修復箭袋加速與三系最大致命一擊；5 語系同步 27 組詞條。</li>
+<li><strong>AI 治理憲章升級 v1.6</strong>：撤除 Argon / Flash 模型治理，確立 AGY 內建 <code>Orchestrator (Neon)</code> 優先與 <code>Neon (Extra High)</code> ＋ <code>Hydrogen</code> 動態雙模型架構。</li>
+</ul>
+</li>
 <li>🌟 <strong>[Retail 12.1.5 &amp; Forever 1.60.1 Alpha 9.0] - 2026.11.16</strong><ul>
 <li><strong>獨立圖騰狀態監控模組與專屬設定面板 (<code>TotemService</code> &amp; <code>TotemPanel</code>) [雙版本共通]</strong>：預先建立非戰鬥安全 HUD 槽位框體並與通用 Renderer 解耦，徹底修復戰鬥中施放圖騰因 <code>combatDeferred</code> 或過嚴 Secret 檢查而不顯示的問題；提供主題連動設定面板 (<code>/eam totem</code>) 與 15 秒模擬預覽 (<code>/eam totem test</code>)。</li>
 <li><strong>獨立武器臨時附魔模組、專屬面板與雙 Tooltip (<code>WeaponEnchantService</code>) [雙版本共通]</strong>：雙軌採樣 <code>C_PaperDollInfo.GetTemporaryEnchantmentInfo</code> 與 <code>C_Item.GetWeaponEnchantInfo</code>，提供主題連動獨立面板 (<code>/eam enchant</code>)、框外角落小圖示 (<code>badgeOutside</code>) 防 Glow 遮擋、並排武器介紹＋附魔內容雙重 Tooltip 與節流音效警示。</li>
@@ -727,11 +736,11 @@
 </ul>
 </li>
 <li>🧠 <strong><a href="32_EAM_SKILL_ECOSYSTEM_AND_PHILOSOPHY.md.html">EAM 核心技能體系與 Agentic AI 治理哲學 (Skill Ecosystem &amp; Philosophy)</a></strong><ul>
-<li><strong>全面技能化（Everything as a Skill）核心手冊</strong>。涵蓋 5 大領域 29 項 <code>eam-*</code> 專用技能（含 <code>eam-dual-track-orchestration</code>）、漸進式揭露（Progressive Disclosure）、確定性交付與永續維護哲學。</li>
+<li><strong>全面技能化（Everything as a Skill）核心手冊</strong>。涵蓋 5 大領域 28 項 <code>eam-*</code> 專用技能、漸進式揭露（Progressive Disclosure）、確定性交付與永續維護哲學。</li>
 </ul>
 </li>
 <li>📜 <strong><a href="33_AI_GOVERNANCE_DIRECTIVE.md.html">AI 代理人專用結構化 XML 治理指引 (AI Governance Directive)</a></strong><ul>
-<li><strong>大語言模型與子代理人專用結構化 XML 指導檔 (v1.4)</strong>。定義何時增設/加載 XML 準則、不可逾越鐵律、Track A / Track B 雙軌動態模型調度（現行啟用 <strong>Track B：<code>Gemini 4 Hydrogen (XHigh)</code> 仲裁 + <code>Hydrogen</code> 四階強度</strong>）、Retail 12.x Secret 哨兵防線、主動故障預測協議，以及補完 Level 3 閉合 <code>&lt;argon_ticket&gt;</code> XML 派工契約。實體 XML 儲存於 <code>AI_GOVERNANCE_DIRECTIVE.xml</code>。</li>
+<li><strong>大語言模型與子代理人專用結構化 XML 指導檔 (v1.6)</strong>。定義何時增設/加載 XML 準則、不可逾越鐵律、<code>Gemini 4 Neon (Extra High)</code> 規劃派工審核 ＋ <code>Gemini 4 Hydrogen</code> 動態思考強度執行（選用 AGY <code>Orchestrator (Neon)</code> 時以內建雙模型為主）、Retail 12.x Secret 哨兵防線、主動故障預測協議，以及 Level 3 閉合 <code>&lt;eam_ticket&gt;</code> XML 派工契約。實體 XML 儲存於 <code>AI_GOVERNANCE_DIRECTIVE.xml</code>。</li>
 </ul>
 </li>
 <li>📝 <strong><a href="34_CURSEFORGE_MARKDOWN_AUTHORING_GUIDE.md.html">CurseForge 專案說明與更新日誌 Markdown 語法權威規範</a></strong><ul>
@@ -821,11 +830,11 @@
     <div id="doc-content-en" class="lang-content">
         <h1 id="eventalertmod-remake-documentation-hub">EventAlertMod Remake Documentation Hub</h1>
 <p><a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="GitHub" src="https://img.shields.io/badge/source-GitHub-181717" /></a>
-<a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img alt="Release" src="https://img.shields.io/badge/release-Alpha%209.0-orange" /></a>
-<a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Retail" src="https://img.shields.io/badge/WoW-Retail%2012.1.5%20%7C%20Forever%201.60.1-blue" /></a>
-<a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Interface" src="https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%2016001-brightgreen" /></a></p>
+<a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img alt="Release" src="https://img.shields.io/badge/release-Alpha%209.1-orange" /></a>
+<a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Retail" src="https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue" /></a>
+<a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Interface" src="https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen" /></a></p>
 <blockquote>
-<p>🚀 <strong>Ultra-lightweight, zero-taint, pure event-driven spell monitoring and combat alert AddOn built specifically for World of Warcraft: Retail (12.1.5 / 12.1 / 12.0+) and Forever (1.60.1, zhTW: 永恆 / zhCN: 无限)!</strong></p>
+<p>🚀 <strong>Ultra-lightweight, zero-taint, pure event-driven spell monitoring and combat alert AddOn built specifically for World of Warcraft: Retail (12.1.7 / 12.1.5 / 12.1 / 12.0+) and Forever (1.60.1, zhTW: 永恆 / zhCN: 无限)!</strong></p>
 </blockquote>
 <p>Welcome to the EventAlertMod (EAM) Retail Rewrite Documentation Hub. This portal provides tailored navigation and architectural references for both <strong>AddOn users/players</strong> and <strong>AI/Human developers</strong>.</p>
 <hr />
@@ -874,6 +883,15 @@
 <hr />
 <h2 id="recent-release-milestones">🔥 Recent Release Milestones</h2>
 <ul>
+<li>🌟 <strong>[Retail 12.1.7 &amp; Forever 1.60.1 Alpha 9.1] - 2026.12.25</strong><ul>
+<li><strong>Retail 12.1.7 (<code>120107</code>) Compatibility Update &amp; Dual-Engine Protection</strong>: Audited Wiki (<code>revid=6919765</code>), <code>Gethe/wow-ui-source</code> (Build <code>71263</code>), and <code>Ketho/BlizzardInterfaceResources</code> (Build <code>71087</code>); added <code>120107</code> to TOC while preserving <code>16001</code>, set <code>TARGET_INTERFACE = 120107</code>, guarded <code>WeaponEnchantService</code> <code>enchantIconID &gt; 0</code>, and made <code>DebugCenterPanel</code> report live patch dynamically.</li>
+<li><strong>Pre-Rendered Native Self Debuff Group (<code>EAM_GROUP_PLAYER_DEBUFF_AUTO</code>) &amp; Per-Alert Polarity (<code>auraFilter</code>) [Shared]</strong>: Pre-allocates 8–10 native player debuff slots out of combat so Blizzard automatically populates combat/raid/boss debuffs with zero taint, paired with a 5-mode filter button, optional new-line row below Self Buffs, per-alert Buff/Debuff polarity toggling, <code>/eam add</code> polarity syntax, Fixed-Slot hijack guard, and <code>ProfileCodec</code> sharing.</li>
+<li><strong>Independent Aura/Cooldown Swipe Toggles, Sweep Edge Needle &amp; Color Picker (<code>showAuraCooldownSwipe</code> / <code>showCooldownSwipe</code> / <code>showCooldownEdge</code>) [Shared]</strong>: Split Tab 4 cooldown swipe toggles and added an optional sweep edge needle + color picker (default classic gold <code>#FFD100</code>, supporting 0% swipe opacity needle-only rendering) across Native Auras, generic Renderer, standalone Totem HUD, Preview Panel, and <code>ProfileCodec</code>.</li>
+<li><strong>Target Aura Caster Name Toggle (<code>showCasterName</code>) [Shared]</strong>: Added "Show Target Aura Caster Name" checkbox (disabled by default) on Tab 3 to suppress automatic <code>SetCasterName</code> rendering above target debuffs unless explicitly enabled.</li>
+<li><strong>Main Options 200-Local Fix (<code>Options.lua:1979</code>), Forever Raid Debuff Ranks &amp; Hunter Ranged Stats</strong>: Isolated 8 sections in <code>createFrame()</code> (<code>203 → 84</code> locals) and enforced Lua 5.1 <code>MAXVARS &lt;= 200</code> in <code>test_native_apis.py</code>; fixed Warlock Curse of Recklessness / Weakness IDs and added 8 raid debuff rank families (<code>443</code> unique IDs); added Forever Ranged AP/Speed and fixed quiver haste + 3-school max crit with 27 synced locale keys across 5 locales.</li>
+<li><strong>AI Governance v1.6</strong>: Retired Argon/Flash governance and standardized on AGY built-in <code>Orchestrator (Neon)</code> precedence with <code>Neon (Extra High)</code> + <code>Hydrogen</code> dynamic intensity.</li>
+</ul>
+</li>
 <li>🌟 <strong>[Retail 12.1.5 &amp; Forever 1.60.1 Alpha 9.0] - 2026.11.16</strong><ul>
 <li><strong>Independent Totem Monitor Service &amp; Standalone Panel (<code>TotemService</code> &amp; <code>TotemPanel</code>) [Shared]</strong>: Pre-creates combat-safe HUD slot frames and bypasses generic Renderer <code>combatDeferred</code> / secret early exits so totems dropped in combat always display reliably across Forever 1.60.1 and Retail 12.1.5, alongside a theme-synced panel (<code>/eam totem</code>) and 15s test preview (<code>/eam totem test</code>).</li>
 <li><strong>Independent Weapon Enchant Service, Standalone Panel &amp; Dual Tooltip (<code>WeaponEnchantService</code>) [Shared]</strong>: Dual-track native sampling (<code>C_PaperDollInfo.GetTemporaryEnchantmentInfo</code> + <code>C_Item.GetWeaponEnchantInfo</code>), standalone theme-synced panel (<code>/eam enchant</code>), outer-frame corner enchant badge (<code>badgeOutside</code>), side-by-side Equipped Weapon + Enchant Spell Dual Tooltips, and throttled audio alerts.</li>
@@ -1014,11 +1032,11 @@
 </ul>
 </li>
 <li>🧠 <strong><a href="32_EAM_SKILL_ECOSYSTEM_AND_PHILOSOPHY.md.html">EAM SKILLs Ecosystem &amp; Agentic AI Philosophy</a></strong><ul>
-<li><strong>Everything-as-a-Skill Operational Runbook</strong>. Covers EAM skills across 5 domains (expanded to 29 <code>eam-*</code> skills including <code>eam-dual-track-orchestration</code>), progressive disclosure, deterministic execution, and anti-regression governance.</li>
+<li><strong>Everything-as-a-Skill Operational Runbook</strong>. Covers 28 <code>eam-*</code> skills across 5 domains, progressive disclosure, deterministic execution, and anti-regression governance.</li>
 </ul>
 </li>
 <li>📜 <strong><a href="33_AI_GOVERNANCE_DIRECTIVE.md.html">AI Agent Structured XML Governance Directive</a></strong><ul>
-<li><strong>Structured XML directive for LLMs &amp; Subagents (<code>v1.4</code>)</strong>. Defines Track A / Track B Dual-Track Orchestration (Active: <strong>Track B — <code>Gemini 4 Hydrogen (XHigh)</code> Arbiter + <code>Hydrogen</code> 4-tier dynamic routing</strong>), 4-tier mandatory status header, Retail 12.x Secret sentinel firewalls, Proactive Failure Prediction Protocol, and completed Level 3 closed <code>&lt;argon_ticket&gt;</code> XML schema. Physical XML stored at <code>AI_GOVERNANCE_DIRECTIVE.xml</code>.</li>
+<li><strong>Structured XML directive for LLMs &amp; Subagents (<code>v1.6</code>)</strong>. Defines <code>Gemini 4 Neon (Extra High)</code> planning/dispatch/review + <code>Gemini 4 Hydrogen</code> dynamic thinking workers (with AGY built-in <code>Orchestrator (Neon)</code> taking precedence when selected), mandatory status header, Retail 12.x Secret sentinel firewalls, Proactive Failure Prediction Protocol, and Level 3 closed <code>&lt;eam_ticket&gt;</code> XML schema. Physical XML stored at <code>AI_GOVERNANCE_DIRECTIVE.xml</code>.</li>
 </ul>
 </li>
 <li>📝 <strong><a href="34_CURSEFORGE_MARKDOWN_AUTHORING_GUIDE.md.html">CurseForge Markdown Authoring &amp; Sanitizer Guide</a></strong><ul>

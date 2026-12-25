@@ -5787,9 +5787,80 @@ FlowTestRunner.registerCase({
             and cooldown.swipeColor[1] == 0.2
             and cooldown.swipeColor[2] == 0.4
             and cooldown.swipeColor[3] == 0.6
-        local valid = applied == true and middle == 0.4 and minimum == 0 and maximum == 1 and colorApplied == true and colorMatch == true
-        return valid, valid and "cooldown swipe alpha and color apply and clamp correctly"
-            or "cooldown swipe alpha/color contract mismatch"
+
+        -- 驗證光環與冷卻獨立倒數陰影開關及邊緣指針/閃光抑制
+        iconPool.applyCooldownStyle(icon, {
+            cooldownSwipeAlpha = 0.6,
+            showAuraCooldownSwipe = false,
+            showCooldownSwipe = true,
+        }, "selfAura")
+        local auraOffDrawSwipe = cooldown.drawSwipe == false
+        local auraOffDrawEdge = cooldown.drawEdge == false
+        local auraOffDrawBling = cooldown.drawBling == false
+        local auraOffAlphaZero = cooldown.swipeAlpha == 0
+
+        iconPool.applyCooldownStyle(icon, {
+            cooldownSwipeAlpha = 0.6,
+            showAuraCooldownSwipe = false,
+            showCooldownSwipe = true,
+        }, "spellCooldown")
+        local cdOnDrawSwipe = cooldown.drawSwipe == true
+        local cdOnAlpha = cooldown.swipeAlpha == 0.6
+
+        iconPool.applyCooldownStyle(icon, {
+            cooldownSwipeAlpha = 0.6,
+            showAuraCooldownSwipe = true,
+            showCooldownSwipe = false,
+        }, "selfAura")
+        local auraOnDrawSwipe = cooldown.drawSwipe == true
+
+        iconPool.applyCooldownStyle(icon, {
+            cooldownSwipeAlpha = 0.6,
+            showAuraCooldownSwipe = true,
+            showCooldownSwipe = false,
+        }, "spellCooldown")
+        local cdOffDrawSwipe = cooldown.drawSwipe == false
+
+        -- 驗證倒數掃描指針獨立開關與自訂顏色（含僅顯示指針、關閉扇形陰影及光環總開關連帶關閉指針）
+        iconPool.applyCooldownStyle(icon, {
+            cooldownSwipeAlpha = 0.6,
+            showAuraCooldownSwipe = true,
+            showCooldownSwipe = true,
+            showCooldownEdge = true,
+            cooldownEdgeColor = { r = 0.1, g = 0.8, b = 1.0 },
+        }, "selfAura")
+        local edgeOnDraw = cooldown.drawEdge == true
+        local edgeColorMatch = cooldown.edgeColor
+            and cooldown.edgeColor[1] == 0.1
+            and cooldown.edgeColor[2] == 0.8
+            and cooldown.edgeColor[3] == 1.0
+            and cooldown.edgeColor[4] == 1.0
+
+        iconPool.applyCooldownStyle(icon, {
+            cooldownSwipeAlpha = 0,
+            showCooldownSwipe = true,
+            showCooldownEdge = true,
+            cooldownEdgeColor = { r = 0.1, g = 0.8, b = 1.0 },
+        }, "spellCooldown")
+        local needleOnlySwipeOff = cooldown.drawSwipe == false
+        local needleOnlyEdgeOn = cooldown.drawEdge == true
+
+        iconPool.applyCooldownStyle(icon, {
+            cooldownSwipeAlpha = 0.6,
+            showAuraCooldownSwipe = false,
+            showCooldownEdge = true,
+        }, "selfAura")
+        local auraOffSuppressEdge = cooldown.drawEdge == false
+
+        local edgeValid = edgeOnDraw and edgeColorMatch and needleOnlySwipeOff and needleOnlyEdgeOn and auraOffSuppressEdge
+
+        local toggleValid = auraOffDrawSwipe and auraOffDrawEdge and auraOffDrawBling and auraOffAlphaZero
+            and cdOnDrawSwipe and cdOnAlpha and auraOnDrawSwipe and cdOffDrawSwipe and edgeValid
+
+        local valid = applied == true and middle == 0.4 and minimum == 0 and maximum == 1
+            and colorApplied == true and colorMatch == true and toggleValid == true
+        return valid, valid and "cooldown swipe alpha, color, edge needle, and independent toggles apply correctly"
+            or "cooldown swipe/edge toggle contract mismatch"
     end,
 })
 
@@ -10720,6 +10791,9 @@ FlowTestRunner.registerCase({
             mockButton.SetDurationText = function() end
             mockButton.SetApplicationCount = function() end
             mockButton.SetSpellName = function() end
+            mockButton.SetHideTooltipInCombat = function() end
+            mockButton.AddPandemicRegion = false
+            mockButton.AddDispelTypeTexture = false
             mockButton.AddPandemicActiveAnimation = function(_, anim) activeAnimPassed = anim end
             mockButton.AddPandemicEnterAnimation = function() end
             mockButton.AddPandemicLeaveAnimation = function() end
@@ -10962,7 +11036,7 @@ FlowTestRunner.registerCase({
         assert(type(we.resolveEnchantSpellID) == "function", "resolveEnchantSpellID available")
         assert(we.resolveEnchantIcon(16, 29, nil) == 136086, "Rockbiter enchantID 29 resolves to Rockbiter icon")
         assert(we.resolveEnchantSpellID(29, nil) == 8017, "Rockbiter enchantID 29 resolves to Rockbiter spellID 8017")
-        assert(we.formatDuration(3540) == "59m", "formatDuration formats 3540s cleanly")
+        assert(we.formatDuration(3540) == "59:00", "formatDuration formats 3540s cleanly")
         assert(EAM.UI and EAM.UI.WeaponEnchantPanel ~= nil, "WeaponEnchantPanel exposed")
         if EAM.isForever then
             local srs = EAM.Services and EAM.Services.SpellRankService
@@ -10970,5 +11044,202 @@ FlowTestRunner.registerCase({
             assert(srs.getKnownSpellCount() > 0, "SpellRankService indexed known ranked spells on Forever")
         end
         return true, "WeaponEnchantService config, icon/spell resolution, dual tooltip & SpellRank integration verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "aura121.player_debuff.prerender_group_and_polarity",
+    primarySuite = "aura121",
+    suites = { quick = true, core = true, aura121 = true, boundary = true },
+    run = function()
+        local compiler = EAM.Managers and EAM.Managers.AuraRuleCompiler
+        local containerService = EAM.Services and EAM.Services.AuraContainerService
+        local saved = EAM.Modules and EAM.Modules.SavedVariables
+        local codec = EAM.Modules and EAM.Modules.ProfileCodec
+        if not compiler or not containerService or not saved then
+            return false, "AuraRuleCompiler, AuraContainerService, or SavedVariables unavailable"
+        end
+
+        local mock = EAM.FlowTestMock
+        local originalDB = EAM.db
+        local fieldNames = {
+            "pending",
+            "pendingRevision",
+            "current",
+            "createdContainerCount",
+            "maxCreatedContainerCount",
+            "retiredContainerCount",
+            "reloadRequired",
+            "rebuildCount",
+            "failedRebuildCount",
+            "settingsDirty",
+            "lastPlan",
+            "lastReason",
+        }
+        local snapshot = {}
+        for index = 1, #fieldNames do
+            local field = fieldNames[index]
+            snapshot[field] = containerService[field]
+        end
+
+        local ok, err = pcall(function()
+            local testDB = {
+                schemaVersion = EAM.Constants.SCHEMA_VERSION,
+                revision = 500,
+                alerts = {
+                    playerAuras = {
+                        ["aura:player:1001"] = {
+                            id = "aura:player:1001",
+                            kind = "aura",
+                            unit = "player",
+                            spellID = 1001,
+                            enabled = true,
+                            priority = 5,
+                            auraFilter = "HELPFUL",
+                        },
+                        ["aura:player:57723"] = {
+                            id = "aura:player:57723",
+                            kind = "aura",
+                            unit = "player",
+                            spellID = 57723,
+                            enabled = true,
+                            priority = 20,
+                            auraFilter = "HARMFUL",
+                        },
+                    },
+                    targetAuras = {},
+                    spellCooldowns = {},
+                    itemCooldowns = {},
+                    groundEffects = {},
+                },
+                config = {
+                    iconSize = 40,
+                    iconSpacing = 6,
+                    verticalSpacing = 8,
+                    showSpellName = true,
+                    showTimeVal = true,
+                    showBorder = true,
+                    selfDebuffGroupMode = "ALL",
+                    selfDebuffMaxCount = 8,
+                    selfDebuffNewLine = true,
+                },
+            }
+            local activeClass = (saved.getActiveClassToken and saved.getActiveClassToken()) or "MAGE"
+            testDB.profiles = {
+                classes = {
+                    [activeClass] = {
+                        alerts = testDB.alerts,
+                    },
+                },
+            }
+            EAM.db = testDB
+
+            -- 1. Compiler emits pre-rendered auto player debuff group without includeSpellIDs + Fixed-Slot Hijack Guard
+            local capNative = { backend = EAM.Constants.AURA_BACKEND_NATIVE }
+            local planAll = compiler.compile(testDB, capNative)
+            local autoDebuffRule = nil
+            local slotRule = nil
+            for i = 1, #planAll.rules do
+                local r = planAll.rules[i]
+                if r.groupKey == "EAM_GROUP_PLAYER_DEBUFF_AUTO" then
+                    autoDebuffRule = r
+                end
+                if r.backend == EAM.Constants.AURA_RULE_NATIVE_SLOT and r.unit == "player" then
+                    slotRule = r
+                end
+            end
+            assert(autoDebuffRule ~= nil, "EAM_GROUP_PLAYER_DEBUFF_AUTO rule missing")
+            assert(autoDebuffRule.filterString == "HARMFUL", "ALL mode filterString must be HARMFUL")
+            assert(autoDebuffRule.candidateFilters == nil, "ALL mode candidateFilters must be nil (no includeSpellIDs)")
+            assert(autoDebuffRule.maxFrameCount == 8, "autoDebuffRule.maxFrameCount must be 8")
+            assert(autoDebuffRule.layout and autoDebuffRule.layout.forceNewLine == true, "forceNewLine must be true")
+            assert(autoDebuffRule.style and autoDebuffRule.style.dispelMode == "HARMFUL", "dispelMode must be HARMFUL")
+            assert(slotRule ~= nil and slotRule.spellID == 1001, "Fixed-Slot Hijack Guard must assign player NATIVE_SLOT to HELPFUL 1001 instead of rejected HARMFUL 57723")
+
+            -- 2. Fingerprint changes across all selfDebuffGroupMode presets and OFF omits auto group
+            local fpAll = planAll.fingerprint
+            testDB.config.selfDebuffGroupMode = "TYPED_DISPEL"
+            local planTyped = compiler.compile(testDB, capNative)
+            assert(planTyped.fingerprint ~= fpAll, "TYPED_DISPEL fingerprint must differ from ALL")
+            local typedRule
+            for i = 1, #planTyped.rules do
+                if planTyped.rules[i].groupKey == "EAM_GROUP_PLAYER_DEBUFF_AUTO" then typedRule = planTyped.rules[i] end
+            end
+            assert(typedRule and typedRule.candidateFilters and typedRule.candidateFilters.includeDispelTypes and typedRule.candidateFilters.includeDispelTypes.Magic == true, "TYPED_DISPEL must set includeDispelTypes without includeSpellIDs")
+            assert(typedRule.candidateFilters.includeSpellIDs == nil, "TYPED_DISPEL must never set includeSpellIDs")
+
+            testDB.config.selfDebuffGroupMode = "PLAYER_DISPELLABLE"
+            local planDispel = compiler.compile(testDB, capNative)
+            assert(planDispel.fingerprint ~= planTyped.fingerprint, "PLAYER_DISPELLABLE fingerprint must differ")
+
+            testDB.config.selfDebuffGroupMode = "BOSS_OR_PRIORITY"
+            local planBoss = compiler.compile(testDB, capNative)
+            assert(planBoss.fingerprint ~= planDispel.fingerprint, "BOSS_OR_PRIORITY fingerprint must differ")
+            local bossRule
+            for i = 1, #planBoss.rules do
+                if planBoss.rules[i].groupKey == "EAM_GROUP_PLAYER_DEBUFF_AUTO" then bossRule = planBoss.rules[i] end
+            end
+            assert(bossRule and bossRule.candidateFilters and bossRule.candidateFilters.isBossOrRoleAura == true, "BOSS_OR_PRIORITY must set isBossOrRoleAura")
+
+            testDB.config.selfDebuffGroupMode = "OFF"
+            local planOff = compiler.compile(testDB, capNative)
+            for i = 1, #planOff.rules do
+                assert(planOff.rules[i].groupKey ~= "EAM_GROUP_PLAYER_DEBUFF_AUTO", "OFF mode must omit auto debuff group")
+            end
+
+            -- 3. SavedVariables updateAuraBehavior("auraFilter") & updateSelfDebuffGroupMode & ProfileCodec round-trip
+            local okPol, stPol = saved.updateAuraBehavior("player", 1001, "auraFilter", "HARMFUL")
+            assert(okPol == true and stPol == "updated" and testDB.alerts.playerAuras["aura:player:1001"].auraFilter == "HARMFUL", "updateAuraBehavior auraFilter HARMFUL")
+            local badPol, badReason = saved.updateAuraBehavior("player", 1001, "auraFilter", "INVALID")
+            assert(badPol == false and badReason == "invalidAuraBehaviorValue", "invalid auraFilter must fail closed")
+
+            local okMode, stMode = saved.updateSelfDebuffGroupMode("TYPED_DISPEL")
+            assert(okMode == true and stMode == "updated" and testDB.config.selfDebuffGroupMode == "TYPED_DISPEL", "updateSelfDebuffGroupMode updated")
+            local okNL, stNL = saved.updateConfigBoolean("selfDebuffNewLine", false)
+            assert(okNL == true and stNL == "updated" and testDB.config.selfDebuffNewLine == false, "updateConfigBoolean selfDebuffNewLine updated")
+
+            if codec and codec.exportProfile and codec.previewImport then
+                local exported, expErr = codec.exportProfile({ modules = { "playerAura" }, sections = { generalConfig = true } })
+                assert(exported ~= nil, "ProfileCodec exportProfile succeeded: " .. tostring(expErr))
+                local preview, prevErr = codec.previewImport(exported, { mode = "merge" })
+                assert(preview and preview.payload and preview.payload.generalConfig, "ProfileCodec preview generalConfig present: " .. tostring(prevErr))
+                assert(preview.payload.generalConfig.selfDebuffGroupMode == "TYPED_DISPEL", "ProfileCodec preserved selfDebuffGroupMode")
+                assert(preview.payload.generalConfig.selfDebuffNewLine == false, "ProfileCodec preserved selfDebuffNewLine")
+            end
+
+            -- 4. Offline mock pre-renders all 8 debuff buttons in single player container
+            if mock then
+                local okModeAll = saved.updateSelfDebuffGroupMode("ALL")
+                assert(okModeAll == true, "restore ALL mode")
+                containerService.pending = false
+                containerService.pendingRevision = nil
+                containerService.current = nil
+                containerService.createdContainerCount = 0
+                containerService.maxCreatedContainerCount = 18
+                containerService.retiredContainerCount = 0
+                containerService.reloadRequired = false
+                containerService.rebuildCount = 0
+                containerService.failedRebuildCount = 0
+                containerService.lastPlan = nil
+                containerService.lastReason = nil
+                mock.resetTrace()
+                local built, buildReason = containerService.requestRebuild("flowPlayerDebuffPreRender")
+                assert(built == true, "pre-render rebuild failed: " .. tostring(buildReason))
+                assert(mock.trace.containerCreates == 2, "must share player/target containers (2 creates)")
+                assert(mock.trace.dispelTextureAdds >= 8, "must pre-render 8 debuff AuraButtons with dispel textures")
+                assert(mock.trace.auraGetterCalls == 0, "must not call legacy aura getters")
+                assert(mock.trace.postInitializationMutations == 0, "must not mutate locked AuraButtons")
+            end
+        end)
+
+        EAM.db = originalDB
+        for index = 1, #fieldNames do
+            local field = fieldNames[index]
+            containerService[field] = snapshot[field]
+        end
+        if not ok then
+            return false, tostring(err)
+        end
+        return true, "Pre-rendered player debuff native group, polarity toggle, hijack guard & codec verified"
     end,
 })

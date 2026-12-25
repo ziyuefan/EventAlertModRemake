@@ -97,6 +97,11 @@ CurseForge 唯一官方原生支援的折疊語法為 `<div class="spoiler">`：
 - 嚴禁使用 GitHub raw（`raw.githubusercontent.com/...`）或外部圖床，否則會觸發 Cloudflare 防盜鏈警告或破圖。
 - 必須將截圖上傳至 CurseForge 專用附件空間，並採用 `https://media.forgecdn.net/attachments/...` 官方 CDN 網址。
 
+### 鐵律 6：單頁容量上限守衛（防範 HTTP 413 `request entity too large`）
+- CurseForge 作者後台儲存專案說明（Description）時對單次 HTTP Request Body 設有約 **100 KiB（`102,400` bytes）** 容積上限，超限會直接退回 `Save operation failed: request entity too large`。
+- **編修預算鐵則**：`Deploy/CURSEFORGE-DESCRIPTION.md` 全檔必須嚴格控制在 **`<= 80 KB` UTF-8（且字元數 `<= 60,000` chars）** 以內，為後續版本留足緩衝餘裕。
+- **精簡策略**：主頁完整保留所有核心功能說明、全 14 張功能截圖、斜線指令表、安裝指引與最新 Alpha 系列（如 Alpha 9.1 / 9.0）完整中英雙語明細；較早期的歷史 Alpha 版次（Alpha 8.9 ~ Alpha 1）濃縮為高資訊密度之階段里程碑摘要，並在頂端附上完整逐版日誌連結（GitHub Pages `changelog.html` 與 GitHub `changelog.txt`）。
+
 ---
 
 ## 五、 排版語法速查表 (Cheatsheet)

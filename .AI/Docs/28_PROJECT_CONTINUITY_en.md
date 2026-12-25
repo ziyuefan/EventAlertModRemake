@@ -10,11 +10,24 @@ This document serves as the authoritative primary human-readable continuity poin
 
 ---
 
-## 2. Current State Snapshot: Alpha 9.0 Finalization & Track B AI Governance (Active Baseline, 2026-11-16)
+## 2. Current State Snapshot: Retail 12.1.7 & Forever 1.60.1 Alpha 9.1 Compatibility & Dual-Track SVG Governance (Active Baseline, 2026-12-03)
 
-- **Dual-Track Model Orchestration & Level 3 Closed XML (AI Governance v1.4)**:
-  - Upgraded `.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml` to **v1.4** (`13` top-level nodes), adding `<dual_track_model_routing active_track="TRACK_B">` and `<level3_closed_xml_ticket_standard>`.
-  - Switched active orchestration track to **Track B** (`Gemini 4 Hydrogen (XHigh)` Chief Arbiter + `Gemini 4 Hydrogen` 4-tier dynamic intensity `LOW/MEDIUM/HIGH/XHIGH`), while retaining Track A (`Gemini 4 Argon (High)` Arbiter) on standby for explicit restoration.
+- **Retail 12.1.7 (`120107`) Compatibility Update (Forever 1.60.1 / `16001` Preserved)**:
+  - Audited `Patch 12.1.7/API changes` (`revid=6919765`), `Patch 1.60.1/API changes` (`revid=6919762`), `Gethe/wow-ui-source` (`ab5cb85...7e99107`, Build `71263`), and `Ketho/BlizzardInterfaceResources` (`12.1.5...12.1.7`, Build `71087`): **zero P0 blockers** across all 84 active Lua files.
+  - Updated `EventAlertMod.toc` (`## Interface: 120007, 120100, 120105, 120107, 16001`, Version & Notes, preserving `16001` and `[AllowLoadGameType camelot, forever]`), `Core/Env.lua` (`EAM.version = "Retail_12.1.7_Forever_1.60.1_Alpha_9.1"`), and `Core/Constants.lua` (`TARGET_INTERFACE = 120107`, `INTERFACE_120107 = 120107`, keeping `INTERFACE_120105` & `FOREVER_INTERFACE = 16001`).
+  - Added `isSafeNumber(itemBest.enchantIconID) and itemBest.enchantIconID > 0` guard in `Services/WeaponEnchantService.lua` and dynamic `GetBuildInfo()` patch reporting in `UI/DebugCenterPanel.lua`.
+  - Extended `Test-ValidationContracts.ps1` (506 → 508 contracts for `120107` & `16001`), `.AI/Tests/test_native_apis.py` Suite 17, `.AI/Docs/25_RETAIL_API_CHANGE_INTELLIGENCE.md`, Dual-Track SVG blueprints (`.AI/Diagrams/`), and Alpha 9.1 multi-platform release docs.
+- **Retail 12.1.5 & Forever 1.60.1 Alpha 9.1 AddOn Features & Release Preparation**:
+  - Added independent cooldown swipe & edge controls (`showAuraCooldownSwipe`, `showCooldownSwipe`, `showCooldownEdge`, `cooldownEdgeColor`) across `SavedVariables`, `Options`, `ProfileCodec`, `AuraRuleCompiler`, `NativeAuraRenderer`, and all 5 locale files.
+  - Added `showCasterName` (default `false`) on `Options.lua` Tab 3 ("Position & Style") to allow toggling caster name labels above target debuffs without cluttering by default.
+  - Refactored `Options.lua` `createFrame` into 8 scoped `do...end` blocks, reducing function locals from `203` to `84` (safely below Lua 5.1's `200` local variable limit) and added automated `MAXVARS <= 200` + Suite 28/29 checks in `.AI/Tests/test_native_apis.py`.
+  - Expanded `Data/Forever/ForeverCatalog.lua` (`443` unique rank SpellIDs) to fix missing Curse of Recklessness/Weakness and 8 raid debuff multi-rank families.
+  - Synchronized Alpha 9.1 release notes and documentation across TOC, `Env.lua`, root & addon `README*`/`changelog*`, CurseForge, MiliUI HTML5, Bahamut BBCode, `Dist/RELEASE_NOTES_Alpha_9.1.md`, `Dist/GITHUB_RELEASE_NOTES_alpha-9.1.md`, `.AI/Docs/00_INDEX*.md`, and `.AI/Schemas/EAM_ProjectContinuity.schema.json`.
+- **Dual-Model Governance & Level 3 Closed XML (AI Governance v1.6)**:
+  - Removed legacy Argon and Flash model governance (as Flash has been removed from AGY and Argon is being removed without a separate quota pool).
+  - Established **AGY Built-in Orchestrator Precedence**: when **`Orchestrator (Neon)`** is selected in AGY, AGY's built-in dual-model orchestration takes precedence.
+  - Established **Manual Dual-Model Roles**: **`Gemini 4 Neon (Extra High)`** for planning, dispatch, and Cold-Context Drift Audit review, paired with **`Gemini 4 Hydrogen`** dynamic thinking intensity (`LOW / MEDIUM / HIGH / XHIGH`) for execution workers.
+  - Upgraded `.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml` to **v1.6** (`<dual_model_governance architecture="NEON_XHIGH_AND_HYDROGEN_DYNAMIC">` and `<eam_ticket>`), retired `eam-dual-track-orchestration`, and synchronized all governance/index docs.
 - **Retail 12.1.5 & Forever 1.60.1 Alpha 9.0 AddOn Features**:
   - **10th Module (`TotemService` & `TotemPanel`)**: Upgraded totem monitoring into an independent pre-warmed HUD (`EAM_TotemFrame` / `EAM_TotemSlotFrame1..4`) with `AlertManager` route guard (`totemDedicatedHUDHandled`), fixing combat `combatDeferred` and strict secret non-display issues; includes a theme-synced panel (`/eam totem`), per-element toggles, active/expiring glow, threshold audio alerts, native `SetTotem` tooltips, and 15s test preview (`/eam totem test`).
   - **9th Module (`WeaponEnchantService` & `WeaponEnchantPanel`)**: Dual-track native API sampling (`C_PaperDollInfo.GetTemporaryEnchantmentInfo` + `C_Item.GetWeaponEnchantInfo`), standalone theme-synced panel (`/eam enchant`), outer-frame corner enchant badge (`badgeOutside`), side-by-side Equipped Weapon + Enchant Spell Dual Tooltips, and custom HUD positioning.

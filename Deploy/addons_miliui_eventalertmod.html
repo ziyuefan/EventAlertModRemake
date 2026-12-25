@@ -1,19 +1,19 @@
 <!-- EventAlertMod (EAM) - 魔獸世界繁體中文插件站 (奇樂 / MiliUI) 專屬說明 HTML -->
 <!-- 本檔為純 HTML5 規範格式，100% 無 Markdown 語法，全篇 0 個 table 表格標籤（徹底免疫網站富文字過濾清洗），全面採用 <code>、<ul>、<ol>、<li> 語意化結構，void elements 嚴格遵循無結尾斜線規範，收合區塊嚴格採用 details/summary/details-content -->
 
-<h1>EventAlertMod Retail 12.1.5 &amp; Forever 1.60.1 (EAM)</h1>
+<h1>EventAlertMod Retail 12.1.7 &amp; Forever 1.60.1 (EAM)</h1>
 
 <p>
   <a href="https://github.com/ziyuefan/EventAlertModRemake"><img src="https://img.shields.io/badge/source-GitHub-181717" alt="GitHub"></a>
   <a href="https://ziyuefan.github.io/EventAlertModRemake/"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-blueviolet" alt="Docs"></a>
-  <a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img src="https://img.shields.io/badge/release-Alpha%209.0-orange" alt="Release"></a>
-  <a href="https://github.com/ziyuefan/EventAlertModRemake"><img src="https://img.shields.io/badge/WoW-Retail%2012.1.5%20%7C%20Forever%201.60.1-blue" alt="Retail"></a>
-  <a href="https://github.com/ziyuefan/EventAlertModRemake"><img src="https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%2016001-brightgreen" alt="Interface"></a>
+  <a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img src="https://img.shields.io/badge/release-Alpha%209.1-orange" alt="Release"></a>
+  <a href="https://github.com/ziyuefan/EventAlertModRemake"><img src="https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue" alt="Retail"></a>
+  <a href="https://github.com/ziyuefan/EventAlertModRemake"><img src="https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen" alt="Interface"></a>
 </p>
 
 <blockquote>
   <p>
-    🚀 <strong>專為《魔獸世界：正式服 (Retail 12.1.5 / 12.1 / 12.0+)》與《魔獸世界：永恆 / 無限 (Forever 1.60.1)》（繁中客戶端為「永恆」、簡中客戶端為「無限」）打造的超輕量、零污染、純事件驅動法術監控與戰鬥告警插件！</strong><br><br>
+    🚀 <strong>專為《魔獸世界：正式服 (Retail 12.1.7 / 12.1.5 / 12.1 / 12.0+)》與《魔獸世界：永恆 / 無限 (Forever 1.60.1)》（繁中客戶端為「永恆」、簡中客戶端為「無限」）打造的超輕量、零污染、純事件驅動法術監控與戰鬥告警插件！</strong><br><br>
     🌐 <strong>官方線上說明文件與導航中心</strong>：<a href="https://ziyuefan.github.io/EventAlertModRemake/">https://ziyuefan.github.io/EventAlertModRemake/</a>
   </p>
 </blockquote>
@@ -260,7 +260,39 @@
 
 <h2>📜 版本更新歷史 (Beautified CHANGELOG.TXT)</h2>
 
-<h3>🌟 Retail 12.1.5 &amp; Forever 1.60.1 Alpha 9 系列 (最新架構重構)</h3>
+<h3>🌟 Retail 12.1.7 &amp; Forever 1.60.1 Alpha 9 系列 (最新架構重構)</h3>
+
+<h4>🌟 [Retail 12.1.7 &amp; Forever 1.60.1 Alpha 9.1] - 2026.12.25</h4>
+<details>
+  <summary>點擊展開</summary>
+  <div class="details-content">
+    <p><strong>正式服 12.1.7 (Interface 120107) 相容更新</strong>：</p>
+    <ul>
+      <li><strong>正式服 12.1.7 完整支援</strong>：新增 TOC Interface <code>120107</code> 支援並完整保留 Forever 1.60.1 (<code>16001</code>) 雙引擎功能；強化共用武器附魔原生採樣之安全數值守衛，即時狀態面板改為動態讀取實際遊戲版本。</li>
+    </ul>
+    <p><strong>自身減益預渲染原生群組與單筆光環極性切換</strong>：</p>
+    <ul>
+      <li><strong>自身減益預渲染群組 (<code>EAM_GROUP_PLAYER_DEBUFF_AUTO</code>)</strong>：因應暴雪正式服 12.1+ 與永恆 1.60.1 原生光環政策禁止對玩家自身減益點名過濾，EAM 於脫戰預先建立 8~10 顆原生減益槽位由暴雪引擎自動填入所有戰鬥／副本／首領減益；提供 5 種模式切換（全部減益／魔法詛咒疾病中毒／僅自身可驅散／僅首領重要／關閉）與獨立換行顯示。</li>
+      <li><strong>單筆光環極性切換</strong>：條件視窗新增「光環極性」（預設／增益 <code>HELPFUL</code>／減益 <code>HARMFUL</code>）切換與 <code>/eam add &lt;unit&gt; &lt;spellID&gt; [buff|debuff]</code>，並同步支援設定檔分享。</li>
+    </ul>
+    <p><strong>光環與冷卻獨立倒數陰影、掃描指針開關與調色盤</strong>：</p>
+    <ul>
+      <li><strong>獨立倒數陰影開關</strong>：於「冷卻與充能 (Tab 4)」拆分為「顯示光環倒數陰影」與「顯示冷卻倒數陰影」，關閉時同步抑制扇形陰影、掃描指針與冷卻完成閃光。</li>
+      <li><strong>倒數掃描指針與調色盤</strong>：新增「顯示倒數掃描指針」（預設關閉）與「指針顏色」調色盤（預設經典金色，設為純白可還原暴雪原始亮光），支援陰影透明度 0% 純指針模式，全面同步原生光環、通用渲染器、圖騰模組、即時預覽與設定檔分享。</li>
+    </ul>
+    <p><strong>目標光環施法者名稱開關 (showCasterName)</strong>：</p>
+    <ul>
+      <li><strong>預設關閉施法者名字顯示</strong>：於「字型與文字 (Tab 3)」新增「顯示目標光環施法者名稱」（預設關閉），消除目標 DEBUFF 圖示上方自動顯示玩家名字的干擾，開啟時即時觸發原生光環容器安全重建。</li>
+    </ul>
+    <p><strong>設定面板與永恆 1.60.1 團本 DEBUFF／獵人遠程屬性校準</strong>：</p>
+    <ul>
+      <li><strong>主設定面板載入錯誤修復</strong>：修正設定面板超過 Lua 5.1 200 區域變數上限導致無法載入的問題。</li>
+      <li><strong>永恆 1.60.1 團本跨職業 DEBUFF 等級家族補齊</strong>：修正術士魯莽詛咒誤混入虛弱詛咒 ID 的問題並拆分完整等級，同步補齊語言詛咒、生命虹吸、挫志咆哮、智慧／光明／十字軍審判、毒蠍釘刺與盜賊破甲全等級家族。</li>
+      <li><strong>永恆 1.60.1 獵人／遠程角色屬性與箭袋加速校準</strong>：新增「遠程攻擊強度」與「遠程攻速（含傷害／DPS／弓槍弩熟練度 Tooltip）」，修復獵人箭袋雙回傳遠程加速遺失與三系最大致命一擊計算，並補齊加速／致命／攻強／敏捷 Tooltip 明細。</li>
+      <li><strong>5 語系完整同步</strong>：繁中、簡中、英文、韓文、俄文同步新增 27 組設定、屬性與提示詞條。</li>
+    </ul>
+  </div>
+</details>
 
 <h4>🌟 [Retail 12.1.5 &amp; Forever 1.60.1 Alpha 9.0] - 2026.11.16</h4>
 <details>
@@ -1010,22 +1042,6 @@
 <details>
   <summary>點擊展開</summary>
   <div class="details-content">
-    <ul>
-      <li><strong>[Retail 12.0.7] 2026.06</strong>：專精名稱動態本地化重構、五大語系字典補齊；重構地面效果多國語言 Tooltip Scraping；拆分 7 大獨立告警框架。</li>
-      <li><strong>[Classic MOP / Retail TWW] 2025.11</strong>：新增俄語支援；微調顯示秒數小數點進位方式；光環數值依語系支援萬/K/M簡寫。</li>
-      <li><strong>[Retail TWW] 2025.07</strong>：定時更新改由 C_Timer 驅動；PositionFrame 更新頻率優化，大幅降低 CPU 佔用。</li>
-      <li><strong>[Retail DF] 2023.02</strong>：支援喚能師 (Evoker) 職業與龍能 (Essence) 顯示；支援飛龍騎術活力 (Vigor) 提示。</li>
-      <li><strong>[Retail SL] 2020.10</strong>：支援全職業核心能量高亮（真氣、聖能、碎片、狂亂、暴怒怒氣）；支援 DK 符文列切換。</li>
-    </ul>
-  </div>
-</details>
-
-<hr>
-
-<h2>📌 相容性與支援邊界 (Compatibility)</h2>
-<details>
-  <summary>點擊展開</summary>
-  <div class="details-content">
     <p><strong>支援環境</strong>：</p>
     <ul>
       <li>《魔獸世界：正式服》World of Warcraft: Retail 12.1.5+ (Interface 120105)</li>
@@ -1041,7 +1057,7 @@
 
 <hr>
 
-<h2>🌐 說明文件與相關連結 (Documentation & Links)</h2>
+<h2>📌 相容性與支援邊界 (Compatibility)</h2>
 <details>
   <summary>點擊展開</summary>
   <div class="details-content">
@@ -1052,5 +1068,18 @@
       <li>💬 <strong>WoWInterface 專案發布頁面</strong>：<a href="https://www.wowinterface.com/downloads/info26550-EventAlertMod.html">https://www.wowinterface.com/downloads/info26550-EventAlertMod.html</a></li>
       <li>🌸 <strong>魔獸世界繁體中文插件站 (奇樂 / MiliUI)</strong>：<a href="https://addons.miliui.com/">https://addons.miliui.com/</a></li>
     </ul>
+  </div>
+</details>
+
+<hr>
+
+<h2>🌐 說明文件與相關連結 (Documentation & Links)</h2>
+<details>
+  <summary>點擊展開</summary>
+  <div class="details-content">
+    <p>📖 <strong>GitHub Pages 說明文件導航中心</strong>：<a href="https://ziyuefan.github.io/EventAlertModRemake/">https://ziyuefan.github.io/EventAlertModRemake/</a></p>
+    <p>📦 <strong>GitHub 專案原始碼與 Release 發布</strong>：<a href="https://github.com/ziyuefan/EventAlertModRemake">https://github.com/ziyuefan/EventAlertModRemake</a></p>
+    <p>📜 <strong>CurseForge 專案發布頁面</strong>：<a href="https://www.curseforge.com/wow/addons/eventalertmod">https://www.curseforge.com/wow/addons/eventalertmod</a></p>
+    <p>💬 <strong>WoWInterface 專案發布頁面</strong>：<a href="https://www.wowinterface.com/downloads/info26550-EventAlertMod.html">https://www.wowinterface.com/downloads/info26550-EventAlertMod.html</a></p>
   </div>
 </details>

@@ -562,13 +562,14 @@
 <li>高修改連接，例如同時改變 <code>SavedVariables</code> schema、migration、Options UI、Slash command 且尚未開始開始範圍。</li>
 <li>尚無明確的探索性問題。</li>
 </ul>
-<h2 id="track-a-track-b">角色使用建議與雙軌動態模型調度 (Track A / Track B)</h2>
+<h2 id="neon-extra-high-hydrogen">角色使用建議與雙模型治理調度（Neon Extra High ＋ Hydrogen 動態強度）</h2>
 <ul>
-<li><strong>現行作用中軌道</strong>：<strong>Track B</strong>（自 <code>2026-11-13</code> 因 Argon 額度受限啟用：<code>Gemini 4 Hydrogen (XHigh)</code> 擔任首席架構仲裁與冷面漂移審查 ＋ <code>Gemini 4 Hydrogen</code> 動態 <code>LOW / MEDIUM / HIGH / XHIGH</code> 執行群）；Track A（<code>Gemini 4 Argon (High)</code> 仲裁 ＋ <code>Hydrogen</code> 動態）處於待機狀態，僅於使用者明確指示後切換回 Track A。</li>
-<li><code>explorer</code> / <code>[TIER: LOW]</code>：用於探勘目錄、提取簽章與跨檔查找（優先先讀 <code>00_INDEX.md</code> 與 <code>FOLDER_INDEX.html</code>）。</li>
-<li><code>worker</code> / <code>[TIER: MEDIUM | HIGH]</code>：用於照樣板施工或跨模組邏輯實作，Strict Scope 不可碰觸 <code>&lt;immutable_files&gt;</code>。</li>
-<li><strong>派工實作差異</strong>：使用 <code>invoke_subagent</code> 時預設採用 <code>Model: "inherit"</code> 繼承主代理模型與思考檔位；若需為特定 worker 顯式鎖定 <code>Hydrogen</code> 不同模型／檔位（如低階清洗或平行審計），須透過原生 <code>swarm</code>（<code>swarm add</code> 指定 <code>model</code>）派遣，並以 <code>&lt;level3_closed_xml_ticket_standard&gt;</code>（<code>&lt;argon_ticket&gt;</code>）規範高風險大改之派工邊界與冷面審查。</li>
-<li>詳見權威規範：<a href="AI_GOVERNANCE_DIRECTIVE.xml"><code>.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml</code></a> v1.4 與 <a href="../skills/eam-dual-track-orchestration/SKILL.md"><code>.AI/skills/eam-dual-track-orchestration/SKILL.md</code></a>。</li>
+<li><strong>AGY 內建模式優先</strong>：當少年欸於 AGY 選用 <strong><code>Orchestrator (Neon)</code></strong> 時，直接以 AGY 內建之雙模型調度為主。</li>
+<li><strong>手動雙模型分工</strong>：<strong><code>Gemini 4 Neon (Extra High)</code></strong> 負責主要架構規劃、派工與冷面漂移審查；<strong><code>Gemini 4 Hydrogen</code></strong> 依任務複雜度採動態思考強度（<code>LOW / MEDIUM / HIGH / XHIGH</code>）作為執行派工模型。</li>
+<li><code>explorer</code> / <code>[TIER: LOW]</code>（<code>Hydrogen - Low</code>）：用於探勘目錄、提取簽章與跨檔查找（優先先讀 <code>00_INDEX.md</code> 與 <code>FOLDER_INDEX.html</code>）。</li>
+<li><code>worker</code> / <code>[TIER: MEDIUM | HIGH]</code>（<code>Hydrogen - Medium / High</code>）：用於照樣板施工或跨模組邏輯實作，Strict Scope 不可碰觸 <code>&lt;immutable_files&gt;</code>。</li>
+<li><strong>派工實作差異</strong>：使用 <code>invoke_subagent</code> 時預設採用 <code>Model: "inherit"</code> 繼承主代理模型與思考檔位；若需為特定 worker 顯式鎖定 <code>Hydrogen</code> 不同思考檔位（如低階清洗或平行審計），須透過原生 <code>swarm</code>（<code>swarm add</code> 指定 <code>model</code>）派遣，並以 <code>&lt;level3_closed_xml_ticket_standard&gt;</code>（<code>&lt;eam_ticket&gt;</code>）規範高風險大改之派工邊界與冷面審查。</li>
+<li>詳見權威規範：<a href="AI_GOVERNANCE_DIRECTIVE.xml"><code>.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml</code></a> v1.6。</li>
 </ul>
 <h2 id="_5">派工模板</h2>
 <div class="codehilite"><pre><span></span><code>你是 EventAlertMod Retail rewrite 的 subagent。

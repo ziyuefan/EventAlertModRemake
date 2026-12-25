@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "type": "EAM_PROJECT_CONTINUITY",
-  "snapshotVersion": "2026-11-16.02",
-  "updatedAt": "2026-11-16",
+  "snapshotVersion": "2026-12-25.01",
+  "updatedAt": "2026-12-25",
   "project": {
     "name": "EventAlertModRemake",
     "product": "wow_retail",
@@ -23,11 +23,11 @@
     "liveGuide": "Docs/29_LIVE_TEST_STEP_GUIDE.md"
   },
   "current": {
-    "objective": "完成 Alpha 9.0 獨立圖騰狀態監控模組 (`TotemService`/`TotemPanel`)、預設冷卻陰影透明度調降至 50%、武器臨時附魔獨立面板與雙重 Tooltip、Forever 1.60.1 實機修復與全平台文件定稿；就緒進行打包與發布。",
+    "objective": "完成 Retail 12.1.7 (120107) & Forever 1.60.1 (16001) Alpha 9.1 完整文檔收斂（含自身減益預渲染原生群組 EAM_GROUP_PLAYER_DEBUFF_AUTO、單筆光環極性切換與 Forever 獵人遠程屬性校準）、全套離線品質門禁（31/31 Deep Suites、80/80 Lua Syntax、113/113 Flow、508/508 Contracts）與 GitHub / CurseForge 雙平台同步發布（2026-12-25.01）。",
     "offlineValidation": {
       "source": "offline-mock",
-      "total": 110,
-      "passed": 110,
+      "total": 113,
+      "passed": 113,
       "failed": 0,
       "skipped": 0,
       "pending": 0

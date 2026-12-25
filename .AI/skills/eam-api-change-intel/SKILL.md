@@ -147,6 +147,28 @@ end
 - **Events**: 新增 1 個（`WEATHER_CHANGED`）。
 - **CVars**: 新增 12 個（`dumpSmallAlloc`、`tooltipShowAuraCasterNames`、`minimapShowPlayerCoords`、`coordsByTenths`、`CAAPulsePlayerHealthPercent`、`CAAPulsePlayerHealthVolume`、`nameplateMotionSpeed` 等）。
 
+### 📅 Patch 12.1.7 (Build 71087~71263, TOC 120107) 相容重點與 Forever 1.60.1 合流
+- **基準來源**：
+  - [Patch 12.1.7/API changes](https://warcraft.wiki.gg/wiki/Patch_12.1.7/API_changes)（Revision `6919765`, 2026-10-16 22:38:53 UTC）與 [Patch 1.60.1/API changes](https://warcraft.wiki.gg/wiki/Patch_1.60.1/API_changes)（Revision `6919762`）。
+  - `Gethe/wow-ui-source` (`ab5cb85...7e99107` Build `71263`) 與 `Ketho/BlizzardInterfaceResources` (`12.1.5...12.1.7` Build `71087`)。
+- **核心變更與 EAM 邊界**：
+  - **合併 Forever 1.60.1 API**：Retail 12.1.7 正式納入 `C_Item.GetWeaponEnchantInfo`、`C_Spell.GetItemCooldown`、`UnitResistance`、`UnitDefenseSkill`、`Enum.WeaponSlot`、`Enum.ItemEnchantType`。EAM 中 `PlayerStatService` 已由 `EAM.isForever` 嚴格隔離經典抗性與防禦；`WeaponEnchantService` 於 `enchantIconID` 採樣點增設 `isSafeNumber(...) and ... > 0` 防禦守衛，避免 `0` 或秘密值覆蓋既有圖示。
+  - **新增 Forbidden / Secret 切面**：`CustomAuraButton:SetDurationBar` 加上 `Enum.ForbiddenAspect.QueryTimerDuration` (`0x8000`)；新增 `Enum.SecretAspect.FrameStrata` (`0x1000000`)；`C_LossOfControl.GetActiveLossOfControlData*` 全面 Secret 化（`SecretWhenLossOfControlRestricted`）；`C_Spell.IsSpellCrowdControl` 收緊 `SecretArguments="AllowedWhenUntainted"`；GUID 的 serverID/spawnID 改為會話混淆值。EAM 全程單向 Sink 且不查詢 `GetTimerDuration`/`GetFrameStrata`/`C_LossOfControl`，零 P0 阻斷。
+  - **TOC 指令收斂**：移除 `[Game]`/`[Family]` 變數展開（`[AllowLoadGameType camelot, forever]` 維持有效）；`EventAlertMod.toc` 須同時並列 `120107` 與 `16001` 確保雙端不出現過期警示。
+
+### 📅 Patch 12.2.0 (PTR 1 `71269` ~ Build `71601`, TOC 120200) C++ 源碼實證情報與持續追蹤準則（目前暫停開發）
+- **目前專案決策（暫停實作＋持續追蹤 PTR 1 ~ PTR N）**：
+  - 暴雪尚未正式開放 PTR 12.2.0 上線，故**暫停 12.2.0 代碼開發**，維持 `main` 100% 服務正式服 `12.1.7`（`120107`）＋ Forever `1.60.1`（繁中：永恆 / 簡中：無限，`16001`）。
+  - 須定期探訪 [Patch 12.2.0/API changes](https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes) 與 `Gethe/wow-ui-source` (`12.2.0` 分支)，隨 PTR 1 → PTR 2 → PTR 3 → … → PTR N 持續吸收並增量校正本專案情報庫。
+- **基準來源（PTR 1 `71269` → PTR 2 `71330` → PTR 3 `71509` → Build `71601`）**：
+  - [Patch 12.2.0/API changes](https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes)（Wiki 至 PTR 3 `2026-12-15` `71509` / Consolidated `12.1.7 (71263) -> PTR 12.2.0 (71509)`；API `+95/-16`、FrameXML `+55/-18`、ScriptObjects `+7/-0`、Widgets `+6/-1`、Events `+36/-5`、CVars `+19/-7`）＋ `Gethe/wow-ui-source@12.2.0` Build `71601`（`a8c7d2407d7189ef471eba5a8b6057f14c15d174`, `2026-12-22T20:16:29Z`）C++ 生成契約直接實證。
+- **核心安全紅線與 EAM 實證結論**：
+  - **`Enum.SecretCapability` 6 能力位元體系（`71601` 取代 `SecretTag.Quantity`）**：`SecretTagConstantsDocumentation.lua` 改為 `Enum.SecretCapability`（`Scalar=2`、`Index=4`、`Format=8`、`Toggle=16`、`Color=32`、`Asset=64`），`FrameScriptDocumentation.lua` 以 `hasallsecretcaps`/`hasanysecretcaps`/`secretwrapwithcaps` 取代 `hassecrettag`/`secretwrapwithtag`。C++ 證實 `UnitPower*`/`UnitPowerPercent`、`UnitHealth*`/`UnitHealthPercent`、`UnitGetTotalAbsorbs`/`UnitGetTotalHealAbsorbs`、`UnitGetIncomingHeals`/`UnitStagger`/`UnitDetailedThreatSituation`/`UnitThreatPercentageOfLead`，以及 **`71601` 新增納入的 `SpellChargeInfo.currentCharges`、`UnitStat`、`UnitArmor`、`UnitSpellHaste`、`GetUnitSpeed` 與 `PlayerScript` 屬性皆帶 `{ "Scalar", "Format" }`**（非 Secret 參數呼叫即可直通 `StatusBar:SetValue`）；`C_Spell.GetSpellTexture`/`GetTotemInfo` 帶 `Asset`/`Toggle`。僅 `UnitPredictedPowerCost`/`UnitPowerAfterPredictedCost` 仍無 `SecretCaps`。`FontString:SetFormattedText` 維持 `AllowedWhenTainted`（PTR 3 起含 Secret 值格式錯誤靜默輸出 `<invalid format string>`）；布林版 `SetDesaturated`/`SetStatusBarDesaturated` 與 `SetSVG` 均維持 `AllowedWhenUntainted`。
+  - **受保護 Tooltip 戰鬥鎖定封鎖（`IsProtectedFunction` + 單例隱式保護）**：`FrameAPITooltipDocumentation.lua` 標記 `IsProtectedFunction=true` 且 `TooltipDataHandler.lua:507` 以 `CheckAllowProtectedFunctions(self)`（`silent=false`）把關（`L119` 改採新 `secureget`）；共用 `_G.GameTooltip` 戰鬥滑過受保護按鈕即具隱式保護。影響範圍包含 `TooltipMonitorService`、`IconPool:hideIconTooltip`（`OnLeave`）、`WeaponEnchantService`（含子框錨定與 `hideTooltips`）、`TotemService`、`PlayerStatService`，未來須統一加裝 `InCombatLockdown()` + `CheckAllowProtectedFunctions(tt, true)` + `IsOwned` 守衛。
+  - **暴雪覆蓋框體與 CDM 封鎖**：光環/冷卻為 Secret 時徹底封鎖 Blizzard Cooldown Manager 與 Activation Overlay 框體（`71601` `CooldownViewer.xml` 改採 `preventProtectedDependents="true"`；EAM 現役已 100% 獨立建框）；另已標定 `UI/CombatFlash.lua` 停用 `UIFrameFadeIn(_G.LowHealthFrame)` 與依 `Color`/`Toggle` 能力測試曲線 Alpha。
+  - **PTR 2~`71601` 增量與 TOC 上限**：TOC 元資料上限 `16 KiB` / `64` 變數 / `300` 插件（`AddOnLoadableReason.LoadLimitExceeded`，`EventAlertMod.toc` 現為 `4,331 B` / `28` 指令）；Secret 字串 `|T` 無副檔名剝離；`CustomAuraButton` 去 `securecopy`、新增 `SuspendAuraDisplay()`/`hideOnPartyFrames`；新增 `secureget`、`UnitHasIncomingResurrection`、`C_PlayerInfo.IsUnitSelfFound`、`ScriptErrorsEventFrame`、`C_ScriptErrors.Add` 簡化、`C_CooldownViewer.SetLayoutData` 戰鬥限制、Settings 去 taint；PTR 3 (`71509`) 新增 `AbbreviateNumbers` 斷點驗證、`SimpleAnimVertexColorAPI` `VertexColor`/`Alpha` 切面、`pcall`/`xpcall`/`table.removemulti` 修復、Mainline 移除 `PetDefensiveMode`；`71601` 將 `C_Navigation` 收緊為 `SecureOnly` 並移除 `NAVIGATION_FRAME_CREATED`/`DESTROYED`；全部移除 API／FrameXML／事件在 EAM 均為 **0 命中**。
+  - **正式服 12.1.7 與 PTR 12.2.0 隔離鐵律**：嚴禁將 PTR `12.2.0` (`120200`) 開發或測試包混入 `main`、標準正式服 ZIP 或部署至 `_retail_` (12.1.7)／`_forever_`／`-Action All`；未來重啟開發時必須採獨立 `ptr/12.2.0` 分支與專屬 `-PackageLabel PTR1220` 部署包並由 `Deploy/` fail-closed 閘門攔截誤裝。
+
 ## 6. 專案情報庫同步與治理規範 (Governance Sync)
 調研完成並確認解決方案後，必須同步完成以下紀錄以沉澱專案資產：
 1. **更新專案情報庫**：將新 API 簽名、版本 ID 與降級範式記錄至 `.AI/Docs/25_RETAIL_API_CHANGE_INTELLIGENCE.md` 與 `Docs/02_RETAIL_API_BOUNDARIES.md`。

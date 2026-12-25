@@ -499,10 +499,10 @@ if ([string]::IsNullOrWhiteSpace($ReleaseType)) {
     }
 }
 
-# 預設遊戲版本 (Retail 12.1.0/12.1.5: 16519; Forever 1.60.1: 16001)
+# 預設遊戲版本 (Retail 12.1.7: 17314, 12.1.5: 16984, 12.1.0: 16519, 12.0.7: 16238; Forever 1.60.1: 17053)
 if ($GameVersionIds.Count -eq 0) {
-    # 預設支援 Retail 12.1.5 與 Forever 1.60.1 (多版本標註)
-    $GameVersionIds = @(16519) # 12.1.0 / 12.1.5 (Retail)
+    # 預設支援 Retail 12.1.7 / 12.1.5 / 12.1.0 / 12.0.7 與 Forever 1.60.1 (多版本標註)
+    $GameVersionIds = @(17314, 16984, 16519, 16238, 17053)
 }
 
 # 4. 判斷是否進入互動詢問模式
@@ -601,7 +601,7 @@ if ($isInteractive) {
 
     # --- 步驟 6: 確認遊戲版本 ---
     Write-Host "`n6. 魔獸世界版本 (Game Versions)：" -ForegroundColor Yellow
-    Write-Host "   預設目標版本 ID: $($GameVersionIds -join ', ') (Retail 12.1.5 + Forever 1.60.1)" -ForegroundColor White
+    Write-Host "   預設目標版本 ID: $($GameVersionIds -join ', ') (Retail 12.1.7/12.1.5/12.1.0/12.0.7 + Forever 1.60.1)" -ForegroundColor White
 
     # --- 最終摘要卡片與確認 ---
     Write-Host "`n================ [ 發布資訊摘要確認 ] ================" -ForegroundColor Cyan

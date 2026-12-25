@@ -10,7 +10,7 @@ Use this skill before and after any EventAlertMod Retail rewrite pass that touch
 
 ## Required Inputs
 
-- Workspace root: `D:\EventAlertMod`.
+- Workspace root: `D:\Project\AGY\EventAlertMod`.
 - Read `AGENTS.md` first.
 - Read current API and roadmap anchors:
   - `Docs/02_RETAIL_API_BOUNDARIES.md`

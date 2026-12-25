@@ -7,9 +7,9 @@
 
 ### 插件 ZIP
 
-- 唯一來源是 `D:\Project_EventAlertMod\EventAlertMod`，不得從根目錄散落的 `Core/`、`UI/` 或 `Dist` staging 拼包。
+- 唯一來源是 `D:\Project\AGY\EventAlertMod\EventAlertMod`，不得從根目錄散落的 `Core/`、`UI/` 或 `Dist` staging 拼包。
 - ZIP 內必須是 `EventAlertMod/` exact tree，保留插件資料夾內的 `EventAlertMod.toc`、`Core/`、`Data/`、`Debug/`、`Locale/`、`Managers/`、`Media/`、`Services/`、`UI/` 及插件內公開說明；不納入 `.AI`、`Deploy`、`Dist`、測試、備份或本機 deploy。
-- 產物寫入 `D:\Project_EventAlertMod\Dist`；`Dist` 為 ignored 本機產物區，不提交 Git，也不直接部署成 AddOn 來源。
+- 產物寫入 `D:\Project\AGY\EventAlertMod\Dist`；`Dist` 為 ignored 本機產物區，不提交 Git，也不直接部署成 AddOn 來源。
 
 ### 原始碼 ZIP（2026-09-04 停用聲明）
 

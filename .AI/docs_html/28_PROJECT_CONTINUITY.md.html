@@ -519,8 +519,59 @@
 <h1 id="eventalertmod">EventAlertMod 專案續接與試錯索引</h1>
 <h2 id="1">1. 用途與權責</h2>
 <p>本文件是上下文壓縮、代理交接或長時間中斷後的第一個人類可讀續接點。機器可讀的當前狀態以 <code>Data/ProjectContinuity.json</code> 為準；詳細試錯時間線保留在 <code>Docs/15_DEVELOPMENT_ISSUE_LOG.md</code>；真人實機案例定義保留在 <code>Data/LiveValidationMatrix.json</code>。三者不得互相複製整段內容。</p>
-<p>目前快照版本：2026-11-16.02 (Alpha 9.0 獨立圖騰監控模組 <code>TotemService</code>/<code>TotemPanel</code> 修復戰鬥中不顯示、預設冷卻陰影透明度 50%、武器附魔框外小圖示與雙 Tooltip、Forever 1.60.1 實機修復，以及全平台發布前文件定稿)。</p>
-<h2 id="2026-11-16-alpha-90-50">2026-11-16 多進度儲存點：Alpha 9.0 獨立圖騰模組、預設陰影透明度 50% 與全平台發布文件定稿（現行儲存點）</h2>
+<p>目前快照版本：2026-12-25.01 (Retail 12.1.7 <code>120107</code> &amp; Forever 1.60.1 <code>16001</code> Alpha 9.1 正式雙平台封裝與發布收斂：補齊自身減益預渲染原生群組 <code>EAM_GROUP_PLAYER_DEBUFF_AUTO</code>、單筆光環極性切換、Forever 獵人遠程屬性與 CurseForge 官方雙分支版本 ID 對齊，離線門禁 31/31 Deep Suites、80/80 Lua Syntax、113/113 Flow、508/508 Contracts 全部綠燈，AI 治理維持 <code>AI_GOVERNANCE_DIRECTIVE.xml</code> v1.6)。</p>
+<h2 id="2026-12-25-retail-1217-120107-forever-1601-16001-alpha-91">2026-12-25 多進度儲存點：Retail 12.1.7 (<code>120107</code>) &amp; Forever 1.60.1 (<code>16001</code>) Alpha 9.1 正式雙平台發布（現行儲存點）</h2>
+<ul>
+<li><strong>自身減益預渲染原生群組 (<code>EAM_GROUP_PLAYER_DEBUFF_AUTO</code>) 與單筆光環極性切換 (<code>2026-12-18</code> 實作，<code>2026-12-25</code> 納入 Alpha 9.1 發布)</strong>：<ul>
+<li>經本機 WoW CASC（Build <code>71423</code>）實證暴雪 <code>CustomAuraContainer</code> 對玩家自身減益禁止 <code>includeSpellIDs</code> 點名過濾；改採脫戰 <code>CreateFrameBatch()</code> 預渲染 8~10 顆原生減益槽位（零 <code>includeSpellIDs</code>），提供 5 種循環模式（<code>ALL</code> / <code>TYPED_DISPEL</code> / <code>PLAYER_DISPELLABLE</code> / <code>BOSS_OR_PRIORITY</code> / <code>OFF</code>）、獨立換行（<code>selfDebuffNewLine</code>, <code>layoutIndex = 50</code>）、固定槽位防劫持守衛、單筆條件極性切換（<code>auraFilter</code>: <code>Default</code> / <code>HELPFUL</code> / <code>HARMFUL</code>）、<code>/eam add &lt;unit&gt; &lt;spellID&gt; [buff|debuff]</code>、5 語系 +15 詞條與 <code>ProfileCodec</code> 支援。</li>
+</ul>
+</li>
+<li><strong>Alpha 9.1 全平台文檔與 CurseForge 版本 ID 校正</strong>：<ul>
+<li>補完 <code>changelog*</code>、<code>README*</code>、<code>changelog.md</code>、<code>changelog.html</code>、<code>Deploy/CURSEFORGE-DESCRIPTION.md</code>、<code>Deploy/addons_miliui_eventalertmod.html</code>、<code>Deploy/BAHAMUT-README.bbcode.txt</code>、<code>Dist/RELEASE_NOTES_Alpha_9.1.md</code>、<code>Dist/GITHUB_RELEASE_NOTES_alpha-9.1.md</code>、<code>00_INDEX*.md</code> 與 <code>.AI/docs_html/</code>。</li>
+<li>向 CurseForge <code>/api/game/versions</code> 實時核實並更新 <code>Deploy/Upload-CurseForge.ps1</code> 預設 <code>$GameVersionIds</code> 為 <code>@(17314, 16984, 16519, 16238, 17053)</code>（Retail <code>12.1.7</code> / <code>12.1.5</code> / <code>12.1.0</code> / <code>12.0.7</code> + Forever <code>1.60.1</code>），嚴格排除未上線 PTR <code>12.2.0</code> (<code>17542</code>) 與 <code>1.60.2</code> (<code>17629</code>)。</li>
+<li>完成 Git <code>main</code> 提交推送、<code>alpha-9.1</code> GitHub Pre-Release 發布與 CurseForge Alpha 9.1 檔案上傳。</li>
+</ul>
+</li>
+</ul>
+<h2 id="2026-12-03-retail-1217-120107">2026-12-03 多進度儲存點：Retail 12.1.7 (<code>120107</code>) 相容升級與雙引擎守護（前一儲存點）</h2>
+<ul>
+<li><strong>Retail 12.1.7 API 變更盤點與程式碼升級（完整保留 Forever 1.60.1 / <code>16001</code>）</strong>：<ul>
+<li>完成 Warcraft Wiki（<code>Patch 12.1.7/API changes</code> revid <code>6919765</code>、<code>Patch 1.60.1/API changes</code> revid <code>6919762</code>）、<code>Gethe/wow-ui-source</code>（<code>ab5cb85...7e99107</code>, Build <code>71263</code>）與 <code>Ketho/BlizzardInterfaceResources</code>（<code>12.1.5...12.1.7</code>, Build <code>71087</code>）三方全量比對，確認 <strong>零 P0 阻斷</strong>。</li>
+<li>更新 <code>EventAlertMod.toc</code>（<code>## Interface: 120007, 120100, 120105, 120107, 16001</code>、Version 與 Notes；原封保留 <code>16001</code> 與 <code>ForeverCatalog.lua [AllowLoadGameType camelot, forever]</code>）、<code>Core/Env.lua</code>（<code>EAM.version = "Retail_12.1.7_Forever_1.60.1_Alpha_9.1"</code>）與 <code>Core/Constants.lua</code>（<code>TARGET_INTERFACE = 120107</code>、新增 <code>INTERFACE_120107 = 120107</code>，保留 <code>INTERFACE_120105</code> 與 <code>FOREVER_INTERFACE = 16001</code>）。</li>
+<li>於 <code>Services/WeaponEnchantService.lua:453</code> 增設 <code>isSafeNumber(itemBest.enchantIconID) and itemBest.enchantIconID &gt; 0</code> 防禦守衛，防護 Retail 12.1.7 新合併之 <code>C_Item.GetWeaponEnchantInfo</code>（及 Forever 1.60.1）；將 <code>UI/DebugCenterPanel.lua:81</code> 改為 <code>GetBuildInfo()</code> 動態偵測實際版號。</li>
+<li>於 <code>.AI/Tools/Test-ValidationContracts.ps1</code> 增補 <code>120107</code> 與 <code>16001</code> TOC 雙重斷言（506 → 508 項），於 <code>.AI/Tests/test_native_apis.py</code> Suite 17 增補 <code>120107</code>/<code>16001</code> 與 <code>WeaponEnchantService</code> 守衛驗證；同步建置 <code>.AI/Diagrams/</code> 雙軌 SVG 藍圖系統與全平台 Alpha 9.1 文案。</li>
+</ul>
+</li>
+</ul>
+<h2 id="2026-12-02-retail-1215-forever-1601-alpha-91">2026-12-02 多進度儲存點：Retail 12.1.5 &amp; Forever 1.60.1 Alpha 9.1 功能收斂與全平台發布資訊整備</h2>
+<ul>
+<li><strong>Alpha 9.1 核心功能與相容性修正</strong>：<ul>
+<li>補齊圖示與冷卻計時系統之獨立控制選項：<code>showAuraCooldownSwipe</code>（一般增益／減益倒數轉盤開關）、<code>showCooldownSwipe</code>（獨立冷卻／圖騰／附魔倒數轉盤開關）、<code>showCooldownEdge</code>（冷卻扇形邊緣指示針／邊緣線開關）與 <code>cooldownEdgeColor</code>（自訂邊緣線顏色，支援 8 組 Profile 獨立匯出／匯入與舊版設定向後相容）。</li>
+<li>新增 <code>showCasterName</code>（目標圖示顯示施法者／來源名稱，預設 <code>false</code>），於「主要設定 &gt; 位置與樣式設定」提供獨立核取方塊，解決玩家名字誤判與預設關閉干擾問題。</li>
+<li>重構 <code>Options.lua</code> <code>createFrame</code> 為 8 個獨立 <code>do...end</code> 作用域區塊，徹底消除 Lua 5.1 200 local 變數上限風險（局部變數由 <code>203</code> 降至 <code>84</code>）。</li>
+<li>擴充並修正永恆經典版 <code>Data/Forever/ForeverCatalog.lua</code>（合計 <code>443</code> 個唯一等級 SpellID）：補齊魯莽／虛弱詛咒與團隊減益 8 大類群多階技能 ID，補足目標減益無法識別顯示的缺漏。</li>
+<li>新增 <code>.AI/Tests/test_native_apis.py</code> Suite 1 <code>MAXVARS &lt;= 200</code> 靜態契約檢查、Suite 28 與 Suite 29（驗證施法者名稱預設隱藏與跨服陣列一致性），並修正 <code>.AI/Schemas/EAM_ProjectContinuity.schema.json</code>（<code>maxItems: 4</code> 與 <code>FOREVER_1_60_1</code>）。</li>
+</ul>
+</li>
+<li><strong>Alpha 9.1 全平台發布資訊同步</strong>：<ul>
+<li>同步更新 <code>EventAlertMod.toc</code>、<code>Core/Env.lua</code>、根目錄與插件雙份 <code>README.md</code> / <code>README_en.md</code> / <code>changelog.txt</code> / <code>changelog_en.txt</code> / <code>changelog.html</code>、<code>changelog.md</code>、<code>Deploy/CURSEFORGE-DESCRIPTION.md</code>、<code>Deploy/addons_miliui_eventalertmod.html</code>、<code>Deploy/BAHAMUT-README.bbcode.txt</code>、<code>Dist/RELEASE_NOTES_Alpha_9.1.md</code>、<code>Dist/GITHUB_RELEASE_NOTES_alpha-9.1.md</code> 與 <code>.AI/Docs/00_INDEX*.md</code>。</li>
+</ul>
+</li>
+</ul>
+<h2 id="2026-11-24-argon-flash-neon-extra-high-hydrogen-orchestrator-neon-v16">2026-11-24 多進度儲存點：移除 Argon / Flash 模型治理，確立 Neon Extra High ＋ Hydrogen 動態雙模型與 Orchestrator (Neon) 優先原則 (v1.6)</h2>
+<ul>
+<li>current-of-truth：因應 <code>Flash</code> 已從 AGY 移除、<code>Argon</code> 即將從 AGY 移除且不再具備獨立額度池，全面清除舊 Argon / Flash 治理架構，並定錨最新雙模型治理架構：<ol>
+<li><strong>治理架構升級至 v1.6 (<code>.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml</code>, <code>.AI/AGENTS.md</code>, <code>.AI/AGENTS_en.md</code>)</strong>：</li>
+<li>確立 <strong>AGY 內建優先原則</strong>：若少年欸於 AGY 選用 <strong><code>Orchestrator (Neon)</code></strong>，則直接以 AGY 內建雙模型調度為主，不另行衝突覆寫；</li>
+<li>確立 <strong>手動雙模型分工</strong>：以 <strong><code>Gemini 4 Neon (Extra High)</code></strong> 擔任主要規劃、派工與冷面審查模型，搭配 <strong><code>Gemini 4 Hydrogen</code></strong> 動態思考強度 (<code>LOW / MEDIUM / HIGH / XHIGH</code>) 擔任執行派工模型；</li>
+<li>將 <code>&lt;dual_track_model_routing&gt;</code> 替換為 <code>&lt;dual_model_governance architecture="NEON_XHIGH_AND_HYDROGEN_DYNAMIC"&gt;</code>，將 Level 3 閉合 XML 契約 <code>&lt;argon_ticket&gt;</code> 更名為 <code>&lt;eam_ticket&gt;</code>，審查者定為 <code>Gemini 4 Neon (Extra High)（或 AGY 內建 Orchestrator (Neon)）</code>；</li>
+<li>更新強制首行狀態標籤格式為 <code>【任務階段：＜階段名稱＞｜建議模型與檔位：Neon (Extra High) / Hydrogen (LOW / MEDIUM / HIGH / XHIGH) / Orchestrator (Neon)｜治理模式：輕量 / L1+L2 / 完整 XML】</code>。</li>
+<li><strong>移除舊雙軌治理技能與同步文件 (<code>.AI/skills/</code>, <code>.AI/Docs/</code>)</strong>：</li>
+<li>撤除 <code>eam-dual-track-orchestration</code> 技能引用（原檔已備份至 <code>.AI/backup/</code>），同步更新 <code>17_SUBAGENT_WORKFLOW.md</code>、<code>32_EAM_SKILL_ECOSYSTEM_AND_PHILOSOPHY.md(.en)</code>、<code>33_AI_GOVERNANCE_DIRECTIVE.md(.en)</code>、<code>00_INDEX.md(.en)</code>、<code>eam-project-continuity-governor/SKILL.md</code>、<code>PROJECT_MEMORY.md</code>、<code>15_DEVELOPMENT_ISSUE_LOG.md</code> 與 <code>.AI/docs_html/</code>。</li>
+</ol>
+</li>
+</ul>
+<h2 id="2026-11-16-alpha-90-50">2026-11-16 多進度儲存點：Alpha 9.0 獨立圖騰模組、預設陰影透明度 50% 與全平台發布文件定稿（前一儲存點）</h2>
 <ul>
 <li>current-of-truth：完成 Alpha 9.0 發布前最終機能補完與全域文件定稿：<ol>
 <li><strong>獨立圖騰狀態監控模組與戰鬥安全預建框 (<code>TotemService.lua</code>, <code>SavedVariables.lua</code>, <code>AlertManager.lua</code>, <code>Options.lua</code>, <code>Slash.lua</code>, <code>Env.lua</code>)</strong>：</li>
@@ -1942,11 +1993,28 @@
 - Chronological engineering trial details are logged in <code>Docs/15_DEVELOPMENT_ISSUE_LOG.md</code>.
 - Live client verification matrices are maintained in <code>Data/LiveValidationMatrix.json</code>.</p>
 <hr />
-<h2 id="2-current-state-snapshot-alpha-90-finalization-track-b-ai-governance-active-baseline-2026-11-16">2. Current State Snapshot: Alpha 9.0 Finalization &amp; Track B AI Governance (Active Baseline, 2026-11-16)</h2>
+<h2 id="2-current-state-snapshot-retail-1217-forever-1601-alpha-91-compatibility-dual-track-svg-governance-active-baseline-2026-12-03">2. Current State Snapshot: Retail 12.1.7 &amp; Forever 1.60.1 Alpha 9.1 Compatibility &amp; Dual-Track SVG Governance (Active Baseline, 2026-12-03)</h2>
 <ul>
-<li><strong>Dual-Track Model Orchestration &amp; Level 3 Closed XML (AI Governance v1.4)</strong>:<ul>
-<li>Upgraded <code>.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml</code> to <strong>v1.4</strong> (<code>13</code> top-level nodes), adding <code>&lt;dual_track_model_routing active_track="TRACK_B"&gt;</code> and <code>&lt;level3_closed_xml_ticket_standard&gt;</code>.</li>
-<li>Switched active orchestration track to <strong>Track B</strong> (<code>Gemini 4 Hydrogen (XHigh)</code> Chief Arbiter + <code>Gemini 4 Hydrogen</code> 4-tier dynamic intensity <code>LOW/MEDIUM/HIGH/XHIGH</code>), while retaining Track A (<code>Gemini 4 Argon (High)</code> Arbiter) on standby for explicit restoration.</li>
+<li><strong>Retail 12.1.7 (<code>120107</code>) Compatibility Update (Forever 1.60.1 / <code>16001</code> Preserved)</strong>:<ul>
+<li>Audited <code>Patch 12.1.7/API changes</code> (<code>revid=6919765</code>), <code>Patch 1.60.1/API changes</code> (<code>revid=6919762</code>), <code>Gethe/wow-ui-source</code> (<code>ab5cb85...7e99107</code>, Build <code>71263</code>), and <code>Ketho/BlizzardInterfaceResources</code> (<code>12.1.5...12.1.7</code>, Build <code>71087</code>): <strong>zero P0 blockers</strong> across all 84 active Lua files.</li>
+<li>Updated <code>EventAlertMod.toc</code> (<code>## Interface: 120007, 120100, 120105, 120107, 16001</code>, Version &amp; Notes, preserving <code>16001</code> and <code>[AllowLoadGameType camelot, forever]</code>), <code>Core/Env.lua</code> (<code>EAM.version = "Retail_12.1.7_Forever_1.60.1_Alpha_9.1"</code>), and <code>Core/Constants.lua</code> (<code>TARGET_INTERFACE = 120107</code>, <code>INTERFACE_120107 = 120107</code>, keeping <code>INTERFACE_120105</code> &amp; <code>FOREVER_INTERFACE = 16001</code>).</li>
+<li>Added <code>isSafeNumber(itemBest.enchantIconID) and itemBest.enchantIconID &gt; 0</code> guard in <code>Services/WeaponEnchantService.lua</code> and dynamic <code>GetBuildInfo()</code> patch reporting in <code>UI/DebugCenterPanel.lua</code>.</li>
+<li>Extended <code>Test-ValidationContracts.ps1</code> (506 → 508 contracts for <code>120107</code> &amp; <code>16001</code>), <code>.AI/Tests/test_native_apis.py</code> Suite 17, <code>.AI/Docs/25_RETAIL_API_CHANGE_INTELLIGENCE.md</code>, Dual-Track SVG blueprints (<code>.AI/Diagrams/</code>), and Alpha 9.1 multi-platform release docs.</li>
+</ul>
+</li>
+<li><strong>Retail 12.1.5 &amp; Forever 1.60.1 Alpha 9.1 AddOn Features &amp; Release Preparation</strong>:<ul>
+<li>Added independent cooldown swipe &amp; edge controls (<code>showAuraCooldownSwipe</code>, <code>showCooldownSwipe</code>, <code>showCooldownEdge</code>, <code>cooldownEdgeColor</code>) across <code>SavedVariables</code>, <code>Options</code>, <code>ProfileCodec</code>, <code>AuraRuleCompiler</code>, <code>NativeAuraRenderer</code>, and all 5 locale files.</li>
+<li>Added <code>showCasterName</code> (default <code>false</code>) on <code>Options.lua</code> Tab 3 ("Position &amp; Style") to allow toggling caster name labels above target debuffs without cluttering by default.</li>
+<li>Refactored <code>Options.lua</code> <code>createFrame</code> into 8 scoped <code>do...end</code> blocks, reducing function locals from <code>203</code> to <code>84</code> (safely below Lua 5.1's <code>200</code> local variable limit) and added automated <code>MAXVARS &lt;= 200</code> + Suite 28/29 checks in <code>.AI/Tests/test_native_apis.py</code>.</li>
+<li>Expanded <code>Data/Forever/ForeverCatalog.lua</code> (<code>443</code> unique rank SpellIDs) to fix missing Curse of Recklessness/Weakness and 8 raid debuff multi-rank families.</li>
+<li>Synchronized Alpha 9.1 release notes and documentation across TOC, <code>Env.lua</code>, root &amp; addon <code>README*</code>/<code>changelog*</code>, CurseForge, MiliUI HTML5, Bahamut BBCode, <code>Dist/RELEASE_NOTES_Alpha_9.1.md</code>, <code>Dist/GITHUB_RELEASE_NOTES_alpha-9.1.md</code>, <code>.AI/Docs/00_INDEX*.md</code>, and <code>.AI/Schemas/EAM_ProjectContinuity.schema.json</code>.</li>
+</ul>
+</li>
+<li><strong>Dual-Model Governance &amp; Level 3 Closed XML (AI Governance v1.6)</strong>:<ul>
+<li>Removed legacy Argon and Flash model governance (as Flash has been removed from AGY and Argon is being removed without a separate quota pool).</li>
+<li>Established <strong>AGY Built-in Orchestrator Precedence</strong>: when <strong><code>Orchestrator (Neon)</code></strong> is selected in AGY, AGY's built-in dual-model orchestration takes precedence.</li>
+<li>Established <strong>Manual Dual-Model Roles</strong>: <strong><code>Gemini 4 Neon (Extra High)</code></strong> for planning, dispatch, and Cold-Context Drift Audit review, paired with <strong><code>Gemini 4 Hydrogen</code></strong> dynamic thinking intensity (<code>LOW / MEDIUM / HIGH / XHIGH</code>) for execution workers.</li>
+<li>Upgraded <code>.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml</code> to <strong>v1.6</strong> (<code>&lt;dual_model_governance architecture="NEON_XHIGH_AND_HYDROGEN_DYNAMIC"&gt;</code> and <code>&lt;eam_ticket&gt;</code>), retired <code>eam-dual-track-orchestration</code>, and synchronized all governance/index docs.</li>
 </ul>
 </li>
 <li><strong>Retail 12.1.5 &amp; Forever 1.60.1 Alpha 9.0 AddOn Features</strong>:<ul>

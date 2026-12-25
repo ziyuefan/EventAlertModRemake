@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" width="1240" height="820" role="img" aria-label="EventAlertMod Retail 12.1.5 與 Forever 1.60.1 執行期架構藍圖">
+  <defs>
+    <style>
+      text { font-family: "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; }
+      .title { font-size: 22px; font-weight: 800; fill: #182026; }
+      .subtitle { font-size: 13px; fill: #4b5963; }
+      .badge { font-size: 11.5px; font-weight: 800; fill: #ffffff; letter-spacing: 0.3px; }
+      .card-title { font-size: 15px; font-weight: 800; fill: #182026; }
+      .body { font-size: 12.5px; fill: #2c3a44; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 12px; font-weight: 700; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#155e75"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="820" fill="#f4f6f3"/>
+  <text x="40" y="40" class="title">EventAlertMod 執行期分層架構與資料流藍圖（Alpha 9.1｜84 Lua Modules）</text>
+  <text x="40" y="62" class="subtitle">雙現代引擎邊界 (Retail 12.1.7 + Forever 1.60.1) → Core 安全閘道 → Services 事件採集 → Managers 編譯調度 → UI 雙軌渲染 &amp; Debug 探針</text>
+
+  <!-- Layer 1: Client Flavors & TOC Static Foundation -->
+  <g id="layer-flavors">
+    <rect x="40" y="82" width="1160" height="126" rx="10" fill="#e7f5ff" stroke="#155e75" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="58" y="96" width="234" height="24" rx="12" fill="#155e75"/>
+    <text x="175" y="112" text-anchor="middle" class="badge">FLAVORS &amp; TOC FOUNDATION</text>
+    <text x="308" y="113" class="card-title">雙現代客戶端引擎適配層 ＋ TOC 基礎函式庫／多語系／資料表（16 檔）</text>
+
+    <rect x="58" y="132" width="552" height="60" rx="6" fill="#ffffff" stroke="#0c5460"/>
+    <text x="72" y="153" class="mono" fill="#0c5460">Retail 12.1.7 (120007, 120100, 120105, 120107) &amp; Forever 1.60.1 (16001)</text>
+    <text x="72" y="176" class="body">AllowLoadGameType: standard, forever, camelot（嚴禁 Classic Era 1.15.x 混用）</text>
+
+    <rect x="630" y="132" width="552" height="60" rx="6" fill="#ffffff" stroke="#0c5460"/>
+    <text x="644" y="153" class="mono" fill="#0c5460">Lib/ (4) · Locale/ (6: enUS/zhTW/zhCN/koKR/ruRU) · Data/ (6)</text>
+    <text x="644" y="176" class="body">包含 LibSharedMedia-3.0 與條件載入之 ForeverCatalog.lua（443 唯一等級法術 ID）</text>
+  </g>
+
+  <line x1="620" y1="208" x2="620" y2="232" stroke="#155e75" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Core Engine & Secret/Taint Firewall -->
+  <g id="layer-core">
+    <rect x="40" y="234" width="1160" height="126" rx="10" fill="#fff0f0" stroke="#b71c1c" stroke-width="2.2" filter="url(#cardShadow)"/>
+    <rect x="58" y="248" width="194" height="24" rx="12" fill="#b71c1c"/>
+    <text x="155" y="264" text-anchor="middle" class="badge">CORE｜基礎引擎 (11 檔)</text>
+    <text x="268" y="265" class="card-title">Core/ 零輪詢事件調度、設定持久化與 Secret Value 安全邊界</text>
+
+    <rect x="58" y="284" width="552" height="60" rx="6" fill="#ffffff" stroke="#c53030"/>
+    <text x="72" y="305" class="mono" fill="#8c1616">Env · Util · Constants · EventRouter · Scheduler · DurationAdapter</text>
+    <text x="72" y="328" class="body">純事件驅動排程 (TimedSignalMap)、跨版本 Duration 物件封裝與零 OnUpdate GC 設計</text>
+
+    <rect x="630" y="284" width="552" height="60" rx="6" fill="#ffffff" stroke="#c53030"/>
+    <text x="644" y="305" class="mono" fill="#8c1616">SavedVariables · ModuleController · ProfileCodec · Performance · Main</text>
+    <text x="644" y="328" class="body">8 大設定分類編解碼、戰鬥遞延鎖保護與 Secret Value 單向 Sink 零讀回契約</text>
+  </g>
+
+  <line x1="620" y1="360" x2="620" y2="384" stroke="#155e75" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Services Domain Collectors -->
+  <g id="layer-services">
+    <rect x="40" y="386" width="1160" height="136" rx="10" fill="#edf7eb" stroke="#2d6a3e" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="58" y="400" width="212" height="24" rx="12" fill="#2d6a3e"/>
+    <text x="164" y="416" text-anchor="middle" class="badge">SERVICES｜領域服務 (20 檔)</text>
+    <text x="286" y="417" class="card-title">Services/ 純事件狀態機與領域採集服務（零框架遍歷、零 Taint）</text>
+
+    <rect x="58" y="436" width="362" height="70" rx="6" fill="#ffffff" stroke="#3d7539"/>
+    <text x="72" y="457" class="mono" fill="#1b4b20">光環與等階採集群</text>
+    <text x="72" y="476" class="body">AuraService · AuraCapabilityService</text>
+    <text x="72" y="494" class="body">SpellRankService · AuraContainerService · Sound</text>
+
+    <rect x="439" y="436" width="362" height="70" rx="6" fill="#ffffff" stroke="#3d7539"/>
+    <text x="453" y="457" class="mono" fill="#1b4b20">冷卻與職業資源群</text>
+    <text x="453" y="476" class="body">CooldownService · ItemCooldownService</text>
+    <text x="453" y="494" class="body">PlayerResourceService · ClassPowerService (17/40)</text>
+
+    <rect x="820" y="436" width="362" height="70" rx="6" fill="#ffffff" stroke="#3d7539"/>
+    <text x="834" y="457" class="mono" fill="#1b4b20">獨立監控與匿名採集群</text>
+    <text x="834" y="476" class="body">TotemService · WeaponEnchantService · Stat</text>
+    <text x="834" y="494" class="body">GroundEffect · TooltipMonitorService · Group</text>
+  </g>
+
+  <line x1="620" y1="522" x2="620" y2="546" stroke="#155e75" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Managers Compiler & Dispatcher -->
+  <g id="layer-managers">
+    <rect x="40" y="548" width="1160" height="112" rx="10" fill="#fff7df" stroke="#8a6116" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="58" y="562" width="212" height="24" rx="12" fill="#8a6116"/>
+    <text x="164" y="578" text-anchor="middle" class="badge">MANAGERS｜核心編譯 (2 檔)</text>
+    <text x="286" y="579" class="card-title">Managers/ 規則編譯器與零分配狀態物件池調度</text>
+
+    <rect x="58" y="598" width="552" height="46" rx="6" fill="#ffffff" stroke="#b7791f"/>
+    <text x="72" y="618" class="mono" fill="#744210">AuraRuleCompiler.lua</text>
+    <text x="72" y="636" class="body">buildLayoutFingerprint 佈局指紋、視覺/音效分流與固定槽位/動態流動群組編譯</text>
+
+    <rect x="630" y="598" width="552" height="46" rx="6" fill="#ffffff" stroke="#b7791f"/>
+    <text x="644" y="618" class="mono" fill="#744210">AlertManager.lua</text>
+    <text x="644" y="636" class="body">StatePool 多型物件池零 GC 複用、批量更新節流與安全重建路由</text>
+  </g>
+
+  <line x1="330" y1="660" x2="330" y2="684" stroke="#155e75" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="910" y1="660" x2="910" y2="684" stroke="#155e75" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 5: UI Rendering & Debug Probes -->
+  <g id="layer-ui-debug">
+    <rect x="40" y="686" width="568" height="112" rx="10" fill="#f1edff" stroke="#5b44b5" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="58" y="700" width="180" height="24" rx="12" fill="#5b44b5"/>
+    <text x="148" y="716" text-anchor="middle" class="badge">UI｜視覺與設定 (22 檔)</text>
+    <text x="252" y="717" class="card-title">雙軌渲染與現代互動設定介面</text>
+    <text x="58" y="747" class="mono" fill="#3b2886">NativeAuraRenderer · Renderer · PowerRenderer · IconPool · CombatFlash</text>
+    <text x="58" y="768" class="body">Alpha 9.1：獨立冷卻轉盤/邊緣指針/調色盤、showCasterName 預設關閉</text>
+    <text x="58" y="786" class="body">Options.lua：8 區段 do...end 作用域隔離（徹底消除 200 locals 上限風險）</text>
+
+    <rect x="632" y="686" width="568" height="112" rx="10" fill="#eef2ff" stroke="#3730a3" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="650" y="700" width="194" height="24" rx="12" fill="#3730a3"/>
+    <text x="747" y="716" text-anchor="middle" class="badge">DEBUG｜探針與驗證 (13 檔)</text>
+    <text x="858" y="717" class="card-title">實機與離線診斷、壓測及報告匯出</text>
+    <text x="650" y="747" class="mono" fill="#312e81">FlowTestRunner · LiveTestSession · SVGCapabilityProbe · EngineProfiler</text>
+    <text x="650" y="768" class="body">匿名能力探針 (UnitPower / SVG / Runtime)、零原始 Secret 匯出契約</text>
+    <text x="650" y="786" class="body">LiveTestPanel / FlowTestPanel 與 PromptExport 結構化除錯報表</text>
+  </g>
+</svg>

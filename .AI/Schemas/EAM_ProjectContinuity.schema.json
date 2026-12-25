@@ -55,7 +55,7 @@
         "supportedClients": {
           "type": "array",
           "minItems": 3,
-          "maxItems": 3,
+          "maxItems": 4,
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/client"
@@ -215,7 +215,8 @@
         "PTR_12_1",
         "XPTR_12_0_7",
         "RETAIL_12_1",
-        "RETAIL_12_0_7"
+        "RETAIL_12_0_7",
+        "FOREVER_1_60_1"
       ]
     },
     "environment": {

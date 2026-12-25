@@ -67,7 +67,7 @@
 
 ## 🏛️ 2. 核心領域與標準化 SKILL 全景目錄 (Core Domain SKILLs Catalog)
 
-> 💡 **技能庫演進說明**：初始建置為 5 大領域 21 項核心規範；隨 `Retail 12.1.5` 與 `Forever 1.60.1` 雙版本推進，現已擴展至 29 項 `eam-*` 專用技能（新增雙軌模型調度 `eam-dual-track-orchestration`、Flow 實機驗證、API 變更預警、版本日誌策展、GitHub/奇樂發布等），完整清冊見 `.AI/Docs/00_INDEX.md` 與 `.AI/skills/`。
+> 💡 **技能庫演進說明**：初始建置為 5 大領域 21 項核心規範；隨 `Retail 12.1.5` 與 `Forever 1.60.1` 雙版本推進，現已擴展至 28 項 `eam-*` 專用技能（涵蓋 Flow 實機驗證、API 變更預警、版本日誌策展、GitHub/奇樂發布等；已移除舊雙軌模型調度技能），完整清冊見 `.AI/Docs/00_INDEX.md` 與 `.AI/skills/`。
 
 ### 領域一：核心架構與 WoW 12.x 現代 API 治理 (Core Engine & 12.x API)
 
@@ -188,8 +188,8 @@
 
 專案中所有 22 項技能皆採用雙軌實體部署，確保版本控制與全域可達性：
 - **專案內部版本控制（VCS Tracked）**：
-  - `D:\Project_EventAlertMod_AGY\.agents\skills\<skill-name>\SKILL.md`
-  - `D:\Project_EventAlertMod_AGY\.AI\skills\<skill-name>\SKILL.md`
+  - `D:\Project\AGY\EventAlertMod\.agents\skills\<skill-name>\SKILL.md`
+  - `D:\Project\AGY\EventAlertMod\.AI\skills\<skill-name>\SKILL.md`
 - **本機 Antigravity 全域目錄（Global Discovery）**：
   - `C:\Users\ZYF\.gemini\config\skills\<skill-name>\SKILL.md`
 
@@ -212,9 +212,6 @@
 ---
 
 ## 🏁 4. 結語 (Conclusion)
-
-22. **`eam-dual-track-orchestration` (雙軌動態模型調度與 Level 3 閉合 XML 派工治理)**
-    - 規範 Track A（`Gemini 4 Argon (High)` 仲裁 + `Hydrogen` 動態）與現行 **Track B（`Gemini 4 Hydrogen (XHigh)` 仲裁 + `Hydrogen` 四階動態 `LOW/MEDIUM/HIGH/XHIGH`）**、每回合首行狀態標籤強制輸出、Index-First 反漂移守則、完整閉合 `<argon_ticket>` XML 契約與冷面漂移審查（`Cold-Context Drift Audit`）。
 
 ---
 

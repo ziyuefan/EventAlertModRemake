@@ -7,6 +7,26 @@
 
 ## 📅 版本紀錄 (Version History)
 
+### [Retail 12.1.7 & Forever 1.60.1 Alpha 9.1] - 2026.12.25
+- **【✨ 新增功能】(Features)**：
+  - **正式服 12.1.7 (TOC `120107`) 相容與雙引擎強化**：完成 Warcraft Wiki（`12.1.7` / `1.60.1`）、`Gethe/wow-ui-source`（Build `71263`）與 `Ketho/BlizzardInterfaceResources`（Build `71087`）三方 API Diff 稽核；更新 TOC（`120007, 120100, 120105, 120107, 16001`）、`Constants.lua`（`TARGET_INTERFACE = 120107`、`INTERFACE_120107 = 120107`）與 `DebugCenterPanel.lua` 動態版本回報，並於 `WeaponEnchantService.lua` 加入 `enchantIconID > 0` 安全守衛，完整保留 Forever `16001` 支援。
+  - **自身減益預渲染原生群組 (`EAM_GROUP_PLAYER_DEBUFF_AUTO`) 與單筆光環極性切換 (`auraFilter`)**：因應暴雪正式服 12.1+ 與永恆 1.60.1 原生光環政策禁止對玩家自身減益進行 `includeSpellIDs` 點名過濾，實作脫戰 `CreateFrameBatch()` 預渲染 8~10 顆原生減益槽位並交由暴雪引擎自動填入所有戰鬥／副本／首領減益；於自身光環介面新增 5 種過濾模式循環（全部減益 [預設] / 魔法・詛咒・疾病・中毒 / 僅自身可驅散 / 僅首領・重要 / 關閉）與獨立換行顯示 (`selfDebuffNewLine`, `layoutIndex = 50`)；單筆條件視窗新增「光環極性」（預設 / 增益 `HELPFUL` / 減益 `HARMFUL`）與 `/eam add <unit> <spellID> [buff|debuff]`，並補齊固定槽位防劫持守衛與 `ProfileCodec` 匯出入。
+  - **光環與冷卻獨立倒數陰影開關 (`showAuraCooldownSwipe` / `showCooldownSwipe`)**：於 Tab 4（冷卻與充能）將陰影開關拆分為「顯示光環倒數陰影」與「顯示冷卻倒數陰影」（圖騰由圖騰面板獨立調整）；關閉時同步抑制扇形陰影、掃描指針與完成閃光（`SetDrawSwipe` / `SetDrawEdge` / `SetDrawBling`），支援即時預覽與原生光環容器安全重建。
+  - **倒數掃描指針開關與調色盤 (`showCooldownEdge` / `cooldownEdgeColor`)**：Tab 4 新增「顯示倒數掃描指針」（預設關閉）與「指針顏色」調色盤（預設經典金色）；支援陰影透明度 `0%` 僅顯示旋轉亮光指針，貫穿 `NativeAuraRenderer`、`IconPool`、`Renderer`、`TotemService`、`PreviewPanel` 與 `ProfileCodec`。
+  - **目標光環施法者名稱開關 (`showCasterName`)**：Tab 3（字型與文字）新增「顯示目標光環施法者名稱」（預設關閉），僅於開啟時綁定 `SetCasterName`，消除目標 DEBUFF 上方預設顯示施法者名字的干擾。
+  - **永恆 1.60.1（繁中：永恆 / 簡中：無限）獵人與遠程角色屬性校準 (`PlayerStatService`)**：新增 Forever 專屬 **`rangedAttackPower`**（`遠程攻擊強度`，敏捷加成、`14 RAP = 1 DPS`）與 **`rangedSpeed`**（`遠程攻速`，預設 2 位小數＋`s` 後綴，Tooltip 即時顯示攻速／傷害區間／DPS／弓槍弩投擲魔杖熟練度）；區分近戰與遠程攻強並補齊加速／致命三系 Tooltip 拆解，且對獵人標註永恆服加速僅影響遠程。
+- **【🐛 缺陷修復與相容強化】(Bug Fixes & Compatibility)**：
+  - **修復 `UI/Options.lua:1979` 超過 Lua 5.1 200 區域變數上限**：對 `createFrame()` 內 8 個獨立區段（Tab 1～5、法術清單、非本職業確認、進階條件彈窗）加上 `do ... end` 作用域隔離，峰值由 `203` 降至 `84` locals。
+  - **修復並補齊 Forever 1.60.1（繁中：永恆 / 簡中：无限）團本跨職業 DEBUFF 等級家族 (`ForeverCatalog.lua`)**：修正 `WARLOCK_CURSE_OF_RECKLESSNESS` 誤混入虛弱詛咒 R1–R4 ID 的錯誤並獨立拆出 `WARLOCK_CURSE_OF_WEAKNESS`，同時補齊 `WARLOCK_CURSE_OF_TONGUES`、`WARLOCK_SIPHON_LIFE`、`DRUID_DEMORALIZING_ROAR`、`PALADIN_JUDGEMENT_OF_WISDOM`、`PALADIN_JUDGEMENT_OF_LIGHT`、`PALADIN_JUDGEMENT_OF_THE_CRUSADER`、`HUNTER_SCORPID_STING`、`ROGUE_EXPOSE_ARMOR`（共 443 個唯一等級 ID）。
+  - **修復 Forever 1.60.1 箭袋遠程加速遺失與三系致命一擊取值偏差 (`PlayerStatService`)**：對齊本機 Forever CASC `camelot/paperdollframestats.lua`（Build `71423`），將 `GetRangedHaste()` 雙回傳值（基礎遠程急速＋箭袋加速）加總後取三系最大值並允許卸下箭袋歸零；修正 Forever 致命一擊改取 `max(近戰, 遠程, 法術)` 並修補 `GetCombatRatingBonus` 回退缺漏賦值，同時註冊 `UNIT_RANGEDDAMAGE` 與 `UNIT_ATTACK_SPEED` 事件。
+- **【🌐 在地化支援】(Localization)**：
+  - 5 語系（`zhTW`、`zhCN`、`enUS`、`koKR`、`ruRU`）100% 同步新增 27 組詞條（涵蓋自身減益預渲染、光環極性、獨立陰影／指針、施法者名稱與遠程屬性）。
+- **【🤖 工程品質與治理更新】(Engineering & AI Governance)**：
+  - AI 治理憲章升級至 **v1.6**（撤除 Argon / Flash 模型治理與 `eam-dual-track-orchestration` 引用，確立 `Orchestrator (Neon)` 內建優先與 `Neon (Extra High)` ＋ `Hydrogen` 動態強度雙模型分工）。
+  - `.AI/Tests/test_native_apis.py` Suite 1 新增 Lua 5.1 `MAXVARS <= 200` 全專案靜態門禁，並擴充至 **Suite 28 / 29 / 30 / 31** 迴歸測試；離線 Flow 驗證擴充至 **113/113**，契約測試 **508/508** 通過。
+  - 建立 **Patch 12.2.0 (`120200`) PTR 1 ~ PTR N** 持續唯讀巡檢機制（Wiki + `Gethe/wow-ui-source` C++ 生成契約實證 + 每週四／六自動排程）與「正式服 `12.1.7` vs PTR `12.2.0` 四層強制隔離紅線」，以及每輪工作結果自動寄送摘要信件至 `ziyuefan@gmail.com` 之標準作業流程。
+  - 修復 `EAM_ProjectContinuity.schema.json` `supportedClients` 上限（`3 → 4`）並納入 `FOREVER_1_60_1`；更新 `Deploy/Upload-CurseForge.ps1` 預設 CurseForge 遊戲版本 ID 為實時核實之 Retail `12.1.7/12.1.5/12.1.0/12.0.7` (`17314, 16984, 16519, 16238`) ＋ Forever `1.60.1` (`17053`) 並新增巴哈姆特 BBCode 轉換工具 `Build-BahamutBBCode.py`。
+
 ### [Retail 12.1.5 & Forever 1.60.1 Alpha 9.0] - 2026.11.16
 - **【✨ 新增功能】(Features)**：
   - **獨立圖騰狀態監控模組與專屬設定面板 (Independent Totem Monitor Service & Standalone Panel)**：

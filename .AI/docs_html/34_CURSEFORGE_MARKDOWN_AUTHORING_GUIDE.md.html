@@ -609,6 +609,12 @@ flowchart TD
 <li>嚴禁使用 GitHub raw（<code>raw.githubusercontent.com/...</code>）或外部圖床，否則會觸發 Cloudflare 防盜鏈警告或破圖。</li>
 <li>必須將截圖上傳至 CurseForge 專用附件空間，並採用 <code>https://media.forgecdn.net/attachments/...</code> 官方 CDN 網址。</li>
 </ul>
+<h3 id="6-http-413-request-entity-too-large">鐵律 6：單頁容量上限守衛（防範 HTTP 413 <code>request entity too large</code>）</h3>
+<ul>
+<li>CurseForge 作者後台儲存專案說明（Description）時對單次 HTTP Request Body 設有約 <strong>100 KiB（<code>102,400</code> bytes）</strong> 容積上限，超限會直接退回 <code>Save operation failed: request entity too large</code>。</li>
+<li><strong>編修預算鐵則</strong>：<code>Deploy/CURSEFORGE-DESCRIPTION.md</code> 全檔必須嚴格控制在 <strong><code>&lt;= 80 KB</code> UTF-8（且字元數 <code>&lt;= 60,000</code> chars）</strong> 以內，為後續版本留足緩衝餘裕。</li>
+<li><strong>精簡策略</strong>：主頁完整保留所有核心功能說明、全 14 張功能截圖、斜線指令表、安裝指引與最新 Alpha 系列（如 Alpha 9.1 / 9.0）完整中英雙語明細；較早期的歷史 Alpha 版次（Alpha 8.9 ~ Alpha 1）濃縮為高資訊密度之階段里程碑摘要，並在頂端附上完整逐版日誌連結（GitHub Pages <code>changelog.html</code> 與 GitHub <code>changelog.txt</code>）。</li>
+</ul>
 <hr />
 <h2 id="cheatsheet">五、 排版語法速查表 (Cheatsheet)</h2>
 <table>

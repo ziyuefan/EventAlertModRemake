@@ -698,12 +698,57 @@ function Options.refreshCooldownBehaviorControls()
     end
 end
 
-function Options.refreshAuraBehaviorControls()
-    local condFrame = Options.condFrame
-    if not condFrame or not condFrame.auraHideOutsideBtn then
+local SELF_DEBUFF_MODE_ORDER = {
+    "ALL",
+    "TYPED_DISPEL",
+    "PLAYER_DISPELLABLE",
+    "BOSS_OR_PRIORITY",
+    "OFF",
+}
+
+local function getSelfDebuffModeLabel(mode)
+    if mode == "TYPED_DISPEL" then
+        return localized("EAM_OPT_SELF_DEBUFF_MODE_TYPED_DISPEL", "魔法/詛咒/疾病/中毒")
+    elseif mode == "PLAYER_DISPELLABLE" then
+        return localized("EAM_OPT_SELF_DEBUFF_MODE_PLAYER_DISPEL", "僅自身可驅散")
+    elseif mode == "BOSS_OR_PRIORITY" then
+        return localized("EAM_OPT_SELF_DEBUFF_MODE_BOSS", "僅首領/重要減益")
+    elseif mode == "OFF" then
+        return localized("EAM_OPT_SELF_DEBUFF_MODE_OFF", "關閉")
+    end
+    return localized("EAM_OPT_SELF_DEBUFF_MODE_ALL", "全部減益")
+end
+
+local function auraPolarityStateLabel(value)
+    if value == "HELPFUL" then
+        return localized("EAM_OPT_COND_AURA_POLARITY_BUFF", "增益 (Buff)")
+    elseif value == "HARMFUL" then
+        return localized("EAM_OPT_COND_AURA_POLARITY_DEBUFF", "減益 (Debuff)")
+    end
+    return localized("EAM_OPT_COND_AURA_POLARITY_AUTO", "預設")
+end
+
+function Options.refreshSelfDebuffControls()
+    local btn = Options.selfDebuffModeBtn
+    if not btn then
         return
     end
-    condFrame.auraHideOutsideBtn:SetText(((EAM.L and EAM.L.EAM_OPT_COND_AURA_HIDE_OUTSIDE) or "脫戰後消失") .. ": " .. cooldownBehaviorStateLabel(condFrame.auraHideOutsideBtn.eamValue, false))
+    local mode = (EAM.db and EAM.db.config and EAM.db.config.selfDebuffGroupMode) or "ALL"
+    local prefix = localized("EAM_OPT_SELF_DEBUFF_MODE_PREFIX", "自身減益預渲染: ")
+    btn:SetText(prefix .. getSelfDebuffModeLabel(mode))
+end
+
+function Options.refreshAuraBehaviorControls()
+    local condFrame = Options.condFrame
+    if not condFrame then
+        return
+    end
+    if condFrame.auraHideOutsideBtn then
+        condFrame.auraHideOutsideBtn:SetText(((EAM.L and EAM.L.EAM_OPT_COND_AURA_HIDE_OUTSIDE) or "脫戰後消失") .. ": " .. cooldownBehaviorStateLabel(condFrame.auraHideOutsideBtn.eamValue, false))
+    end
+    if condFrame.auraPolarityBtn then
+        condFrame.auraPolarityBtn:SetText(((EAM.L and EAM.L.EAM_OPT_COND_AURA_POLARITY) or "光環極性") .. ": " .. auraPolarityStateLabel(condFrame.auraPolarityBtn.eamValue))
+    end
 end
 
 function Options.refreshItemTypeControls()
@@ -813,6 +858,9 @@ function Options.refreshLocalizedText()
     Options.refreshFontDropdown()
     Options.refreshChargeBarDropdown()
     Options.refreshAuraBackendStatus()
+    if Options.refreshSelfDebuffControls then
+        Options.refreshSelfDebuffControls()
+    end
     Options.refreshPlayerResourceSummary()
     if Options.rebuildSpecMenu then
         Options.rebuildSpecMenu()
@@ -1691,7 +1739,7 @@ local function createCheckbox(parent, text, key, x, y, onChange, tooltipText, to
             if onChange and onChange(self:GetChecked()) == false then
                 rebuildNative = false
             end
-            if key == "showSpellName" or key == "showTimeVal" then
+            if key == "showSpellName" or key == "showTimeVal" or key == "showCasterName" then
                 Options.notifyTextLayoutChanged(rebuildNative)
             else
                 Options.notifyConfigChanged(rebuildNative)
@@ -2362,6 +2410,7 @@ local function createFrame()
     -- ===================================================
     -- 【Tab 1：一般設定 (General)】
     -- ===================================================
+    do -- 作用域隔離：避免 createFrame 超過 Lua 5.1 200 區域變數上限
     local pageGeneral = tabPages[1]
 
     -- 1. 介面佈局主題
@@ -2726,15 +2775,63 @@ local function createFrame()
     end, localized("EAM_OPT_HIDE_AURA_OUTSIDE_COMBAT_TIP", "勾選後，非戰鬥狀態下將自動隱藏已觸發的光環圖示（各技能可於條件設定中個別覆寫此規則）。"), "脫戰後隱藏光環 (脫戰消失)")
     bindText(hideAuraOutsideCb.text, "EAM_OPT_HIDE_AURA_OUTSIDE_COMBAT", "脫戰後隱藏光環 (脫戰消失)")
 
+    local selfDebuffModeBtn = createThemedButton(pageGeneral, "", 16, -246, 265, 22, function(_, mouseButton)
+        local saved = EAM.Modules and EAM.Modules.SavedVariables
+        local currentMode = (EAM.db and EAM.db.config and EAM.db.config.selfDebuffGroupMode) or "ALL"
+        local currentIndex = 1
+        for i = 1, #SELF_DEBUFF_MODE_ORDER do
+            if SELF_DEBUFF_MODE_ORDER[i] == currentMode then
+                currentIndex = i
+                break
+            end
+        end
+        local step = (mouseButton == "RightButton") and -1 or 1
+        local nextIndex = ((currentIndex - 1 + step) % #SELF_DEBUFF_MODE_ORDER) + 1
+        local nextMode = SELF_DEBUFF_MODE_ORDER[nextIndex]
+        if saved and saved.updateSelfDebuffGroupMode then
+            saved.updateSelfDebuffGroupMode(nextMode)
+        elseif EAM.db and EAM.db.config then
+            EAM.db.config.selfDebuffGroupMode = nextMode
+        end
+        Options.refreshSelfDebuffControls()
+        triggerSafeRebuild("OPTIONS_SELF_DEBUFF_MODE")
+    end, localized("EAM_OPT_SELF_DEBUFF_MODE_TIP", "永恆 1.60.1 與正式服 12.1+ 原生光環禁止對玩家自身減益依 SpellID 做精準點名過濾。\nEAM 在脫戰時預渲染 8~10 顆原生減益槽位並交由暴雪引擎自動填入所有戰鬥/副本/首領減益。\n• 左鍵：依序切換過濾模式\n• 右鍵：反向切換"), localized("EAM_OPT_SELF_DEBUFF_MODE_TITLE", "自身減益預渲染群組"))
+    if type(selfDebuffModeBtn.RegisterForClicks) == "function" then
+        selfDebuffModeBtn:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    end
+    Options.selfDebuffModeBtn = selfDebuffModeBtn
+    Options.refreshSelfDebuffControls()
+
+    local selfDebuffNewLineCb = createCheckbox(pageGeneral, localized("EAM_OPT_SELF_DEBUFF_NEWLINE", "自身減益獨立換行顯示"), "selfDebuffNewLine", 300, -246, function(checked)
+        local saved = EAM.Modules and EAM.Modules.SavedVariables
+        if saved and saved.updateConfigBoolean then
+            saved.updateConfigBoolean("selfDebuffNewLine", checked == true)
+        elseif EAM.db then
+            EAM.db.revision = (EAM.db.revision or 0) + 1
+            local router = (EAM.Core and EAM.Core.EventRouter) or (EAM.Modules and EAM.Modules.EventRouter)
+            if router and router.fire then
+                router.fire("EAM_AURA_CONFIG_CHANGED", {
+                    reason = "optionsSelfDebuffNewLine",
+                    value = checked == true,
+                    revision = EAM.db.revision,
+                })
+            end
+        end
+        triggerSafeRebuild("OPTIONS_SELF_DEBUFF_NEWLINE")
+    end, localized("EAM_OPT_SELF_DEBUFF_NEWLINE_TIP", "勾選後，自身減益預渲染群組將排列於自身增益下方獨立一列（共用自身光環錨點）。"), localized("EAM_OPT_SELF_DEBUFF_NEWLINE", "自身減益獨立換行顯示"))
+    bindText(selfDebuffNewLineCb.text, "EAM_OPT_SELF_DEBUFF_NEWLINE", "自身減益獨立換行顯示")
+
     local generalDesc = pageGeneral:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    generalDesc:SetPoint("TOPLEFT", pageGeneral, "TOPLEFT", 16, -260)
+    generalDesc:SetPoint("TOPLEFT", pageGeneral, "TOPLEFT", 16, -278)
     generalDesc:SetWidth(560)
     generalDesc:SetJustifyH("LEFT")
     generalDesc:SetText("所有設定項即時生效並自動儲存至 SavedVariables。切換主題或語系會自動刷新介面文字與外觀。")
+    end
 
     -- ===================================================
     -- 【Tab 2：框架排版 (Layout)】
     -- ===================================================
+    do -- 作用域隔離：Tab 2 框架排版
     local pageLayout = tabPages[2]
 
     -- 左側：圖示尺寸、間距與透明度滑桿
@@ -2868,8 +2965,14 @@ local function createFrame()
             EAM.db.config.fontSizeStack = 12
             EAM.db.config.selfDebuffRed = 0.5
             EAM.db.config.targetDebuffGreen = 0.5
+            EAM.db.config.cooldownShadow = true
+            EAM.db.config.showAuraCooldownSwipe = true
+            EAM.db.config.showCooldownSwipe = true
             EAM.db.config.cooldownSwipeAlpha = 0.5
             EAM.db.config.cooldownSwipeColor = { r = 0.0, g = 0.0, b = 0.0 }
+            EAM.db.config.showCooldownEdge = false
+            EAM.db.config.cooldownEdgeColor = { r = 1.0, g = 0.82, b = 0.0 }
+            EAM.db.config.showCasterName = false
             EAM.db.config.bossExecuteThreshold = 0.2
             EAM.db.config.enableBossExecute = false
             EAM.db.config.lowHealthThreshold = 0.35
@@ -2911,6 +3014,21 @@ local function createFrame()
             if Options.refreshSwipeColorButton then
                 Options.refreshSwipeColorButton()
             end
+            if Options.refreshEdgeColorButton then
+                Options.refreshEdgeColorButton()
+            end
+            if Options.showAuraSwipeCb and Options.showAuraSwipeCb.SetChecked then
+                Options.showAuraSwipeCb:SetChecked(true)
+            end
+            if Options.showCooldownSwipeCb and Options.showCooldownSwipeCb.SetChecked then
+                Options.showCooldownSwipeCb:SetChecked(true)
+            end
+            if Options.showCooldownEdgeCb and Options.showCooldownEdgeCb.SetChecked then
+                Options.showCooldownEdgeCb:SetChecked(false)
+            end
+            if Options.showCasterNameCb and Options.showCasterNameCb.SetChecked then
+                Options.showCasterNameCb:SetChecked(false)
+            end
             
             local defaults = EAM.Modules.SavedVariables.defaults
             if defaults and defaults.layout and defaults.layout.frames then
@@ -2947,17 +3065,32 @@ local function createFrame()
             print("|cff00ff96EAM|r " .. (EAM.L.EAM_OPT_RESET_FRAME_SUCCESS or "已將所有告警框架位置與成長方向重設為預設配置。"))
         end
     end, "將所有告警模組之框架位置、成長方向、圖示尺寸與間距全部恢復為系統預設值", "重設所有圖示與位置")
+    end
 
     -- ===================================================
     -- 【Tab 3：字型與文字 (Fonts & Text)】
     -- ===================================================
+    do -- 作用域隔離：Tab 3 字型與文字
     local pageText = tabPages[3]
 
-    createCheckbox(pageText, localized("EAM_OPT_SHOW_SPELL_NAME", "顯示法術名稱"), "showSpellName", 16, -14, nil, "在告警圖示上方或下方顯示技能與物品名稱", "顯示法術名稱")
-    createCheckbox(pageText, localized("EAM_OPT_SHOW_TIME_VAL", "顯示倒數秒數"), "showTimeVal", 16, -42, nil, "在告警圖示上即時顯示剩餘持續時間或冷卻秒數", "顯示倒數秒數")
+    createCheckbox(pageText, localized("EAM_OPT_SHOW_SPELL_NAME", "顯示法術名稱"), "showSpellName", 16, -12, nil, "在告警圖示上方或下方顯示技能與物品名稱", "顯示法術名稱")
+    createCheckbox(pageText, localized("EAM_OPT_SHOW_TIME_VAL", "顯示倒數秒數"), "showTimeVal", 16, -36, nil, "在告警圖示上即時顯示剩餘持續時間或冷卻秒數", "顯示倒數秒數")
+    Options.showCasterNameCb = createCheckbox(
+        pageText,
+        localized("EAM_OPT_SHOW_CASTER_NAME", "顯示目標光環施法者名稱"),
+        "showCasterName",
+        16,
+        -60,
+        function()
+            markAuraSettingsDirty("OPTIONS_NATIVE_STRUCTURE_CHANGED")
+            triggerSafeRebuild("OPTIONS_CASTER_NAME_TOGGLED")
+        end,
+        localized("EAM_OPT_SHOW_CASTER_NAME_TIP", "開啟後於目標光環圖示上方顯示施法者角色名稱（預設關閉，適用於正式服 12.1.5+ 與永恆 1.60.1 原生光環）"),
+        localized("EAM_OPT_SHOW_CASTER_NAME", "顯示目標光環施法者名稱")
+    )
 
-    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_SPELL", "法術名稱字型 (Spell Font)"), "fontSizeSpellName", 8, 32, 1, 16, -90, 250, nil, nil, "調整顯示在圖示上方之法術與物品名稱的文字大小", "法術名稱字型")
-    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_CD", "秒數倒數字型 (CD Font)"), "fontSizeTimeVal", 8, 32, 1, 16, -145, 250, nil, nil, "調整顯示在圖示上之剩餘秒數倒數計時數字大小", "秒數倒數字型")
+    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_SPELL", "法術名稱字型 (Spell Font)"), "fontSizeSpellName", 8, 32, 1, 16, -104, 250, nil, nil, "調整顯示在圖示上方之法術與物品名稱的文字大小", "法術名稱字型")
+    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_CD", "秒數倒數字型 (CD Font)"), "fontSizeTimeVal", 8, 32, 1, 16, -152, 250, nil, nil, "調整顯示在圖示上之剩餘秒數倒數計時數字大小", "秒數倒數字型")
     createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_STACK", "堆疊層數字型 (Stack Font)"), "fontSizeStack", 8, 32, 1, 16, -200, 250, nil, nil, "調整顯示在圖示上之 Buff/Debuff 堆疊層數數字大小", "堆疊層數字型")
 
     local fontLabel = pageText:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -3376,10 +3509,12 @@ local function createFrame()
         end
     end
     Options.refreshTimerColorControls = refreshTimerColorControls
+    end
 
     -- ===================================================
     -- 【Tab 4：冷卻與充能 (Cooldown & Charge)】
     -- ===================================================
+    do -- 作用域隔離：Tab 4 冷卻與充能
     local pageCooldown = tabPages[4]
 
     -- 上方：冷卻行為開關
@@ -3553,10 +3688,51 @@ local function createFrame()
     end)
     refreshCurveDropdown()
 
-    local swipeSlider = createSlider(pageCooldown, localized("EAM_OPT_SLIDER_SHADOW_ALPHA", "倒數陰影透明度 (Shadow Alpha)"), "cooldownSwipeAlpha", 0, 1, 0.05, 300, -120, 275, true, nil, "調整光環與技能冷卻圖示倒數扇形陰影遮罩的透明度 (0~100%)", "倒數陰影透明度")
+    Options.showAuraSwipeCb = createCheckbox(
+        pageCooldown,
+        localized("EAM_OPT_SHOW_AURA_SWIPE", "顯示光環倒數陰影"),
+        "showAuraCooldownSwipe",
+        300,
+        -104,
+        function()
+            markAuraSettingsDirty("OPTIONS_NATIVE_STRUCTURE_CHANGED")
+            triggerSafeRebuild("OPTIONS_AURA_SWIPE_TOGGLED")
+        end,
+        localized("EAM_OPT_SHOW_AURA_SWIPE_TIP", "控制自身光環、目標光環、跨職業光環與寵物光環是否顯示倒數扇形陰影遮罩（關閉後不顯示陰影與掃描指針）"),
+        localized("EAM_OPT_SHOW_AURA_SWIPE", "顯示光環倒數陰影")
+    )
+
+    Options.showCooldownSwipeCb = createCheckbox(
+        pageCooldown,
+        localized("EAM_OPT_SHOW_COOLDOWN_SWIPE", "顯示冷卻倒數陰影"),
+        "showCooldownSwipe",
+        300,
+        -130,
+        function()
+            return false
+        end,
+        localized("EAM_OPT_SHOW_COOLDOWN_SWIPE_TIP", "控制技能冷卻、物品冷卻與地面效果是否顯示倒數扇形陰影遮罩（圖騰模組請於圖騰設定中獨立調整）"),
+        localized("EAM_OPT_SHOW_COOLDOWN_SWIPE", "顯示冷卻倒數陰影")
+    )
+
+    Options.showCooldownEdgeCb = createCheckbox(
+        pageCooldown,
+        localized("EAM_OPT_SHOW_COOLDOWN_EDGE", "顯示倒數掃描指針"),
+        "showCooldownEdge",
+        300,
+        -156,
+        function()
+            markAuraSettingsDirty("OPTIONS_NATIVE_STRUCTURE_CHANGED")
+            triggerSafeRebuild("OPTIONS_COOLDOWN_EDGE_TOGGLED")
+        end,
+        localized("EAM_OPT_SHOW_COOLDOWN_EDGE_TIP", "在光環與冷卻圖示的扇形倒數邊緣顯示旋轉亮光指針（關閉時僅保留純淨陰影；可搭配下方調色盤自訂指針顏色）"),
+        localized("EAM_OPT_SHOW_COOLDOWN_EDGE", "顯示倒數掃描指針")
+    )
+
+    local swipeSlider = createSlider(pageCooldown, localized("EAM_OPT_SLIDER_SHADOW_ALPHA", "倒數陰影透明度 (Shadow Alpha)"), "cooldownSwipeAlpha", 0, 1, 0.05, 300, -208, 275, true, nil, "調整光環與技能冷卻圖示倒數扇形陰影遮罩的透明度 (0~100%)", "倒數陰影透明度")
 
     local swipeColorLabel = pageCooldown:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    swipeColorLabel:SetPoint("TOPLEFT", pageCooldown, "TOPLEFT", 300, -162)
+    swipeColorLabel:SetPoint("TOPLEFT", pageCooldown, "TOPLEFT", 300, -246)
     bindText(swipeColorLabel, "EAM_OPT_SWIPE_COLOR", "扇形顏色")
 
     local swipeColorBtn = EAM.UI.createColorSwatchButton(pageCooldown, 20, 20, function(btn)
@@ -3614,11 +3790,60 @@ local function createFrame()
     Options.refreshSwipeColorButton = refreshSwipeColorButton
     swipeColorBtn:SetScript("OnShow", refreshSwipeColorButton)
     refreshSwipeColorButton()
-    createCheckbox(pageCooldown, localized("EAM_OPT_RADIAL_GAUGE", "啟用 12.1 原生圓形光環倒數光圈"), "showRadialGauge", 300, -195, nil, "在光環與冷卻圖示周圍繪製 12.1 原生向量平滑消退光圈與斬殺期高亮", "原生圓形進度光圈")
+
+    local edgeColorLabel = pageCooldown:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    edgeColorLabel:SetPoint("TOPLEFT", pageCooldown, "TOPLEFT", 435, -246)
+    bindText(edgeColorLabel, "EAM_OPT_EDGE_COLOR", "指針顏色")
+
+    local edgeColorBtn = EAM.UI.createColorSwatchButton(pageCooldown, 20, 20, function(btn)
+        local curColor = btn.currentColor or (EAM.db and EAM.db.config and EAM.db.config.cooldownEdgeColor) or { r = 1.0, g = 0.82, b = 0.0 }
+        local function applyEdgeColor(r, g, b)
+            btn:SetColor(r, g, b, 1.0)
+            btn.currentColor = { r = r, g = g, b = b }
+            local saved = EAM.Modules and EAM.Modules.SavedVariables
+            if saved and saved.setCooldownEdgeColor then
+                saved.setCooldownEdgeColor({ r = r, g = g, b = b })
+            elseif EAM.db and EAM.db.config then
+                EAM.db.config.cooldownEdgeColor = { r = r, g = g, b = b }
+            end
+            markAuraSettingsDirty("OPTIONS_NATIVE_STRUCTURE_CHANGED")
+            Options.notifyConfigChanged(false)
+            triggerSafeRebuild("OPTIONS_EDGE_COLOR_CHANGED")
+            if EAM.UI.Renderer and EAM.UI.Renderer.refreshPreviewLayout then
+                EAM.UI.Renderer.refreshPreviewLayout()
+            end
+        end
+        EAM.UI.openColorPicker({
+            r = curColor.r or 1.0,
+            g = curColor.g or 0.82,
+            b = curColor.b or 0.0,
+            hasOpacity = false,
+            onColorChanged = applyEdgeColor,
+            onCancel = applyEdgeColor,
+        })
+    end)
+    edgeColorBtn:SetPoint("LEFT", edgeColorLabel, "RIGHT", 8, 0)
+    setTooltip(edgeColorBtn, localized("EAM_OPT_EDGE_COLOR_TIP", "點擊開啟調色盤，自訂光環與冷卻圖示倒數掃描指針的顏色（預設經典金色；設為純白可還原暴雪原始亮光）"), localized("EAM_OPT_EDGE_COLOR", "指針顏色"))
+
+    local function refreshEdgeColorButton()
+        local saved = EAM.Modules and EAM.Modules.SavedVariables
+        local color = (saved and saved.getCooldownEdgeColor and saved.getCooldownEdgeColor())
+            or (EAM.db and EAM.db.config and EAM.db.config.cooldownEdgeColor)
+            or { r = 1.0, g = 0.82, b = 0.0 }
+        edgeColorBtn:SetColor(color.r or 1.0, color.g or 0.82, color.b or 0.0, 1.0)
+        edgeColorBtn.currentColor = color
+    end
+    Options.refreshEdgeColorButton = refreshEdgeColorButton
+    edgeColorBtn:SetScript("OnShow", refreshEdgeColorButton)
+    refreshEdgeColorButton()
+
+    createCheckbox(pageCooldown, localized("EAM_OPT_RADIAL_GAUGE", "啟用 12.1 原生圓形光環倒數光圈"), "showRadialGauge", 300, -280, nil, "在光環與冷卻圖示周圍繪製 12.1 原生向量平滑消退光圈與斬殺期高亮", "原生圓形進度光圈")
+    end
 
     -- ===================================================
     -- 【Tab 5：視覺與警示 (Visual Alerts & FX)】
     -- ===================================================
+    do -- 作用域隔離：Tab 5 視覺與警示及 posFrame Show 回呼
     local pageFX = tabPages[5]
 
     -- 左側：光環分段層數條 (Application Bar)、持續時間條與斬殺線
@@ -3863,11 +4088,13 @@ local function createFrame()
     posFrame:HookScript("OnShow", onPosFrameShow)
 
     Options.posFrame = posFrame
+    end
 
 
     -- ===================================================
     -- 3. Spell/Item List Frame (Right Scrolling List)
     -- ===================================================
+    do -- 作用域隔離：法術與物品清單視窗
     local listFrame = api.CreateFrame("Frame", "EAM_SpellListOptionsFrame", frame, "BackdropTemplate")
     listFrame:SetFrameStrata("DIALOG")
     listFrame:SetSize(400, 600)
@@ -5045,10 +5272,12 @@ local function createFrame()
     Options.batchEditBox = batchEditBox
     Options.batchStatusText = batchStatusText
     Options.listFrame = listFrame
+    end
 
     -- ===================================================
     -- 3.5 Non-Class Spell Confirm Dialog (Popup Sub-Window)
     -- ===================================================
+    do -- 作用域隔離：非本職業法術確認彈窗
     local confirmNonClassFrame = api.CreateFrame("Frame", "EAM_ConfirmNonClassSpellFrame", UIParent, "BackdropTemplate")
     confirmNonClassFrame:SetSize(420, 165)
     confirmNonClassFrame:SetPoint("CENTER", UIParent, "CENTER", 0, 40)
@@ -5202,10 +5431,12 @@ local function createFrame()
         UISpecialFrames[#UISpecialFrames + 1] = "EAM_ConfirmNonClassSpellFrame"
     end
     Options.confirmNonClassFrame = confirmNonClassFrame
+    end
 
     -- ===================================================
     -- 4. Spell Conditions Frame (Popup Sub-Window)
     -- ===================================================
+    do -- 作用域隔離：進階法術條件設定視窗
     local condFrame = api.CreateFrame("Frame", "EAM_SpellConditionsFrame", UIParent, "BackdropTemplate")
     condFrame:SetSize(360, 680)
     condFrame:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
@@ -5532,6 +5763,21 @@ local function createFrame()
     setTooltip(fromPlayerCb, "勾選時僅監控由玩家自己施放的光環，忽略其他玩家施放的相同技能", "僅監控自己施放")
     condFrame.fromPlayerCb = fromPlayerCb
 
+    local auraPolarityBtn = createThemedButton(condFrame, "", 175, -156, 160, 22, function(self)
+        if self.eamValue == nil then
+            self.eamValue = "HELPFUL"
+        elseif self.eamValue == "HELPFUL" then
+            self.eamValue = "HARMFUL"
+        else
+            self.eamValue = nil
+        end
+        if Options.refreshAuraBehaviorControls then
+            Options.refreshAuraBehaviorControls()
+        end
+    end, localized("EAM_OPT_COND_AURA_POLARITY_TIP", "切換此單筆光環的過濾極性（預設 / 增益 HELPFUL / 減益 HARMFUL）。\n注意：自身一般戰鬥減益受暴雪政策限制由「自身減益預渲染群組」自動顯示；此處設為減益主要用於目標減益或暴雪豁免之 NeverSecret 自身減益（如疲倦/心滿意足）。"), localized("EAM_OPT_COND_AURA_POLARITY", "光環極性"))
+    auraPolarityBtn:Hide()
+    condFrame.auraPolarityBtn = auraPolarityBtn
+
     condFrame.cooldownBehaviorButtons = {}
     for index = 1, #COOLDOWN_BEHAVIOR_OPTIONS do
         local definition = COOLDOWN_BEHAVIOR_OPTIONS[index]
@@ -5565,13 +5811,13 @@ local function createFrame()
     end
 
     local valTitle = condFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    valTitle:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -170)
+    valTitle:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -184)
     valTitle:SetTextColor(0.95, 0.85, 0.4, 1.0)
     bindText(valTitle, "EAM_OPT_COND_VAL_TITLE", "顯示光環細部數值:")
     condFrame.valTitle = valTitle
 
     local val1Cb = api.CreateFrame("CheckButton", nil, condFrame, "UICheckButtonTemplate")
-    val1Cb:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -195)
+    val1Cb:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -200)
     val1Cb.text = val1Cb:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     val1Cb.text:SetPoint("LEFT", val1Cb, "RIGHT", 4, 1)
     bindText(val1Cb.text, "EAM_OPT_COND_VAL1", "顯示數值 1 (Value 1)")
@@ -5579,7 +5825,7 @@ local function createFrame()
     condFrame.val1Cb = val1Cb
 
     local val2Cb = api.CreateFrame("CheckButton", nil, condFrame, "UICheckButtonTemplate")
-    val2Cb:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -225)
+    val2Cb:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -228)
     val2Cb.text = val2Cb:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     val2Cb.text:SetPoint("LEFT", val2Cb, "RIGHT", 4, 1)
     bindText(val2Cb.text, "EAM_OPT_COND_VAL2", "顯示數值 2 (Value 2)")
@@ -5587,7 +5833,7 @@ local function createFrame()
     condFrame.val2Cb = val2Cb
 
     local val3Cb = api.CreateFrame("CheckButton", nil, condFrame, "UICheckButtonTemplate")
-    val3Cb:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -255)
+    val3Cb:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -256)
     val3Cb.text = val3Cb:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     val3Cb.text:SetPoint("LEFT", val3Cb, "RIGHT", 4, 1)
     bindText(val3Cb.text, "EAM_OPT_COND_VAL3", "顯示數值 3 (Value 3)")
@@ -5595,7 +5841,7 @@ local function createFrame()
     condFrame.val3Cb = val3Cb
 
     local val4Cb = api.CreateFrame("CheckButton", nil, condFrame, "UICheckButtonTemplate")
-    val4Cb:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -285)
+    val4Cb:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -284)
     val4Cb.text = val4Cb:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     val4Cb.text:SetPoint("LEFT", val4Cb, "RIGHT", 4, 1)
     bindText(val4Cb.text, "EAM_OPT_COND_VAL4", "顯示數值 4 (Value 4)")
@@ -6280,6 +6526,22 @@ local function createFrame()
                     soundUpdated = soundOK and soundState == "updated"
                 end
 
+                if isAura and condFrame.auraPolarityBtn and savedVariables and savedVariables.updateAuraBehavior then
+                    local desiredPolarity = condFrame.auraPolarityBtn.eamValue
+                    local okPolarity, statusPolarity = savedVariables.updateAuraBehavior(d.unit, d.spellID, "auraFilter", desiredPolarity)
+                    if not okPolarity then
+                        printError("儲存光環極性設定失敗: " .. tostring(statusPolarity))
+                        return
+                    end
+                    d.auraFilter = desiredPolarity
+                    if statusPolarity == "updated" then
+                        detailsChanged = true
+                        if EAM.Services and EAM.Services.AuraService and EAM.Services.AuraService.refreshAll then
+                            EAM.Services.AuraService.refreshAll("OPTIONS_COND_AURA_POLARITY")
+                        end
+                    end
+                end
+
                 if isAura and condFrame.auraHideOutsideBtn and savedVariables and savedVariables.updateAuraBehavior then
                     local desiredHideOutside = condFrame.auraHideOutsideBtn.eamValue
                     local okHide, statusHide = savedVariables.updateAuraBehavior(d.unit, d.spellID, "hideAuraOutsideCombat", desiredHideOutside)
@@ -6350,6 +6612,7 @@ local function createFrame()
     end)
 
     Options.condFrame = condFrame
+    end
 
     _G["EAM_MainOptionsFrame"] = frame
     tinsert(UISpecialFrames, "EAM_MainOptionsFrame")
@@ -6519,6 +6782,10 @@ function Options.openConditionsFrame(data)
             cf.cooldownBehaviorButtons[definition.field]:Hide()
         end
 
+        if cf.auraPolarityBtn then
+            cf.auraPolarityBtn.eamValue = nil
+            cf.auraPolarityBtn:Hide()
+        end
         if cf.auraHideOutsideBtn then
             cf.auraHideOutsideBtn.eamValue = nil
             cf.auraHideOutsideBtn:Hide()
@@ -6581,6 +6848,15 @@ function Options.openConditionsFrame(data)
         end
         Options.refreshCooldownBehaviorControls()
 
+        if cf.auraPolarityBtn then
+            if isAura then
+                cf.auraPolarityBtn.eamValue = (data.auraFilter == "HELPFUL" or data.auraFilter == "HARMFUL") and data.auraFilter or nil
+                cf.auraPolarityBtn:Show()
+            else
+                cf.auraPolarityBtn.eamValue = nil
+                cf.auraPolarityBtn:Hide()
+            end
+        end
         if cf.auraHideOutsideBtn then
             if isAura then
                 cf.auraHideOutsideBtn.eamValue = type(data.hideAuraOutsideCombat) == "boolean" and data.hideAuraOutsideCombat or nil

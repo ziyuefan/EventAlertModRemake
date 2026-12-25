@@ -570,6 +570,7 @@ local function getOrCreateSlotFrame(slot)
     cooldown:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
     cooldown:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 2)
     if cooldown.SetDrawEdge then cooldown:SetDrawEdge(false) end
+    if cooldown.SetDrawBling then cooldown:SetDrawBling(false) end
     if cooldown.SetReverse then cooldown:SetReverse(true) end
     if cooldown.SetHideCountdownNumbers then cooldown:SetHideCountdownNumbers(true) end
     frame.cooldown = cooldown
@@ -876,6 +877,17 @@ function TotemService.updateHUD()
                     local dbConfig = db and db.config
                     local swipeAlpha = (dbConfig and isSafeNumber(dbConfig.cooldownSwipeAlpha)) and dbConfig.cooldownSwipeAlpha or 0.5
                     local swipeColor = (dbConfig and type(dbConfig.cooldownSwipeColor) == "table") and dbConfig.cooldownSwipeColor or nil
+                    local showEdge = (dbConfig and dbConfig.showCooldownEdge == true) or false
+                    local edgeColor = (dbConfig and type(dbConfig.cooldownEdgeColor) == "table") and dbConfig.cooldownEdgeColor or nil
+                    if frame.cooldown.SetDrawEdge then
+                        pcall(frame.cooldown.SetDrawEdge, frame.cooldown, showEdge)
+                    end
+                    if showEdge and frame.cooldown.SetEdgeColor then
+                        pcall(frame.cooldown.SetEdgeColor, frame.cooldown, (edgeColor and edgeColor.r) or 1.0, (edgeColor and edgeColor.g) or 0.82, (edgeColor and edgeColor.b) or 0.0, 1.0)
+                    end
+                    if frame.cooldown.SetDrawSwipe then
+                        pcall(frame.cooldown.SetDrawSwipe, frame.cooldown, swipeAlpha > 0)
+                    end
                     if frame.cooldown.SetSwipeColor then
                         pcall(frame.cooldown.SetSwipeColor, frame.cooldown, (swipeColor and swipeColor.r) or 0, (swipeColor and swipeColor.g) or 0, (swipeColor and swipeColor.b) or 0, swipeAlpha)
                     end

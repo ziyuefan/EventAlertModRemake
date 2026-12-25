@@ -1,0 +1,27 @@
+{
+    "schema":  "governance.diagramRenderManifest.v1",
+    "renderedAt":  "2026-12-03T21:57:32.6166398+08:00",
+    "renderer":  "msedge",
+    "diagrams":  [
+                     {
+                         "id":  "EAM_GOV_HIERARCHY",
+                         "svgPath":  "./.AI/Diagrams/eam-governance-hierarchy.svg",
+                         "pngPath":  "./.AI/Diagrams/rendered/eam-governance-hierarchy.png",
+                         "width":  1200,
+                         "height":  780,
+                         "svgSha256":  "91AD8B1D6A183F2E9AF5A176AEB97F1365BCBDA68003D90CD48347D13E978E4C",
+                         "pngSha256":  "402082FB3D8E35DA0F0337C30432ECC12D570B9C3484D5FA4A609A977E25697A",
+                         "pngBytes":  124739
+                     },
+                     {
+                         "id":  "EAM_RUNTIME_ARCH",
+                         "svgPath":  "./.AI/Diagrams/eam-runtime-architecture.svg",
+                         "pngPath":  "./.AI/Diagrams/rendered/eam-runtime-architecture.png",
+                         "width":  1240,
+                         "height":  820,
+                         "svgSha256":  "CA875C8F56F40ABAABBF9C6824F1C7C5FF7EEE672539D9F02ADF6A35A6F2F674",
+                         "pngSha256":  "240C26592AAFE06EDD7860AB2B1567D6C3BD3DE859CDD7DEC15B0F918351B6E7",
+                         "pngBytes":  145969
+                     }
+                 ]
+}

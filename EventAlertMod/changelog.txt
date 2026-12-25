@@ -1,4 +1,39 @@
-﻿-- [Retail][Forever][MN 12.1.5][1.60.1][Alpha 9.0][Totem & Weapon Enchant Independent Modules, Forever Character Attributes Engine, Mana 5SR Soft Glow & Aura Out-of-Combat Visibility] 2026.11.16
+﻿-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.1][Retail 12.1.7 Support, Pre-Rendered Self Debuff Group, Per-Alert Aura Polarity, Independent Swipe Toggles, Custom Edge Needle, Target Caster Name Toggle, Options Compiler Fix, Forever Raid Debuff Ranks & Forever Hunter Ranged Stats Calibration] 2026.12.25
+     -- 【✨ 新增功能 (Features)】:
+        -- 正式服 12.1.7 (Interface 120107) 支援與跨版本相容更新:
+           -- 同步支援《魔獸世界：至暗之夜》正式服 12.1.7（Interface 120107，向下相容 120105 / 120100 / 120007）並完整保留《永恆 / 無限 (Forever 1.60.1, Interface 16001)》雙引擎支援；
+           -- 針對 12.1.7 與 1.60.1 共用之武器附魔原生採樣補充安全數值防禦檢查，並更新即時狀態面板顯示實際遊戲版本。
+        -- 自身減益預渲染原生群組與單筆光環極性切換 (Pre-Rendered Self Debuff Group & Per-Alert Polarity):
+           -- 因應正式服 12.1+ 與永恆 1.60.1 原生光環政策禁止對玩家自身減益進行法術 ID 點名過濾，實裝脫戰預渲染原生自身減益群組 (EAM_GROUP_PLAYER_DEBUFF_AUTO)，預先配置 8~10 顆原生減益槽位並由暴雪引擎於戰鬥／副本／首領戰中零污染自動填入；
+           -- 於「自身光環」介面新增 5 種過濾模式循環切換（全部減益 [預設] / 魔法・詛咒・疾病・中毒 / 僅自身可驅散 / 僅首領・重要減益 / 關閉）與「自身減益獨立換行顯示」開關（共用自身光環錨點，排列於自身增益下方獨立一列）；
+           -- 於單筆光環條件視窗新增「光環極性」循環按鈕（預設 / 增益 HELPFUL / 減益 HARMFUL），斜線指令新增 /eam add <unit> <spellID> [buff|debuff]，同步補齊固定槽位防劫持守衛與 ProfileCodec 匯出入支援。
+        -- 光環與冷卻獨立倒數陰影開關 (Independent Aura & Cooldown Swipe Toggles):
+           -- 將「冷卻與充能 (Tab 4)」頁面的冷卻轉圈開關拆分為「顯示光環倒數陰影」（控制自身光環、目標光環、跨職業光環與寵物光環）與「顯示冷卻倒數陰影」（控制技能冷卻、物品冷卻與地面效果；圖騰狀態監控請於圖騰設定中獨立調整）；
+           -- 關閉對應陰影開關時，將同步抑制扇形陰影、掃描指針與冷卻完成閃光 (SetDrawSwipe / SetDrawEdge / SetDrawBling)，並支援即時預覽與原生光環容器安全重建。
+        -- 倒數掃描指針開關與調色盤 (Cooldown Sweep Edge Toggle & Color Picker):
+           -- 於「冷卻與充能 (Tab 4)」新增「顯示倒數掃描指針」（預設關閉）與「指針顏色」調色盤（預設經典金色，設為純白可還原暴雪原始亮光）；
+           -- 支援將「倒數陰影透明度」設為 0% 而僅保留旋轉亮光指針，設定完整貫穿原生光環容器、通用渲染器、圖騰獨立框體、即時預覽視窗與 ProfileCodec 設定檔分享。
+        -- 目標光環施法者名稱顯示開關 (Target Aura Caster Name Toggle):
+           -- 於「字型與文字 (Tab 3)」新增「顯示目標光環施法者名稱」（預設關閉），消除預設狀態下目標 DEBUFF 圖示上方自動顯示施法者玩家名稱的干擾；
+           -- 開啟時即時觸發原生光環容器安全重建並於目標光環上方顯示施法者角色名稱（支援正式服 12.1.5+ 與永恆 1.60.1 原生光環）。
+        -- 永恆 1.60.1 (繁中: 永恆 / 簡中: 无限) 獵人與遠程角色屬性監控與知識校準:
+           -- 新增永恆專屬監控屬性「遠程攻擊強度 (rangedAttackPower)」與「遠程攻速 (rangedSpeed)」，支援數值雙位小數與秒數後綴（例如 2.55s），並透過遠程武器傷害與攻速事件即時刷新；
+           -- 「遠程攻速」Tooltip 即時顯示攻擊速度、遠程傷害區間、每秒傷害 (DPS) 與當前裝備弓／槍械／弩／投擲武器／魔杖熟練度，並說明箭袋與遠程急速縮短攻擊間隔之機制；
+           -- 區分「攻擊強度（近戰，依力量和敏捷提高，附註遠程攻強參考）」與「遠程攻擊強度（依敏捷提高，每 14 點遠程攻強提高 1 點 DPS）」說明，並於敏捷 Tooltip 補充獵人／戰士／盜賊遠程攻強加成；
+           -- 新增「加速」與「致命一擊」Tooltip 三系拆解：加速顯示近戰／遠程（含箭袋加成）／施法細節並註明永恆服獵人加速僅影響遠程攻擊速度，致命一擊顯示近戰／遠程／法術三系機率明細。
+     -- 【🐛 缺陷修復與相容強化 (Bug Fixes)】:
+        -- 修復主設定面板超過 Lua 5.1 200 個區域變數上限導致無法載入:
+           -- 對 Options.lua 主設定面板建構函式內 8 個獨立分頁與彈窗區段實施區塊作用域隔離，徹底解決 function at line 1979 has more than 200 local variables 編譯期報錯，確保所有設定分頁與條件彈窗正常載入。
+        -- 修復並補齊永恆 1.60.1 (繁中: 永恆 / 簡中: 无限) 團本跨職業 DEBUFF 等級家族:
+           -- 修正術士魯莽詛咒等級家族誤混入虛弱詛咒 R1~R4 法術 ID 的問題，拆分出完整魯莽詛咒 (R1~R4) 與虛弱詛咒 (R1~R6)；
+           -- 補齊術士語言詛咒與生命虹吸、德魯伊挫志咆哮、聖騎士智慧/光明/十字軍審判、獵人毒蠍釘刺與盜賊破甲全等級家族，提升監控隊友各等級 DEBUFF 之命中率（註：友方目標上的非 NeverSecret DEBUFF 仍受暴雪 12.1.5+／永恆 1.60.1 原生容器安全限制）。
+        -- 修復永恆 1.60.1 獵人箭袋遠程加速遺失與三系致命一擊取值偏差:
+           -- 對齊永恆原生角色面板計算規則，修正加速屬性先呼叫基礎急速於 0 時提早返回、漏算遠程加速第二回傳值（箭袋／彈藥袋加成，例如 10.0%）及卸下箭袋後快取未歸零的問題；
+           -- 修正永恆致命一擊屬性未取近戰／遠程／法術三系最大值（導致獵人顯示近戰致命而非遠程致命）的偏差，並修復備援倍率查詢漏失區域變數賦值的缺陷。
+     -- 【🌐 在地化支援 (Localization)】:
+        -- 5 語系 (zhTW / zhCN / enUS / koKR / ruRU) 100% 同步新增自身減益預渲染群組、光環極性切換、光環／冷卻獨立倒數陰影、倒數掃描指針、指針顏色調色盤、目標光環施法者名稱、遠程攻擊強度與遠程攻速等 27 組設定與提示詞條。
+
+-- [Retail][Forever][MN 12.1.5][1.60.1][Alpha 9.0][Totem & Weapon Enchant Independent Modules, Forever Character Attributes Engine, Mana 5SR Soft Glow & Aura Out-of-Combat Visibility] 2026.11.16
      -- 【✨ 新增功能 (Features)】:
         -- 獨立圖騰狀態監控模組與專屬設定面板 (Independent Totem Monitor Service & Standalone Panel):
            -- 將原併入通用渲染器的圖騰監控升級為完全解耦的獨立模組 TotemService，預先於非戰鬥期間建立專屬父框架與 4 個槽位框體 (EAM_TotemFrame / EAM_TotemSlotFrame1..4)，並接入 AlertManager 專用路由保護，徹底修復戰鬥中施放圖騰因通用 Renderer 延遲建框 (combatDeferred) 及 Secret 早期攔截而無法顯示之問題；

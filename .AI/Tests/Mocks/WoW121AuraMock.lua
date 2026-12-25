@@ -234,6 +234,38 @@ function regionMethods:SetSwipeColor(red, green, blue, alpha)
     self.swipeAlpha = alpha
 end
 
+function regionMethods:SetDrawEdge(enabled)
+    assertInitializationOpen(self)
+    self.drawEdge = enabled == true
+end
+
+function regionMethods:SetEdgeColor(red, green, blue, alpha)
+    assertInitializationOpen(self)
+    self.edgeColor = { red, green, blue, alpha }
+end
+
+function regionMethods:SetDrawBling(enabled)
+    assertInitializationOpen(self)
+    self.drawBling = enabled == true
+end
+
+function regionMethods:SetDrawSwipe(enabled)
+    assertInitializationOpen(self)
+    self.drawSwipe = enabled == true
+end
+
+function regionMethods:SetReverse(enabled)
+    assertInitializationOpen(self)
+    self.reverse = enabled == true
+end
+
+function regionMethods:Clear()
+    assertInitializationOpen(self)
+    self.durationObject = nil
+    self.startTime = nil
+    self.duration = nil
+end
+
 function regionMethods:SetCooldownFromDurationObject(durationObject)
     assertInitializationOpen(self)
     self.durationObject = durationObject
@@ -1005,7 +1037,7 @@ local function createGenericFrame(frameType, frameName)
         "SetEnabled", "SetMouseMotionEnabled", "SetFrameStrata", "SetToplevel",
         "SetClampedToScreen", "EnableMouse", "SetBackdrop", "SetJustifyH", "SetJustifyV",
         "SetHeight", "SetAutoFocus", "SetNumeric", "SetMaxLetters", "SetBackdropColor", "SetBackdropBorderColor", "SetTextColor",
-        "SetStatusBarColor", "RegisterForDrag", "SetParent", "GetParent", "StartMoving",
+        "SetStatusBarColor", "RegisterForDrag", "SetParent", "GetParent", "StartMoving", "SetID",
     }
     for index = 1, #noOperationMethods do
         frame[noOperationMethods[index]] = noOperation

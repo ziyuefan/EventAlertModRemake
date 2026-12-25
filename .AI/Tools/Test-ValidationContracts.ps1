@@ -2078,6 +2078,8 @@ Assert-Contract ($deprecatedBlizzardCalls.Count -eq 0) "Zero Blizzard_Deprecated
 $tocFile = Join-Path $root "EventAlertMod.toc"
 $tocContent = [System.IO.File]::ReadAllText($tocFile, [System.Text.Encoding]::UTF8)
 Assert-Contract ($tocContent -match '##\s*Interface:\s*.*120105') "TOC Interface includes 120105"
+Assert-Contract ($tocContent -match '##\s*Interface:\s*.*120107') "TOC Interface includes 120107"
+Assert-Contract ($tocContent -match '##\s*Interface:\s*.*16001') "TOC Interface includes 16001"
 
 $wowheadCandidateScript = Join-Path $PSScriptRoot "Test-WowheadCandidateData.ps1"
 $wowheadCandidateExists = Test-Path -LiteralPath $wowheadCandidateScript -PathType Leaf

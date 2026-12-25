@@ -450,7 +450,7 @@ local function querySlotEnchantData(slot, cPaperDoll, cItem, legacyTuple)
                     end
                 end
             end
-            if itemBest and itemBest.enchantIconID then
+            if itemBest and isSafeNumber(itemBest.enchantIconID) and itemBest.enchantIconID > 0 then
                 nativeIconID = itemBest.enchantIconID
             end
         elseif not itemOk and not hasTempAPI then

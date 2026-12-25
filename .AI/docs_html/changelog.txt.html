@@ -378,7 +378,54 @@
         <h1>📜 EventAlertMod 完整版本更新日誌 (Changelog)</h1>
         <div class="changelog-container">
 <ul class="changelog-mainlist">
-<li><strong>﻿-- [Retail][Forever][MN 12.1.5][1.60.1][Alpha 9.0][Totem &amp; Weapon Enchant Independent Modules, Forever Character Attributes Engine, Mana 5SR Soft Glow &amp; Aura Out-of-Combat Visibility] 2026.11.16</strong></li>
+<li><strong>﻿-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.1][Retail 12.1.7 Support, Pre-Rendered Self Debuff Group, Per-Alert Aura Polarity, Independent Swipe Toggles, Custom Edge Needle, Target Caster Name Toggle, Options Compiler Fix, Forever Raid Debuff Ranks &amp; Forever Hunter Ranged Stats Calibration] 2026.12.25</strong></li>
+<li><strong>【✨ 新增功能 (Features)】:</strong></li>
+<ul class="changelog-sublist">
+<li>正式服 12.1.7 (Interface 120107) 支援與跨版本相容更新:</li>
+<li>同步支援《魔獸世界：至暗之夜》正式服 12.1.7（Interface 120107，向下相容 120105 / 120100 / 120007）並完整保留《永恆 / 無限 (Forever 1.60.1, Interface 16001)》雙引擎支援；</li>
+<li>針對 12.1.7 與 1.60.1 共用之武器附魔原生採樣補充安全數值防禦檢查，並更新即時狀態面板顯示實際遊戲版本。</li>
+<li>自身減益預渲染原生群組與單筆光環極性切換 (Pre-Rendered Self Debuff Group &amp; Per-Alert Polarity):</li>
+<li>因應正式服 12.1+ 與永恆 1.60.1 原生光環政策禁止對玩家自身減益進行法術 ID 點名過濾，實裝脫戰預渲染原生自身減益群組 (EAM_GROUP_PLAYER_DEBUFF_AUTO)，預先配置 8~10 顆原生減益槽位並由暴雪引擎於戰鬥／副本／首領戰中零污染自動填入；</li>
+<li>於「自身光環」介面新增 5 種過濾模式循環切換（全部減益 [預設] / 魔法・詛咒・疾病・中毒 / 僅自身可驅散 / 僅首領・重要減益 / 關閉）與「自身減益獨立換行顯示」開關（共用自身光環錨點，排列於自身增益下方獨立一列）；</li>
+<li>於單筆光環條件視窗新增「光環極性」循環按鈕（預設 / 增益 HELPFUL / 減益 HARMFUL），斜線指令新增 /eam add &lt;unit&gt; &lt;spellID&gt; [buff|debuff]，同步補齊固定槽位防劫持守衛與 ProfileCodec 匯出入支援。</li>
+<li>光環與冷卻獨立倒數陰影開關 (Independent Aura &amp; Cooldown Swipe Toggles):</li>
+<li>將「冷卻與充能 (Tab 4)」頁面的冷卻轉圈開關拆分為「顯示光環倒數陰影」（控制自身光環、目標光環、跨職業光環與寵物光環）與「顯示冷卻倒數陰影」（控制技能冷卻、物品冷卻與地面效果；圖騰狀態監控請於圖騰設定中獨立調整）；</li>
+<li>關閉對應陰影開關時，將同步抑制扇形陰影、掃描指針與冷卻完成閃光 (SetDrawSwipe / SetDrawEdge / SetDrawBling)，並支援即時預覽與原生光環容器安全重建。</li>
+<li>倒數掃描指針開關與調色盤 (Cooldown Sweep Edge Toggle &amp; Color Picker):</li>
+<li>於「冷卻與充能 (Tab 4)」新增「顯示倒數掃描指針」（預設關閉）與「指針顏色」調色盤（預設經典金色，設為純白可還原暴雪原始亮光）；</li>
+<li>支援將「倒數陰影透明度」設為 0% 而僅保留旋轉亮光指針，設定完整貫穿原生光環容器、通用渲染器、圖騰獨立框體、即時預覽視窗與 ProfileCodec 設定檔分享。</li>
+<li>目標光環施法者名稱顯示開關 (Target Aura Caster Name Toggle):</li>
+<li>於「字型與文字 (Tab 3)」新增「顯示目標光環施法者名稱」（預設關閉），消除預設狀態下目標 DEBUFF 圖示上方自動顯示施法者玩家名稱的干擾；</li>
+<li>開啟時即時觸發原生光環容器安全重建並於目標光環上方顯示施法者角色名稱（支援正式服 12.1.5+ 與永恆 1.60.1 原生光環）。</li>
+<li>永恆 1.60.1 (繁中: 永恆 / 簡中: 无限) 獵人與遠程角色屬性監控與知識校準:</li>
+<li>新增永恆專屬監控屬性「遠程攻擊強度 (rangedAttackPower)」與「遠程攻速 (rangedSpeed)」，支援數值雙位小數與秒數後綴（例如 2.55s），並透過遠程武器傷害與攻速事件即時刷新；</li>
+<li>「遠程攻速」Tooltip 即時顯示攻擊速度、遠程傷害區間、每秒傷害 (DPS) 與當前裝備弓／槍械／弩／投擲武器／魔杖熟練度，並說明箭袋與遠程急速縮短攻擊間隔之機制；</li>
+<li>區分「攻擊強度（近戰，依力量和敏捷提高，附註遠程攻強參考）」與「遠程攻擊強度（依敏捷提高，每 14 點遠程攻強提高 1 點 DPS）」說明，並於敏捷 Tooltip 補充獵人／戰士／盜賊遠程攻強加成；</li>
+<li>新增「加速」與「致命一擊」Tooltip 三系拆解：加速顯示近戰／遠程（含箭袋加成）／施法細節並註明永恆服獵人加速僅影響遠程攻擊速度，致命一擊顯示近戰／遠程／法術三系機率明細。</li>
+</ul>
+<li><strong>【🐛 缺陷修復與相容強化 (Bug Fixes)】:</strong></li>
+<ul class="changelog-sublist">
+<li>修復主設定面板超過 Lua 5.1 200 個區域變數上限導致無法載入:</li>
+<li>對 Options.lua 主設定面板建構函式內 8 個獨立分頁與彈窗區段實施區塊作用域隔離，徹底解決 function at line 1979 has more than 200 local variables 編譯期報錯，確保所有設定分頁與條件彈窗正常載入。</li>
+<li>修復並補齊永恆 1.60.1 (繁中: 永恆 / 簡中: 无限) 團本跨職業 DEBUFF 等級家族:</li>
+<li>修正術士魯莽詛咒等級家族誤混入虛弱詛咒 R1~R4 法術 ID 的問題，拆分出完整魯莽詛咒 (R1~R4) 與虛弱詛咒 (R1~R6)；</li>
+<li>補齊術士語言詛咒與生命虹吸、德魯伊挫志咆哮、聖騎士智慧/光明/十字軍審判、獵人毒蠍釘刺與盜賊破甲全等級家族，提升監控隊友各等級 DEBUFF 之命中率（註：友方目標上的非 NeverSecret DEBUFF 仍受暴雪 12.1.5+／永恆 1.60.1 原生容器安全限制）。</li>
+<li>修復永恆 1.60.1 獵人箭袋遠程加速遺失與三系致命一擊取值偏差:</li>
+<li>對齊永恆原生角色面板計算規則，修正加速屬性先呼叫基礎急速於 0 時提早返回、漏算遠程加速第二回傳值（箭袋／彈藥袋加成，例如 10.0%）及卸下箭袋後快取未歸零的問題；</li>
+<li>修正永恆致命一擊屬性未取近戰／遠程／法術三系最大值（導致獵人顯示近戰致命而非遠程致命）的偏差，並修復備援倍率查詢漏失區域變數賦值的缺陷。</li>
+</ul>
+<li><strong>【🌐 在地化支援 (Localization)】:</strong></li>
+<ul class="changelog-sublist">
+<li>5 語系 (zhTW / zhCN / enUS / koKR / ruRU) 100% 同步新增自身減益預渲染群組、光環極性切換、光環／冷卻獨立倒數陰影、倒數掃描指針、指針顏色調色盤、目標光環施法者名稱、遠程攻擊強度與遠程攻速等 27 組設定與提示詞條。</li>
+</ul>
+</ul>
+<div class="changelog-card">
+    <div class="changelog-header">
+        <span class="changelog-tag">🏷️ [Retail][Forever][MN 12.1.5][1.60.1][Alpha 9.0][Totem &amp; Weapon Enchant Independent Modules, Forever Character Attributes Engine, Mana 5SR Soft Glow &amp; Aura Out-of-Combat Visibility]</span>
+        <span class="changelog-date">📅 2026.11.16</span>
+    </div>
+    <div class="changelog-body">
+<ul class="changelog-mainlist">
 <li><strong>【✨ 新增功能 (Features)】:</strong></li>
 <ul class="changelog-sublist">
 <li>獨立圖騰狀態監控模組與專屬設定面板 (Independent Totem Monitor Service &amp; Standalone Panel):</li>
@@ -436,6 +483,7 @@
 <li>5 語系（繁中、簡中、英文、韓文、俄文）100% 同步新增武器附魔獨立設定、框外小圖示、法力屬性、精神暗角藍色泛光、新屬性與快捷指令詞條。</li>
 </ul>
 </ul>
+</div></div>
 <div class="changelog-card">
     <div class="changelog-header">
         <span class="changelog-tag">🏷️ [Retail][Forever][MN 12.1.5][1.60.1][Alpha 8.9][Multi-Flavor Unified Architecture, Forever 60-Level Resource Topology, Classic Stat Monitoring &amp; Retail 12.1.5 Native Aura Overhaul]</span>
@@ -3038,8 +3086,72 @@
         <h1>📜 EventAlertMod Complete Version History (Changelog)</h1>
         <div class="changelog-container">
 <ul class="changelog-mainlist">
-<li><strong>﻿-- [Retail][Forever][MN 12.1.5][1.60.1][Alpha 9.0][Totem &amp; Weapon Enchant Independent Modules, Forever Character Attributes Engine, Mana 5SR Soft Glow &amp; Aura Out-of-Combat Visibility] 2026.11.16</strong></li>
+<li><strong>﻿-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.1][Retail 12.1.7 Support, Pre-Rendered Self Debuff Group, Per-Alert Aura Polarity, Independent Swipe Toggles, Custom Edge Needle, Target Caster Name Toggle, Options Compiler Fix, Forever Raid Debuff Ranks &amp; Forever Hunter Ranged Stats Calibration] 2026.12.25</strong></li>
 </ul>
+<div class="changelog-card">
+    <div class="changelog-header">
+        <span class="changelog-tag">🏷️ [Features]</span>
+        <span class="changelog-date">📅 </span>
+    </div>
+    <div class="changelog-body">
+<ul class="changelog-sublist">
+<li>Retail 12.1.7 (Interface 120107) Compatibility Support:</li>
+<li>Updated TOC Interface support to include Retail 12.1.7 (120107, backward compatible with 120105 / 120100 / 120007) while fully preserving Forever 1.60.1 (16001) dual-engine support;</li>
+<li>Hardened weapon enchant icon sampling against zero/protected return values on shared 12.1.7 &amp; 1.60.1 native APIs and updated the Runtime Status panel to report the live client patch dynamically.</li>
+<li>Pre-Rendered Native Self Debuff Group &amp; Per-Alert Aura Polarity:</li>
+<li>Because modern WoW (Retail 12.1+ and Forever 1.60.1) forbids SpellID filtering on player debuffs, added an out-of-combat pre-rendered native Self Debuff group (EAM_GROUP_PLAYER_DEBUFF_AUTO) that pre-allocates 8-10 native debuff slots (without includeSpellIDs) so Blizzard&#x27;s engine populates all combat/raid/boss debuffs with zero taint;</li>
+<li>Added a 5-mode filter cycle button in Self Aura options (All Debuffs [default], Magic/Curse/Disease/Poison, Player Dispellable Only, Boss/Priority Only, Off) and a &quot;Self Debuffs on New Line&quot; toggle (sharing the Self Aura anchor below Self Buffs);</li>
+<li>Added a per-alert Aura Polarity cycle toggle in Condition Settings (Default / Buff HELPFUL / Debuff HARMFUL), slash syntax /eam add &lt;unit&gt; &lt;spellID&gt; [buff|debuff], Fixed-Slot hijack guard, and full ProfileCodec import/export support.</li>
+<li>Independent Aura &amp; Cooldown Swipe Toggles:</li>
+<li>Split cooldown swipe visibility on Tab 4 (Cooldown &amp; Charge) into &quot;Show Aura Cooldown Swipe&quot; (Self, Target, Cross-Class, and Pet Auras) and &quot;Show Cooldown Swipe&quot; (Spell Cooldown, Item Cooldown, and Ground Effects; Totem frames remain independently configured in Totem options);</li>
+<li>Disabling a swipe toggle cleanly suppresses swipe shading, sweep edge needle, and completion bling (SetDrawSwipe / SetDrawEdge / SetDrawBling) with live preview and safe Native Aura container rebuilds.</li>
+<li>Cooldown Sweep Edge Toggle &amp; Color Picker:</li>
+<li>Added &quot;Show Cooldown Edge&quot; (disabled by default) and an &quot;Edge Color&quot; swatch picker (default classic gold, or pure white for Blizzard&#x27;s original glow) on Tab 4;</li>
+<li>Supports setting swipe opacity to 0% to display only the rotating edge needle, synchronized across Native Aura containers, generic Renderer, standalone Totem HUD, live Preview Panel, and ProfileCodec sharing.</li>
+<li>Target Aura Caster Name Toggle (showCasterName):</li>
+<li>Added &quot;Show Target Aura Caster Name&quot; checkbox (disabled by default) on Tab 3 (Fonts &amp; Text) so target debuff icons no longer display caster character names above icons unless explicitly enabled;</li>
+<li>Toggling triggers a safe Native Aura container rebuild across Retail 12.1.5+ and Forever 1.60.1.</li>
+<li>Forever 1.60.1 (zhTW: 永恆 / zhCN: 无限) Hunter &amp; Ranged Character Stats Calibration:</li>
+<li>Added Forever-exclusive Ranged Attack Power (rangedAttackPower) and Ranged Speed (rangedSpeed, 2 decimals with seconds suffix e.g. 2.55s), refreshed via UNIT_RANGEDDAMAGE and UNIT_ATTACK_SPEED events;</li>
+<li>Upgraded rangedSpeed tooltip with live attack speed, damage range, DPS, and equipped Bow/Gun/Crossbow/Thrown/Wand weapon skill rank, plus quiver/ranged haste explanation;</li>
+<li>Separated Melee Attack Power (cross-referencing live Ranged AP) from Ranged Attack Power (Agility-scaled, 14 RAP = 1 DPS) and added Hunter/Warrior/Rogue Ranged AP scaling to Agility tooltips;</li>
+<li>Added Melee/Ranged (including quiver bonus)/Spell breakdowns to Haste and Crit tooltips, clarifying that Hunter haste on Forever affects ranged attack speed only.</li>
+</ul>
+</div></div>
+<div class="changelog-card">
+    <div class="changelog-header">
+        <span class="changelog-tag">🏷️ [Bug Fixes]</span>
+        <span class="changelog-date">📅 </span>
+    </div>
+    <div class="changelog-body">
+<ul class="changelog-sublist">
+<li>Fixed Main Options Frame Exceeding Lua 5.1 200-Local-Variable Compiler Limit:</li>
+<li>Isolated 8 independent tab and popup sections inside UI/Options.lua createFrame() into explicit block scopes, eliminating the &quot;function at line 1979 has more than 200 local variables&quot; load error.</li>
+<li>Fixed &amp; Expanded Forever 1.60.1 (zhTW: 永恆 / zhCN: 无限) Cross-Class Raid Debuff Rank Families:</li>
+<li>Fixed Warlock Curse of Recklessness erroneously containing Curse of Weakness Rank 1-4 IDs, separating complete Curse of Recklessness (R1-R4) and Curse of Weakness (R1-R6) families;</li>
+<li>Added full rank families for Curse of Tongues, Siphon Life, Demoralizing Roar, Judgement of Wisdom/Light/the Crusader, Scorpid Sting, and Expose Armor to match all teammate spell ranks on hostile targets (note: non-NeverSecret debuffs on friendly targets remain restricted by Blizzard&#x27;s native 12.1.5+ / Forever 1.60.1 container security).</li>
+<li>Fixed Missing Forever Quiver Ranged Haste &amp; Crit 3-School Max Calculation:</li>
+<li>Aligned Forever haste sampling with Blizzard&#x27;s paperdoll logic to sum both return values of GetRangedHaste() (base ranged haste + quiver/ammo pouch speed, e.g. 10.0%), take max(melee, ranged, spell), and allow clean reset to 0.0% upon unequipping a quiver;</li>
+<li>Aligned Forever crit sampling to take max(melee, ranged, spell) instead of returning melee crit unconditionally, and fixed a missing local variable assignment in the CombatRatingBonus fallback.</li>
+</ul>
+</div></div>
+<div class="changelog-card">
+    <div class="changelog-header">
+        <span class="changelog-tag">🏷️ [Localization]</span>
+        <span class="changelog-date">📅 </span>
+    </div>
+    <div class="changelog-body">
+<ul class="changelog-sublist">
+<li>Synchronized 27 new option and stat labels and tooltips across all 5 locales (enUS, zhTW, zhCN, koKR, ruRU) for the pre-rendered Self Debuff group, per-alert aura polarity, independent swipe toggles, edge toggle/color picker, target caster name toggle, Ranged Attack Power, and Ranged Speed.</li>
+</ul>
+</div></div>
+<div class="changelog-card">
+    <div class="changelog-header">
+        <span class="changelog-tag">🏷️ [Retail][Forever][MN 12.1.5][1.60.1][Alpha 9.0][Totem &amp; Weapon Enchant Independent Modules, Forever Character Attributes Engine, Mana 5SR Soft Glow &amp; Aura Out-of-Combat Visibility]</span>
+        <span class="changelog-date">📅 2026.11.16</span>
+    </div>
+    <div class="changelog-body">
+</div></div>
 <div class="changelog-card">
     <div class="changelog-header">
         <span class="changelog-tag">🏷️ [Features]</span>

@@ -1,11 +1,11 @@
 # EventAlertMod Remake Documentation Hub
 
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717)](https://github.com/ziyuefan/EventAlertModRemake)
-[![Release](https://img.shields.io/badge/release-Alpha%209.0-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
-[![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.5%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
-[![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
+[![Release](https://img.shields.io/badge/release-Alpha%209.1-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
+[![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
+[![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
 
-> 🚀 **Ultra-lightweight, zero-taint, pure event-driven spell monitoring and combat alert AddOn built specifically for World of Warcraft: Retail (12.1.5 / 12.1 / 12.0+) and Forever (1.60.1, zhTW: 永恆 / zhCN: 无限)!**
+> 🚀 **Ultra-lightweight, zero-taint, pure event-driven spell monitoring and combat alert AddOn built specifically for World of Warcraft: Retail (12.1.7 / 12.1.5 / 12.1 / 12.0+) and Forever (1.60.1, zhTW: 永恆 / zhCN: 无限)!**
 
 Welcome to the EventAlertMod (EAM) Retail Rewrite Documentation Hub. This portal provides tailored navigation and architectural references for both **AddOn users/players** and **AI/Human developers**.
 
@@ -41,6 +41,13 @@ EAM features 10 decoupled, independently positioned and freely draggable alert m
 
 ## 🔥 Recent Release Milestones
 
+- 🌟 **[Retail 12.1.7 & Forever 1.60.1 Alpha 9.1] - 2026.12.25**
+    - **Retail 12.1.7 (`120107`) Compatibility Update & Dual-Engine Protection**: Audited Wiki (`revid=6919765`), `Gethe/wow-ui-source` (Build `71263`), and `Ketho/BlizzardInterfaceResources` (Build `71087`); added `120107` to TOC while preserving `16001`, set `TARGET_INTERFACE = 120107`, guarded `WeaponEnchantService` `enchantIconID > 0`, and made `DebugCenterPanel` report live patch dynamically.
+    - **Pre-Rendered Native Self Debuff Group (`EAM_GROUP_PLAYER_DEBUFF_AUTO`) & Per-Alert Polarity (`auraFilter`) [Shared]**: Pre-allocates 8–10 native player debuff slots out of combat so Blizzard automatically populates combat/raid/boss debuffs with zero taint, paired with a 5-mode filter button, optional new-line row below Self Buffs, per-alert Buff/Debuff polarity toggling, `/eam add` polarity syntax, Fixed-Slot hijack guard, and `ProfileCodec` sharing.
+    - **Independent Aura/Cooldown Swipe Toggles, Sweep Edge Needle & Color Picker (`showAuraCooldownSwipe` / `showCooldownSwipe` / `showCooldownEdge`) [Shared]**: Split Tab 4 cooldown swipe toggles and added an optional sweep edge needle + color picker (default classic gold `#FFD100`, supporting 0% swipe opacity needle-only rendering) across Native Auras, generic Renderer, standalone Totem HUD, Preview Panel, and `ProfileCodec`.
+    - **Target Aura Caster Name Toggle (`showCasterName`) [Shared]**: Added "Show Target Aura Caster Name" checkbox (disabled by default) on Tab 3 to suppress automatic `SetCasterName` rendering above target debuffs unless explicitly enabled.
+    - **Main Options 200-Local Fix (`Options.lua:1979`), Forever Raid Debuff Ranks & Hunter Ranged Stats**: Isolated 8 sections in `createFrame()` (`203 → 84` locals) and enforced Lua 5.1 `MAXVARS <= 200` in `test_native_apis.py`; fixed Warlock Curse of Recklessness / Weakness IDs and added 8 raid debuff rank families (`443` unique IDs); added Forever Ranged AP/Speed and fixed quiver haste + 3-school max crit with 27 synced locale keys across 5 locales.
+    - **AI Governance v1.6**: Retired Argon/Flash governance and standardized on AGY built-in `Orchestrator (Neon)` precedence with `Neon (Extra High)` + `Hydrogen` dynamic intensity.
 - 🌟 **[Retail 12.1.5 & Forever 1.60.1 Alpha 9.0] - 2026.11.16**
     - **Independent Totem Monitor Service & Standalone Panel (`TotemService` & `TotemPanel`) [Shared]**: Pre-creates combat-safe HUD slot frames and bypasses generic Renderer `combatDeferred` / secret early exits so totems dropped in combat always display reliably across Forever 1.60.1 and Retail 12.1.5, alongside a theme-synced panel (`/eam totem`) and 15s test preview (`/eam totem test`).
     - **Independent Weapon Enchant Service, Standalone Panel & Dual Tooltip (`WeaponEnchantService`) [Shared]**: Dual-track native sampling (`C_PaperDollInfo.GetTemporaryEnchantmentInfo` + `C_Item.GetWeaponEnchantInfo`), standalone theme-synced panel (`/eam enchant`), outer-frame corner enchant badge (`badgeOutside`), side-by-side Equipped Weapon + Enchant Spell Dual Tooltips, and throttled audio alerts.
@@ -139,9 +146,9 @@ EAM features 10 decoupled, independently positioned and freely draggable alert m
 *   🚀 **[Antigravity Takeover Baseline Assessment](31_TAKEOVER_UNDERSTANDING_BASELINE_20260823_200615.md.html)**
     *   Authoritative baseline assessment of AI governance, WoW Retail 12.x API boundaries, zero-GC performance architecture, player resources, and deployment workflow.
 *   🧠 **[EAM SKILLs Ecosystem & Agentic AI Philosophy](32_EAM_SKILL_ECOSYSTEM_AND_PHILOSOPHY.md.html)**
-    *   **Everything-as-a-Skill Operational Runbook**. Covers EAM skills across 5 domains (expanded to 29 `eam-*` skills including `eam-dual-track-orchestration`), progressive disclosure, deterministic execution, and anti-regression governance.
+    *   **Everything-as-a-Skill Operational Runbook**. Covers 28 `eam-*` skills across 5 domains, progressive disclosure, deterministic execution, and anti-regression governance.
 *   📜 **[AI Agent Structured XML Governance Directive](33_AI_GOVERNANCE_DIRECTIVE.md.html)**
-    *   **Structured XML directive for LLMs & Subagents (`v1.4`)**. Defines Track A / Track B Dual-Track Orchestration (Active: **Track B — `Gemini 4 Hydrogen (XHigh)` Arbiter + `Hydrogen` 4-tier dynamic routing**), 4-tier mandatory status header, Retail 12.x Secret sentinel firewalls, Proactive Failure Prediction Protocol, and completed Level 3 closed `<argon_ticket>` XML schema. Physical XML stored at `AI_GOVERNANCE_DIRECTIVE.xml`.
+    *   **Structured XML directive for LLMs & Subagents (`v1.6`)**. Defines `Gemini 4 Neon (Extra High)` planning/dispatch/review + `Gemini 4 Hydrogen` dynamic thinking workers (with AGY built-in `Orchestrator (Neon)` taking precedence when selected), mandatory status header, Retail 12.x Secret sentinel firewalls, Proactive Failure Prediction Protocol, and Level 3 closed `<eam_ticket>` XML schema. Physical XML stored at `AI_GOVERNANCE_DIRECTIVE.xml`.
 *   📝 **[CurseForge Markdown Authoring & Sanitizer Guide](34_CURSEFORGE_MARKDOWN_AUTHORING_GUIDE.md.html)**
     *   **Dual-platform Markdown authoring standard for CurseForge & GitHub**. Covers HTML sanitizer whitelists, table-free nested list formatting, callout blocks, and automated validation contracts.
 *   🧭 **[WoW MCP & Tool Routing Policy](35_WOW_MCP_TOOL_ROUTING_POLICY.md.html)**

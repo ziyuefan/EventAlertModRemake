@@ -179,7 +179,10 @@ local function createFrame()
     local cooldown = api.CreateFrame("Cooldown", nil, alertIcon, "CooldownFrameTemplate")
     cooldown:SetAllPoints(alertIcon)
     cooldown:SetReverse(true)
-    cooldown:SetDrawEdge(true)
+    cooldown:SetDrawEdge(false)
+    if cooldown.SetDrawBling then
+        cooldown:SetDrawBling(false)
+    end
     cooldown:SetDrawSwipe(true)
     alertIcon.cooldown = cooldown
 
@@ -513,18 +516,30 @@ function PreviewPanel.refreshAlertPreview()
 
     -- 扇形倒數轉圈 (Cooldown) 與陰影透明度 / 顏色
     if ai.cooldown then
-        local shadowEnabled = (db and db.cooldownShadow ~= false)
-        if shadowEnabled then
-            local swipeAlpha = (db and db.cooldownSwipeAlpha)
-            if swipeAlpha == nil then swipeAlpha = 0.5 end
+        local swipeAlpha = (db and db.cooldownSwipeAlpha)
+        if swipeAlpha == nil then swipeAlpha = 0.5 end
+        local moduleEnabled = (db and db.cooldownShadow ~= false)
+            and ((db and db.showAuraCooldownSwipe ~= false) or (db and db.showCooldownSwipe ~= false))
+        local showPreviewSwipe = moduleEnabled and (swipeAlpha > 0)
+        local showPreviewEdge = moduleEnabled and (db and db.showCooldownEdge == true)
+        if showPreviewSwipe or showPreviewEdge then
             local swipeColor = (db and db.cooldownSwipeColor) or { r = 0, g = 0, b = 0 }
-            safeCall(ai.cooldown, "SetSwipeColor", swipeColor.r or 0, swipeColor.g or 0, swipeColor.b or 0, swipeAlpha)
+            safeCall(ai.cooldown, "SetDrawEdge", showPreviewEdge)
+            if showPreviewEdge then
+                local edgeColor = (db and db.cooldownEdgeColor) or { r = 1.0, g = 0.82, b = 0.0 }
+                safeCall(ai.cooldown, "SetEdgeColor", edgeColor.r or 1.0, edgeColor.g or 0.82, edgeColor.b or 0.0, 1.0)
+            end
+            safeCall(ai.cooldown, "SetDrawBling", false)
+            safeCall(ai.cooldown, "SetDrawSwipe", showPreviewSwipe)
+            safeCall(ai.cooldown, "SetSwipeColor", swipeColor.r or 0, swipeColor.g or 0, swipeColor.b or 0, showPreviewSwipe and swipeAlpha or 0)
             local totalDur = 10
             local now = (api.GetTime and api.GetTime()) or 0
             local start = now - (totalDur - PreviewPanel.simulatedTime)
             safeCall(ai.cooldown, "SetCooldown", start, totalDur)
             safeCall(ai.cooldown, "Show")
         else
+            safeCall(ai.cooldown, "SetDrawEdge", false)
+            safeCall(ai.cooldown, "SetDrawSwipe", false)
             safeCall(ai.cooldown, "Hide")
         end
     end

@@ -3,7 +3,7 @@
 本目錄只保存本機打包與部署工具。插件執行期的唯一來源為：
 
 ```text
-D:\Project_EventAlertMod\EventAlertMod
+D:\Project\AGY\EventAlertMod\EventAlertMod
 ```
 
 ## WoW 根目錄偵測
@@ -64,7 +64,7 @@ Interface\AddOns\EventAlertMod
 Restore 必須指定單一 Channel 與 WtfBackupPath；若需互動挑選備份，使用主選單 U。WTF 內可能含帳號／角色資料，備份目錄已列入 .AI/backup 忽略規則，不可上傳或分享。
 ## Fail-closed 安全契約
 
-- 來源只允許 `D:\Project_EventAlertMod\EventAlertMod`，且必須是實體資料夾。
+- 來源只允許 `D:\Project\AGY\EventAlertMod\EventAlertMod`，且必須是實體資料夾。
 - 來源與所有候選目標會在任何寫入前全數前檢；任一 Reparse Point、SymbolicLink、Junction、錯誤路徑、缺少執行檔或缺少 AddOns 都會整批停止，零寫入。
 - 目標或其父層只要存在 Reparse Point，就拒絕跟隨、解除、覆蓋或替換。
 - 來源必須包含 `EventAlertMod.toc`、`Managers\AlertManager.lua`、`Managers\AuraRuleCompiler.lua`、`README.md`、`changelog.txt`。
@@ -97,7 +97,7 @@ pwsh -NoProfile -File .\Deploy\Build-SourcePackage.ps1
 pwsh -NoProfile -File .\Deploy\Build-SourcePackage.ps1 -DryRun
 ```
 
-原始碼包涵蓋整個 `D:\Project_EventAlertMod`，ZIP 根目錄固定為 `Project_EventAlertMod/`，輸出到 `Dist`，並產生 SHA-256 與 archive inventory。會排除：`Dist`、`.git`、`.codex-remote-attachments`、`.AI\backup`、`.AI\.trash_*`、`.AI\TestResults`、`cache`、`pyc`、`log`、`zip` 及其他本機衍生物。此功能只建立本機檔案，不執行 Git、GitHub、CurseForge 或 Release。
+原始碼包涵蓋整個 `D:\Project\AGY\EventAlertMod`，ZIP 根目錄固定為 `Project_EventAlertMod/`，輸出到 `Dist`，並產生 SHA-256 與 archive inventory。會排除：`Dist`、`.git`、`.codex-remote-attachments`、`.AI\backup`、`.AI\.trash_*`、`.AI\TestResults`、`cache`、`pyc`、`log`、`zip` 及其他本機衍生物。此功能只建立本機檔案，不執行 Git、GitHub、CurseForge 或 Release。
 
 ## 不在本工具範圍
 

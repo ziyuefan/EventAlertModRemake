@@ -645,7 +645,7 @@
 <h2 id="wow">本機 WoW 開發環境基準</h2>
 <ul>
 <li>WoW 安裝根目錄由 <code>Deploy/Deploy-EventAlertMod.ps1</code> 優先從 Windows Registry 偵測，使用者必須在互動部署前確認或改填。</li>
-<li>Git 專案根：<code>D:\Project_EventAlertMod</code>；唯一插件來源：<code>D:\Project_EventAlertMod\EventAlertMod</code>；AI 治理：<code>D:\Project_EventAlertMod\.AI</code>。</li>
+<li>Git 專案根：<code>D:\Project\AGY\EventAlertMod</code>；唯一插件來源：<code>D:\Project\AGY\EventAlertMod\EventAlertMod</code>；AI 治理：<code>D:\Project\AGY\EventAlertMod\.AI</code>。</li>
 <li>舊目錄 <code>D:\EventAlertMod</code> 已停用，任何 Agent 都不得讀取、寫入、比較或作 fallback。</li>
 <li>2026-08-21 唯讀 metadata：<code>_retail_</code> 與 <code>_ptr_</code> 為 <code>12.1.0.69382</code>，<code>_xptr_</code> 為 <code>12.0.7.68887</code>；版本會變動，部署與實測前須重新讀取執行檔 <code>ProductVersion</code>。</li>
 <li>部署目標固定為各版本目錄下的 <code>Interface\AddOns\EventAlertMod</code>。安全實體資料夾可先備份後更新；missing 目標可建立；Reparse Point 與檔案目標一律停止。</li>
@@ -814,14 +814,15 @@
 <li>所有協作與 PR 審查必須遵循 <code>.AI/Docs/21_RACI_EXPERTS_MATRIX.md</code> 的權責分工與審查原則。</li>
 <li><strong>子代理 API 變更即時探測協議</strong>：派發涉及 WoW API、FrameXML、原生光環、冷卻、事件或底層工具之子代理時，Prompt 必須明確注入或指示其調研 <code>https://warcraft.wiki.gg/wiki/Patch_12.1.5/API_changes</code> 之最新情報（目前基準為 PTR 3 Build 69952），嚴禁依賴過期假設或猜測參數。</li>
 </ul>
-<h2 id="level-3-xml-track-a-track-b">雙軌動態模型調度與 Level 3 XML 派工契約 (Track A / Track B)</h2>
+<h2 id="neon-extra-high-hydrogen-orchestrator-neon">雙模型治理架構（Neon Extra High ＋ Hydrogen 動態強度 / Orchestrator (Neon)）</h2>
 <ul>
-<li><strong>現行作用中軌道（Active Track）</strong>：<strong>Track B</strong>（<code>Gemini 4 Hydrogen (XHigh)</code> 擔任首席架構師與冷面審查仲裁者 ＋ <code>Gemini 4 Hydrogen</code> 動態四階 <code>LOW / MEDIUM / HIGH / XHIGH</code> 執行群）。Track A（<code>Gemini 4 Argon (High)</code> 仲裁 ＋ <code>Hydrogen</code> 動態）留存為高配額恢復備援軌；非經使用者明確指示不跨軌自動切換（權威定義見 <code>.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml</code> v1.4 與 <code>.AI/skills/eam-dual-track-orchestration/SKILL.md</code>）。</li>
+<li><strong>AGY 內建模式優先原則</strong>：若少年欸於 AGY 選用 <strong><code>Orchestrator (Neon)</code></strong>，則以 <strong>AGY 內建的雙模型調度機制</strong>為主，不另行覆寫或衝突干預。</li>
+<li><strong>手動雙模型分工</strong>：以 <strong><code>Gemini 4 Neon (Extra High)</code></strong> 擔任主要規劃、派工與冷面審查仲裁模型；以 <strong><code>Gemini 4 Hydrogen</code></strong> 依任務複雜度採動態思考強度（<code>LOW / MEDIUM / HIGH / XHIGH</code>）作為執行派工模型（原 Argon 與 Flash 模型治理已全面移除；權威定義見 <code>.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml</code> v1.6）。</li>
 <li><strong>強制首行回覆狀態標籤</strong>：每次正式回覆使用者時，第一行固定輸出：
-  <code>【任務階段：＜階段名稱＞｜建議模型與檔位：Hydrogen (LOW / MEDIUM / HIGH / EXTRA) 或 Argon｜治理模式：輕量 / L1+L2 / 完整 XML】</code></li>
-<li><strong>四階調度與降檔紀律</strong>：<code>[TIER: LOW]</code> 負責 <code>FOLDER_INDEX</code> / 簽章 / 靜態表清洗；<code>[TIER: MEDIUM]</code> 負責黃金樣板施工；<code>[TIER: HIGH]</code> 負責單／跨模組功能與 CLI 驗證；<code>[TIER: EXTRA / Argon]</code> 負責架構定錨、多版本相容層重寫與新對話冷面漂移審查（<code>Cold-Context Drift Audit</code>）。若發現高檔位執行 <code>[TIER: LOW]</code> 任務，須主動建議降檔。</li>
+  <code>【任務階段：＜階段名稱＞｜建議模型與檔位：Neon (Extra High) / Hydrogen (LOW / MEDIUM / HIGH / XHIGH) / Orchestrator (Neon)｜治理模式：輕量 / L1+L2 / 完整 XML】</code></li>
+<li><strong>四階調度與降檔紀律</strong>：<code>[TIER: LOW]</code>（<code>Hydrogen - Low</code>）負責 <code>FOLDER_INDEX</code> / 簽章 / 靜態表清洗；<code>[TIER: MEDIUM]</code>（<code>Hydrogen - Medium</code>）負責黃金樣板施工；<code>[TIER: HIGH]</code>（<code>Hydrogen - High</code>）負責單／跨模組功能與 CLI 驗證；<code>[TIER: ARCHITECT / REVIEW]</code>（<code>Neon (Extra High)</code> 或 <code>Orchestrator (Neon)</code>）負責主要規劃、派工定錨、多版本相容層重寫與新對話冷面漂移審查（<code>Cold-Context Drift Audit</code>）。若發現高檔位執行 <code>[TIER: LOW]</code> 任務，須主動建議降檔。</li>
 <li><strong>反漂移與資料隔離</strong>：遵守 Index-First（先查 <code>PROJECT_MEMORY.md</code>、<code>00_INDEX.md</code>、<code>FOLDER_INDEX.html</code>、<code>EventAlertMod.toc</code>），嚴禁解除 <code>table.freeze</code>，嚴禁在 <code>Core/Services/UI</code> 混入靜態法術清單（須隔離於 <code>EventAlertMod/Data/</code>），嚴格區隔 <code>Retail 12.1.5</code> 與 <code>Forever 1.60.1</code>（繁中「永恆」／簡中「无限」，Interface <code>16001</code>，非 <code>Classic Era</code>）。</li>
-<li><strong>Level 3 閉合 XML 契約</strong>：動及底層事件引擎或跨 3+ 核心模組時，須先依 <code>&lt;level3_closed_xml_ticket_standard&gt;</code> 輸出完整閉合 <code>&lt;argon_ticket&gt;</code> XML（含 <code>&lt;scope&gt;</code>、<code>&lt;immutable_files&gt;</code>、<code>&lt;invariants&gt;</code>、<code>&lt;verification&gt;</code>、<code>&lt;cold_context_review&gt;</code>）獲確認後方可施工。</li>
+<li><strong>Level 3 閉合 XML 契約</strong>：動及底層事件引擎或跨 3+ 核心模組時，須先依 <code>&lt;level3_closed_xml_ticket_standard&gt;</code> 輸出完整閉合 <code>&lt;eam_ticket&gt;</code> XML（含 <code>&lt;scope&gt;</code>、<code>&lt;immutable_files&gt;</code>、<code>&lt;invariants&gt;</code>、<code>&lt;verification&gt;</code>、<code>&lt;cold_context_review&gt;</code>）獲確認後方可施工。</li>
 </ul>
 <h2 id="token-secret-token-security-governance">機密憑證與 Token 安全防護規範 (Secret &amp; Token Security Governance)</h2>
 <p>為防止創作者 API Token、私鑰與敏感金鑰意外洩漏，實施以下絕對安全與隔離邊界：</p>
@@ -874,7 +875,9 @@
     - 中機率引擎與視覺邊界異常（次像素外框抖動、視窗縮放比例、音效節流鉗位、元表防護嚴格模式等）。
     - 低機率致命風險（戰鬥中 Taint 擴散、Action Blocked 限制、Secret 運算越界、GC 負載峰值等）。
     - 實機排查技巧與立即對策指引。
-13. 下一步建議任務。</p>
+13. 下一步建議任務。
+14. <strong>📧 每輪工作結果同步寄送 <code>ziyuefan@gmail.com</code></strong>：
+    - 每輪開發、整理或分析工作完成時，除於對話回覆少年欸外，一律透過已連線之 <code>gmail</code> 插件 CLI（先以 <code>write_file</code> 於會話 <code>scratch/</code> 寫入 UTF-8 Markdown 內文，再執行 <code>gmail mutate send --to "ziyuefan@gmail.com" --subject "..." --md --body-file &lt;path&gt;</code>；Windows 避免於 <code>--subject</code> 使用 <code>%</code>、<code>"</code> 或裸 <code>&amp;</code>）另寄一份結構化工作結果摘要信件至 <code>ziyuefan@gmail.com</code>。嚴禁於信件夾帶任何 API Token 或私人 WTF 帳密資料。</p>
 <h2 id="proactive-failure-prediction-threat-inference-protocol">開發完成主動執行故障預測與威脅推論原則 (Proactive Failure Prediction &amp; Threat Inference Protocol)</h2>
 <ul>
 <li><strong>核心宗旨</strong>：任何開發、修復或架構重構完成時，<strong>嚴禁僅回報「已修改完成、測試全過」即草草收尾</strong>；必須主動換位思考，站在魔獸世界正式服戰鬥環境、底層 C++ 引擎邊界、網路延遲與極端玩家操作視角，進行深度故障預測與威脅推論。</li>
@@ -1045,12 +1048,13 @@
 <li>Use <code>StatePool.acquire()</code> and <code>StatePool.release()</code> to recycle state objects, completely eliminating LuaJIT garbage collection stutter.</li>
 </ul>
 <hr />
-<h2 id="dual-track-model-orchestration-level-3-closed-xml-track-a-track-b">Dual-Track Model Orchestration &amp; Level 3 Closed XML (Track A / Track B)</h2>
+<h2 id="dual-model-governance-neon-extra-high-hydrogen-dynamic-orchestrator-neon">Dual-Model Governance (Neon Extra High + Hydrogen Dynamic / Orchestrator (Neon))</h2>
 <ul>
-<li><strong>Active Orchestration Track</strong>: <strong>Track B</strong> (<code>Gemini 4 Hydrogen (XHigh)</code> Chief Arbiter &amp; Cold-Context Drift Auditor + <code>Gemini 4 Hydrogen</code> 4-tier dynamic execution workers <code>LOW / MEDIUM / HIGH / XHIGH</code>), switched on <code>2026-11-13</code> due to Argon quota limits. <strong>Track A</strong> (<code>Gemini 4 Argon (High)</code> Arbiter + <code>Hydrogen</code> dynamic) remains on standby for explicit user-directed restoration (<code>AI_GOVERNANCE_DIRECTIVE.xml</code> v1.4 &amp; <code>.AI/skills/eam-dual-track-orchestration/SKILL.md</code>).</li>
-<li><strong>Mandatory First-Line Status Header</strong>: Begin every user reply with <code>【任務階段：＜階段名稱＞｜建議模型與檔位：Hydrogen (LOW / MEDIUM / HIGH / EXTRA) 或 Argon｜治理模式：輕量 / L1+L2 / 完整 XML】</code>.</li>
-<li><strong>4-Tier Routing &amp; Downgrade Discipline</strong>: <code>[TIER: LOW]</code> handles <code>FOLDER_INDEX</code> / signatures / static <code>Data/</code> cleanup; <code>[TIER: MEDIUM]</code> applies golden-reference edits; <code>[TIER: HIGH]</code> builds feature modules &amp; runs CLI tests; <code>[TIER: EXTRA / Argon]</code> handles core architecture anchoring, multi-flavor compatibility (<code>Retail 12.1.5</code> vs <code>Forever 1.60.1</code>, distinct from <code>Classic Era</code>), and Clean-Session Cold-Context Drift Audits.</li>
-<li><strong>Anti-Drift Invariants</strong>: Enforce Index-First context (<code>PROJECT_MEMORY.md</code>, <code>00_INDEX.md</code>, <code>FOLDER_INDEX.html</code>, <code>EventAlertMod.toc</code>), never bypass <code>table.freeze()</code>, isolate static catalogs inside <code>EventAlertMod/Data/</code>, avoid unrelated diffs, and issue the closed <code>&lt;argon_ticket&gt;</code> XML schema before Level 3 high-risk refactors.</li>
+<li><strong>AGY Built-in Orchestrator Precedence</strong>: When the user selects <strong><code>Orchestrator (Neon)</code></strong> in AGY, defer to <strong>AGY's built-in dual-model orchestration</strong> as the primary routing mechanism.</li>
+<li><strong>Manual Dual-Model Roles</strong>: <strong><code>Gemini 4 Neon (Extra High)</code></strong> serves as the primary planning, dispatch, and Cold-Context Drift Audit review model; <strong><code>Gemini 4 Hydrogen</code></strong> with dynamic thinking intensity (<code>LOW / MEDIUM / HIGH / XHIGH</code>) serves as the execution worker model (legacy Argon &amp; Flash governance removed; authoritative schema in <code>AI_GOVERNANCE_DIRECTIVE.xml</code> v1.6).</li>
+<li><strong>Mandatory First-Line Status Header</strong>: Begin every user reply with <code>【任務階段：＜階段名稱＞｜建議模型與檔位：Neon (Extra High) / Hydrogen (LOW / MEDIUM / HIGH / XHIGH) / Orchestrator (Neon)｜治理模式：輕量 / L1+L2 / 完整 XML】</code>.</li>
+<li><strong>4-Tier Routing &amp; Downgrade Discipline</strong>: <code>[TIER: LOW]</code> (<code>Hydrogen - Low</code>) handles <code>FOLDER_INDEX</code> / signatures / static <code>Data/</code> cleanup; <code>[TIER: MEDIUM]</code> (<code>Hydrogen - Medium</code>) applies golden-reference edits; <code>[TIER: HIGH]</code> (<code>Hydrogen - High</code>) builds feature modules &amp; runs CLI tests; <code>[TIER: ARCHITECT / REVIEW]</code> (<code>Neon (Extra High)</code> or <code>Orchestrator (Neon)</code>) handles planning, dispatch, multi-flavor compatibility (<code>Retail 12.1.5</code> vs <code>Forever 1.60.1</code>, distinct from <code>Classic Era</code>), and Clean-Session Cold-Context Drift Audits.</li>
+<li><strong>Anti-Drift Invariants</strong>: Enforce Index-First context (<code>PROJECT_MEMORY.md</code>, <code>00_INDEX.md</code>, <code>FOLDER_INDEX.html</code>, <code>EventAlertMod.toc</code>), never bypass <code>table.freeze()</code>, isolate static catalogs inside <code>EventAlertMod/Data/</code>, avoid unrelated diffs, and issue the closed <code>&lt;eam_ticket&gt;</code> XML schema before Level 3 high-risk refactors.</li>
 </ul>
 <hr />
 <h2 id="deployment-verification-commands">Deployment &amp; Verification Commands</h2>

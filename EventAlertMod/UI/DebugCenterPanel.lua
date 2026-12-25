@@ -78,7 +78,15 @@ local function refreshRuntimeStatus()
     lines[#lines + 1] = "=== EAM Runtime & Backend Diagnostics ==="
     lines[#lines + 1] = "Time: " .. (date and date("%Y-%m-%d %H:%M:%S") or "N/A")
     lines[#lines + 1] = "Addon Version: " .. (EAM.Constants and EAM.Constants.VERSION or "Unknown")
-    lines[#lines + 1] = "Game Flavor: " .. (EAM.isForever and "Forever (1.60.1)" or "Retail (12.1.5)")
+    local patchVersion = EAM.isForever and "1.60.1" or "12.1.7"
+    local getBuildInfo = api.GetBuildInfo or _G.GetBuildInfo
+    if type(getBuildInfo) == "function" then
+        local ok, liveVer = pcall(getBuildInfo)
+        if ok and type(liveVer) == "string" and liveVer ~= "" then
+            patchVersion = liveVer
+        end
+    end
+    lines[#lines + 1] = "Game Flavor: " .. (EAM.isForever and ("Forever (" .. patchVersion .. ")") or ("Retail (" .. patchVersion .. ")"))
     lines[#lines + 1] = "Schema Version: " .. tostring(EAM.Constants and EAM.Constants.SCHEMA_VERSION or "N/A")
     lines[#lines + 1] = ""
 

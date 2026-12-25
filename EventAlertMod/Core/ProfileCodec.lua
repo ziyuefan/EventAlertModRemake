@@ -973,7 +973,11 @@ local function normalizeLayoutRecord(layout)
         fontSizeTimeVal = isSafeInteger(layout.fontSizeTimeVal, 8, 32) and layout.fontSizeTimeVal or 14,
         fontSizeStack = isSafeInteger(layout.fontSizeStack, 8, 32) and layout.fontSizeStack or 12,
         cooldownSwipeAlpha = isSafeFiniteNumber(layout.cooldownSwipeAlpha, 0, 1) and layout.cooldownSwipeAlpha or 0.5,
+        showAuraCooldownSwipe = layout.showAuraCooldownSwipe ~= false,
+        showCooldownSwipe = layout.showCooldownSwipe ~= false,
         cooldownSwipeColor = normalizeColorRGB(layout.cooldownSwipeColor, 0, 0, 0),
+        showCooldownEdge = layout.showCooldownEdge == true,
+        cooldownEdgeColor = normalizeColorRGB(layout.cooldownEdgeColor, 1.0, 0.82, 0.0),
         selfDebuffRed = isSafeFiniteNumber(layout.selfDebuffRed, 0, 1) and layout.selfDebuffRed or 0.5,
         targetDebuffGreen = isSafeFiniteNumber(layout.targetDebuffGreen, 0, 1) and layout.targetDebuffGreen or 0.5,
         bossExecuteThreshold = isSafeFiniteNumber(layout.bossExecuteThreshold, 0, 1) and layout.bossExecuteThreshold or 0.2,
@@ -1074,11 +1078,20 @@ local function normalizePlayerResourcesRecord(classToken, resources)
     return normalized
 end
 
+local VALID_SELF_DEBUFF_MODES = {
+    ALL = true,
+    TYPED_DISPEL = true,
+    PLAYER_DISPELLABLE = true,
+    BOSS_OR_PRIORITY = true,
+    OFF = true,
+}
+
 local function normalizeGeneralConfigRecord(config)
     if type(config) ~= "table" or not isSafeValue(config) then return nil, "generalConfigInvalid" end
     local normalized = {
         showFrame = config.showFrame ~= false,
         showSpellName = config.showSpellName ~= false,
+        showCasterName = config.showCasterName == true,
         showTimeVal = config.showTimeVal ~= false,
         showFlash = config.showFlash == true,
         showSound = config.showSound ~= false,
@@ -1097,6 +1110,18 @@ local function normalizeGeneralConfigRecord(config)
         if config.hideAuraOutsideCombat == true then
             normalized.hideAuraOutsideCombat = true
         end
+    end
+    if config.selfDebuffGroupMode ~= nil then
+        if type(config.selfDebuffGroupMode) ~= "string" or not VALID_SELF_DEBUFF_MODES[config.selfDebuffGroupMode] then
+            return nil, "selfDebuffGroupModeInvalid"
+        end
+        normalized.selfDebuffGroupMode = config.selfDebuffGroupMode
+    end
+    if config.selfDebuffNewLine ~= nil then
+        if type(config.selfDebuffNewLine) ~= "boolean" then
+            return nil, "generalConfigBooleanInvalid"
+        end
+        normalized.selfDebuffNewLine = config.selfDebuffNewLine
     end
     return normalized
 end
@@ -1152,7 +1177,11 @@ local function exportLayout()
         fontSizeTimeVal = config.fontSizeTimeVal or 14,
         fontSizeStack = config.fontSizeStack or 12,
         cooldownSwipeAlpha = config.cooldownSwipeAlpha ~= nil and config.cooldownSwipeAlpha or 0.5,
+        showAuraCooldownSwipe = config.showAuraCooldownSwipe ~= false,
+        showCooldownSwipe = config.showCooldownSwipe ~= false,
         cooldownSwipeColor = config.cooldownSwipeColor or { r = 0, g = 0, b = 0 },
+        showCooldownEdge = config.showCooldownEdge == true,
+        cooldownEdgeColor = config.cooldownEdgeColor or { r = 1.0, g = 0.82, b = 0.0 },
         selfDebuffRed = config.selfDebuffRed or 0.5,
         targetDebuffGreen = config.targetDebuffGreen or 0.5,
         bossExecuteThreshold = config.bossExecuteThreshold or 0.2,

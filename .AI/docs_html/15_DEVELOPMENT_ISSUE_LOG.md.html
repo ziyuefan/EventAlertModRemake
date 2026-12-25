@@ -515,6 +515,203 @@
 
     <div id="doc-content-zh" class="lang-content active">
         <a href="index.html" class="back-btn">← 返回說明文件首頁 (Index)</a>
+<h3 id="2026-12-24-eam-20261224-retail-1220-71601-intelpatch-1220-build-71601-enumsecretcapability-6-api">2026-12-24 EAM-20261224-RETAIL-1220-71601-INTEL：Patch 12.2.0 Build 71601 (<code>Enum.SecretCapability</code> 6 能力位元重整) 定期 API 變更巡檢與增量校正（維持暫停開發與正式服隔離鎖定）</h3>
+<ul>
+<li>狀態：已完成 Wiki ＋ <code>Gethe/wow-ui-source@12.2.0</code>（<code>f12160a6</code> Build <code>71509</code> → <code>f3b5d359</code> <code>71543</code> → <code>c774b447</code> <code>71569</code> → <code>a8c7d2407d7189ef471eba5a8b6057f14c15d174</code> Build <code>71601</code>, <code>2026-12-22T20:16:29Z</code>）C++ 生成契約複審與全 <code>EventAlertMod/</code> 84 支現役 Lua 交叉比對。因暴雪尚未開放 PTR 12.2.0 上線，依規範維持「暫停 12.2.0 代碼開發」，零修改任何生產 <code>.lua</code>/<code>.toc</code>/<code>Deploy/*.ps1</code>，<code>main</code> 持續純淨服務 Retail <code>12.1.7</code> (<code>120107</code>) ＋ Forever <code>1.60.1（繁中：永恆 / 簡中：無限，16001）</code>。</li>
+<li>來源與規模（<code>71509 -&gt; 71601</code> 增量 <code>3</code> commits / <code>198</code> files；Wiki 維持 <code>PTR Changes 3 (71509)</code> <code>800</code> 行）：<ul>
+<li>透過 <code>gh api</code> 複檢 8 大核心檔（<code>SecretTagConstantsDocumentation.lua</code>、<code>SimpleStatusBarAPIDocumentation.lua</code>、<code>SimpleTextureBaseAPIDocumentation.lua</code>、<code>SimpleFontStringAPIDocumentation.lua</code>、<code>UnitDocumentation.lua</code>、<code>SpellSharedDocumentation.lua</code>、<code>FrameAPITooltipDocumentation.lua</code>、<code>TooltipDataHandler.lua</code>）及 <code>71509 -&gt; 71601</code> 關鍵變更（<code>FrameScriptDocumentation.lua</code>、<code>PlayerScriptDocumentation.lua</code>、<code>SpellDocumentation.lua</code>、<code>TotemDocumentation.lua</code>、<code>CurveUtilDocumentation.lua</code>、<code>SimpleFrameAPIDocumentation.lua</code>、<code>SimpleRegionAPIDocumentation.lua</code>、<code>FrameAPICooldownDocumentation.lua</code>、<code>LuaDurationObjectAPIDocumentation.lua</code>、<code>CooldownViewer.xml</code>、<code>InGameNavigationDocumentation.lua</code>、<code>UI.xsd</code>）。</li>
+</ul>
+</li>
+<li>Build <code>71601</code> 增量核對結論：<ol>
+<li><strong>架構核心變動：<code>Enum.SecretTag</code> 全面替換為 <code>Enum.SecretCapability</code>（6 位元能力遮罩）</strong>：</li>
+<li><code>SecretTagConstantsDocumentation.lua</code> 移除 <code>Enum.SecretTag.Quantity</code>，改定義 <code>Enum.SecretCapability</code>（<code>Scalar=2</code>、<code>Index=4</code>、<code>Format=8</code>、<code>Toggle=16</code>、<code>Color=32</code>、<code>Asset=64</code>）；<code>FrameScriptDocumentation.lua</code> 將 <code>hassecrettag</code>/<code>secretwrapwithtag</code> 替換為 <code>hasallsecretcaps</code>/<code>hasanysecretcaps</code>/<code>secretwrapwithcaps</code>。</li>
+<li>Sink 改以 <code>SecretArguments = "AllowedWhenTainted"</code> ＋ <code>SecretArgumentsRequiredCaps</code> 指定所需能力（<code>StatusBar:SetValue</code>/<code>SetMinMaxValues</code>/<code>SetStatusBarDesaturation</code>、<code>Texture:SetDesaturation</code>/<code>SetRadialProgressBarPercent</code>/<code>SetRotation</code>/<code>SetTexCoord</code> 須 <code>Scalar</code>；<code>SetAlpha</code>/<code>SetVertexColor</code>/<code>SetStatusBarColor</code>/<code>SetTextColor</code> 須 <code>Color</code>；<code>SetAlphaFromBoolean</code>/<code>EvaluateColorValueFromBoolean</code> 須 <code>Toggle</code>+<code>Color</code>；<code>SetTexture</code>/<code>SetAtlas</code> 須 <code>Asset</code>）；<code>SetDesaturated</code>/<code>SetStatusBarDesaturated</code>/<code>SetSVG</code> 仍為 <code>AllowedWhenUntainted</code>。</li>
+<li><strong>重大利多：<code>currentCharges</code> 與主屬性/護甲/急速/速度全面獲頒 <code>Scalar</code>+<code>Format</code> 能力</strong>：</li>
+<li><code>SpellSharedDocumentation.lua</code> 為 <code>SpellChargeInfo.currentCharges</code> 補上 <code>SecretCaps = { "Scalar", "Format" }</code>（<code>RequiresNoSecretArgs</code>）；<code>PlayerScriptDocumentation.lua</code>（<code>UnitStat</code>/<code>UnitArmor</code>/<code>UnitSpellHaste</code>/攻強/致命/精通/閃躲/招架/格擋/回魔等）與 <code>UnitDocumentation.lua</code>（<code>GetUnitSpeed</code>）全面補上 <code>{ "Scalar", "Format" }</code>；<code>SpellDocumentation.lua</code>（<code>GetSpellTexture</code>、<code>IsSpellUsable</code>/<code>InRange</code> 等）與 <code>TotemDocumentation.lua</code> 補上 <code>Asset</code>/<code>Toggle</code>。僅 <code>UnitPredictedPowerCost</code>/<code>UnitPowerAfterPredictedCost</code> 仍無 <code>SecretCaps</code>。</li>
+<li>未來 <code>ptr/12.2.0</code> 之 <code>CooldownService</code>/<code>PlayerStatService</code> 規劃由 <code>hassecrettag</code> 更新為 <code>Util.hasSecretCapability(v, Enum.SecretCapability.Scalar)</code>：當具 <code>Scalar</code> 時即可合法直通 <code>StatusBar:SetValue</code>，無 <code>Scalar</code> 時維持 <code>IconPool:520</code> 收起／<code>lastKnownStats</code> 回退。</li>
+<li><strong>Tooltip 保護維持不變、CDM XML 強化與導航收緊（全庫 0 誤傷）</strong>：</li>
+<li><code>FrameAPITooltipDocumentation.lua</code> 與 <code>TooltipDataHandler.lua</code> 與 <code>71509</code> 完全一致（受保護 Tooltip P1 項不變）；<code>CooldownViewer.xml</code> 改採 <code>preventProtectedDependents="true"</code>；<code>C_Navigation</code> 改為 <code>SecureOnly</code> 並移除 <code>NAVIGATION_FRAME_CREATED</code>/<code>DESTROYED</code>（全庫 0 命中）。<code>EventAlertMod.toc</code> 維持 <code>4,331 bytes</code> / <code>28</code> 指令。</li>
+</ol>
+</li>
+<li>文件同步與離線驗證：已先依鐵律 R5 備份至 <code>.AI/backup/*__20261224090253</code>，同步更新 <code>.AI/Docs/25_RETAIL_API_CHANGE_INTELLIGENCE.md</code>、<code>02_RETAIL_API_BOUNDARIES.md</code>、<code>15_DEVELOPMENT_ISSUE_LOG.md</code>、<code>.AI/PROJECT_MEMORY.md</code> 與 <code>.AI/skills/eam-api-change-intel/SKILL.md</code>，並重建 <code>.AI/docs_html/</code> 與通過 <code>Test-ValidationContracts.ps1</code>。</li>
+</ul>
+<h3 id="2026-12-18-eam-20261218-forever-retail-player-debuff-prerender-group-1601-1217-eam_group_player_debuff_auto">2026-12-18 EAM-20261218-FOREVER-RETAIL-PLAYER-DEBUFF-PRERENDER-GROUP：永恆 1.60.1 與正式服 12.1.7「自身減益預渲染原生容器群組 (<code>EAM_GROUP_PLAYER_DEBUFF_AUTO</code>)」與單筆極性切換實裝</h3>
+<ul>
+<li>狀態：已完成核心架構、設定 UI、5 語系與離線驗證契約（待部署至 <code>_forever_</code> / <code>_retail_</code> 實機戰鬥 <code>/reload</code> 簽收）。</li>
+<li>根因與 CASC 實證（本地 <code>D:\World of Warcraft\Data</code> Build <code>71423</code>）：<ol>
+<li><code>interface/addons/blizzard_auracontainer/blizzard_auracontainerutil.lua</code>（<code>CanApplyIdentityCandidateFilters</code> L52-87、<code>DoesAuraPassCandidateFilters</code> L89-111）與 <code>blizzard_customauracontainer.lua</code>（L79-85）明文規定：<strong>禁止對可協助單位（包含 <code>"player"</code>）上的 <code>isHarmful</code> 減益使用 <code>includeSpellIDs</code> 精準法術 ID 篩選</strong>（僅 <code>Enum.SecrecyLevel.NeverSecret</code> 例外），只要帶 <code>includeSpellIDs</code> 即<strong>不分戰鬥內外直接拒收</strong>。</li>
+<li><strong>EAM 端既有雙重缺口</strong>：(a) <code>AuraRuleCompiler.lua</code> 對所有規則無條件加上 <code>includeSpellIDs</code>，尚無「不帶 <code>includeSpellIDs</code>」的通用自身減益 <code>AuraGroup</code>；(b) <code>Options.lua</code> / <code>Slash.lua</code> / <code>SavedVariables.lua</code> 未暴露 <code>auraFilter</code>（<code>HELPFUL</code>/<code>HARMFUL</code>）切換器，使 <code>"player"</code> 預設推導為 <code>"HELPFUL"</code>，連 <code>NeverSecret</code> 玩家減益亦不顯示。</li>
+</ol>
+</li>
+<li>有效解決方法（100% 合規、真預渲染、零 Secret 讀取）：<ol>
+<li><strong>非戰鬥預渲染原生自身減益群組（<code>Constants.lua</code> / <code>SavedVariables.lua</code> / <code>ProfileCodec.lua</code> / <code>AuraRuleCompiler.lua</code> / <code>AuraContainerService.lua</code>）</strong>：</li>
+<li>新增 <code>config.selfDebuffGroupMode</code>（預設 <code>"ALL"</code>，可切 <code>ALL</code> / <code>TYPED_DISPEL</code> / <code>PLAYER_DISPELLABLE</code> / <code>BOSS_OR_PRIORITY</code> / <code>OFF</code>）、<code>config.selfDebuffMaxCount</code>（預設 <code>8</code>，上限 <code>10</code> 對齊暴雪 <code>CustomAuraContainerConstants.FrameCreationBatchSize = 10</code>）與 <code>config.selfDebuffNewLine</code>（預設 <code>true</code>，<code>layoutIndex = 50</code> 共用 <code>selfAura</code> 容器獨立換行，不額外消耗 <code>maxCreatedContainerCount = 18</code> 容器配額）。</li>
+<li><code>buildPlayerDebuffGroupRule()</code> 產出<strong>完全不帶 <code>includeSpellIDs</code></strong> 的 <code>EAM_GROUP_PLAYER_DEBUFF_AUTO</code>（套用 <code>dispelMode = "HARMFUL"</code>, <code>dispelStyle = "BORDER_WITH_ICON"</code> 與全域排版指紋），由暴雪 <code>CreateFrameBatch()</code> 於脫戰時預先初始化全部按鈕，戰鬥內外零延遲自動渲染所有減益（含 <code>PublicAndPrivate</code> 來源）。</li>
+<li><code>AuraContainerService.lua</code> 改優先尊重 <code>rule.maxFrameCount</code>。</li>
+<li><strong>單筆光環極性切換＋固定槽位防搶佔守衛（<code>SavedVariables.lua</code> / <code>Options.lua</code> / <code>Slash.lua</code> / <code>AuraRuleCompiler.lua</code>）</strong>：</li>
+<li>擴充 <code>SavedVariables.updateAuraBehavior</code> 支援 <code>auraFilter</code>（<code>nil</code> / <code>"HELPFUL"</code> / <code>"HARMFUL"</code>），於條件視窗新增 <code>auraPolarityBtn</code> 及 <code>/eam add player &lt;spellID&gt; [harmful|helpful]</code>。</li>
+<li><code>AuraRuleCompiler.compile</code> 分配固定 <code>NATIVE_SLOT</code> 時略過標記 <code>secretIdentityFilterMayBeRejected</code> 的反向極性規則，改入動態 <code>AuraGroup</code>，杜絕左側空白死格。</li>
+<li><strong>5 語系與測試驗證</strong>：同步 <code>zhTW/zhCN/enUS/koKR/ruRU</code>（注意：嚴守繁中「永恆」／簡中「无限」與非 <code>Classic Era</code> 規範），新增 <code>FlowTestRunner</code> <code>aura121.player_debuff.prerender_group_and_polarity</code> 與 <code>test_native_apis.py</code> Suite 31。</li>
+</ol>
+</li>
+</ul>
+<h3 id="2026-12-17-eam-20261217-forever-hunter-ranged-stats-calibrationforever-1601-getrangedhaste-dps-casc">2026-12-17 EAM-20261217-FOREVER-HUNTER-RANGED-STATS-CALIBRATION：Forever 1.60.1（永恆／無限）獵人與遠程角色屬性（雙回傳 <code>GetRangedHaste</code> 箭袋加速、三系最大致命一擊、遠程攻強、遠程攻速／DPS／武器熟練）實機與 CASC 源碼雙重校準</h3>
+<ul>
+<li>狀態：已完成 <code>PlayerStatService.lua</code>、5 語系與 Suite 30 離線契約實作（待部署至本機 Forever 1.60.1 / <code>_forever_</code> 實機進遊戲 <code>/reload</code> 簽收）。</li>
+<li>症狀與來源：<ul>
+<li>依據少年欸提供之 <strong>Forever 1.60.1（繁中：永恆 / 簡中：無限，Interface <code>16001</code>，非 <code>Classic Era</code>）</strong> 獵人角色面板 5 張實機截圖（遠程 <code>2.55</code> / <code>23-29</code> / <code>10.2</code> / <code>弓 40/45</code>、遠程攻強 <code>68</code> / <code>+4.9 DPS</code>、近戰攻強 <code>63</code> / <code>+4.5 DPS</code>、致命一擊 <code>5.1%</code> 含近戰 <code>5.02%</code>/遠程 <code>5.10%</code>/法術 <code>4.77%</code>、加速 <code>10.0%</code> <code>遠程攻擊速度提高10.00%</code>），並透過 <code>wow-casc</code> 直讀本機 Forever UI 源碼 <code>interface/addons/blizzard_uipanels_game/camelot/paperdollframestats.lua</code>（<code>Build 71423</code>）與 <code>paperdollframeconstants.lua</code> 完成比對：</li>
+<li><strong>加速只影響遠程＆箭袋加速遺失</strong>：暴雪 <code>PaperDollFrame_SetHaste</code>（<code>L186-232</code>）實際呼叫 <code>local baseRangedHaste, ammoHaste = GetRangedHaste(); rangedHaste = baseRangedHaste + ammoHaste</code> 並取 <code>max(melee, ranged, spell)</code>；原 <code>PlayerStatService.lua</code> 先呼叫 <code>GetHaste or UnitSpellHaste</code> 回傳 <code>0</code> 後即提早返回，未到達 <code>GetRangedHaste()</code>、亦未加總第二回傳值 <code>ammoHaste</code>（導致箭袋 <code>10.0%</code> 顯示為 <code>0.0%</code>），且卸下箭袋後因 <code>val &gt; 0</code> 守衛使快取卡在舊值；同時缺少 <code>key == "haste"</code> Tooltip。</li>
+<li><strong>致命一擊取近戰未取三系最大值</strong>：暴雪 <code>PaperDollFrame_SetCritChance</code>（<code>L596-619</code>）取 <code>max(spellCrit, rangedCrit, meleeCrit)</code>，且 <code>GetSpellCritChance()</code> 於 Forever 採無參數呼叫；原 <code>PlayerStatService.lua</code> 無條件先回傳近戰 <code>GetCritChance()</code>（<code>5.02%</code> 而非面板主值 <code>5.10%</code>），且 fallback 路徑 <code>L268</code> 遺漏 <code>local ok, val = pcall(GetCombatRatingBonus, cr)</code> 區域賦值。</li>
+<li><strong>近戰／遠程攻擊強度混用與缺少遠程武器面板資料</strong>：Forever 面板明確區分 <code>ATTACK_AP</code>（依力量和敏捷）與 <code>RANGED_ATTACK_AP</code>（依敏捷），以及 <code>UnitRangedDamage("player")</code>（攻速／傷害區間／DPS／武器技能）。</li>
+</ul>
+</li>
+<li>有效解決方法：<ol>
+<li><strong><code>EventAlertMod/Services/PlayerStatService.lua</code></strong>：</li>
+<li>新增 <code>getPlayerClassToken()</code>、<code>getForeverCritBreakdown()</code>（三系最大值＋近戰／遠程／法術明細）、<code>getForeverHasteBreakdown()</code>（<code>GetRangedHaste()</code> 雙回傳加總 <code>baseRanged + ammoHaste</code> 與三系最大值，卸下箭袋可歸零）、<code>getRangedWeaponInfo()</code>（<code>UnitRangedDamage("player")</code> 計算 <code>speed</code>/<code>minDmg</code>/<code>maxDmg</code>/<code>dps</code> 與 <code>INVSLOT_RANGED</code> <code>Bows=45, Guns=46, Thrown=176, Crossbows=226, Wand=228</code> 武器技能等級）。</li>
+<li>修正 <code>STAT_DEFINITIONS.crit</code>（Forever 走三系最大值；修復 <code>L268</code> 缺漏 <code>pcall</code>）與 <code>STAT_DEFINITIONS.haste</code>（Forever 走雙回傳箭袋加速＋三系最大值且支援歸零），Retail <code>not EAM.isForever</code> 路徑維持不變。</li>
+<li>新增 2 項 Forever 專屬屬性定義 <code>rangedAttackPower</code> 與 <code>rangedSpeed</code>（均標記 <code>requiresForever = true</code>，僅加入 <code>FOREVER_ORDERED_KEYS</code>，不影響 <code>RETAIL_ORDERED_KEYS</code>）；擴展 <code>renderStatValueText</code> / <code>formatStatNumber</code> 支援數值型 <code>defaultDecimals</code>（<code>2</code>）與單位後綴 <code>"s"</code>（如 <code>2.55s</code>），並註冊 Forever 專屬事件 <code>UNIT_RANGEDDAMAGE</code> 與 <code>UNIT_ATTACK_SPEED</code>。</li>
+<li>全面校準 <code>getStatTooltipInfo</code>：<code>agility</code>（補入 Forever 獵／戰／盜遠程攻強說明）、<code>attackPower</code>（區分近戰與附註遠程攻強）、<code>rangedAttackPower</code>、<code>rangedSpeed</code>（顯示即時攻速／傷害區間／DPS／武器技能進度）、<code>crit</code>（補入近戰／遠程／法術三系明細）與 <code>haste</code>（顯示三系與箭袋加速拆解，並對 <code>HUNTER</code> 標註永恆服加速僅影響遠程）。</li>
+<li><strong>5 語系與迴歸測試同步</strong>：於 <code>Locale/{zhTW,zhCN,enUS,koKR,ruRU}.lua</code> 補齊 <code>EAM_STAT_RANGED_ATTACK_POWER</code> 與 <code>EAM_STAT_RANGED_SPEED</code>；於 <code>.AI/Tests/test_native_apis.py</code> 新增 Suite 30 檢查清單並維持 <code>MAXVARS &lt;= 200</code> 通過。</li>
+</ol>
+</li>
+</ul>
+<h3 id="2026-12-17-eam-20261217-retail-1220-ptr3-intelpatch-1220-ptr-3-build-71509-api">2026-12-17 EAM-20261217-RETAIL-1220-PTR3-INTEL：Patch 12.2.0 PTR 3 (Build 71509) 定期 API 變更巡檢與增量校正（維持暫停開發與正式服隔離鎖定）</h3>
+<ul>
+<li>狀態：已完成 Wiki ＋ <code>Gethe/wow-ui-source@12.2.0</code>（<code>ee7f030b</code> Build <code>71330</code> → <code>d5933a2b</code> Build <code>71371</code> → <code>f12160a6075f3cb1620c0b7ec8fc22aa547398fa</code> Build <code>71509</code>, <code>2026-12-15T23:23:27Z</code>）C++ 生成契約複審與全 <code>EventAlertMod/</code> 84 支現役 Lua 交叉比對。因暴雪尚未開放 PTR 12.2.0 上線，依規範維持「暫停 12.2.0 代碼開發」，零修改任何生產 <code>.lua</code>/<code>.toc</code>/<code>Deploy/*.ps1</code>，<code>main</code> 持續純淨服務 Retail <code>12.1.7</code> (<code>120107</code>) ＋ Forever <code>1.60.1（繁中：永恆 / 簡中：無限，16001）</code>。</li>
+<li>來源與規模（<code>12.1.7 (71263) -&gt; PTR 12.2.0 (71509) Dec 15 2026</code>）：<ul>
+<li><code>wow-api-nighthawk:get_wiki_page("Patch_12.2.0/API_changes")</code>（800 行，含 <code>2026-12-15</code> Blue Post <code>Midnight 12.2.0 PTR Changes 3 (Build 71509)</code>）：Global API <code>+95/-16</code>（新增 <code>C_GameRules.IsHonorSystemEnabled</code>、<code>C_PetInfo.IsPetAggressiveAvailable</code>、<code>C_NameUtil.GetMaskedNameNumber</code>、<code>C_HousingCatalog.GetBuyFromUIInfoForDecor</code>、<code>C_HousingDecor.GetCopiedDecorDyeItems</code>；移除 Mainline <code>PetDefensiveMode</code>）、FrameXML <code>+55/-18</code>（新增 <code>Blizzard_FuzzySearch</code> 等，移除 <code>CommandLineUtil.*</code> 與 <code>TabardFrame_*</code>）、ScriptObjects <code>+7/-0</code>、Widgets <code>+6/-1</code>、Events <code>+36/-5</code>、CVars <code>+19/-7</code>。</li>
+<li>透過 <code>gh api</code> 複檢 8 大核心檔（<code>SecretTagConstantsDocumentation.lua</code>、<code>SimpleStatusBarAPIDocumentation.lua</code>、<code>SimpleFontStringAPIDocumentation.lua</code>、<code>UnitDocumentation.lua</code>、<code>SpellSharedDocumentation.lua</code>、<code>FrameAPITooltipDocumentation.lua</code>、<code>TooltipDataHandler.lua</code> 皆與 <code>71330</code> 完全一致；<code>SimpleTextureBaseAPIDocumentation.lua</code> 異動 <code>TextureBase:SetSVG</code>）及 <code>71330 -&gt; 71509</code> 之間全部 <code>160</code> 筆變更。</li>
+</ul>
+</li>
+<li>PTR 3 增量核對結論：<ol>
+<li><strong>零新增 P0 阻斷／移除清單 0 命中</strong>：PTR 3 全部 <code>16</code> 項移除 API（含 <code>PetDefensiveMode</code>）、<code>18</code> 項移除 FrameXML（含 <code>CommandLineUtil.*</code>）與 <code>5</code> 項移除事件於 <code>EventAlertMod/</code> 84 支現役 Lua 均為 <strong>0 命中</strong>；<code>AbbreviateNumbers</code>/<code>AbbreviateLargeNumbers</code>/<code>AbbreviateConfig</code>、<code>table.removemulti</code>、<code>IsPetAggressiveAvailable</code>、<code>IsHonorSystemEnabled</code>、<code>GetMaskedNameNumber</code> 均 <strong>0 命中</strong>。<code>EventAlertMod.toc</code> 維持 <code>4,331 bytes</code> / <code>28</code> 指令。</li>
+<li><strong><code>TextureBase:SetSVG</code> 收緊與 <code>SimpleAnimVertexColorAPI</code> 切面</strong>：<code>SimpleTextureBaseAPIDocumentation.lua:558</code> 將 <code>SetSVG</code> 的 <code>SecretArguments</code> 由 <code>AllowedWhenTainted</code> 收緊為 <code>AllowedWhenUntainted</code>（全庫僅 <code>Debug/SVGCapabilityProbe.lua:117,133</code> 傳入靜態字串常數 <code>SVG_ASSET</code>，合規無影響）；<code>SimpleAnimVertexColorAPIDocumentation.lua</code> 為 <code>Get/SetStartColor</code> 與 <code>Get/SetEndColor</code> 加上 <code>VertexColor</code>/<code>Alpha</code> <code>SecretAspect</code>（0 命中）。</li>
+<li><strong><code>string.format</code> / <code>FontString:SetFormattedText</code> Secret 格式錯誤靜默替換預警</strong>：PTR 3 起 Tainted 碼若對 <code>string.format</code> 或 <code>FontString:SetFormattedText</code> 傳入含 Secret 值且格式字串／參數不合時，<strong>不再拋錯而會靜默輸出 <code>"&lt;invalid format string&gt;"</code></strong>。經核對 <code>Services/PlayerStatService.lua:1831-1853</code>（<code>renderStatValueText</code> <code>isSecret</code> 分支以 <code>pcall(fontString.SetFormattedText, ...)</code> 依賴 <code>not ok</code> 回退 <code>"0"</code>）與 <code>UI/Renderer.lua:1493,1513</code>，已登錄為未來 <code>ptr/12.2.0</code> 分支需預檢 <code>targetVal ~= nil</code> 與格式型別之 P2 預警項目。</li>
+<li><strong><code>SecretTag.Quantity</code> 與 Tooltip 保護維持原判讀</strong>：<code>Enum.SecretTag.Quantity = 0</code> 與 <code>FrameAPITooltipDocumentation.lua</code>/<code>TooltipDataHandler.lua</code> 於 <code>71509</code> 均無變動，既定 3 組 P1 項與 <code>Renderer.lua:1451-1454</code> 清理繼續留待 PTR 上線後於獨立 <code>ptr/12.2.0</code> 分支處理。</li>
+</ol>
+</li>
+<li>文件同步與離線驗證：已先依鐵律 R5 備份至 <code>.AI/backup/*__20261217090219</code>，同步更新 <code>.AI/Docs/25_RETAIL_API_CHANGE_INTELLIGENCE.md</code>、<code>02_RETAIL_API_BOUNDARIES.md</code>、<code>15_DEVELOPMENT_ISSUE_LOG.md</code>、<code>.AI/PROJECT_MEMORY.md</code> 與 <code>.AI/skills/eam-api-change-intel/SKILL.md</code>，並重建 <code>.AI/docs_html/</code> 與通過 <code>Test-ValidationContracts.ps1</code>。</li>
+</ul>
+<h3 id="2026-12-10-eam-20261210-retail-1220-ptr2-intelpatch-1220-ptr-2-build-71330-api">2026-12-10 EAM-20261210-RETAIL-1220-PTR2-INTEL：Patch 12.2.0 PTR 2 (Build 71330) 定期 API 變更巡檢與增量校正（維持暫停開發與正式服隔離鎖定）</h3>
+<ul>
+<li>狀態：已完成 Wiki ＋ <code>Gethe/wow-ui-source@12.2.0</code>（<code>74ed16a8</code> Build <code>71269</code> → <code>ee7f030be55fae9222c4db04c6409e5f7935f86a</code> Build <code>71330</code>, <code>2026-12-08T22:16:15Z</code>）C++ 生成契約複審與全 <code>EventAlertMod/</code> 84 支現役 Lua 交叉比對。因暴雪尚未開放 PTR 12.2.0 上線，依規範維持「暫停 12.2.0 代碼開發」，零修改任何生產 <code>.lua</code>/<code>.toc</code>/<code>Deploy/*.ps1</code>，<code>main</code> 持續純淨服務 Retail <code>12.1.7</code> (<code>120107</code>) ＋ Forever <code>1.60.1（繁中：永恆 / 簡中：無限，16001）</code>。</li>
+<li>來源與規模（<code>12.1.7 (71263) -&gt; 12.2.0 (71330) Dec 7 2026</code>）：<ul>
+<li><code>wow-api-nighthawk:get_wiki_page("Patch_12.2.0/API_changes")</code>（674 行，含 <code>2026-12-08</code> Blue Post <code>Midnight 12.2.0 PTR Changes 2 (Build 71330)</code>）：Global API <code>+91/-15</code>（較 PTR 1 <code>+84/-12</code> 新增 <code>C_BattleNet.IsSelf</code>/<code>SendBattleTagFriendInviteToRecentAlly</code>、<code>C_HousingDecor.IsDecor*Available</code>、<code>C_PlayerInfo.IsUnitSelfFound</code>、<code>secureget</code>、<code>UnitHasIncomingResurrection</code>；移除新增 <code>BNIsSelf</code>/<code>C_Bank.ShouldUsePlayerBagsInBank</code>/<code>C_BattleNet.BNCheckBattleTagInviteToRecentAlly</code>）、FrameXML <code>+49/-10</code>、Widgets <code>+6/-1</code>、Events <code>+28/-5</code>、CVars <code>+12/-9</code>。</li>
+<li>透過 <code>gh api</code> 複檢 <code>SecretTagConstantsDocumentation.lua</code>、<code>SimpleStatusBarAPIDocumentation.lua</code>、<code>SimpleTextureBaseAPIDocumentation.lua</code>、<code>SimpleFontStringAPIDocumentation.lua</code>、<code>UnitDocumentation.lua</code>、<code>SpellSharedDocumentation.lua</code>、<code>FrameAPITooltipDocumentation.lua</code>、<code>TooltipDataHandler.lua</code>、<code>FrameScriptDocumentation.lua</code>、<code>ScriptErrorsDocumentation.lua</code>、<code>CooldownViewerDocumentation.lua</code> 與 <code>Blizzard_AuraContainer/*</code>。</li>
+</ul>
+</li>
+<li>PTR 2 增量核對結論：<ol>
+<li><strong>零新增 P0 阻斷／移除清單 0 命中</strong>：PTR 2 全部 <code>15</code> 項移除 API、<code>10</code> 項移除 FrameXML 與 <code>5</code> 項移除事件（含 <code>LUA_WARNING</code>、<code>BN_CUSTOM_MESSAGE_*</code>、<code>SETTINGS_HEADER_TEXT_UPDATE</code>、<code>BNIsSelf</code>、<code>AddLuaErrorHandler</code> 等），以及 <code>C_ScriptErrors.Add</code>（移除領先 <code>errorType</code>）、<code>ScriptErrorsEventFrame</code>、<code>C_CooldownViewer.SetLayoutData</code>（戰鬥受限）於 <code>EventAlertMod/</code> 84 支現役 Lua 均為 <strong>0 命中</strong>。<code>EventAlertMod.toc</code> 為 <code>4,331 bytes</code>（26.4%）/<code>28</code> 指令（43.8%），遠低於 <code>16 KiB</code> / <code>64</code> 上限（PTR 2 新增 <code>AddOnLoadableReason.LoadLimitExceeded</code>）。</li>
+<li><strong><code>SecretTag.Quantity</code> 與 Tooltip 保護維持 PTR 1 判讀</strong>：Build <code>71330</code> 仍僅有 <code>Enum.SecretTag.Quantity = 0</code>；<code>SpellChargeInfo.currentCharges</code>、<code>UnitStat</code>、<code>UnitArmor</code>、<code>UnitSpellHaste</code>、<code>GetUnitSpeed</code>、<code>UnitPredictedPowerCost</code>/<code>UnitPowerAfterPredictedCost</code> 仍無 Tag；布林版 <code>SetDesaturated</code>/<code>SetStatusBarDesaturated</code> 仍為 <code>AllowedWhenUntainted</code>；<code>FrameAPITooltipDocumentation.lua</code> 維持 <code>IsProtectedFunction = true</code> 且 <code>TooltipDataHandler.lua:507</code> 維持 <code>CheckAllowProtectedFunctions(self)</code>（<code>L119</code> 改採新 <code>secureget(value, "n")</code>）。既定 3 組 P1 項與 <code>Renderer.lua:1451-1454</code> 清理繼續留待 PTR 上線後於獨立 <code>ptr/12.2.0</code> 分支處理。</li>
+<li><strong>AuraContainer / CustomAuraButton 與 Settings 正向更新</strong>：PTR 2 移除 <code>Blizzard_CustomAuraButton.lua</code> / <code>Blizzard_AuraContainerUtil.lua</code> 入站 options 表 <code>securecopy</code>、新增初始化期間 <code>SuspendAuraDisplay()</code> / <code>ResumeAuraDisplay()</code>（搭配 <code>deferredUpdateMode</code>）並於 <code>CustomAuraContainer</code> 新增 <code>hideOnPartyFrames</code>（EAM 目前 0 命中）；修復插件註冊 Settings 的面板 taint（EAM 0 <code>Settings.*</code> 命中）；Secret 字串 <code>|T</code> 鬆散檔案剝離擴及無副檔名（EAM 無此注入）。</li>
+</ol>
+</li>
+<li>文件同步與離線驗證：已先依鐵律 R5 備份至 <code>.AI/backup/*__20261210090314</code>，同步更新 <code>.AI/Docs/25_RETAIL_API_CHANGE_INTELLIGENCE.md</code>、<code>02_RETAIL_API_BOUNDARIES.md</code>、<code>15_DEVELOPMENT_ISSUE_LOG.md</code>、<code>.AI/PROJECT_MEMORY.md</code> 與 <code>.AI/skills/eam-api-change-intel/SKILL.md</code>，並重建 <code>.AI/docs_html/</code> 與通過 <code>Test-ValidationContracts.ps1</code>。</li>
+</ul>
+<h3 id="2026-12-08-eam-20261208-retail-1220-ptr1-intel-patch-1220-toc-120200-midnight-eclipse-ptr-1-build-71269-wikic-ptr-1-ptr-n">2026-12-08 EAM-20261208-RETAIL-1220-PTR1-INTEL：完成 Patch 12.2.0 (TOC 120200, Midnight: Eclipse PTR 1 Build 71269) Wiki＋C++ 源碼雙重實證複審，並確立「暫停開發、持續追蹤 PTR 1 ~ PTR N」策略</h3>
+<ul>
+<li>狀態：已完成 Wiki 情報吸收 ＋ Carbon High 直讀 <code>Gethe/wow-ui-source@12.2.0</code>（Build <code>71269</code>）C++ 生成契約冷面複審與情報文件同步。因暴雪尚未開放 PTR 12.2.0 實機上線，依少年欸指示<strong>暫停 12.2.0 代碼開發</strong>，維持 <code>main</code> 100% 純淨 Retail <code>12.1.7</code> (<code>120107</code>) ＋ Forever <code>1.60.1</code> (<code>16001</code>)，改採「定期探訪 PTR 1 ~ PTR N 持續吸收與增量校正」模式。</li>
+<li>來源與規模：<ul>
+<li>透過 <code>wow-api-nighthawk:get_wiki_page</code> 擷取 <code>https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes</code> 全文（Blue Post <code>2026-12-03</code> Build <code>71269</code>，Consolidated <code>12.1.7 (71263) -&gt; 12.2.0 (71269)</code>；Global API <code>+84/-12</code>、FrameXML <code>+35/-9</code>、Widgets <code>+6/-1</code>、Events <code>+24/-5</code>、CVars <code>+12/-3</code>）。</li>
+<li>進一步透過 <code>gh api</code> 直接拉取 <code>Gethe/wow-ui-source@12.2.0</code> 之 <code>Blizzard_APIDocumentationGenerated/*</code>、<code>TooltipDataHandler.lua</code>、<code>GameTooltip.xml</code>/<code>GameTooltip.lua</code> 與 <code>Blizzard_CustomAuraContainer.lua</code>，逐一核實全 <code>EventAlertMod/</code> 84 支現役 Lua 檔。</li>
+</ul>
+</li>
+<li>C++ 源碼複審核心定案（修正前一輪初審推論並補獲 4 項盲區）：<ol>
+<li><strong>零立即 P0 崩潰／零移除命中</strong>：12.2.0 移除符號與 <code>SPELL_TEXT_UPDATE</code>（已宣告停發）全庫 <strong>0 命中</strong>；TOC <code>4,207 bytes</code> / <code>28</code> 指令遠低於 <code>16 KiB</code> / <code>64</code> 上限；現役 0 處 Hook CDM 或暴雪 Activation Overlay。</li>
+<li><strong>P1 遷移 1 — <code>SecretTag.Quantity</code> (<code>Enum.SecretTag.Quantity = 0</code>) C++ 真相</strong>：</li>
+<li>已證實 <strong>帶 Tag（100% 放行）</strong>：<code>UnitPower*</code>/<code>UnitPowerPercent</code>（含曲線）、<code>UnitHealth*</code>/<code>UnitHealthPercent</code>、<code>UnitGetTotalAbsorbs</code>/<code>UnitGetTotalHealAbsorbs</code>（<code>PowerRenderer.lua:711</code> 與 <code>PlayerStatService</code> 法力/吸收條免改）。</li>
+<li>已證實 <strong>無 Tag（Secret 時 <code>StatusBar:SetValue</code> 必拒收）</strong>：<code>SpellChargeInfo.currentCharges</code>（<code>CooldownService.lua:361</code> 拒收後已由 <code>IconPool.lua:520</code> 安全隱藏分段條零崩潰；<strong>ADR 修正</strong>：分段條僅表離散次數不可混入恢復 <code>DurationObject</code>，改補 <code>hassecrettag</code> 前置短路；<code>FontString:SetFormattedText</code> 免 Tag 正常）、<code>UnitStat</code>/<code>UnitArmor</code>/<code>UnitSpellHaste</code>/<code>GetUnitSpeed</code>（<code>PlayerStatService.lua:2686</code> 須於無 Tag 時改餵 <code>lastKnownStats</code> <code>val</code>）及新 API <code>UnitPredictedPowerCost</code>/<code>UnitPowerAfterPredictedCost</code>。</li>
+<li><strong>Blue Post vs C++ 落差＋<code>Renderer.lua:1452</code> 瑕疵</strong>：布林版 <code>Texture:SetDesaturated(bool)</code> / <code>StatusBar:SetStatusBarDesaturated(bool)</code> 實為 <code>AllowedWhenUntainted</code>（Tainted 碼連帶 Tag 的 Secret 布林都禁傳）；且 <code>UI/Renderer.lua:1452</code> 將布林 <code>true, false</code> 傳入僅收數值 <code>SingleColorValue</code> 的 <code>EvaluateColorValueFromBoolean</code> 造成熱路徑無效 <code>pcall</code>。</li>
+<li><strong>P1 遷移 2 — 受保護 Tooltip 戰鬥鎖定封鎖（含新抓 <code>OnLeave</code> 漏防與單例傳染）</strong>：</li>
+<li>C++ <code>FrameAPITooltipDocumentation.lua</code> 標記 <code>IsProtectedFunction = true</code>，<code>TooltipDataHandler.lua:432</code> 呼叫 <code>CheckAllowProtectedFunctions(self)</code>（<code>silent = false</code>，<code>pcall</code> 無法擋下 <code>ADDON_ACTION_BLOCKED</code>）；共用 <code>_G.GameTooltip</code> 在戰鬥滑過快捷列／單位框體後繼承隱式保護。</li>
+<li>完整命中：<code>Services/TooltipMonitorService.lua:372-686</code>、<strong><code>UI/IconPool.lua:741-746</code>（<code>hideIconTooltip</code> <code>OnLeave</code> 漏檢 <code>isCombatLocked()</code>/<code>IsOwned</code>）</strong>、<strong><code>Services/WeaponEnchantService.lua:722,811-860,1168</code>（含 <code>L839</code> 子 Tooltip 錨定 <code>_G.GameTooltip</code> 隱式保護傳染與 <code>hideTooltips()</code>）</strong>、<code>Services/TotemService.lua:490-532</code>、<code>Services/PlayerStatService.lua:2062-2079,2304</code>。</li>
+<li><strong>P1 加固 3 — <code>UI/CombatFlash.lua:245-256</code> &amp; <code>365-389</code></strong>：進戰鬥呼叫 <code>UIFrameFadeIn(_G.LowHealthFrame)</code> 具全域 <code>FADEFRAMES</code> Taint 風險，且 <code>isSafeNumber</code> 誤擋 <code>UnitHealthPercent</code> Secret 曲線 Alpha。</li>
+<li><strong>部署包與環境隔離紅線</strong>：嚴禁將 PTR <code>12.2.0</code> (<code>120200</code>) 開發內容混入 <code>main</code>、一般正式服 ZIP 或部署至 <code>_retail_</code> (12.1.7)／<code>_forever_</code>／<code>-Action All</code>；未來待 PTR 上線重啟開發時，須先於 <code>Deploy/Deploy-EventAlertMod.ps1</code> 與 <code>Deploy/Build-Package.ps1</code> 落實 fail-closed 防呆，並於獨立 <code>ptr/12.2.0</code> 分支與 <code>-PackageLabel PTR1220</code> 部署包作業。</li>
+</ol>
+</li>
+<li>文件同步：已同步 <code>.AI/Docs/25_RETAIL_API_CHANGE_INTELLIGENCE.md</code>、<code>.AI/Docs/02_RETAIL_API_BOUNDARIES.md</code>、<code>15_DEVELOPMENT_ISSUE_LOG.md</code>、<code>.AI/PROJECT_MEMORY.md</code> 與 <code>.AI/skills/eam-api-change-intel/SKILL.md</code>，並重編 <code>.AI/docs_html/</code> 與通過 <code>Test-ValidationContracts.ps1</code>。</li>
+</ul>
+<h3 id="2026-12-03-eam-20261203-retail-1217-compatibility-retail-1217-build-71263-toc-120107-api-diff-forever-1601-16001">2026-12-03 EAM-20261203-RETAIL-1217-COMPATIBILITY：完成 Retail 12.1.7 (Build 71263 / TOC 120107) API Diff 盤點與安全相容升級（完整保留 Forever 1.60.1 / 16001）</h3>
+<ul>
+<li>狀態：已完成離線盤點、程式碼與契約升級（待部署至本機 Retail 12.1.7 實機簽收，嚴禁自動部署）。</li>
+<li>症狀與來源：<ul>
+<li>Retail 正式服已升級至 12.1.7（TOC <code>120107</code>）。依 <code>Warcraft Wiki</code>（<code>Patch 12.1.7/API changes</code> revid <code>6919765</code>、<code>Patch 1.60.1/API changes</code> revid <code>6919762</code>）、<code>Ketho/BlizzardInterfaceResources</code>（<code>12.1.5...12.1.7</code> Build <code>71087</code>）及 <code>Gethe/wow-ui-source</code>（<code>ab5cb85...7e99107</code> Build <code>71263</code>）完成全量比對。</li>
+</ul>
+</li>
+<li>技術評估結果：<ol>
+<li><strong>零 P0 阻斷</strong>：Ketho Diff 刪除之 8 個 Global API、4 個 Events、89 個 FrameXML、26 個 ScriptObjectAPI 與 26 個 CVars 於 <code>EventAlertMod/</code> 84 支 Lua 均為 <strong>0 命中</strong>；新增的 <code>QueryTimerDuration</code>、<code>SecretAspect.FrameStrata</code>、<code>C_LossOfControl</code> Secret 化與 <code>IsSpellCrowdControl</code> Taint 限制亦未命中任何不安全路徑；GUID serverID/spawnID 混淆不影響僅於事件接收並單向派發的 <code>CooldownService</code>/<code>GroundEffectService</code>。</li>
+<li><strong>12.1.7 合流 Forever 1.60.1 API 邊界</strong>：Retail 12.1.7 納入 <code>C_Item.GetWeaponEnchantInfo</code>、<code>C_Spell.GetItemCooldown</code>、<code>UnitResistance</code>、<code>UnitDefenseSkill</code>。<code>PlayerStatService</code> 已由 <code>EAM.isForever</code> 嚴格閘控；另於 <code>WeaponEnchantService.lua:453</code> 新增 <code>isSafeNumber(itemBest.enchantIconID) and itemBest.enchantIconID &gt; 0</code> 守衛防止 <code>0</code> 或 Secret 值覆寫回退圖示。</li>
+</ol>
+</li>
+<li>有效解決方法：<ol>
+<li>更新 <code>EventAlertMod.toc</code>（<code>## Interface: 120007, 120100, 120105, 120107, 16001</code>、Version 與 Notes；原封保留 <code>16001</code> 與 <code>ForeverCatalog.lua [AllowLoadGameType camelot, forever]</code>）。</li>
+<li>更新 <code>Core/Env.lua</code>（<code>EAM.version = "Retail_12.1.7_Forever_1.60.1_Alpha_9.1"</code>）與 <code>Core/Constants.lua</code>（<code>TARGET_INTERFACE = 120107</code>、新增 <code>INTERFACE_120107 = 120107</code>，保留 <code>INTERFACE_120105</code> 與 <code>FOREVER_INTERFACE = 16001</code>），並於 <code>UI/DebugCenterPanel.lua:81</code> 以 <code>GetBuildInfo()</code> 動態偵測回報實際 Patch 版號（預設回退 Forever <code>1.60.1</code> / Retail <code>12.1.7</code>）。</li>
+<li>於 <code>Test-ValidationContracts.ps1</code> 增補 <code>120107</code> 與 <code>16001</code> TOC 雙重斷言（506 → 508 項），於 <code>.AI/Tests/test_native_apis.py</code> Suite 17 增補 <code>120107</code>＋<code>16001</code> 路由與 <code>WeaponEnchantService</code> 守衛檢查，並同步文件、雙軌 SVG 藍圖與連續性快照 <code>2026-12-03.01</code>。</li>
+</ol>
+</li>
+<li>後續注意：CurseForge 發布前應以 <code>Deploy/Upload-CurseForge.ps1 -FetchGameVersions</code> 確認 <code>12.1.7</code> 官方 Game Version ID，並於 Retail 12.1.7 實機確認武器附魔、物品冷卻與控場冷卻表現。</li>
+</ul>
+<h3 id="2026-12-02-eam-20261202-caster-name-toggle-and-forever-raid-ranks-showcastername-1601-debuff">2026-12-02 EAM-20261202-CASTER-NAME-TOGGLE-AND-FOREVER-RAID-RANKS：新增目標光環「顯示施法者名稱 (<code>showCasterName</code>)」開關（預設關閉）並修復／補齊永恆 1.60.1 團本跨職業 DEBUFF 等級家族</h3>
+<ul>
+<li>狀態：已完成離線實作與靜態驗證（待部署至本機 WoW 實機 <code>/reload</code> 簽收）。</li>
+<li>症狀：<ol>
+<li>目標 DEBUFF（如月火術）圖示正上方自動顯示施法者玩家名稱。</li>
+<li>永恆 1.60.1 部分非玩家施放的目標 DEBUFF 無法顯示。</li>
+</ol>
+</li>
+<li>原因判斷：<ol>
+<li><code>NativeAuraRenderer.lua</code> 在 <code>rule.unit ~= "player"</code> 時無條件綁定原生 <code>auraButton:SetCasterName(casterText)</code>，導致暴雪引擎將 <code>UnitNameFromGUID(casterGUID)</code> 繪製於目標圖示上方。</li>
+<li>敵對目標 DEBUFF 無法顯示主因包括：(a) 新增目標光環預設 <code>fromPlayer = true</code>；(b) <code>ForeverCatalog.lua</code> 既有 <code>WARLOCK_CURSE_OF_RECKLESSNESS</code> 誤植虛弱詛咒 ID（<code>702, 1108, 6205, 7646</code>）且缺少常見團本跨職業 DEBUFF 等級家族（魯莽／虛弱／語言詛咒、生命虹吸、挫志咆哮、智慧／光明／十字軍審判、毒蠍釘刺、破甲）。另友方目標上的非 <code>NeverSecret</code> DEBUFF 則受暴雪 12.1.5+（含永恆 1.60.1）<code>AuraContainerUtil.CanApplyIdentityCandidateFilters</code> 原生反作弊限制，無法以 <code>includeSpellIDs</code> 精確過濾。</li>
+</ol>
+</li>
+<li>有效解決方法：<ol>
+<li><strong>新增 <code>showCasterName</code> 全鏈路開關（預設 <code>false</code>）</strong>：貫穿 <code>SavedVariables.lua</code>（預設 <code>false</code>、正規化與匯入清單）、<code>ProfileCodec.lua</code>、<code>AuraRuleCompiler.lua</code>（納入樣式與容器／視覺指紋）、<code>NativeAuraRenderer.lua</code>（僅於 <code>style.showCasterName == true</code> 時綁定 <code>SetCasterName</code>）、<code>Options.lua</code>（Tab 3 核取方塊 <code>Options.showCasterNameCb</code> 與 Tab 2 重設按鈕同步，未新增 <code>createFrame</code> 頂層區域變數）及 5 語系 <code>Locale/*.lua</code>（<code>EAM_OPT_SHOW_CASTER_NAME</code> / <code>EAM_OPT_SHOW_CASTER_NAME_TIP</code>）。</li>
+<li><strong>修復並補齊 <code>EventAlertMod/Data/Forever/ForeverCatalog.lua</code> 團本 DEBUFF 等級家族</strong>：修正 <code>WARLOCK_CURSE_OF_RECKLESSNESS</code> 為 <code>{ 704, 7658, 7659, 11717 }</code>，補齊 <code>WARLOCK_CURSE_OF_WEAKNESS</code>、<code>WARLOCK_CURSE_OF_TONGUES</code>、<code>WARLOCK_SIPHON_LIFE</code>、<code>DRUID_DEMORALIZING_ROAR</code>、<code>PALADIN_JUDGEMENT_OF_WISDOM</code>、<code>PALADIN_JUDGEMENT_OF_LIGHT</code>、<code>PALADIN_JUDGEMENT_OF_THE_CRUSADER</code>、<code>HUNTER_SCORPID_STING</code>、<code>ROGUE_EXPOSE_ARMOR</code>。</li>
+<li><strong>新增 Suite 29 迴歸測試（<code>.AI/Tests/test_native_apis.py</code>）</strong>：驗證 <code>showCasterName</code> 全鏈路、5 語系同步及 <code>FOREVER_SPELL_RANK_FAMILIES</code> 跨家族零重複 Spell ID。</li>
+</ol>
+</li>
+</ul>
+<h3 id="2026-12-01-eam-20261201-options-lua-maxvars-200-and-test-guard-optionslua1979-lua-51-200-maxvars">2026-12-01 EAM-20261201-OPTIONS-LUA-MAXVARS-200-AND-TEST-GUARD：修復 Options.lua:1979 超過 Lua 5.1 200 區域變數上限並補齊 MAXVARS 靜態門禁</h3>
+<ul>
+<li>狀態：已完成離線修復與靜態驗證（待部署至本機 WoW 並進遊戲 <code>/reload</code> 實機簽收）。</li>
+<li>症狀：<ul>
+<li>玩家於 WoW 實機回報：<code>EventAlertMod/UI/Options.lua:6169: function at line 1979 has more than 200 local variables</code>，導致 <code>Options.lua</code> 無法完成編譯載入。</li>
+</ul>
+</li>
+<li>原因判斷：<ol>
+<li><code>EventAlertMod/UI/Options.lua</code> 內 <code>local function createFrame()</code>（第 1979 行起）包含主視窗、Tab 1~5、法術清單、非職業確認與進階條件視窗建構邏輯；先前已累積 200 個頂層區域變數，近期於 Tab 4 新增倒數掃描指針顏色控制（<code>edgeColorLabel</code>、<code>edgeColorBtn</code>、<code>refreshEdgeColorButton</code>）3 個 <code>local</code> 後，總數推升至 <strong>203 個頂層區域變數</strong>，於第 6169 行 <code>local customIconHint</code> 超過 Lua 5.1 單函式 <code>MAXVARS=200</code> 硬限制。</li>
+<li><code>.AI/Tools/CheckLuaSyntax.ps1</code> 因本機 <code>luac.exe</code> 受 OS ASLR／沙盒策略阻擋而降級執行 <code>.AI/Tests/test_native_apis.py</code>；原本該腳本 Suite 1 僅驗證括號與區塊平衡，未檢測 Lua 5.1 單函式 200 區域變數上限，因而未能提前攔截。</li>
+</ol>
+</li>
+<li>有效解決方法：<ol>
+<li><strong><code>EventAlertMod/UI/Options.lua</code></strong>：於 <code>createFrame()</code> 內 8 個獨立區段（Tab 1～Tab 5、法術清單視窗、非職業法術確認彈窗、進階法術條件視窗）首尾精準加上 <code>do ... end</code> 區塊作用域隔離（其中 Tab 5 延伸至 <code>Options.posFrame = posFrame</code> 之後，保留 <code>onPosFrameShow</code> 對 <code>refreshBorderControls()</code> 的合法閉包引用；所有跨區段存取皆走 <code>Options.*</code>）。<code>createFrame()</code> 同時存活區域變數峰值由 <strong>203</strong> 降至 <strong>84</strong>，零額外 GC 配置、零既有縮排變動。</li>
+<li><strong><code>.AI/Tests/test_native_apis.py</code></strong>：於 Suite 1 新增 <code>check_lua_local_limit(filepath, max_locals=200)</code> 詞法與作用域深度追蹤檢查，強制掃描全 <code>EventAlertMod/</code> 下所有 <code>.lua</code> 檔之每個函式（含參數、方法 <code>self</code>、<code>for</code> 迴圈控制變數與區塊重用），徹底封堵未授權超限進入實機。</li>
+<li><strong><code>.AI/Schemas/EAM_ProjectContinuity.schema.json</code> 與工具環境備註</strong>：補齊 Alpha 9.0 遺留的 <code>supportedClients</code> 上限（<code>3 → 4</code>）並將 <code>FOREVER_1_60_1</code> 納入 <code>$defs.client.enum</code>；另備註本機契約測試須以 PowerShell 7（<code>pwsh</code>）執行（PS 5.1 缺 <code>Test-Json</code> 且 <code>Import-EAMFlowReport.ps1</code> 要求 PS 7），且本機 <code>luac.exe</code>／<code>lua.exe</code> 目前受 OS ASLR 策略阻擋（分別由 Python 詞法／作用域檢查接手及 <code>Run-FlowValidation.ps1</code> 回退沿用舊報告）。</li>
+</ol>
+</li>
+<li>後續注意事項：<ul>
+<li>修改完成後需重新部署至目標 WoW 用戶端並進遊戲執行 <code>/reload</code>，開啟 <code>/eam</code> 主設定與 5 個分頁及條件彈窗確認零 Lua 錯誤。</li>
+<li>次高區域變數函式為 <code>UI/PlayerStatPanel.lua:83</code>（124 locals）與 <code>Core/SavedVariables.lua:1</code>（115 locals），後續擴充面板控制項時應延續 <code>do ... end</code> 區塊隔離或拆分為子建構函式。</li>
+</ul>
+</li>
+</ul>
+<h3 id="2026-11-24-eam-20261124-dual-model-neon-hydrogen-v16-argon-flash-neon-extra-high-hydrogen-agy-orchestrator-neon-ai-governance-v16">2026-11-24 EAM-20261124-DUAL-MODEL-NEON-HYDROGEN-V16：移除 Argon 與 Flash 模型治理架構，確立 Neon Extra High ＋ Hydrogen 動態雙模型與 AGY Orchestrator (Neon) 優先原則 (AI Governance v1.6)</h3>
+<ul>
+<li>狀態：已完成（<code>AI_GOVERNANCE_DIRECTIVE.xml</code> v1.6 通過 <code>xml.etree.ElementTree</code> 與內嵌 CDATA <code>&lt;eam_ticket&gt;</code> 雙重解析驗證；<code>ProjectContinuity.json</code> JSON 解析通過；<code>.AI/docs_html/</code> 離線編譯同步）。</li>
+<li>需求背景與處理重點：
+  因應 <code>Flash</code> 已確認從 AGY 移除、<code>Argon</code> 即將從 AGY 移除且不再具備獨立額度池，依少年欸指示全面移除專案內先前建立之 <code>Argon</code> 與 <code>Flash</code> 相關模型治理架構，並重新確立新雙模型治理：<ol>
+<li><strong><code>.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml</code> 升級至 v1.6</strong>：</li>
+<li>將 <code>&lt;dual_track_model_routing&gt;</code> 替換為 <code>&lt;dual_model_governance architecture="NEON_XHIGH_AND_HYDROGEN_DYNAMIC"&gt;</code>；</li>
+<li>明確納入 <code>&lt;agy_orchestrator_precedence&gt;</code>：若於 AGY 選用 <strong><code>Orchestrator (Neon)</code></strong>，則以 <strong>AGY 內建雙模型調度為主</strong>；</li>
+<li>手動雙模型分工定錨為：<strong><code>Gemini 4 Neon (Extra High)</code></strong> 擔任主要規劃、派工與冷面審查模型，<strong><code>Gemini 4 Hydrogen</code></strong> 依任務複雜度採動態思考強度（<code>LOW / MEDIUM / HIGH / XHIGH</code>）擔任執行派工模型；</li>
+<li>將 <code>&lt;level3_closed_xml_ticket_standard&gt;</code> 範本根標籤 <code>&lt;argon_ticket&gt;</code> 更名為 <code>&lt;eam_ticket&gt;</code>，審查者定為 <code>Gemini 4 Neon (Extra High)（或 AGY 內建 Orchestrator (Neon)）</code>；</li>
+<li>更新強制首行回覆狀態標籤為 <code>【任務階段：＜階段名稱＞｜建議模型與檔位：Neon (Extra High) / Hydrogen (LOW / MEDIUM / HIGH / XHIGH) / Orchestrator (Neon)｜治理模式：輕量 / L1+L2 / 完整 XML】</code>。</li>
+<li><strong>治理文件與技能同步清理</strong>：</li>
+<li>撤除 <code>.AI/skills/eam-dual-track-orchestration/</code> 引用並備份至 <code>.AI/backup/</code>；</li>
+<li>同步更新 <code>.AI/AGENTS.md</code>、<code>.AI/AGENTS_en.md</code>、<code>.AI/PROJECT_MEMORY.md</code>、<code>.AI/Docs/00_INDEX.md(.en)</code>、<code>17_SUBAGENT_WORKFLOW.md</code>、<code>28_PROJECT_CONTINUITY.md(.en)</code>、<code>32_EAM_SKILL_ECOSYSTEM_AND_PHILOSOPHY.md(.en)</code>、<code>33_AI_GOVERNANCE_DIRECTIVE.md(.en)</code>、<code>eam-project-continuity-governor/SKILL.md</code> 與 <code>Data/ProjectContinuity.json</code>。</li>
+</ol>
+</li>
+</ul>
 <h3 id="2026-11-16-eam-20261116-alpha90-totem-module-50pct-shadow-and-release-sync-totemservicetotempanel-50-alpha-90">2026-11-16 EAM-20261116-ALPHA90-TOTEM-MODULE-50PCT-SHADOW-AND-RELEASE-SYNC：完成獨立圖騰狀態監控模組 (<code>TotemService</code>/<code>TotemPanel</code>)、預設冷卻陰影透明度調降至 50% 與 Alpha 9.0 發布前全文件定稿</h3>
 <ul>
 <li>狀態：已完成（<code>test_native_apis.py</code> 27/27 測試套件全數通過、<code>CheckLuaSyntax.ps1 -AddonOnly</code> 80/80 通過、<code>Build-MiliUIDoc.py</code> 15 項 HTML5 契約通過；文件導航中心、雙語日誌與專案連續性資料 100% 同步）。</li>

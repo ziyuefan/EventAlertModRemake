@@ -1,12 +1,12 @@
-# EventAlertMod Retail 12.1.5 & Forever 1.60.1 (zhTW: 永恆 / zhCN: 無限) (EAM)
+# EventAlertMod Retail 12.1.7 & Forever 1.60.1 (zhTW: 永恆 / zhCN: 無限) (EAM)
 
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717)](https://github.com/ziyuefan/EventAlertModRemake)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blueviolet)](https://ziyuefan.github.io/EventAlertModRemake/)
-[![Release](https://img.shields.io/badge/release-Alpha%209.0-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
-[![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.5%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
-[![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
+[![Release](https://img.shields.io/badge/release-Alpha%209.1-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
+[![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
+[![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
 
-> 🚀 **Ultra-lightweight, zero-taint, pure event-driven spell monitoring and combat alert AddOn built specifically for World of Warcraft: Retail (12.1.5 / 12.1 / 12.0+) and Forever (1.60.1)!**
+> 🚀 **Ultra-lightweight, zero-taint, pure event-driven spell monitoring and combat alert AddOn built specifically for World of Warcraft: Retail (12.1.7 / 12.1.5 / 12.1 / 12.0+) and Forever (1.60.1)!**
 >
 > 🌐 **Official Online Documentation & Navigation Hub**: [https://ziyuefan.github.io/EventAlertModRemake/](https://ziyuefan.github.io/EventAlertModRemake/)
 
@@ -154,7 +154,26 @@ In-game, you never need to manually look up Spell IDs:
 ## 📜 Version History (CHANGELOG.TXT)
 
 <details open markdown="1">
-<summary><b>🔥 Retail 12.1.5 & Forever 1.60.1 (zhTW: 永恆 / zhCN: 無限) Redux & Alpha Series Highlights (Click to Expand/Collapse)</b></summary>
+<summary><b>🔥 Retail 12.1.7 & Forever 1.60.1 (zhTW: 永恆 / zhCN: 無限) Redux & Alpha Series Highlights (Click to Expand/Collapse)</b></summary>
+
+### 🌟 [Retail 12.1.7 & Forever 1.60.1 Alpha 9.1] - 2026.12.25
+- **Retail 12.1.7 (Interface `120107`) Compatibility Support [Shared]**:
+  - Updated TOC Interface support to include Retail 12.1.7 (`120107`, backward compatible with `120105` / `120100` / `120007`) while fully preserving Forever 1.60.1 (`16001`) dual-engine support; hardened shared weapon enchant native icon sampling against zero/protected return values and made Runtime Status report live client patch dynamically.
+- **Pre-Rendered Native Self Debuff Group (`EAM_GROUP_PLAYER_DEBUFF_AUTO`) & Per-Alert Polarity (`auraFilter`) [Shared]**:
+  - Because Retail 12.1+ and Forever 1.60.1 forbid SpellID filtering on player debuffs, pre-renders 8–10 native debuff slots out of combat (zero `includeSpellIDs`) so Blizzard's engine populates all combat/raid/boss debuffs with zero taint;
+  - Adds a 5-mode filter cycle button in Self Aura options (All Debuffs [default], Magic/Curse/Disease/Poison, Player Dispellable Only, Boss/Priority Only, Off) and "Self Debuffs on New Line" toggle sharing the Self Aura anchor;
+  - Adds per-alert Aura Polarity cycling (`Default` / `Buff HELPFUL` / `Debuff HARMFUL`), `/eam add <unit> <spellID> [buff|debuff]`, Fixed-Slot hijack guard, and `ProfileCodec` sharing support.
+- **Independent Aura/Cooldown Swipe Toggles, Sweep Edge Needle & Color Picker [Shared]**:
+  - Split cooldown swipe visibility on Tab 4 into "Show Aura Cooldown Swipe" and "Show Cooldown Swipe", cleanly suppressing swipe shading, edge needle, and completion bling when disabled;
+  - Added "Show Cooldown Edge" (disabled by default) and an "Edge Color" swatch picker (default classic gold; pure white restores Blizzard's original glow), supporting 0% swipe opacity needle-only rendering across Native Auras, generic Renderer, standalone Totem HUD, Preview Panel, and `ProfileCodec`.
+- **Target Aura Caster Name Toggle (`showCasterName`) [Shared]**:
+  - Added "Show Target Aura Caster Name" checkbox (disabled by default) on Tab 3 so target debuff icons no longer show caster names above icons unless explicitly enabled, triggering a safe Native Aura container rebuild.
+- **Main Options Frame Compiler Limit Fix**: Isolated 8 independent tab and popup sections inside `UI/Options.lua` `createFrame()` into explicit block scopes, fixing the Lua 5.1 200-local-variable limit load error.
+- **Forever 1.60.1 (zhTW: 永恆 / zhCN: 無限) Raid Debuff Rank Families Fix & Expansion [Forever Exclusive]**:
+  - Fixed Warlock Curse of Recklessness containing Curse of Weakness IDs and added full rank families for Curse of Recklessness, Curse of Weakness, Curse of Tongues, Siphon Life, Demoralizing Roar, Judgement of Wisdom/Light/the Crusader, Scorpid Sting, and Expose Armor.
+- **Forever 1.60.1 (zhTW: 永恆 / zhCN: 無限) Hunter & Ranged Character Stats Calibration [Forever Exclusive]**:
+  - Added Forever-exclusive Ranged Attack Power (`rangedAttackPower`) and Ranged Speed (`rangedSpeed`, 2 decimals + `"s"` suffix e.g. `2.55s`) with live weapon damage/DPS/skill tooltips, fixed dual-return `GetRangedHaste()` quiver speed summation & clean reset to `0.0%`, fixed `max(melee, ranged, spell)` crit & haste calculation with 3-school tooltip breakdowns (clarifying Hunter haste affects ranged attack speed only), and updated Melee AP & Agility tooltips.
+- **5-Locale Synchronization**: Synchronized 27 new option and stat labels and tooltips across `enUS`, `zhTW`, `zhCN`, `koKR`, and `ruRU`.
 
 ### 🌟 [Retail 12.1.5 & Forever 1.60.1 Alpha 9.0] - 2026.11.16
 - **Independent Totem Monitor Service & Standalone Panel (`TotemService` & `TotemPanel`) [Shared]**:

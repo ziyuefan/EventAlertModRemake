@@ -64,15 +64,18 @@ local function safeAlpha(value)
     return value
 end
 
-local function safeColorRGB(color)
+local function safeColorRGB(color, defR, defG, defB)
+    local fallbackR = defR or 0
+    local fallbackG = defG or 0
+    local fallbackB = defB or 0
     if type(color) ~= "table" then
-        return 0, 0, 0
+        return fallbackR, fallbackG, fallbackB
     end
     local r = tonumber(color.r)
     local g = tonumber(color.g)
     local b = tonumber(color.b)
     if not EAM.Util.isSafeNumber(r) or not EAM.Util.isSafeNumber(g) or not EAM.Util.isSafeNumber(b) then
-        return 0, 0, 0
+        return fallbackR, fallbackG, fallbackB
     end
     r = math.min(1, math.max(0, r))
     g = math.min(1, math.max(0, g))
@@ -84,6 +87,7 @@ local function snapshotStyle(rule)
     local config = EAM.db and EAM.db.config or nil
     local ruleStyle = rule and rule.style or nil
     local globalShowName = not config or config.showSpellName ~= false
+    local globalShowCasterName = config and config.showCasterName == true or false
     local globalShowCountdown = not config or config.showTimeVal ~= false
     local showCountdown = globalShowCountdown
     if ruleStyle and ruleStyle.showCountdown ~= nil then
@@ -92,6 +96,10 @@ local function snapshotStyle(rule)
     local showName = globalShowName
     if ruleStyle and ruleStyle.showName ~= nil then
         showName = ruleStyle.showName == true
+    end
+    local showCasterName = globalShowCasterName
+    if ruleStyle and ruleStyle.showCasterName ~= nil then
+        showCasterName = ruleStyle.showCasterName == true
     end
     local showStacks = true
     if ruleStyle and ruleStyle.showStacks ~= nil then
@@ -127,7 +135,10 @@ local function snapshotStyle(rule)
     if ruleStyle and ruleStyle.hideOutsideCombat ~= nil then
         hideOutsideCombat = ruleStyle.hideOutsideCombat == true
     end
+    local showAuraSwipe = (not config or config.showAuraCooldownSwipe ~= false)
+        and (not config or config.cooldownShadow ~= false)
     local swipeR, swipeG, swipeB = safeColorRGB(config and config.cooldownSwipeColor)
+    local edgeR, edgeG, edgeB = safeColorRGB(config and config.cooldownEdgeColor, 1.0, 0.82, 0.0)
     return {
         iconSize = safePositive(config and config.iconSize, 40),
         nameFontSize = TextPlacement.getFontSize(config, "spellName"),
@@ -140,14 +151,18 @@ local function snapshotStyle(rule)
         timerColor = TextPlacement.getColor(config, "timer"),
         applicationsColor = TextPlacement.getColor(config, "applications"),
         nameColor = TextPlacement.getColor(config, "spellName"),
+        showAuraSwipe = showAuraSwipe,
         swipeAlpha = safeAlpha(config and config.cooldownSwipeAlpha),
         swipeColor = { r = swipeR, g = swipeG, b = swipeB },
+        showCooldownEdge = (config and config.showCooldownEdge == true) or false,
+        edgeColor = { r = edgeR, g = edgeG, b = edgeB },
         borderStyleKey = AlertBorderStyles.resolveAura(rule and rule.unit or nil, rule and rule.filterString or nil),
         showBorder = not config or config.showBorder ~= false,
         dualCountdownProbe = config and config.nativeAuraDualCountdownProbe == true or false,
         showCountdown = showCountdown,
         showStacks = showStacks,
         showName = showName,
+        showCasterName = showCasterName,
         showApplicationBar = showApplicationBar,
         applicationBarMax = applicationBarMax,
         applicationBarMin = applicationBarMin,
@@ -569,12 +584,28 @@ local function initializeButton(auraButton, rule, container, slotIndex, style)
     auraButton.eamBorderStyleKey = style.borderStyleKey
     local cooldown = api.CreateFrame("Cooldown", nil, auraButton, "CooldownFrameTemplate")
     cooldown:SetAllPoints(auraButton)
+    local moduleEnabled = (style.showAuraSwipe ~= false)
+    local effectiveSwipeEnabled = moduleEnabled and ((style.swipeAlpha or 0) > 0)
+    local effectiveEdgeEnabled = moduleEnabled and (style.showCooldownEdge == true)
     if type(cooldown.SetHideCountdownNumbers) == "function" then
         cooldown:SetHideCountdownNumbers(not style.dualCountdownProbe)
     end
+    if type(cooldown.SetDrawEdge) == "function" then
+        pcall(cooldown.SetDrawEdge, cooldown, effectiveEdgeEnabled)
+    end
+    if effectiveEdgeEnabled and type(cooldown.SetEdgeColor) == "function" then
+        local ec = style.edgeColor or { r = 1.0, g = 0.82, b = 0.0 }
+        pcall(cooldown.SetEdgeColor, cooldown, ec.r, ec.g, ec.b, 1.0)
+    end
+    if type(cooldown.SetDrawBling) == "function" then
+        pcall(cooldown.SetDrawBling, cooldown, false)
+    end
+    if type(cooldown.SetDrawSwipe) == "function" then
+        pcall(cooldown.SetDrawSwipe, cooldown, effectiveSwipeEnabled)
+    end
     if type(cooldown.SetSwipeColor) == "function" then
         local sc = style.swipeColor or { r = 0, g = 0, b = 0 }
-        cooldown:SetSwipeColor(sc.r, sc.g, sc.b, style.swipeAlpha)
+        cooldown:SetSwipeColor(sc.r, sc.g, sc.b, effectiveSwipeEnabled and style.swipeAlpha or 0)
     end
 
     local timerText = auraButton:CreateFontString(nil, "OVERLAY", "GameFontHighlightOutline")
@@ -592,7 +623,11 @@ local function initializeButton(auraButton, rule, container, slotIndex, style)
     TextPlacement.applyColor(nameText, style.nameColor)
 
     auraButton:SetIcon(icon)
-    auraButton:SetDurationCooldown(cooldown)
+    if effectiveSwipeEnabled or effectiveEdgeEnabled or style.dualCountdownProbe then
+        auraButton:SetDurationCooldown(cooldown)
+    elseif type(cooldown.Hide) == "function" then
+        pcall(cooldown.Hide, cooldown)
+    end
     if style.showCountdown or style.dualCountdownProbe then
         auraButton:SetDurationText(timerText)
     else
@@ -638,7 +673,7 @@ local function initializeButton(auraButton, rule, container, slotIndex, style)
     bindApplicationBar(auraButton, style)
     bindDurationBar(auraButton, style)
 
-    if hasButtonMethod(auraButton, "SetCasterName") and (rule and rule.unit ~= "player") then
+    if style.showCasterName == true and hasButtonMethod(auraButton, "SetCasterName") and (rule and rule.unit ~= "player") then
         local casterText = auraButton:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmallOutline")
         TextPlacement.apply(casterText, auraButton, "OUTSIDE_TOP")
         TextPlacement.applyFont(casterText, style.nameFontSize or 10, style.fontFamily)

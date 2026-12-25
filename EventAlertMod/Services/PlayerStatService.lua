@@ -118,6 +118,238 @@ function PlayerStatService.getPlayerStatsConfig()
     return db.playerStats, classToken or "GLOBAL"
 end
 
+-- 取得玩家職業英文 Token（例如 "HUNTER"），優先使用 EAM SavedVariables 或 UnitClass
+function PlayerStatService.getPlayerClassToken()
+    local unitClassFn = api.UnitClass or _G.UnitClass
+    if unitClassFn then
+        local ok, _, classToken = pcall(unitClassFn, "player")
+        if ok and type(classToken) == "string" and classToken ~= "" then
+            return classToken
+        end
+    end
+    local unitClassBase = api.UnitClassBase or _G.UnitClassBase
+    if unitClassBase then
+        local ok, classToken = pcall(unitClassBase, "player")
+        if ok and type(classToken) == "string" and classToken ~= "" then
+            return classToken
+        end
+    end
+    return ""
+end
+
+-- Forever 1.60.1（永恆／無限）致命一擊三系拆解：對齊 Blizzard PaperDollFrame_SetCritChance
+-- 官方取 max(近戰致命, 遠程致命, 法術致命) 作為面板主值
+function PlayerStatService.getForeverCritBreakdown()
+    local bd = {
+        melee = nil,
+        ranged = nil,
+        spell = nil,
+        maxVal = nil,
+        rawSecret = nil,
+        hasSafe = false,
+    }
+    local function recordVal(v)
+        if isSafeNumber(v) then
+            bd.hasSafe = true
+            if bd.maxVal == nil or v > bd.maxVal then
+                bd.maxVal = v
+            end
+            return v
+        elseif v ~= nil and Util and Util.isSecretValue and Util.isSecretValue(v) then
+            bd.rawSecret = bd.rawSecret or v
+        elseif v ~= nil and issecretvalue and issecretvalue(v) then
+            bd.rawSecret = bd.rawSecret or v
+        end
+        return nil
+    end
+
+    local getMelee = api.GetCritChance or _G.GetCritChance
+    if getMelee then
+        local ok, v = pcall(getMelee)
+        if ok then bd.melee = recordVal(v) end
+    end
+
+    local getRanged = api.GetRangedCritChance or _G.GetRangedCritChance
+    if getRanged then
+        local ok, v = pcall(getRanged)
+        if ok then bd.ranged = recordVal(v) end
+    end
+
+    local getSpell = api.GetSpellCritChance or _G.GetSpellCritChance
+    if getSpell then
+        -- Forever camelot/paperdollframestats.lua:602 呼叫 GetSpellCritChance() 無參數
+        local ok, v = pcall(getSpell)
+        if ok and (isSafeNumber(v) or (issecretvalue and issecretvalue(v))) then
+            bd.spell = recordVal(v)
+        else
+            local bestSpell = nil
+            for school = 2, 7 do
+                local sOk, sv = pcall(getSpell, school)
+                if sOk then
+                    local safeSv = recordVal(sv)
+                    if safeSv and (bestSpell == nil or safeSv > bestSpell) then
+                        bestSpell = safeSv
+                    end
+                end
+            end
+            bd.spell = bestSpell
+        end
+    end
+    return bd
+end
+
+-- Forever 1.60.1（永恆／無限）加速三系拆解：對齊 Blizzard PaperDollFrame_SetHaste
+-- GetRangedHaste() 在 Forever 會回傳兩個值：baseRangedHaste 與 ammoHaste（箭袋／彈藥袋加速），兩者相加才是實際遠程加速；獵人加速僅影響遠程
+function PlayerStatService.getForeverHasteBreakdown()
+    local bd = {
+        melee = 0,
+        ranged = 0,
+        rangedBase = 0,
+        ammo = 0,
+        spell = 0,
+        maxVal = nil,
+        rawSecret = nil,
+        hasSafe = false,
+    }
+    local function recordSecret(v)
+        if v ~= nil and ((Util and Util.isSecretValue and Util.isSecretValue(v)) or (issecretvalue and issecretvalue(v))) then
+            bd.rawSecret = bd.rawSecret or v
+            return true
+        end
+        return false
+    end
+
+    local getMelee = api.GetMeleeHaste or _G.GetMeleeHaste
+    if getMelee then
+        local ok, v = pcall(getMelee)
+        if ok then
+            if isSafeNumber(v) then
+                bd.melee = v
+                bd.hasSafe = true
+                if bd.maxVal == nil or v > bd.maxVal then bd.maxVal = v end
+            else
+                recordSecret(v)
+            end
+        end
+    end
+
+    local getRanged = api.GetRangedHaste or _G.GetRangedHaste
+    if getRanged then
+        local ok, baseRanged, ammoHaste = pcall(getRanged)
+        if ok then
+            if isSafeNumber(baseRanged) then
+                local ammoSafe = isSafeNumber(ammoHaste) and ammoHaste or 0
+                local totalRanged = baseRanged + ammoSafe
+                bd.rangedBase = baseRanged
+                bd.ammo = ammoSafe
+                bd.ranged = totalRanged
+                bd.hasSafe = true
+                if bd.maxVal == nil or totalRanged > bd.maxVal then bd.maxVal = totalRanged end
+            else
+                recordSecret(baseRanged)
+                recordSecret(ammoHaste)
+            end
+        end
+    end
+
+    local getSpell = api.UnitSpellHaste or _G.UnitSpellHaste or api.GetHaste or _G.GetHaste
+    if getSpell then
+        local ok, v = pcall(getSpell, "player")
+        if ok then
+            if isSafeNumber(v) then
+                bd.spell = v
+                bd.hasSafe = true
+                if bd.maxVal == nil or v > bd.maxVal then bd.maxVal = v end
+            else
+                recordSecret(v)
+            end
+        end
+    end
+
+    return bd
+end
+
+-- Forever 1.60.1（永恆／無限）遠程武器攻擊速度、傷害、DPS 與武器熟練度讀取
+-- 對齊 Blizzard UnitRangedDamage("player") 與 PaperDollFrame_AddWeaponSkillLine(INVSLOT_RANGED)
+function PlayerStatService.getRangedWeaponInfo()
+    local info = {
+        speed = nil,
+        minDmg = nil,
+        maxDmg = nil,
+        dps = nil,
+        skillName = nil,
+        skillRank = nil,
+        skillMaxRank = nil,
+        skillModifier = 0,
+        rawSecret = nil,
+    }
+
+    local getRangedDmg = api.UnitRangedDamage or _G.UnitRangedDamage
+    if getRangedDmg then
+        local ok, speed, minDmg, maxDmg, posBonus, negBonus, percent = pcall(getRangedDmg, "player")
+        if ok then
+            if isSafeNumber(speed) then
+                info.speed = speed
+                if isSafeNumber(minDmg) and isSafeNumber(maxDmg) then
+                    info.minDmg = minDmg
+                    info.maxDmg = maxDmg
+                    if speed > 0 then
+                        local pct = (isSafeNumber(percent) and percent > 0) and percent or 1.0
+                        info.dps = (((minDmg + maxDmg) / 2.0) / speed) * pct
+                    else
+                        info.dps = 0
+                    end
+                end
+            elseif speed ~= nil and ((Util and Util.isSecretValue and Util.isSecretValue(speed)) or (issecretvalue and issecretvalue(speed))) then
+                info.rawSecret = speed
+            end
+        end
+    end
+
+    local getInvID = api.GetInventoryItemID or _G.GetInventoryItemID
+    local cItem = api.C_Item or _G.C_Item
+    local cSkill = api.C_SkillInfo or _G.C_SkillInfo
+    if getInvID and cItem and cItem.GetItemInfoInstant and cSkill and cSkill.GetSkillLineInfoByID then
+        local invSlotRanged = _G.INVSLOT_RANGED or 18
+        local ok, itemID = pcall(getInvID, "player", invSlotRanged)
+        if ok and isSafeNumber(itemID) and itemID > 0 then
+            local iOk, _, _, _, _, _, classID, subclassID = pcall(cItem.GetItemInfoInstant, itemID)
+            local weaponClassID = (Enum and Enum.ItemClass and Enum.ItemClass.Weapon) or 2
+            if iOk and classID == weaponClassID and isSafeNumber(subclassID) then
+                local skillID = nil
+                local ws = Enum and Enum.ItemWeaponSubclass
+                if ws then
+                    if subclassID == ws.Bows then skillID = 45
+                    elseif subclassID == ws.Guns then skillID = 46
+                    elseif subclassID == ws.Thrown then skillID = 176
+                    elseif subclassID == ws.Crossbows then skillID = 226
+                    elseif subclassID == ws.Wand then skillID = 228
+                    end
+                end
+                if not skillID then
+                    if subclassID == 2 then skillID = 45
+                    elseif subclassID == 3 then skillID = 46
+                    elseif subclassID == 16 then skillID = 176
+                    elseif subclassID == 18 then skillID = 226
+                    elseif subclassID == 19 then skillID = 228
+                    end
+                end
+                if skillID then
+                    local sOk, skillInfo = pcall(cSkill.GetSkillLineInfoByID, skillID)
+                    if sOk and type(skillInfo) == "table" then
+                        info.skillName = skillInfo.name
+                        info.skillRank = skillInfo.rank
+                        info.skillMaxRank = skillInfo.maxRank
+                        info.skillModifier = skillInfo.modifier or 0
+                    end
+                end
+            end
+        end
+    end
+
+    return info
+end
+
 -- 18 大支援屬性定義清單 (支援多重 API 容錯、戰鬥即時取值與最後已知有效值快取)
 local STAT_DEFINITIONS = {
     -- 主屬性
@@ -249,6 +481,11 @@ local STAT_DEFINITIONS = {
         defaultIcon = 132223, -- Ability_CriticalStrike
         category = "secondary",
         getRawValue = function()
+            if EAM.isForever and PlayerStatService.getForeverCritBreakdown then
+                local bd = PlayerStatService.getForeverCritBreakdown()
+                if bd.hasSafe and bd.maxVal ~= nil then return bd.maxVal end
+                if bd.rawSecret ~= nil then return bd.rawSecret end
+            end
             if GetCritChance then
                 local ok, val = pcall(GetCritChance)
                 if ok and val ~= nil then return val end
@@ -265,6 +502,7 @@ local STAT_DEFINITIONS = {
             end
             if GetCombatRatingBonus then
                 local cr = _G.CR_CRIT_MELEE or 9
+                local ok, val = pcall(GetCombatRatingBonus, cr)
                 if ok and val ~= nil then
                     return isSafeNumber(val) and (5.0 + val) or val
                 end
@@ -272,6 +510,13 @@ local STAT_DEFINITIONS = {
             return PlayerStatService.lastKnownStats["crit"] or 0
         end,
         getValue = function()
+            if EAM.isForever and PlayerStatService.getForeverCritBreakdown then
+                local bd = PlayerStatService.getForeverCritBreakdown()
+                if bd.hasSafe and bd.maxVal ~= nil and bd.maxVal >= 0 then
+                    PlayerStatService.lastKnownStats["crit"] = bd.maxVal
+                    return bd.maxVal
+                end
+            end
             if GetCritChance then
                 local ok, val = pcall(GetCritChance)
                 if ok and isSafeNumber(val) and val > 0 then
@@ -316,6 +561,11 @@ local STAT_DEFINITIONS = {
         defaultIcon = 132242, -- Ability_Hunter_RunningShot
         category = "secondary",
         getRawValue = function()
+            if EAM.isForever and PlayerStatService.getForeverHasteBreakdown then
+                local bd = PlayerStatService.getForeverHasteBreakdown()
+                if bd.hasSafe and bd.maxVal ~= nil then return bd.maxVal end
+                if bd.rawSecret ~= nil then return bd.rawSecret end
+            end
             local fn = GetHaste or UnitSpellHaste
             if fn then
                 local ok, val = pcall(fn, "player")
@@ -326,8 +576,13 @@ local STAT_DEFINITIONS = {
                 if ok and val ~= nil then return val end
             end
             if GetRangedHaste then
-                local ok, val = pcall(GetRangedHaste)
-                if ok and val ~= nil then return val end
+                local ok, baseVal, ammoVal = pcall(GetRangedHaste)
+                if ok and baseVal ~= nil then
+                    if isSafeNumber(baseVal) then
+                        return baseVal + (isSafeNumber(ammoVal) and ammoVal or 0)
+                    end
+                    return baseVal
+                end
             end
             if GetCombatRatingBonus then
                 local cr = _G.CR_HASTE_MELEE or 18
@@ -337,6 +592,13 @@ local STAT_DEFINITIONS = {
             return PlayerStatService.lastKnownStats["haste"] or 0
         end,
         getValue = function()
+            if EAM.isForever and PlayerStatService.getForeverHasteBreakdown then
+                local bd = PlayerStatService.getForeverHasteBreakdown()
+                if bd.hasSafe and bd.maxVal ~= nil and bd.maxVal >= 0 then
+                    PlayerStatService.lastKnownStats["haste"] = bd.maxVal
+                    return bd.maxVal
+                end
+            end
             local fn = GetHaste or UnitSpellHaste
             if fn then
                 local ok, val = pcall(fn, "player")
@@ -353,10 +615,13 @@ local STAT_DEFINITIONS = {
                 end
             end
             if GetRangedHaste then
-                local ok, val = pcall(GetRangedHaste)
-                if ok and isSafeNumber(val) and val > 0 then
-                    PlayerStatService.lastKnownStats["haste"] = val
-                    return val
+                local ok, baseVal, ammoVal = pcall(GetRangedHaste)
+                if ok and isSafeNumber(baseVal) then
+                    local total = baseVal + (isSafeNumber(ammoVal) and ammoVal or 0)
+                    if total > 0 then
+                        PlayerStatService.lastKnownStats["haste"] = total
+                        return total
+                    end
                 end
             end
             if GetCombatRatingBonus then
@@ -1366,6 +1631,74 @@ local STAT_DEFINITIONS = {
         end,
         format = "number",
     },
+    rangedAttackPower = {
+        key = "rangedAttackPower",
+        labelKey = "EAM_STAT_RANGED_ATTACK_POWER",
+        defaultLabel = "遠程攻擊強度",
+        defaultIcon = 132222, -- Ability_Hunter_SniperShot
+        category = "offense",
+        requiresForever = true,
+        getRawValue = function()
+            local getRAP = api.UnitRangedAttackPower or _G.UnitRangedAttackPower
+            if getRAP then
+                local ok, base, posBuff, negBuff = pcall(getRAP, "player")
+                if ok and base ~= nil then
+                    if isSafeNumber(base) then
+                        local total = base + (isSafeNumber(posBuff) and posBuff or 0) + (isSafeNumber(negBuff) and negBuff or 0)
+                        return math.max(0, total)
+                    end
+                    return base
+                end
+            end
+            return PlayerStatService.lastKnownStats["rangedAttackPower"] or 0
+        end,
+        getValue = function()
+            local getRAP = api.UnitRangedAttackPower or _G.UnitRangedAttackPower
+            if getRAP then
+                local ok, base, posBuff, negBuff = pcall(getRAP, "player")
+                if ok and isSafeNumber(base) then
+                    local total = math.max(0, base + (isSafeNumber(posBuff) and posBuff or 0) + (isSafeNumber(negBuff) and negBuff or 0))
+                    PlayerStatService.lastKnownStats["rangedAttackPower"] = total
+                    return total
+                end
+            end
+            return PlayerStatService.lastKnownStats["rangedAttackPower"] or 0
+        end,
+        format = "number",
+    },
+    rangedSpeed = {
+        key = "rangedSpeed",
+        labelKey = "EAM_STAT_RANGED_SPEED",
+        defaultLabel = "遠程攻速",
+        defaultIcon = 135498, -- INV_Weapon_Bow_07
+        category = "offense",
+        requiresForever = true,
+        getRawValue = function()
+            if PlayerStatService.getRangedWeaponInfo then
+                local info = PlayerStatService.getRangedWeaponInfo()
+                if isSafeNumber(info.speed) and info.speed >= 0 then
+                    return info.speed
+                end
+                if info.rawSecret ~= nil then
+                    return info.rawSecret
+                end
+            end
+            return PlayerStatService.lastKnownStats["rangedSpeed"] or 0
+        end,
+        getValue = function()
+            if PlayerStatService.getRangedWeaponInfo then
+                local info = PlayerStatService.getRangedWeaponInfo()
+                if isSafeNumber(info.speed) and info.speed >= 0 then
+                    PlayerStatService.lastKnownStats["rangedSpeed"] = info.speed
+                    return info.speed
+                end
+            end
+            return PlayerStatService.lastKnownStats["rangedSpeed"] or 0
+        end,
+        format = "number",
+        defaultDecimals = 2,
+        suffix = "s",
+    },
     dodge = {
         key = "dodge",
         labelKey = "EAM_STAT_DODGE",
@@ -1491,7 +1824,7 @@ local RETAIL_ORDERED_KEYS = {
 
 local FOREVER_ORDERED_KEYS = {
     "strength", "agility", "stamina", "intellect", "spirit", "mana",
-    "attackPower", "crit", "haste", "spiritManaRegen", "defenseSkill",
+    "attackPower", "rangedAttackPower", "rangedSpeed", "crit", "haste", "spiritManaRegen", "defenseSkill",
     "dodge", "parry", "block",
     "armor", "resistArcane", "resistFire", "resistFrost", "resistNature", "resistShadow",
     "runSpeed", "swimSpeed",
@@ -1839,12 +2172,12 @@ local function renderStatValueText(fontString, val, rawVal, formatType, decimals
             if not ok then pcall(fontString.SetText, fontString, "0.0" .. (suffix or "")) end
         elseif formatType == "number" or formatType == "largeNumber" then
             if decimals == 0 then
-                local ok = pcall(fontString.SetFormattedText, fontString, "%d", targetVal)
-                if not ok then pcall(fontString.SetText, fontString, "0") end
+                local ok = pcall(fontString.SetFormattedText, fontString, "%d" .. escapedSuffix, targetVal)
+                if not ok then pcall(fontString.SetText, fontString, "0" .. (suffix or "")) end
             else
-                local fmt = "%." .. decimals .. "f"
+                local fmt = "%." .. decimals .. "f" .. escapedSuffix
                 local ok = pcall(fontString.SetFormattedText, fontString, fmt, targetVal)
-                if not ok then pcall(fontString.SetText, fontString, "0") end
+                if not ok then pcall(fontString.SetText, fontString, "0" .. (suffix or "")) end
             end
         else
             local ok = pcall(fontString.SetFormattedText, fontString, "%s", targetVal)
@@ -1858,6 +2191,12 @@ local function renderStatValueText(fontString, val, rawVal, formatType, decimals
         if formatType == "percent" then
             local ok = pcall(fontString.SetFormattedText, fontString, "%." .. decimals .. "f" .. escapedSuffix, 0)
             if not ok then pcall(fontString.SetText, fontString, "0.0" .. (suffix or "")) end
+        elseif suffix and suffix ~= "" then
+            if decimals == 0 then
+                pcall(fontString.SetFormattedText, fontString, "%d" .. escapedSuffix, 0)
+            else
+                pcall(fontString.SetFormattedText, fontString, "%." .. decimals .. "f" .. escapedSuffix, 0)
+            end
         else
             pcall(fontString.SetFormattedText, fontString, "%d", 0)
         end
@@ -1865,7 +2204,15 @@ local function renderStatValueText(fontString, val, rawVal, formatType, decimals
     end
 
     if numVal == 0 and (formatType == "number" or formatType == "largeNumber") then
-        pcall(fontString.SetFormattedText, fontString, "%d", 0)
+        if suffix and suffix ~= "" then
+            if decimals == 0 then
+                pcall(fontString.SetFormattedText, fontString, "%d" .. escapedSuffix, 0)
+            else
+                pcall(fontString.SetFormattedText, fontString, "%." .. decimals .. "f" .. escapedSuffix, 0)
+            end
+        else
+            pcall(fontString.SetFormattedText, fontString, "%d", 0)
+        end
         return
     end
 
@@ -1889,12 +2236,12 @@ local function renderStatValueText(fontString, val, rawVal, formatType, decimals
         end
     elseif formatType == "number" or formatType == "largeNumber" then
         if decimals == 0 then
-            local ok = pcall(fontString.SetFormattedText, fontString, "%d", math.floor(numVal + 0.5))
-            if not ok then pcall(fontString.SetText, fontString, tostring(math.floor(numVal + 0.5))) end
+            local ok = pcall(fontString.SetFormattedText, fontString, "%d" .. escapedSuffix, math.floor(numVal + 0.5))
+            if not ok then pcall(fontString.SetText, fontString, tostring(math.floor(numVal + 0.5)) .. (suffix or "")) end
         else
-            local fmt = "%." .. decimals .. "f"
+            local fmt = "%." .. decimals .. "f" .. escapedSuffix
             local ok = pcall(fontString.SetFormattedText, fontString, fmt, numVal)
-            if not ok then pcall(fontString.SetText, fontString, string.format(fmt, numVal)) end
+            if not ok then pcall(fontString.SetText, fontString, string.format("%." .. decimals .. "f", numVal) .. (suffix or "")) end
         end
     else
         pcall(fontString.SetFormattedText, fontString, "%s", tostring(numVal))
@@ -1908,10 +2255,16 @@ local function formatStatNumber(val, formatType, decimals, shortNumber, suffix)
         if formatType == "percent" then
             return suffix and ("0.0" .. suffix) or "0.0"
         end
+        if suffix and suffix ~= "" then
+            return (decimals == 0 and "0" or string.format("%." .. decimals .. "f", 0)) .. suffix
+        end
         return "0"
     end
 
     if val == 0 and (formatType == "number" or formatType == "largeNumber") then
+        if suffix and suffix ~= "" then
+            return (decimals == 0 and "0" or string.format("%." .. decimals .. "f", 0)) .. suffix
+        end
         return "0"
     end
 
@@ -1927,11 +2280,13 @@ local function formatStatNumber(val, formatType, decimals, shortNumber, suffix)
         local str = string.format("%." .. decimals .. "f", val)
         return suffix and (str .. suffix) or str
     elseif formatType == "number" or formatType == "largeNumber" then
+        local out
         if decimals == 0 then
-            return string.format("%d", math.floor(val + 0.5))
+            out = string.format("%d", math.floor(val + 0.5))
         else
-            return string.format("%." .. decimals .. "f", val)
+            out = string.format("%." .. decimals .. "f", val)
         end
+        return (suffix and suffix ~= "") and (out .. suffix) or out
     end
     return tostring(val)
 end
@@ -1963,6 +2318,12 @@ function PlayerStatService.getStatTooltipInfo(key)
         lines[#lines + 1] = { text = string.format("• 提高護甲值 %d 點 (每 1 點敏捷 = 2 護甲)", armor), r = 0.9, g = 0.9, b = 0.9 }
         lines[#lines + 1] = { text = "• 提高物理近戰與遠程致命一擊機率", r = 0.9, g = 0.9, b = 0.9 }
         lines[#lines + 1] = { text = "• 提高閃躲攻擊機率", r = 0.9, g = 0.9, b = 0.9 }
+        if EAM.isForever and PlayerStatService.getPlayerClassToken then
+            local classToken = PlayerStatService.getPlayerClassToken()
+            if classToken == "HUNTER" or classToken == "ROGUE" or classToken == "WARRIOR" then
+                lines[#lines + 1] = { text = "• 提高遠程攻擊強度 (獵人／戰士／盜賊敏捷同時加成遠程攻強)", r = 0.2, g = 0.9, b = 1.0 }
+            end
+        end
     elseif key == "intellect" then
         title = string.format("%s: %d", label, math.floor(val + 0.5))
         local mana = math.floor(val * 15)
@@ -1979,15 +2340,92 @@ function PlayerStatService.getStatTooltipInfo(key)
     elseif key == "attackPower" then
         title = string.format("%s: %d", label, math.floor(val + 0.5))
         local dps = val / 14.0
-        lines[#lines + 1] = { text = string.format("• 近戰與遠程武器傷害每秒提高 %.1f 點", dps), r = 0.9, g = 0.9, b = 0.9 }
+        lines[#lines + 1] = { text = string.format("• 近戰武器傷害每秒提高 %.1f 點", dps), r = 0.9, g = 0.9, b = 0.9 }
+        lines[#lines + 1] = { text = "• 依力量和敏捷提高", r = 0.8, g = 0.8, b = 0.8 }
         lines[#lines + 1] = { text = "• 【核心換算】每擁有 14 點攻擊強度，每秒提高 1 點傷害 (14 AP = 1 DPS)", r = 0.2, g = 0.9, b = 1.0 }
-        lines[#lines + 1] = { text = "• 攻擊強度受力量與敏捷屬性加成", r = 0.8, g = 0.8, b = 0.8 }
+        if EAM.isForever then
+            local rap = PlayerStatService.getStatValue("rangedAttackPower")
+            if isSafeNumber(rap) and rap > 0 then
+                lines[#lines + 1] = { text = string.format("• 遠程攻擊強度: %d (遠程武器傷害每秒提高 %.1f 點)", math.floor(rap + 0.5), rap / 14.0), r = 1.0, g = 0.82, b = 0.2 }
+            end
+        end
+    elseif key == "rangedAttackPower" then
+        title = string.format("%s: %d", label, math.floor(val + 0.5))
+        local dps = val / 14.0
+        lines[#lines + 1] = { text = string.format("• 遠程武器傷害每秒提高 %.1f 點", dps), r = 0.9, g = 0.9, b = 0.9 }
+        lines[#lines + 1] = { text = "• 依敏捷提高", r = 0.8, g = 0.8, b = 0.8 }
+        lines[#lines + 1] = { text = "• 【核心換算】每擁有 14 點遠程攻擊強度，每秒提高 1 點傷害 (14 RAP = 1 DPS)", r = 0.2, g = 0.9, b = 1.0 }
+    elseif key == "rangedSpeed" then
+        local info = PlayerStatService.getRangedWeaponInfo and PlayerStatService.getRangedWeaponInfo() or {}
+        local spd = isSafeNumber(info.speed) and info.speed or (isSafeNumber(val) and val or 0)
+        title = string.format("遠程: %.2f 秒", spd)
+        lines[#lines + 1] = { text = string.format("• 攻擊速度（秒）: %.2f", spd), r = 0.9, g = 0.9, b = 0.9 }
+        if isSafeNumber(info.minDmg) and isSafeNumber(info.maxDmg) then
+            lines[#lines + 1] = { text = string.format("• 傷害: %d - %d", math.floor(info.minDmg + 0.5), math.floor(info.maxDmg + 0.5)), r = 0.9, g = 0.9, b = 0.9 }
+        end
+        if isSafeNumber(info.dps) then
+            lines[#lines + 1] = { text = string.format("• 每秒傷害 (DPS): %.1f", info.dps), r = 1.0, g = 0.82, b = 0.2 }
+        end
+        if info.skillName and isSafeNumber(info.skillRank) and isSafeNumber(info.skillMaxRank) then
+            if isSafeNumber(info.skillModifier) and info.skillModifier ~= 0 then
+                lines[#lines + 1] = { text = string.format("• %s: %d (%+d)/%d", info.skillName, info.skillRank, info.skillModifier, info.skillMaxRank), r = 0.9, g = 0.9, b = 0.9 }
+            else
+                lines[#lines + 1] = { text = string.format("• %s: %d/%d", info.skillName, info.skillRank, info.skillMaxRank), r = 0.9, g = 0.9, b = 0.9 }
+            end
+        end
+        lines[#lines + 1] = { text = "• 【遠程加速機制】箭袋／彈藥袋加速與遠程急速會直接縮短遠程攻擊間隔", r = 0.2, g = 0.9, b = 1.0 }
     elseif key == "crit" then
-        title = string.format("%s: %.2f%%", label, val)
+        title = string.format("%s: %.1f%%", label, val)
+        if EAM.isForever and PlayerStatService.getForeverCritBreakdown then
+            local bd = PlayerStatService.getForeverCritBreakdown()
+            local classToken = PlayerStatService.getPlayerClassToken and PlayerStatService.getPlayerClassToken() or ""
+            local isRangedClass = (classToken == "HUNTER" or classToken == "WARRIOR" or classToken == "ROGUE")
+            if isSafeNumber(bd.melee) then
+                lines[#lines + 1] = { text = string.format("• 近戰致命一擊機率提高 %.2f%%", bd.melee), r = 0.9, g = 0.9, b = 0.9 }
+            end
+            if isSafeNumber(bd.ranged) and (isRangedClass or bd.ranged > 0) then
+                lines[#lines + 1] = { text = string.format("• 遠程致命一擊機率提高 %.2f%%", bd.ranged), r = 0.9, g = 0.9, b = 0.9 }
+            end
+            if isSafeNumber(bd.spell) then
+                lines[#lines + 1] = { text = string.format("• 法術致命一擊機率提高 %.2f%%", bd.spell), r = 0.9, g = 0.9, b = 0.9 }
+            end
+        end
         lines[#lines + 1] = { text = "• 近戰與遠程致命依敏捷提高，法術致命依智力提高", r = 0.9, g = 0.9, b = 0.9 }
         lines[#lines + 1] = { text = "• 近戰與遠程致命造成傷害提高 100% (造成 200% 傷害)", r = 1.0, g = 0.82, b = 0.2 }
         lines[#lines + 1] = { text = "• 法術和治療致命效果提高 50% (造成 150% 效果)", r = 1.0, g = 0.82, b = 0.2 }
         lines[#lines + 1] = { text = "• 【永恆特色】多數週期性持續傷害/治療 (DoT/HoT) 可造成致命一擊", r = 0.2, g = 0.9, b = 1.0 }
+    elseif key == "haste" then
+        title = string.format("%s: %.1f%%", label, val)
+        if EAM.isForever and PlayerStatService.getForeverHasteBreakdown then
+            local bd = PlayerStatService.getForeverHasteBreakdown()
+            local classToken = PlayerStatService.getPlayerClassToken and PlayerStatService.getPlayerClassToken() or ""
+            local isRangedClass = (classToken == "HUNTER" or classToken == "WARRIOR" or classToken == "ROGUE")
+            local hasLine = false
+            if isSafeNumber(bd.melee) and bd.melee > 0 then
+                lines[#lines + 1] = { text = string.format("• 近戰攻擊速度提高 %.2f%%", bd.melee), r = 0.9, g = 0.9, b = 0.9 }
+                hasLine = true
+            end
+            if isSafeNumber(bd.ranged) and bd.ranged > 0 and (isRangedClass or (isSafeNumber(bd.ammo) and bd.ammo > 0)) then
+                if isSafeNumber(bd.ammo) and bd.ammo > 0 then
+                    lines[#lines + 1] = { text = string.format("• 遠程攻擊速度提高 %.2f%% (含箭袋／彈藥袋 +%.1f%%)", bd.ranged, bd.ammo), r = 0.9, g = 0.9, b = 0.9 }
+                else
+                    lines[#lines + 1] = { text = string.format("• 遠程攻擊速度提高 %.2f%%", bd.ranged), r = 0.9, g = 0.9, b = 0.9 }
+                end
+                hasLine = true
+            end
+            if isSafeNumber(bd.spell) and bd.spell > 0 then
+                lines[#lines + 1] = { text = string.format("• 施法速度提高 %.2f%%", bd.spell), r = 0.9, g = 0.9, b = 0.9 }
+                hasLine = true
+            end
+            if not hasLine then
+                lines[#lines + 1] = { text = "• 當前加速加成: 0.00%", r = 0.9, g = 0.9, b = 0.9 }
+            end
+            if classToken == "HUNTER" then
+                lines[#lines + 1] = { text = "• 【獵人加速機制】永恆服獵人加速僅影響遠程攻擊速度，不影響近戰或施法速度", r = 0.2, g = 0.9, b = 1.0 }
+            end
+        else
+            lines[#lines + 1] = { text = string.format("• 提高攻擊速度、施法速度與週期性效果跳速 (%.2f%%)", isSafeNumber(val) and val or 0), r = 0.9, g = 0.9, b = 0.9 }
+        end
     elseif key == "defenseSkill" then
         title = string.format("%s: %d", label, math.floor(val + 0.5))
         lines[#lines + 1] = { text = "• 提高閃躲、格擋與招架機率，降低被敵人命中與致命機率", r = 0.9, g = 0.9, b = 0.9 }
@@ -2369,7 +2807,7 @@ function PlayerStatService.update()
                 if EAM.isForever and (data.key == "spirit" or data.key == "spiritManaRegen") and PlayerStatService.formatSpiritDisplay then
                     item.valText:SetText(PlayerStatService.formatSpiritDisplay(data.key, data.cfg))
                 else
-                    renderStatValueText(item.valText, data.val, data.rawVal, data.def.format, data.cfg.decimals, data.cfg.shortNumber, data.def.suffix)
+                    renderStatValueText(item.valText, data.val, data.rawVal, data.def.format, data.cfg.decimals ~= nil and data.cfg.decimals or data.def.defaultDecimals, data.cfg.shortNumber, data.def.suffix)
                 end
             end
         end
@@ -2586,7 +3024,7 @@ function PlayerStatService.update()
                 end
             end
         else
-            renderStatValueText(item.valText, val, rawVal, def.format, cfg.decimals, cfg.shortNumber, def.suffix)
+            renderStatValueText(item.valText, val, rawVal, def.format, cfg.decimals ~= nil and cfg.decimals or def.defaultDecimals, cfg.shortNumber, def.suffix)
         end
         if not isSpiritSpecial and cfg.fontSizeValue then
             if EAM.UI.TextPlacement and EAM.UI.TextPlacement.applyFont then
@@ -2660,6 +3098,10 @@ function PlayerStatService.update()
                 end
             elseif def.category == "primary" then
                 maxVal = 50000
+            elseif data.key == "rangedSpeed" then
+                maxVal = 4.0
+            elseif data.key == "attackPower" or data.key == "rangedAttackPower" then
+                maxVal = EAM.isForever and 2000 or 50000
             elseif data.key == "armor" then
                 maxVal = 30000
             end
@@ -2940,6 +3382,8 @@ function PlayerStatService.initialize()
                     PlayerStatService.onPlayerPowerUpdate()
                 end
             end)
+            router.register("UNIT_RANGEDDAMAGE", onEvent)
+            router.register("UNIT_ATTACK_SPEED", onEvent)
         end
         router.register("PLAYER_SPECIALIZATION_CHANGED", onPrewarmEvent)
         router.register("PLAYER_ENTERING_WORLD", onPrewarmEvent)

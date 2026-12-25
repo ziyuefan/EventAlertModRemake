@@ -119,7 +119,7 @@
 ## 本機 WoW 開發環境基準
 
 - WoW 安裝根目錄由 `Deploy/Deploy-EventAlertMod.ps1` 優先從 Windows Registry 偵測，使用者必須在互動部署前確認或改填。
-- Git 專案根：`D:\Project_EventAlertMod`；唯一插件來源：`D:\Project_EventAlertMod\EventAlertMod`；AI 治理：`D:\Project_EventAlertMod\.AI`。
+- Git 專案根：`D:\Project\AGY\EventAlertMod`；唯一插件來源：`D:\Project\AGY\EventAlertMod\EventAlertMod`；AI 治理：`D:\Project\AGY\EventAlertMod\.AI`。
 - 舊目錄 `D:\EventAlertMod` 已停用，任何 Agent 都不得讀取、寫入、比較或作 fallback。
 - 2026-08-21 唯讀 metadata：`_retail_` 與 `_ptr_` 為 `12.1.0.69382`，`_xptr_` 為 `12.0.7.68887`；版本會變動，部署與實測前須重新讀取執行檔 `ProductVersion`。
 - 部署目標固定為各版本目錄下的 `Interface\AddOns\EventAlertMod`。安全實體資料夾可先備份後更新；missing 目標可建立；Reparse Point 與檔案目標一律停止。
@@ -287,14 +287,15 @@ Retail 12.x 可能將光環、冷卻、作用、時間、單位或字串資料�
 - 所有協作與 PR 審查必須遵循 `.AI/Docs/21_RACI_EXPERTS_MATRIX.md` 的權責分工與審查原則。
 - **子代理 API 變更即時探測協議**：派發涉及 WoW API、FrameXML、原生光環、冷卻、事件或底層工具之子代理時，Prompt 必須明確注入或指示其調研 `https://warcraft.wiki.gg/wiki/Patch_12.1.5/API_changes` 之最新情報（目前基準為 PTR 3 Build 69952），嚴禁依賴過期假設或猜測參數。
 
-## 雙軌動態模型調度與 Level 3 XML 派工契約 (Track A / Track B)
+## 雙模型治理架構（Neon Extra High ＋ Hydrogen 動態強度 / Orchestrator (Neon)）
 
-- **現行作用中軌道（Active Track）**：**Track B**（`Gemini 4 Hydrogen (XHigh)` 擔任首席架構師與冷面審查仲裁者 ＋ `Gemini 4 Hydrogen` 動態四階 `LOW / MEDIUM / HIGH / XHIGH` 執行群）。Track A（`Gemini 4 Argon (High)` 仲裁 ＋ `Hydrogen` 動態）留存為高配額恢復備援軌；非經使用者明確指示不跨軌自動切換（權威定義見 `.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml` v1.4 與 `.AI/skills/eam-dual-track-orchestration/SKILL.md`）。
+- **AGY 內建模式優先原則**：若少年欸於 AGY 選用 **`Orchestrator (Neon)`**，則以 **AGY 內建的雙模型調度機制**為主，不另行覆寫或衝突干預。
+- **手動雙模型分工**：以 **`Gemini 4 Neon (Extra High)`** 擔任主要規劃、派工與冷面審查仲裁模型；以 **`Gemini 4 Hydrogen`** 依任務複雜度採動態思考強度（`LOW / MEDIUM / HIGH / XHIGH`）作為執行派工模型（原 Argon 與 Flash 模型治理已全面移除；權威定義見 `.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml` v1.6）。
 - **強制首行回覆狀態標籤**：每次正式回覆使用者時，第一行固定輸出：
-  `【任務階段：＜階段名稱＞｜建議模型與檔位：Hydrogen (LOW / MEDIUM / HIGH / EXTRA) 或 Argon｜治理模式：輕量 / L1+L2 / 完整 XML】`
-- **四階調度與降檔紀律**：`[TIER: LOW]` 負責 `FOLDER_INDEX` / 簽章 / 靜態表清洗；`[TIER: MEDIUM]` 負責黃金樣板施工；`[TIER: HIGH]` 負責單／跨模組功能與 CLI 驗證；`[TIER: EXTRA / Argon]` 負責架構定錨、多版本相容層重寫與新對話冷面漂移審查（`Cold-Context Drift Audit`）。若發現高檔位執行 `[TIER: LOW]` 任務，須主動建議降檔。
+  `【任務階段：＜階段名稱＞｜建議模型與檔位：Neon (Extra High) / Hydrogen (LOW / MEDIUM / HIGH / XHIGH) / Orchestrator (Neon)｜治理模式：輕量 / L1+L2 / 完整 XML】`
+- **四階調度與降檔紀律**：`[TIER: LOW]`（`Hydrogen - Low`）負責 `FOLDER_INDEX` / 簽章 / 靜態表清洗；`[TIER: MEDIUM]`（`Hydrogen - Medium`）負責黃金樣板施工；`[TIER: HIGH]`（`Hydrogen - High`）負責單／跨模組功能與 CLI 驗證；`[TIER: ARCHITECT / REVIEW]`（`Neon (Extra High)` 或 `Orchestrator (Neon)`）負責主要規劃、派工定錨、多版本相容層重寫與新對話冷面漂移審查（`Cold-Context Drift Audit`）。若發現高檔位執行 `[TIER: LOW]` 任務，須主動建議降檔。
 - **反漂移與資料隔離**：遵守 Index-First（先查 `PROJECT_MEMORY.md`、`00_INDEX.md`、`FOLDER_INDEX.html`、`EventAlertMod.toc`），嚴禁解除 `table.freeze`，嚴禁在 `Core/Services/UI` 混入靜態法術清單（須隔離於 `EventAlertMod/Data/`），嚴格區隔 `Retail 12.1.5` 與 `Forever 1.60.1`（繁中「永恆」／簡中「无限」，Interface `16001`，非 `Classic Era`）。
-- **Level 3 閉合 XML 契約**：動及底層事件引擎或跨 3+ 核心模組時，須先依 `<level3_closed_xml_ticket_standard>` 輸出完整閉合 `<argon_ticket>` XML（含 `<scope>`、`<immutable_files>`、`<invariants>`、`<verification>`、`<cold_context_review>`）獲確認後方可施工。
+- **Level 3 閉合 XML 契約**：動及底層事件引擎或跨 3+ 核心模組時，須先依 `<level3_closed_xml_ticket_standard>` 輸出完整閉合 `<eam_ticket>` XML（含 `<scope>`、`<immutable_files>`、`<invariants>`、`<verification>`、`<cold_context_review>`）獲確認後方可施工。
 
 ## 機密憑證與 Token 安全防護規範 (Secret & Token Security Governance)
 
@@ -344,6 +345,8 @@ Retail 12.x 可能將光環、冷卻、作用、時間、單位或字串資料�
     - 低機率致命風險（戰鬥中 Taint 擴散、Action Blocked 限制、Secret 運算越界、GC 負載峰值等）。
     - 實機排查技巧與立即對策指引。
 13. 下一步建議任務。
+14. **📧 每輪工作結果同步寄送 `ziyuefan@gmail.com`**：
+    - 每輪開發、整理或分析工作完成時，除於對話回覆少年欸外，一律透過已連線之 `gmail` 插件 CLI（先以 `write_file` 於會話 `scratch/` 寫入 UTF-8 Markdown 內文，再執行 `gmail mutate send --to "ziyuefan@gmail.com" --subject "..." --md --body-file <path>`；Windows 避免於 `--subject` 使用 `%`、`"` 或裸 `&`）另寄一份結構化工作結果摘要信件至 `ziyuefan@gmail.com`。嚴禁於信件夾帶任何 API Token 或私人 WTF 帳密資料。
 
 ## 開發完成主動執行故障預測與威脅推論原則 (Proactive Failure Prediction & Threat Inference Protocol)
 

@@ -424,10 +424,10 @@ def main():
     ol_count = len(re.findall(r'<ol[\s>]', final_html))
     code_count = len(re.findall(r'<code[\s>]', final_html))
 
-    assert details_count == 33, f"Expected 33 details, got {details_count}"
-    assert details_end_count == 33, f"Expected 33 closing details, got {details_end_count}"
-    assert summary_count == 33, f"Expected 33 summaries, got {summary_count}"
-    assert details_content_count == 33, f"Expected 33 details-content, got {details_content_count}"
+    assert details_count >= 34, f"Expected at least 34 details, got {details_count}"
+    assert details_end_count == details_count, f"Expected {details_count} closing details, got {details_end_count}"
+    assert summary_count == details_count, f"Expected {details_count} summaries, got {summary_count}"
+    assert details_content_count == details_count, f"Expected {details_count} details-content, got {details_content_count}"
     assert len(remaining_tables) == 0, f"Expected 0 tables, got {len(remaining_tables)}"
     assert remaining_spoilers == 0, f"Expected 0 spoilers, got {remaining_spoilers}"
     assert remaining_slashes == 0, f"Expected 0 self-closing slashes, got {remaining_slashes}"

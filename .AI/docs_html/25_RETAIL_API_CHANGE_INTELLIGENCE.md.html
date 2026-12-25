@@ -522,9 +522,10 @@
 <ul>
 <li>專案範圍：僅 WoW Retail。</li>
 <li>起始基線：12.0.0。</li>
-<li>活動專案 TOC：<code>120007, 120100</code>，同一套程式以 capability gate 區分 12.0.7 與 12.1。</li>
-<li>12.1 狀態：PTR／持續修訂；不得宣稱正式相容。</li>
-<li>最後查證：2026-08-13。</li>
+<li>活動專案 TOC：<code>120007, 120100, 120105, 120107, 16001</code>，同一套程式以 capability gate 區分 12.0.7、12.1.5／12.1.7 與 Forever 1.60.1。</li>
+<li>12.1.7 狀態：已上線正式服（Build <code>71263</code> / TOC <code>120107</code>）；已完成 Wiki、<code>Gethe/wow-ui-source</code> 與 <code>Ketho/BlizzardInterfaceResources</code> 全量比對與相容升級。</li>
+<li>12.2.0 狀態：Midnight: Eclipse PTR Build <code>71601</code>（TOC <code>120200</code>；Wiki Blue Post 至 PTR 3 <code>71509</code>）；<strong>暴雪尚未正式開放 PTR 12.2.0 實機上線，現階段「暫停 12.2.0 代碼開發」，改採「定期探訪 PTR 1 ~ PTR N 持續吸收與增量校正」模式</strong>。已完成 PTR 1 (<code>71269</code>) → PTR 2 (<code>71330</code>) → PTR 3 (<code>71509</code>) → Build <code>71601</code> (<code>a8c7d2407d7189ef471eba5a8b6057f14c15d174</code>, <code>SecretCapability</code> 6 能力位元架構重整) Wiki ＋ <code>Gethe/wow-ui-source@12.2.0</code> C++ 生成 API 契約實證與全庫 84 支現役 Lua 靜態複審（<code>main</code> 維持純淨 Retail <code>12.1.7</code> + Forever <code>1.60.1</code>）。</li>
+<li>最後查證：2026-12-24（Build <code>71601</code> 增量校正）。</li>
 <li>Wiki revision time 均為頁面修訂時間，不是遊戲 patch 發布時間。</li>
 </ul>
 <h2 id="2-apichg">2. APICHG 專家章程</h2>
@@ -554,7 +555,7 @@
 <li>專案 Markdown、活動 TOC 與實際 Lua 命中。</li>
 <li>搜尋摘要只作線索，不得單獨成為架構結論。</li>
 </ol>
-<h2 id="4-1200-1215">4. 12.0.0 至 12.1.5 版本演進</h2>
+<h2 id="4-1200-1220">4. 12.0.0 至 12.2.0 版本演進</h2>
 <table>
 <thead>
 <tr>
@@ -614,6 +615,20 @@
 <td><code>6912957</code> / <code>6905828</code>，2026-10-09 19:28:37</td>
 <td>C_Timer.NewTimedSignalMap、C_UnitAuras.GetRefreshCarryOverDuration、AddPandemicActive/Enter/LeaveAnimation、AddAuraSound (限長5s且throttle&lt;=5s)、C_Intl、C_Weather、C++ math/table/string 加速、CreateFrameWithOptions、SetRoundLayoutToNearestPixel；移除 10 大舊時代相容模組 (Blizzard_Deprecated)</td>
 <td>實裝 TimedSignalMap 原生排程、精準 Pandemic 窗口、C++ 工具 polyfills，全面移除 deprecated 依賴，並嚴格遵循 5s 音效節流限制</td>
+</tr>
+<tr>
+<td>12.1.7</td>
+<td style="text-align: right;"><code>120107</code></td>
+<td><code>6919765</code>，2026-10-16 22:38:53</td>
+<td>合併 Patch 1.60.1 API（含 <code>C_Item.GetWeaponEnchantInfo</code>、<code>C_Spell.GetItemCooldown</code>、<code>UnitResistance</code>）；新增 <code>ForbiddenAspect.QueryTimerDuration</code> (<code>SetDurationBar</code>)、<code>SecretAspect.FrameStrata</code>、<code>C_LossOfControl</code> 全域 Secret 化；<code>C_Spell.IsSpellCrowdControl</code> 收緊 <code>SecretArguments=AllowedWhenUntainted</code>；GUID serverID/spawnID 會話混淆；TOC 移除 <code>[Game]</code>/<code>[Family]</code> 展開（<code>[AllowLoadGameType]</code> 正常）</td>
+<td>零 P0 阻斷；補入 <code>120107</code>（保留 <code>16001</code>），於 <code>WeaponEnchantService</code> 增設 <code>enchantIconID &gt; 0</code> 安全守衛，<code>PlayerStatService</code> 維持 <code>EAM.isForever</code> 隔離，待實機驗證附魔/物品冷卻/LoC 路徑</td>
+</tr>
+<tr>
+<td>12.2.0 (PTR 1 ~ Build 71601)</td>
+<td style="text-align: right;"><code>120200</code></td>
+<td>PTR 1 <code>71269</code>／PTR 2 <code>71330</code>／PTR 3 <code>71509</code>／Build <code>71601</code>（<code>2026-12-22</code>, <code>a8c7d240</code>；<code>wow-api-nighthawk</code> ＋ <code>Gethe/wow-ui-source@12.2.0</code> C++ 生成檔實證）</td>
+<td><strong><code>71601</code> 重大重整</strong>：將 <code>Enum.SecretTag.Quantity</code>/<code>hassecrettag</code>/<code>secretwrapwithtag</code> 全面替換為 <strong>6 能力位元 <code>Enum.SecretCapability</code>（<code>Scalar=2</code>/<code>Index=4</code>/<code>Format=8</code>/<code>Toggle=16</code>/<code>Color=32</code>/<code>Asset=64</code>）</strong> ＋ <code>hasallsecretcaps</code>/<code>hasanysecretcaps</code>/<code>secretwrapwithcaps</code>；並為 <strong><code>SpellChargeInfo.currentCharges</code>、<code>UnitStat</code>/<code>UnitArmor</code>/<code>UnitSpellHaste</code>/<code>GetUnitSpeed</code> 與 <code>PlayerScript</code> 屬性全面補上 <code>SecretCaps={ "Scalar", "Format" }</code></strong>（<code>StatusBar:SetValue</code> 改為 <code>SecretArgumentsRequiredCaps={ "Scalar" }</code>）；<code>C_Spell.GetSpellTexture</code>/<code>GetTotemInfo</code> 補上 <code>Asset</code>/<code>Toggle</code>；<code>SetAlphaFromBoolean</code>/<code>EvaluateColorValueFromBoolean</code> 要求 <code>Toggle</code>+<code>Color</code>；<code>CooldownViewer.xml</code> 改用 <code>preventProtectedDependents="true"</code>；<code>C_Navigation</code> 收緊為 <code>SecureOnly</code>；維持受保護 Tooltip <code>IsProtectedFunction=true</code> ＋ <code>CheckAllowProtectedFunctions(self)</code> 與 <code>string.format</code>/<code>SetFormattedText</code> <code>&lt;invalid format string&gt;</code></td>
+<td><strong>暫停 12.2.0 開發（暴雪尚未開放 PTR 上線），持續追蹤 PTR 1 ~ PTR N 校正</strong>；<code>71601</code> 重大解鎖 <code>currentCharges</code> 與主屬性/護甲/急速/速度之 <code>Scalar</code> Sink 放行，<code>CooldownService</code>/<code>PlayerStatService</code> 改以 <code>hasanysecretcaps(..., Enum.SecretCapability.Scalar)</code> 門禁；維持 Tooltip/<code>CombatFlash</code> P1 項與 <code>SetFormattedText</code> P2 預警，保持 <code>main</code> 零污染隔離</td>
 </tr>
 </tbody>
 </table>
@@ -1051,9 +1066,104 @@
 </tbody>
 </table>
 <p>固定來源：
+- <a href="https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes">Warcraft Wiki：Patch 12.2.0/API changes</a>（TOC <code>120200</code>，PTR 1 <code>71269</code> → PTR 2 <code>71330</code> → PTR 3 <code>71509</code> <code>2026-12-15</code>；<code>Gethe/wow-ui-source@12.2.0</code> 已推進至 Build <code>71601</code> <code>2026-12-22</code> <code>a8c7d240</code>；經 <code>wow-api-nighthawk:get_wiki_page</code> 取得全文 800 行，wiki.gg 原始查詢 API 受反爬蟲挑戰未取得 numeric <code>revid</code>）
+- <a href="https://warcraft.wiki.gg/wiki/Patch_12.1.7/API_changes">Warcraft Wiki：Patch 12.1.7/API changes</a>（Revision <code>6919765</code>，2026-10-16 22:38:53 UTC，TOC <code>120107</code>；<code>Gethe/wow-ui-source</code> <code>ab5cb85...7e99107</code> Build <code>71263</code>；<code>Ketho/BlizzardInterfaceResources</code> <code>12.1.5...12.1.7</code> Build <code>71087</code>）
+- <a href="https://warcraft.wiki.gg/wiki/Patch_1.60.1/API_changes">Warcraft Wiki：Patch 1.60.1/API changes</a>（Revision <code>6919762</code>，2026-10-16 22:38:36 UTC，TOC <code>16001</code>）
 - <a href="https://warcraft.wiki.gg/wiki/Patch_12.1.5/API_changes">Warcraft Wiki：Patch 12.1.5/API changes</a>（Revision <code>6912957</code>，2026-10-14 01:55:36 UTC，Build <code>69952 ~ 70077</code>）
 - <a href="https://warcraft.wiki.gg/wiki/Patch_12.1.5/API_changes/notes">Warcraft Wiki：Patch 12.1.5/API changes/notes</a>（Revision <code>6905828</code>，2026-10-09 19:28:37 UTC）
 - <a href="https://warcraft.wiki.gg/wiki/INTRINSIC_AuraButton">Warcraft Wiki：INTRINSIC_AuraButton</a>（Revision <code>6878724</code>，2026-09-19 00:19:09 UTC）</p>
+<hr />
+<h2 id="2026-12-08-2026-12-24patch-1220-toc-120200-midnight-eclipse-ptr-1-71269-ptr-2-71330-ptr-3-71509-build-71601-c-eam">2026-12-08 ~ 2026-12-24：Patch 12.2.0 (TOC 120200, Midnight: Eclipse PTR 1 <code>71269</code> → PTR 2 <code>71330</code> → PTR 3 <code>71509</code> → Build <code>71601</code>) C++ 源碼實證情報與 EAM 影響評估</h2>
+<h3 id="1-ptr-1-ptr-n">1. 開發狀態、來源與持續追蹤政策（PTR 1 ~ PTR N）</h3>
+<ul>
+<li><strong>目前開發決策</strong>：<strong>暫停 12.2.0 代碼開發（Read-Only Intelligence Mode）</strong>。因暴雪尚未正式上線 PTR 12.2.0 測試伺服器，本專案暫不開立實作改動亦不動任何生產 <code>.lua</code>／<code>.toc</code>／<code>Deploy/*.ps1</code>；改以「定期探訪 Wiki 與 <code>Gethe/wow-ui-source</code> 隨 PTR 1 → PTR 2 → PTR 3 → … → PTR N 持續吸收並增量校正」為唯一基準。</li>
+<li><strong>官方資訊與 C++ 源碼實證來源</strong>：<ul>
+<li><a href="https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes">Warcraft Wiki：Patch 12.2.0/API changes</a>（TOC <code>120200</code>；<code>2026-12-24</code> 巡檢經 <code>wow-api-nighthawk:get_wiki_page</code> 擷取 800 行頁面；Wiki Blue Post 目前至 <code>PTR Changes 3 (71509)</code>）</li>
+<li>官方開發說明：<a href="https://us.forums.blizzard.com/en/wow/t/midnight-eclipse-ptr-development-notes/2437748">Midnight: Eclipse PTR Development Notes</a>（<code>2026-12-03</code> Build <code>71269</code> ＋ <code>2026-12-08</code> Build <code>71330</code> ＋ <code>2026-12-15</code> Build <code>71509</code>）</li>
+<li><strong>C++ 生成契約直接實證（<code>Gethe/wow-ui-source@12.2.0</code> <code>71509</code> → <code>71543</code> → <code>71569</code> → Build <code>71601</code>, <code>a8c7d2407d7189ef471eba5a8b6057f14c15d174</code>, <code>2026-12-22T20:16:29Z</code>）</strong>：已於 <code>71601</code> 複檢 8 大核心檔（<code>SecretTagConstantsDocumentation.lua</code>、<code>SimpleStatusBarAPIDocumentation.lua</code>、<code>SimpleTextureBaseAPIDocumentation.lua</code>、<code>SimpleFontStringAPIDocumentation.lua</code>、<code>UnitDocumentation.lua</code>、<code>SpellSharedDocumentation.lua</code>、<code>FrameAPITooltipDocumentation.lua</code>、<code>TooltipDataHandler.lua</code>），並檢視 <code>71509 -&gt; 71601</code> 全數 <code>198</code> 筆變更檔（含 <code>FrameScriptDocumentation.lua</code>、<code>PlayerScriptDocumentation.lua</code>、<code>SpellDocumentation.lua</code>、<code>TotemDocumentation.lua</code>、<code>CurveUtilDocumentation.lua</code>、<code>SimpleFrameAPIDocumentation.lua</code>、<code>SimpleRegionAPIDocumentation.lua</code>、<code>FrameAPICooldownDocumentation.lua</code>、<code>LuaDurationObjectAPIDocumentation.lua</code>、<code>CooldownViewer.xml</code>、<code>InGameNavigationDocumentation.lua</code>、<code>UI.xsd</code>）。</li>
+</ul>
+</li>
+<li><strong>Consolidated 規模統計</strong>：<ul>
+<li>Wiki Consolidated（<code>12.1.7 (71263) -&gt; PTR 12.2.0 (71509) Dec 15 2026</code>）：Global API <code>+95/-16</code>、FrameXML <code>+55/-18</code>、ScriptObjects <code>+7/-0</code>、Widgets <code>+6/-1</code>、Events <code>+36/-5</code>、CVars <code>+19/-7</code>。</li>
+<li><code>71509 -&gt; 71601</code> 增量（<code>3</code> commits、<code>198</code> files）：全面由 <code>SecretTag</code> 升級為 <strong><code>Enum.SecretCapability</code>（6 位元能力遮罩）</strong>；<code>C_Navigation</code> 縮編為 <code>SecureOnly</code> 並移除 <code>NAVIGATION_FRAME_CREATED</code>/<code>DESTROYED</code>；<code>CooldownViewer.xml</code> 改用 <code>preventProtectedDependents="true"</code>；新增 <code>Blizzard_Log</code>、<code>C_VoiceChat.TryUseHeadsetIcon</code>、<code>C_Input.GetGamePadButtonBindingNames</code>、<code>C_KeyBindings.SetBindingNameMarkup</code>、<code>C_BattleNet.CancelTitleFriendUpgradeInvite</code>/<code>SendTitleFriendUpgradeInvite</code>。</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-eam-84-lua-c-build-71601-2026-12-24">2. EAM 影響分級與現役 84 支 Lua 精確命中盤點（C++ 源碼實證基準：Build <code>71601</code>, 2026-12-24）</h3>
+<table>
+<thead>
+<tr>
+<th>分級</th>
+<th>變更項目</th>
+<th>12.2.0 (PTR 1 <code>71269</code> ~ Build <code>71601</code>) C++ 源碼實證事實</th>
+<th>EAM 現役 Lua 命中檔案與行號</th>
+<th>建議對策與處置窗口（待 PTR 上線重啟開發後限 <code>ptr/12.2.0</code> 執行）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1 遷移</strong></td>
+<td><strong><code>SecretCapability</code> 6 能力位元體系（取代 <code>SecretTag.Quantity</code>）</strong></td>
+<td>1. <strong><code>71601</code> 架構替換</strong>：<code>SecretTagConstantsDocumentation.lua</code> 刪除 <code>Enum.SecretTag.Quantity</code>，改為 6 位元旗標 <code>Enum.SecretCapability</code>：<code>Scalar=2</code>、<code>Index=4</code>、<code>Format=8</code>、<code>Toggle=16</code>、<code>Color=32</code>、<code>Asset=64</code>；<code>FrameScriptDocumentation.lua</code> 以 <code>hasallsecretcaps(value, caps)</code>、<code>hasanysecretcaps(value, caps)</code>、<code>secretwrapwithcaps(caps, ...)</code> 取代 <code>hassecrettag</code>/<code>secretwrapwithtag</code>。<br>2. <strong>C++ 重大擴權解鎖（<code>SecretCaps = { "Scalar", "Format" }</code>, <code>RequiresNoSecretArgs</code>）</strong>：除原有 <code>UnitPower*</code>/<code>UnitPowerPercent</code>/<code>UnitHealth*</code>/<code>UnitHealthPercent</code>/<code>Absorbs</code>/<code>IncomingHeals</code>/<code>Stagger</code>/<code>Threat</code> 外，<code>71601</code> 正式為 <strong><code>SpellChargeInfo.currentCharges</code>、<code>UnitStat</code>、<code>UnitArmor</code>、<code>UnitSpellHaste</code>、<code>GetUnitSpeed</code> 與 <code>PlayerScript</code> 全屬性（攻強/致命/精通/閃躲/招架/格擋/回魔等）補上 <code>Scalar</code>＋<code>Format</code> 能力</strong>；同時 <code>C_Spell.GetSpellTexture</code>／<code>GetTotemInfo</code> 補上 <code>Asset</code>/<code>Toggle</code>，<code>C_Spell.IsSpellUsable</code>/<code>InRange</code> 等布林補上 <code>Toggle</code>，<code>LuaDurationObjectAPI</code> 數值補上 <code>Scalar</code>/<code>Format</code>（布林補上 <code>Toggle</code>）。<br>3. <strong>仍無 <code>SecretCaps</code>（戰鬥 Secret 時 <code>StatusBar:SetValue</code> 仍拒收）</strong>：<code>UnitPredictedPowerCost</code>／<code>UnitPowerAfterPredictedCost</code>。<br>4. <strong>Sink 簽名對齊</strong>：<code>StatusBar:SetValue</code>/<code>SetMinMaxValues</code>/<code>SetStatusBarDesaturation</code>、<code>Texture:SetDesaturation</code>/<code>SetRadialProgressBarPercent</code>/<code>SetRotation</code>/<code>SetTexCoord</code> 改為 <code>AllowedWhenTainted</code> + <code>SecretArgumentsRequiredCaps={ "Scalar" }</code>；<code>SetSpriteSheetCell</code> 要求 <code>Index</code>；<code>SetAlpha</code>/<code>SetVertexColor</code>/<code>SetStatusBarColor</code>/<code>SetColorTexture</code>/<code>SetTextColor</code> 要求 <code>Color</code>；<code>SetAlphaFromBoolean</code>/<code>EvaluateColorValueFromBoolean</code> 要求 <code>Toggle</code>+<code>Color</code>；<code>SetTexture</code>/<code>SetAtlas</code> 要求 <code>Asset</code>；布林版 <code>SetDesaturated</code>/<code>SetStatusBarDesaturated</code> 與 <code>SetSVG</code> 仍為 <code>AllowedWhenUntainted</code></td>
+<td><strong>零舊符號衝突</strong>：<code>SecretTag</code>/<code>hassecrettag</code>/<code>secretwrapwithtag</code>/<code>SecretCapability</code>/<code>hasallsecretcaps</code>/<code>hasanysecretcaps</code>/<code>secretwrapwithcaps</code> 全庫 <strong>0 命中</strong>。<br><strong>現況與受惠點</strong>：<br>- <code>UI/PowerRenderer.lua:711</code>、<code>Debug/UnitPowerCapabilityProbe.lua:203,206</code>、<code>PlayerStatService</code> 維持 100% 合規。<br>- <code>Services/CooldownService.lua:343-364</code>（<code>currentCharges</code>）與 <code>Services/PlayerStatService.lua:2685-2686</code>（<code>UnitStat</code>/<code>UnitArmor</code>/<code>UnitSpellHaste</code>/<code>GetUnitSpeed</code>）於 <code>71601</code> 起獲 <code>Scalar</code> 放行，可合法直入 <code>StatusBar:SetValue</code>（非 secret 參數前提下）；惟為相容 <code>71269~71509</code> 早期 build、無 capability 的未來 API 或 <code>pcall</code> 防禦，仍須以 <code>hasanysecretcaps(v, Enum.SecretCapability.Scalar)</code> 做前置 capability gate 並在缺 <code>Scalar</code> 時維持 <code>IconPool.lua:520</code> 收起／<code>lastKnownStats</code> 回退</td>
+<td><strong>PTR 開發重啟後導入</strong>：封裝 <code>Util.hasSecretCapability(v, cap)</code>（優先 <code>hasanysecretcaps</code> ＋ <code>Enum.SecretCapability</code>），取代原規劃的 <code>hasQuantitySecretTag</code>；在 <code>CooldownService</code> 與 <code>PlayerStatService</code> 依 <code>Scalar</code> 能力放行或安全回退，並嚴禁把無 <code>SecretCaps</code> 的 <code>UnitPredictedPowerCost</code> 餵給 <code>StatusBar:SetValue</code></td>
+</tr>
+<tr>
+<td><strong>P1 遷移</strong></td>
+<td><strong>受保護 Tooltip 戰鬥鎖定封鎖（<code>IsProtectedFunction</code> + 共用單例隱式保護）</strong></td>
+<td><code>FrameAPITooltipDocumentation.lua</code> 與 <code>TooltipDataHandler.lua</code> 於 <code>71601</code> 維持與 <code>71509</code>/<code>71330</code> <strong>完全一致</strong>契約：<code>SetText</code>/<code>AddFontStrings</code>/<code>ClearPadding</code>/<code>SetMinimumWidth</code>/<code>SetPadding</code> 為 <code>IsProtectedFunction=true</code>；<code>TooltipDataHandler.lua:507</code> 呼叫 <code>C_RestrictedActions.CheckAllowProtectedFunctions(self)</code>（預設 <code>silent=false</code>，<code>pcall</code> 無法攔截 <code>ADDON_ACTION_BLOCKED</code>）；<code>L119</code> 使用 <code>secureget(value, "n")</code>；<code>L188</code> 以 <code>forceinsecure()</code> 執行插件 PostCall。共用 <code>_G.GameTooltip</code> 戰鬥滑過受保護按鈕即具隱式保護</td>
+<td>- <code>Services/TooltipMonitorService.lua:372-686</code><br>- <code>UI/IconPool.lua:741-746</code>（<code>hideIconTooltip</code> <code>OnLeave</code> 未檢 <code>isCombatLocked()</code> 與 <code>IsOwned(icon)</code>）<br>- <code>Services/WeaponEnchantService.lua:722,811-860,1168</code>（含 <code>L839</code> 子框錨定 <code>_G.GameTooltip</code> 傳染風險與 <code>hideTooltips()</code>）<br>- <code>Services/TotemService.lua:490-532</code><br>- <code>Services/PlayerStatService.lua:2062-2079,2304</code></td>
+<td><strong>PTR 開發重啟後統一加固</strong>：封裝 <code>Util.canOperateTooltip(tooltip)</code>（檢查 <code>not InCombatLockdown()</code> 且 <code>C_RestrictedActions.CheckAllowProtectedFunctions(tooltip, true)</code> 靜默探測）；所有 <code>OnLeave</code> 先驗 <code>IsOwned(self)</code>；戰鬥中停用子 Tooltip 對 <code>_G.GameTooltip</code> 的錨定</td>
+</tr>
+<tr>
+<td><strong>P1 加固</strong></td>
+<td><strong><code>CombatFlash</code> 原生 <code>LowHealthFrame</code> 污染與低血量曲線 Secret 過濾</strong></td>
+<td>12.2.0 持續收緊戰鬥中 Tainted 碼對暴雪原生框體與覆蓋層的操作；<code>UnitHealthPercent("player", true, curve)</code> 於 <code>71601</code> 帶 <code>SecretCaps = { "Scalar", "Format" }</code>，而 <code>SimpleRegion:SetAlpha</code> 已改要求 <code>SecretArgumentsRequiredCaps = { "Color" }</code>（須實機確認曲線評估輸出與 <code>SetAlpha</code> 能力匹配，或改採帶 <code>Toggle</code>/<code>Color</code> 之 <code>SetAlphaFromBoolean</code> / 非 Secret 回退）</td>
+<td>- <code>UI/CombatFlash.lua:245-256</code>（<code>PLAYER_REGEN_DISABLED</code> 對暴雪 <code>_G.LowHealthFrame</code> 呼叫 <code>_G.UIFrameFadeIn</code>/<code>Out</code>，將暴雪框體寫入全域 <code>FADEFRAMES</code> 具 Taint 風險；EAM 在 <code>L258</code> 已有獨立無污染 <code>EAM_CombatFlashFrame</code>）<br>- <code>UI/CombatFlash.lua:365-389</code>（以 <code>isSafeNumber(val)</code> 擋掉 <code>UnitHealthPercent</code> Secret 結果）</td>
+<td><strong>PTR 開發重啟後加固</strong>：停用對 <code>_G.LowHealthFrame</code> 的 <code>UIFrameFade*</code> 呼叫全面改走 <code>EAM_CombatFlashFrame</code>，並依 <code>71601</code> <code>Color</code>/<code>Toggle</code> 能力契約安全實測曲線 Alpha 至 <code>SetAlpha</code>／<code>SetAlphaFromBoolean</code></td>
+</tr>
+<tr>
+<td><strong>P2 預警</strong></td>
+<td><strong>PTR 3~<code>71601</code> <code>string.format</code> / <code>FontString:SetFormattedText</code> Secret 格式錯誤靜默替換</strong></td>
+<td>PTR 3 (<code>71509</code>) 起維持至 <code>71601</code>：當 Tainted 碼對 <code>string.format</code> 或 <code>FontString:SetFormattedText</code> 傳入含 Secret 值且格式字串或參數不匹配時，<strong>不再拋出 Lua 錯誤</strong>，改由引擎靜默替換為 <code>"&lt;invalid format string&gt;"</code>（<code>pcall</code> 將回傳 <code>ok = true</code> 而使既有 fallback 失效）；且數值格式化需具 <code>Format</code> 能力（<code>PlayerScript</code>/<code>Unit</code>/<code>SpellShared</code> 數值於 <code>71601</code> 均已帶 <code>Format</code>）</td>
+<td><code>Services/PlayerStatService.lua:1831-1853</code>（<code>renderStatValueText</code> 的 <code>isSecret</code> 分支以 <code>pcall(fontString.SetFormattedText, fontString, fmt, targetVal)</code> 依賴 <code>not ok</code> 回退 <code>"0"</code>）；<code>UI/Renderer.lua:1493,1513</code></td>
+<td><strong>PTR 開發重啟後加防</strong>：進入 <code>SetFormattedText</code> 前先檢核 <code>targetVal ~= nil</code> 且格式字元與 Secret 數值型別／<code>Format</code> 能力對齊，不依賴 <code>pcall</code> 失敗補救</td>
+</tr>
+<tr>
+<td><strong>P2 清理</strong></td>
+<td><strong><code>Renderer</code> 去色曲線無效布林參數</strong></td>
+<td><code>C_CurveUtil.EvaluateColorValueFromBoolean</code> 於 <code>71601</code> 明確要求 <code>boolean</code> 具 <code>Toggle</code> 能力且 <code>valueIfTrue/False</code> 為具 <code>Color</code> 能力之數值 <code>SingleColorValue</code>（<code>0..1</code>），傳入布林 <code>true, false</code> 必敗；且 <code>Texture:SetDesaturated(bool)</code> 仍為 <code>AllowedWhenUntainted</code></td>
+<td><code>UI/Renderer.lua:1451-1454</code>（<code>Util.evaluateColorValueFromBoolean(isPlaceholder, true, false)</code>；目前 <code>isPlaceholder</code> 恆為普通布林故未報錯）</td>
+<td><strong>PTR 開發重啟後順手清理</strong>：直接以非 Secret 布林呼叫 <code>SetDesaturated</code>，或未來若需 Secret 灰階改以浮點 <code>SetDesaturation</code> 搭配帶 <code>Scalar</code> 能力數值</td>
+</tr>
+<tr>
+<td><strong>P2 觀察</strong></td>
+<td><strong>PTR 2~<code>71601</code> AuraContainer、CDM <code>preventProtectedDependents</code>、縮寫與新 API</strong></td>
+<td>1. PTR 2：<code>CustomAuraButton</code>／<code>AuraContainerUtil</code> 移除 <code>securecopy</code>、<code>SuspendAuraDisplay()</code>/<code>hideOnPartyFrames</code>。<br>2. PTR 3：<code>AbbreviateNumbers</code> 斷點驗證（<code>71601</code> 補上 <code>Format</code> 能力要求）、<code>pcall</code>/<code>xpcall</code>/<code>table.removemulti</code> 修復、Mainline 移除 <code>PetDefensiveMode</code>。<br>3. <code>71601</code>：<code>CooldownViewer.xml</code> 以 XML <code>preventProtectedDependents="true"</code> 取代 <code>&lt;AccessRestriction&gt;</code>、<code>UI.xsd</code> 新增 <code>anchoringRestricted</code>／<code>preventProtectedDependents</code>；<code>AuraContainerUtil.GetPandemicWindow</code> 改以 <code>ApproximatelyEqual</code> 對齊時間起點；<code>C_Navigation</code> 收緊為 <code>SecureOnly</code>（僅 <code>GetNextWaypointForMap</code> 保持 <code>All</code>）並移除 <code>NAVIGATION_FRAME_CREATED</code>/<code>DESTROYED</code></td>
+<td><code>UI/NativeAuraRenderer.lua</code>（<code>hideOnPartyFrames</code> 0 命中）；<code>C_Navigation</code>、<code>NAVIGATION_FRAME_*</code>、<code>preventProtectedDependents</code>、<code>AbbreviateNumbers</code>、<code>SetAlphaFromBoolean</code> 全庫 <strong>0 命中</strong>；法術文字受惠點維持 <code>GroundEffectService</code>/<code>SpellRankService</code>/<code>WeaponEnchantService</code>/<code>Options</code></td>
+<td><strong>持續追蹤 PTR 4 ~ PTR N</strong>：待 PTR 進入穩定／RC 期後再以 Capability Gate 選擇性接入</td>
+</tr>
+<tr>
+<td><strong>無直接影響</strong></td>
+<td><strong>Overlay/Alert/CDM 封鎖、TOC 上限 (<code>LoadLimitExceeded</code>)、12.2.0 移除清單與 <code>\|T</code> 剝離</strong></td>
+<td>禁存取 Overlays / ActionButton Alert / Cooldown Manager 框體（<code>preventProtectedDependents="true"</code>）；TOC 上限 <code>16 KiB</code> / <code>64</code> 變數 / <code>300</code> 插件（<code>LoadLimitExceeded</code>）；移除 <code>16</code> Global API／<code>18</code> FrameXML／<code>5</code> Events ＋ <code>71601</code> 移除 <code>hassecrettag</code>/<code>secretwrapwithtag</code>/<code>Enum.SecretTag</code>/<code>NAVIGATION_FRAME_*</code>；Secret 字串 <code>\|T</code> 無副檔名鬆散檔剝離</td>
+<td><code>Lib/LibButtonGlow-1.0.lua:148-185</code>（僅自建框體）、<code>EventAlertMod/</code> 下 CDM 檔案數 <strong>0</strong>、<code>EventAlertMod.toc</code> 實測 <strong><code>4,331 bytes</code>（26.4%）</strong> / <strong><code>28</code> 項指令（43.8%）</strong>；全部移除符號與導航／標籤 API 均 <strong>0 命中</strong></td>
+<td><strong>100% 免疫</strong>：持續納入靜態迴歸黑名單與後續 PTR Build 複核</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-1217-ptr-1220">3. 正式服 (12.1.7) 與 PTR (12.2.0) 部署包／分支強制隔離規範</h3>
+<p>為防止尚未正式上線的 PTR 12.2.0 (<code>120200</code>) 程式或 TOC/Tooltip/SecretTag 實驗變動污染現行正式服 12.1.7 (<code>120107</code>)，所有後續開發與打包必須嚴格遵守以下四層隔離鐵律：
+1. <strong>分支隔離（Branch Isolation）</strong>：<code>main</code> 分支嚴格鎖定為現行正式服 Retail <code>12.1.7</code>（<code>120107</code>）＋ Forever <code>1.60.1</code>（繁中：永恆 / 簡中：無限，<code>16001</code>）。凡涉及 12.2.0 PTR 的新 API、能力守衛或 TOC <code>120200</code> 測試，必須開立獨立分支（例如 <code>ptr/12.2.0</code> 或獨立 worktree）作業，絕不直接寫入 <code>main</code>。
+2. <strong>部署包隔離（Package Isolation）</strong>：透過 <code>Deploy/Build-Package.ps1</code> 產出 PTR 12.2.0 測試包時，必須強制指定專屬 PTR 標籤（如 <code>-PackageLabel PTR1220</code>）以產出獨立 PTR 壓縮包，不得覆用或混淆正式服標準命名 <code>EventAlertMod_MN_*.zip</code>。
+3. <strong>客戶端部署 fail-closed 防呆（Client Deployment Guard）</strong>：含有 PTR 12.2.0 內容之分支或套件僅允許部署至 <code>_ptr_</code>（或 <code>_xptr_</code> 測試環境）；<strong>嚴禁</strong>部署至 <code>_retail_</code>（正式服 12.1.7）、<code>_forever_</code>（永恆服 1.60.1）或使用 <code>-Action All</code> 全體部署，亦禁止推送至 CurseForge 正式服 12.1.7 通道。正式啟動 <code>ptr/12.2.0</code> 開發前，必須先於 <code>Deploy/Deploy-EventAlertMod.ps1</code> 與 <code>Deploy/Build-Package.ps1</code> 實作 fail-closed 檢查（偵測 TOC 含 <code>120200</code> 或 PTR 標記時，阻斷 <code>_retail_</code>/<code>_forever_</code>/<code>All</code> 寫入及未帶 PTR 標籤之一般封裝）。
+4. <strong>回併正式主幹門禁（Merge-Back Gate）</strong>：僅當 Blizzard 官方確認 12.2.0 上線正式服（Live Retail）且經過完整 RQA 實機簽收後，方得以 capability gate 兼顧多版本相容的方式評估併回 <code>main</code>。</p>
+<h3 id="4-ptr-1-ptr-n">4. 持續追蹤與增量校正清單（PTR 1 ~ PTR N 巡檢標準）</h3>
+<p>因暴雪尚未開放 PTR 12.2.0 上線且後續將歷經 PTR 2 ~ PTR N 多輪變動，每次定期巡檢應依序核對以下項目並更新本節：
+1. <strong>Build 與 Diff 追蹤</strong>：定期檢查 <a href="https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes">Patch 12.2.0/API changes</a> 是否新增 <code>PTR Changes 2..N</code> 與 <code>Gethe/wow-ui-source</code> <code>12.2.0</code> 分支新 Commit，記錄 Build 號與增量變更。
+2. <strong><code>SecretCapability</code> 能力擴張與缺口複核</strong>：追蹤暴雪後續 Build 是否為仍缺 <code>SecretCaps</code> 的 <code>UnitPredictedPowerCost</code> / <code>UnitPowerAfterPredictedCost</code> 補上 <code>Enum.SecretCapability.Scalar</code>，以及是否為 <code>Toggle</code> / <code>Color</code> / <code>Asset</code> / <code>Index</code> 增補或收緊新能力旗標。
+3. <strong>Tooltip 保護範圍與 <code>CheckAllowProtectedFunctions</code> 複核</strong>：追蹤 <code>FrameAPITooltipDocumentation.lua</code> 與 <code>TooltipDataHandler.lua</code> 是否有進一步收緊或開放安全替代通道。
+4. <strong>開發重啟觸發條件</strong>：待暴雪正式開放 PTR 12.2.0 測試服並確認實機可用後，依序啟動「Step 0：<code>Deploy/*.ps1</code> fail-closed 隔離鎖 → Step 1：切出 <code>ptr/12.2.0</code> 分支實作 P1 遷移／加固 → Step 2：<code>_ptr_</code> 實機 RQA 簽收」。</p>
     </div>
     <div id="doc-content-en" class="lang-content">
         <a href="index.html" class="back-btn">← Back to Documentation Hub (Index)</a>

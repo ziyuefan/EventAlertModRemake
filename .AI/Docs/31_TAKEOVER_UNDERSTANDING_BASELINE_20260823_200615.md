@@ -5,7 +5,7 @@
 - **基準時間**：2026-08-23 20:06:15 (+08:00)
 - **維護代理**：Antigravity (Lead Developer + WoW AddOn Engineer + Lua Performance Engineer)
 - **工作分支**：`agy/main`
-- **專案根目錄**：`D:\Project_EventAlertMod_AGY`
+- **專案根目錄**：`D:\Project\AGY\EventAlertMod`
 - **當前驗證狀態**：OFFLINE VERIFIED (Syntax 64/64, Flow 82/82, Contracts 493/493)
 
 ---
@@ -34,7 +34,7 @@ $$\text{正確性} > \text{WoW API 相容性} > \text{Runtime 穩定性} > \text
 ```
 
 ### 硬性邊界守則：
-1. **單一有效工作目錄**：唯一有效根目錄為 `D:\Project_EventAlertMod_AGY`；舊目錄 `D:\EventAlertMod` 徹底廢棄，嚴禁讀取、寫入、比對或作為 fallback。
+1. **單一有效工作目錄**：唯一有效根目錄為 `D:\Project\AGY\EventAlertMod`；舊目錄 `D:\EventAlertMod` 徹底廢棄，嚴禁讀取、寫入、比對或作為 fallback。
 2. **Reparse Point 絕對保護**：部署工具在探索 `D:\World of Warcraft` 之各版本客戶端目錄時，若目標或其父層為 SymbolicLink / Junction / Reparse Point，必須立即 **Fail-Closed** 中止操作，嚴禁刪除、覆蓋或重建連結。
 3. **雙軌證據鏈隔離**：
    - **離線全綠 (Offline Verified)**：代表 Lua AST、Flow 狀態機、靜態契約通過。

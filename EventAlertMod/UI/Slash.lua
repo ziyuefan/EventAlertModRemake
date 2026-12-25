@@ -201,7 +201,15 @@ local function mutateAlert(action, input, command)
     local ok, id, status
     if kind == "aura" then
         if action == "add" then
-            ok, id, status = savedVariables.addAuraAlert(unit, numericID)
+            local filterToken = iterator()
+            local normalizedFilter = filterToken and string.lower(tostring(filterToken)) or nil
+            local addOptions = nil
+            if normalizedFilter == "harmful" or normalizedFilter == "debuff" then
+                addOptions = { auraFilter = "HARMFUL" }
+            elseif normalizedFilter == "helpful" or normalizedFilter == "buff" then
+                addOptions = { auraFilter = "HELPFUL" }
+            end
+            ok, id, status = savedVariables.addAuraAlert(unit, numericID, addOptions)
         else
             ok, id, status = savedVariables.removeAuraAlert(unit, numericID)
         end

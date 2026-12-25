@@ -1,0 +1,36 @@
+{
+  "schema": "eam.svgBlueprints.v1",
+  "project": "EventAlertMod",
+  "version": "Retail 12.1.7 & Forever 1.60.1 Alpha 9.1",
+  "continuitySnapshot": "2026-12-03.01",
+  "renderedDir": "./.AI/Diagrams/rendered",
+  "renderManifest": "./.AI/Diagrams/rendered/render-manifest.json",
+  "diagrams": [
+    {
+      "id": "EAM_GOV_HIERARCHY",
+      "title": "EventAlertMod Anti-Drift Governance & Dual-Track Hierarchy",
+      "path": "./.AI/Diagrams/eam-governance-hierarchy.svg",
+      "renderedImage": "./.AI/Diagrams/rendered/eam-governance-hierarchy.png",
+      "requiredGroupIds": [
+        "layer-router",
+        "layer-directive",
+        "layer-continuity-svg",
+        "layer-gates",
+        "layer-addon-boundary"
+      ]
+    },
+    {
+      "id": "EAM_RUNTIME_ARCH",
+      "title": "EventAlertMod Retail 12.1.5 & Forever 1.60.1 Runtime Architecture",
+      "path": "./.AI/Diagrams/eam-runtime-architecture.svg",
+      "renderedImage": "./.AI/Diagrams/rendered/eam-runtime-architecture.png",
+      "requiredGroupIds": [
+        "layer-flavors",
+        "layer-core",
+        "layer-services",
+        "layer-managers",
+        "layer-ui-debug"
+      ]
+    }
+  ]
+}

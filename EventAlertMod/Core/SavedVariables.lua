@@ -44,7 +44,37 @@ local COOLDOWN_BEHAVIOR_FIELDS = {
     "cooldownPreRender",
 }
 
-local AURA_BEHAVIOR_FIELDS = { "hideAuraOutsideCombat" }
+local AURA_BEHAVIOR_FIELDS = { "hideAuraOutsideCombat", "auraFilter" }
+
+local VALID_SELF_DEBUFF_MODES = {
+    ALL = true,
+    TYPED_DISPEL = true,
+    PLAYER_DISPELLABLE = true,
+    BOSS_OR_PRIORITY = true,
+    OFF = true,
+}
+
+local function normalizeSelfDebuffGroupMode(mode)
+    if type(mode) == "string" and VALID_SELF_DEBUFF_MODES[mode] then
+        return mode
+    end
+    return "ALL"
+end
+
+local function normalizeSelfDebuffMaxCount(value)
+    local num = tonumber(value)
+    if not num then
+        return 8
+    end
+    num = mathFloor(num)
+    if num < 1 then
+        return 1
+    end
+    if num > 10 then
+        return 10
+    end
+    return num
+end
 
 local function normalizeCooldownBehaviorOverride(value)
     if type(value) == "boolean" then
@@ -202,6 +232,7 @@ local defaults = {
         },
         showFrame = true,
         showSpellName = true,
+        showCasterName = false,
         showTimeVal = true,
         showChangeInOut = true,
         showFlash = true,
@@ -210,6 +241,9 @@ local defaults = {
         allowEscCancel = false,
         showExtraAlert = false,
         hideAuraOutsideCombat = false,
+        selfDebuffGroupMode = "ALL",
+        selfDebuffMaxCount = 8,
+        selfDebuffNewLine = true,
         cooldownRemoveAura = false,
         showSCDOutsideCombat = true,
         glowSCDWhenUsable = true,
@@ -260,8 +294,12 @@ local defaults = {
             normalColor = { 1.0, 1.0, 1.0, 1.0 },
         },
         cooldownShadow = true,
+        showAuraCooldownSwipe = true,
+        showCooldownSwipe = true,
         cooldownSwipeAlpha = 0.5,
         cooldownSwipeColor = { r = 0.0, g = 0.0, b = 0.0 },
+        showCooldownEdge = false,
+        cooldownEdgeColor = { r = 1.0, g = 0.82, b = 0.0 },
         cooldownProgressCurve = "LINEAR",
         showBorder = true,
         borderColors = {
@@ -1248,15 +1286,18 @@ local function normalizeChargeBarConfig(db)
     config.chargeBarThickness = mathFloor(thickness + 0.5)
 end
 
-local function normalizeCooldownSwipeColor(color)
+local function normalizeCooldownSwipeColor(color, defR, defG, defB)
+    local fallbackR = defR or 0.0
+    local fallbackG = defG or 0.0
+    local fallbackB = defB or 0.0
     if type(color) ~= "table" then
-        return { r = 0.0, g = 0.0, b = 0.0 }
+        return { r = fallbackR, g = fallbackG, b = fallbackB }
     end
     local r = tonumber(color.r)
     local g = tonumber(color.g)
     local b = tonumber(color.b)
     if not EAM.Util.isSafeNumber(r) or not EAM.Util.isSafeNumber(g) or not EAM.Util.isSafeNumber(b) then
-        return { r = 0.0, g = 0.0, b = 0.0 }
+        return { r = fallbackR, g = fallbackG, b = fallbackB }
     end
     r = math.min(1.0, math.max(0.0, r))
     g = math.min(1.0, math.max(0.0, g))
@@ -1285,6 +1326,30 @@ local function normalizeCooldownSwipeConfig(db)
         config.cooldownSwipeColor = normalizeCooldownSwipeColor(config.cooldownSwipeColor)
     end
     config.cooldownSwipeAlpha = alpha
+    if config.showAuraCooldownSwipe == nil then
+        config.showAuraCooldownSwipe = (config.cooldownShadow ~= false)
+    else
+        config.showAuraCooldownSwipe = config.showAuraCooldownSwipe == true
+    end
+    if config.showCooldownSwipe == nil then
+        config.showCooldownSwipe = (config.cooldownShadow ~= false)
+    else
+        config.showCooldownSwipe = config.showCooldownSwipe == true
+    end
+    config.showCooldownEdge = config.showCooldownEdge == true
+    config.showCasterName = config.showCasterName == true
+    config.selfDebuffGroupMode = normalizeSelfDebuffGroupMode(config.selfDebuffGroupMode)
+    config.selfDebuffMaxCount = normalizeSelfDebuffMaxCount(config.selfDebuffMaxCount)
+    if config.selfDebuffNewLine == nil then
+        config.selfDebuffNewLine = true
+    else
+        config.selfDebuffNewLine = config.selfDebuffNewLine == true
+    end
+    if config.cooldownEdgeColor == nil then
+        config.cooldownEdgeColor = { r = 1.0, g = 0.82, b = 0.0 }
+    else
+        config.cooldownEdgeColor = normalizeCooldownSwipeColor(config.cooldownEdgeColor, 1.0, 0.82, 0.0)
+    end
 end
 
 
@@ -3186,11 +3251,16 @@ function SavedVariables.updateAuraBehavior(unit, spellID, field, value)
     if type(db) ~= "table" or (unit ~= "player" and unit ~= "target" and unit ~= "pet") or not numericSpellID then
         return false, "invalidAuraTarget", type(db) == "table" and db.revision or 0
     end
-    if field ~= "hideAuraOutsideCombat" then
+    if field == "hideAuraOutsideCombat" then
+        if value ~= nil and type(value) ~= "boolean" then
+            return false, "invalidAuraBehaviorValue", db.revision
+        end
+    elseif field == "auraFilter" then
+        if value ~= nil and value ~= "HELPFUL" and value ~= "HARMFUL" then
+            return false, "invalidAuraBehaviorValue", db.revision
+        end
+    else
         return false, "invalidAuraBehaviorField", db.revision
-    end
-    if value ~= nil and type(value) ~= "boolean" then
-        return false, "invalidAuraBehaviorValue", db.revision
     end
 
     local list = getAlertList(db, EAM.Constants.ALERT_KIND_AURA, unit)
@@ -3475,7 +3545,11 @@ function SavedVariables.applyProfileImport(classToken, moduleRecordsOrPayload, m
         if layoutData.fontSizeTimeVal ~= nil then db.config.fontSizeTimeVal = layoutData.fontSizeTimeVal end
         if layoutData.fontSizeStack ~= nil then db.config.fontSizeStack = layoutData.fontSizeStack end
         if layoutData.cooldownSwipeAlpha ~= nil then db.config.cooldownSwipeAlpha = layoutData.cooldownSwipeAlpha end
+        if layoutData.showAuraCooldownSwipe ~= nil then db.config.showAuraCooldownSwipe = layoutData.showAuraCooldownSwipe == true end
+        if layoutData.showCooldownSwipe ~= nil then db.config.showCooldownSwipe = layoutData.showCooldownSwipe == true end
         if type(layoutData.cooldownSwipeColor) == "table" then db.config.cooldownSwipeColor = copySerializable(layoutData.cooldownSwipeColor) end
+        if layoutData.showCooldownEdge ~= nil then db.config.showCooldownEdge = layoutData.showCooldownEdge == true end
+        if type(layoutData.cooldownEdgeColor) == "table" then db.config.cooldownEdgeColor = copySerializable(layoutData.cooldownEdgeColor) end
         if layoutData.selfDebuffRed ~= nil then db.config.selfDebuffRed = layoutData.selfDebuffRed end
         if layoutData.targetDebuffGreen ~= nil then db.config.targetDebuffGreen = layoutData.targetDebuffGreen end
         if layoutData.bossExecuteThreshold ~= nil then db.config.bossExecuteThreshold = layoutData.bossExecuteThreshold end
@@ -3542,7 +3616,7 @@ function SavedVariables.applyProfileImport(classToken, moduleRecordsOrPayload, m
 
     if applyConfig then
         db.config = db.config or {}
-        local fields = { "showFrame", "showSpellName", "showTimeVal", "showFlash", "showSound", "soundName", "allowEscCancel", "showExtraAlert", "cooldownRemoveAura", "showSCDOutsideCombat", "glowSCDWhenUsable", "theme", "hideAuraOutsideCombat" }
+        local fields = { "showFrame", "showSpellName", "showCasterName", "showTimeVal", "showFlash", "showSound", "soundName", "allowEscCancel", "showExtraAlert", "cooldownRemoveAura", "showSCDOutsideCombat", "glowSCDWhenUsable", "theme", "hideAuraOutsideCombat", "selfDebuffGroupMode", "selfDebuffNewLine" }
         for i = 1, #fields do
             local field = fields[i]
             if generalConfigData[field] ~= nil then
@@ -3552,7 +3626,11 @@ function SavedVariables.applyProfileImport(classToken, moduleRecordsOrPayload, m
         if generalConfigData.theme and EAM.Theme and type(EAM.Theme.setSelection) == "function" then
             EAM.Theme.setSelection(generalConfigData.theme)
         end
-        if generalConfigData.hideAuraOutsideCombat ~= nil then
+        if generalConfigData.hideAuraOutsideCombat ~= nil
+            or generalConfigData.showCasterName ~= nil
+            or generalConfigData.selfDebuffGroupMode ~= nil
+            or generalConfigData.selfDebuffNewLine ~= nil
+        then
             auraChanged = true
         end
         changed = true
@@ -3900,6 +3978,7 @@ function SavedVariables.updateConfigBoolean(key, value)
         auraStackBar = true,
         showDurationBar = true,
         hideAuraOutsideCombat = true,
+        selfDebuffNewLine = true,
     }
     if not allowed[key] or type(EAM.db) ~= "table" then
         return false, "invalidConfigKey"
@@ -3915,6 +3994,40 @@ function SavedVariables.updateConfigBoolean(key, value)
         EAM.db.config.showApplicationBar = booleanValue
     end
     touchRevision(EAM.db)
+    if key == "hideAuraOutsideCombat" or key == "selfDebuffNewLine" then
+        local router = (EAM.Core and EAM.Core.EventRouter) or (EAM.Modules and EAM.Modules.EventRouter)
+        if router and router.fire then
+            router.fire("EAM_AURA_CONFIG_CHANGED", {
+                reason = "configBooleanUpdated",
+                key = key,
+                value = booleanValue,
+                revision = EAM.db.revision,
+            })
+        end
+    end
+    return true, "updated", EAM.db.revision
+end
+
+function SavedVariables.updateSelfDebuffGroupMode(mode)
+    if type(EAM.db) ~= "table" or type(EAM.db.config) ~= "table" then
+        return false, "dbUnavailable"
+    end
+    if type(mode) ~= "string" or not VALID_SELF_DEBUFF_MODES[mode] then
+        return false, "invalidSelfDebuffGroupMode"
+    end
+    if EAM.db.config.selfDebuffGroupMode == mode then
+        return true, "unchanged", EAM.db.revision
+    end
+    EAM.db.config.selfDebuffGroupMode = mode
+    touchRevision(EAM.db)
+    local router = (EAM.Core and EAM.Core.EventRouter) or (EAM.Modules and EAM.Modules.EventRouter)
+    if router and router.fire then
+        router.fire("EAM_AURA_CONFIG_CHANGED", {
+            reason = "selfDebuffGroupModeUpdated",
+            mode = mode,
+            revision = EAM.db.revision,
+        })
+    end
     return true, "updated", EAM.db.revision
 end
 
@@ -4057,6 +4170,36 @@ function SavedVariables.setCooldownSwipeColor(color)
         return true, "unchanged", EAM.db.revision
     end
     EAM.db.config.cooldownSwipeColor = normalized
+    touchRevision(EAM.db)
+    if EAM.Modules.EventRouter then
+        EAM.Modules.EventRouter.fire("EAM_COOLDOWN_SWIPE_CHANGED", normalized)
+    end
+    return true, "updated", EAM.db.revision
+end
+
+function SavedVariables.getCooldownEdgeColor()
+    local config = EAM.db and EAM.db.config
+    local color = config and config.cooldownEdgeColor
+    if type(color) == "table" then
+        return {
+            r = tonumber(color.r) or 1.0,
+            g = tonumber(color.g) or 0.82,
+            b = tonumber(color.b) or 0.0,
+        }
+    end
+    return { r = 1.0, g = 0.82, b = 0.0 }
+end
+
+function SavedVariables.setCooldownEdgeColor(color)
+    if type(EAM.db) ~= "table" or type(EAM.db.config) ~= "table" then
+        return false, "databaseUnavailable"
+    end
+    local normalized = normalizeCooldownSwipeColor(color, 1.0, 0.82, 0.0)
+    local cur = EAM.db.config.cooldownEdgeColor
+    if cur and cur.r == normalized.r and cur.g == normalized.g and cur.b == normalized.b then
+        return true, "unchanged", EAM.db.revision
+    end
+    EAM.db.config.cooldownEdgeColor = normalized
     touchRevision(EAM.db)
     if EAM.Modules.EventRouter then
         EAM.Modules.EventRouter.fire("EAM_COOLDOWN_SWIPE_CHANGED", normalized)

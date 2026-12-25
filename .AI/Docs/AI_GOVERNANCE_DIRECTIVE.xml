@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- EAM_AI_GOVERNANCE_DIRECTIVE: 專供 AI 代理人（Agentic AI / Subagents）執行指導之權威結構化規範 -->
-<eam_ai_governance version="1.4" last_updated="2026-11-13">
+<eam_ai_governance version="1.6" last_updated="2026-11-24">
     <!-- 1. 元資料與受眾 (Metadata & Audience) -->
     <metadata>
         <title>EventAlertMod AI 代理人核心治理與架構指導規範 (AI Governance Directive)</title>
@@ -9,9 +9,9 @@
         <target_audience>AI_AGENTS_AND_SUBAGENTS</target_audience>
         <user_alias>少年欸</user_alias>
         <default_language>zh-TW</default_language>
-        <canonical_root>D:\Project_EventAlertMod_AGY</canonical_root>
-        <addon_source_root>D:\Project_EventAlertMod_AGY\EventAlertMod</addon_source_root>
-        <governance_root>D:\Project_EventAlertMod_AGY\.AI</governance_root>
+        <canonical_root>D:\Project\AGY\EventAlertMod</canonical_root>
+        <addon_source_root>D:\Project\AGY\EventAlertMod\EventAlertMod</addon_source_root>
+        <governance_root>D:\Project\AGY\EventAlertMod\.AI</governance_root>
         <target_game>World of Warcraft: Retail 12.x (Midnight) &amp; Forever 1.60.1 (永恆 / 無限)</target_game>
         <summary>本 XML 為專案專用之結構化 AI 治理指引，作為對抗大語言模型長對話截斷與跨模型語意記憶漂移（Memory Drift）之最高結構化確定性備援錨點、子代理任務切片注入、以及跨版本防禦性架構約束。</summary>
     </metadata>
@@ -265,24 +265,20 @@
         </failure_prediction_protocol>
     </agent_behavior_protocol>
 
-    <!-- 12. 雙軌動態模型調度與防漂移鐵律 (Dual-Track Orchestration & 4-Tier Self-Routing) -->
-    <dual_track_model_routing active_track="TRACK_B" updated_at="2026-11-13" switch_policy="USER_EXPLICIT_DIRECTIVE">
-        <tracks>
-            <track id="TRACK_A" status="STANDBY" label="Argon Chief Arbiter + Hydrogen 4-Tier Dynamic">
-                <chief_arbiter>Gemini 4 Argon (High)</chief_arbiter>
-                <execution_workers>Gemini 4 Hydrogen (Low / Medium / High / XHigh)</execution_workers>
-                <usage_condition>僅於 Argon 額度充足且使用者明確指示切換回 Track A 時啟用。</usage_condition>
-            </track>
-            <track id="TRACK_B" status="ACTIVE" label="Hydrogen XHigh Chief Arbiter + Hydrogen 4-Tier Dynamic">
-                <chief_arbiter>Gemini 4 Hydrogen (XHigh)</chief_arbiter>
-                <execution_workers>Gemini 4 Hydrogen (Low / Medium / High / XHigh)</execution_workers>
-                <usage_condition>自 2026-11-13 因 Argon 額度受限啟用為主戰架構；由 Hydrogen (XHigh) 擔任首席架構與冷面審查仲裁者。</usage_condition>
-            </track>
-        </tracks>
+    <!-- 12. 雙模型治理架構與 AGY Orchestrator 優先規則 (Neon Extra High + Hydrogen Dynamic / Orchestrator (Neon)) -->
+    <dual_model_governance architecture="NEON_XHIGH_AND_HYDROGEN_DYNAMIC" updated_at="2026-11-24">
+        <agy_orchestrator_precedence mode="Orchestrator (Neon)" priority="PRIMARY">
+            當使用者在 AGY 選用內建「Orchestrator (Neon)」模式時，一律以 AGY 內建之雙模型調度機制為主，不另行以手動規則覆寫或干預其內建分派流程。
+        </agy_orchestrator_precedence>
+        <manual_dual_model_roles>
+            <planner_dispatcher_reviewer>Gemini 4 Neon (Extra High)</planner_dispatcher_reviewer>
+            <execution_workers>Gemini 4 Hydrogen (Low / Medium / High / XHigh 動態思考強度)</execution_workers>
+            <retired_models>Argon（即將從 AGY 移除且無獨立額度池）與 Flash（已確認從 AGY 移除）已全面自本專案治理架構撤除。</retired_models>
+        </manual_dual_model_roles>
 
         <mandatory_reply_header>
             每次正式回覆使用者時，第一行必須固定輸出狀態標籤：
-            【任務階段：＜階段名稱＞｜建議模型與檔位：Hydrogen (LOW / MEDIUM / HIGH / EXTRA) 或 Argon｜治理模式：輕量 / L1+L2 / 完整 XML】
+            【任務階段：＜階段名稱＞｜建議模型與檔位：Neon (Extra High) / Hydrogen (LOW / MEDIUM / HIGH / XHIGH) / Orchestrator (Neon)｜治理模式：輕量 / L1+L2 / 完整 XML】
         </mandatory_reply_header>
 
         <four_tier_routing>
@@ -297,9 +293,9 @@
             <tier level="HIGH" model="Hydrogen - High" governance="L1+L2">
                 <scope>單一或跨模組邏輯開發（光環、冷卻、武器附魔、屬性、UI 設定）、邊界破壞測試與靜態檢查。</scope>
             </tier>
-            <tier level="EXTRA_OR_ARBITER" track_a="Argon (High)" track_b="Hydrogen (XHigh)" governance="完整 XML">
-                <scope>底層事件引擎重寫、跨 3+ 核心模組重構、多版本 API 相容層設計（Retail 12.1.5 vs Forever 1.60.1）與冷面漂移審查（Cold-Context Drift Audit）。</scope>
-                <dispatch_note>swarm add 可明確指定 worker 之 model；invoke_subagent 預設繼承主代理模型與檔位。</dispatch_note>
+            <tier level="ARCHITECT_AND_REVIEW" model="Neon (Extra High)" agy_builtin="Orchestrator (Neon)" governance="完整 XML">
+                <scope>主要架構規劃、任務拆解派工、底層事件引擎重寫、跨 3+ 核心模組重構、多版本 API 相容層設計（Retail 12.1.5 vs Forever 1.60.1）與冷面漂移審查（Cold-Context Drift Audit）。</scope>
+                <dispatch_note>若 AGY 已選用 Orchestrator (Neon)，直接以 AGY 內建雙模型調度為主；手動派工時由 Neon (Extra High) 規劃／審核，Hydrogen 依複雜度採動態思考強度（LOW/MEDIUM/HIGH/XHIGH）執行（swarm add 可指定 worker 模型，invoke_subagent 預設繼承）。</dispatch_note>
             </tier>
         </four_tier_routing>
 
@@ -310,17 +306,17 @@
             </guard>
             <guard id="G3_ZERO_UNRELATED_DIFF">禁止順手重排整個檔案縮排、修改無關註解風格或更動未列入 Scope 之 .toc / FrameXML 檔。</guard>
         </anti_drift_guardrails>
-    </dual_track_model_routing>
+    </dual_model_governance>
 
     <!-- 13. Level 3 高風險核心大改專用：閉合 XML 派工契約標準 (Completed Level 3 Closed XML Dispatch Contract) -->
-    <level3_closed_xml_ticket_standard schema_version="1.0" completed_at="2026-11-13">
+    <level3_closed_xml_ticket_standard schema_version="1.2" completed_at="2026-11-24">
         <trigger_criteria>動及底層事件排程引擎、跨 3 個以上核心模組重構，或 Retail 12.x / Forever 1.60.1 相容層大改時觸發；唯讀規劃階段先輸出完整契約並經使用者確認後方可施工。</trigger_criteria>
         <canonical_template><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
-<argon_ticket id="EAM-TICKET-YYYYMMDD-01" status="PENDING">
+<eam_ticket id="EAM-TICKET-YYYYMMDD-01" status="PENDING">
   <meta>
     <project_name>EventAlertModRemake</project_name>
-    <active_track>TRACK_B</active_track>
-    <target_model tier="hydrogen-4-high" reviewer_tier="hydrogen-4-xhigh" execution_mode="surgical" />
+    <orchestration_mode>Orchestrator (Neon) 優先；手動分派採 Neon (Extra High) 規劃審核 + Hydrogen 動態強度執行</orchestration_mode>
+    <target_model planner_reviewer="neon-4-xhigh" worker_tier="hydrogen-4-dynamic" execution_mode="surgical" />
     <objective>本次修改之單一明確核心目標</objective>
   </meta>
   <scope>
@@ -345,8 +341,8 @@
     <invariant id="INV-6">修改既有檔案前必須先備份至 .AI/backup/&lt;filename&gt;__yyyyMMddHHmmss</invariant>
   </invariants>
   <execution_plan>
-    <step id="1" owner="worker-impl" model_tier="HIGH">依 scope 實施核心修改與單元測試補齊</step>
-    <step id="2" owner="worker-qa" model_tier="LOW">執行離線語法與合約驗證腳本確認全數通過</step>
+    <step id="1" owner="worker-impl" model_tier="Hydrogen (HIGH)">依 scope 實施核心修改與單元測試補齊</step>
+    <step id="2" owner="worker-qa" model_tier="Hydrogen (LOW)">執行離線語法與合約驗證腳本確認全數通過</step>
   </execution_plan>
   <verification>
     <command>powershell -NoProfile -File .\.AI\Tools\CheckLuaSyntax.ps1 -AddonOnly</command>
@@ -355,8 +351,7 @@
     <command>powershell -NoProfile -File .\.AI\Tools\Run-FlowValidation.ps1</command>
   </verification>
   <cold_context_review required="true" audit_mode="clean_session">
-    <reviewer_track_a>Gemini 4 Argon (High)</reviewer_track_a>
-    <reviewer_track_b>Gemini 4 Hydrogen (XHigh)</reviewer_track_b>
+    <reviewer>Gemini 4 Neon (Extra High)（或 AGY 內建 Orchestrator (Neon)）</reviewer>
     <checklist>
       <item>git diff --name-only 100% 落於 &lt;allowed_files&gt; 內且未觸及 &lt;immutable_files&gt;</item>
       <item>無未授權全域變數、無 Secret Value 算術比較或 table 索引污染風險</item>
@@ -365,6 +360,6 @@
     </checklist>
     <verdict>PENDING | APPROVED | REJECTED</verdict>
   </cold_context_review>
-</argon_ticket>]]></canonical_template>
+</eam_ticket>]]></canonical_template>
     </level3_closed_xml_ticket_standard>
 </eam_ai_governance>

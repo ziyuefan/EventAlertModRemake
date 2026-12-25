@@ -44,7 +44,7 @@ pwsh -NoProfile -File .\Deploy\Upload-CurseForge.ps1 -NonInteractive -ReleaseTyp
   - **圖片路徑全面對齊 CurseForge CDN**：將 `README.md` 中所有指向 GitHub 的截圖網址（`raw.githubusercontent.com/...`），精準替換為 CurseForge 官方專用 CDN 附件空間網址（`https://media.forgecdn.net/attachments/...`），確保在 CurseForge 網頁呈現時不破圖、不觸發外連防盜鏈警告。
 - **每次發布必產出與回報**：
   - 每次執行版本發布或版本整理時，必須同步產出或更新 `Deploy/CURSEFORGE-DESCRIPTION.md`。
-  - 發布完成後，在對話中**必須第一時間主動提供該檔案的完整絕對路徑**（包含可點擊之 Markdown 檔案連結：[`Deploy/CURSEFORGE-DESCRIPTION.md`](file:///d:/Project_EventAlertMod_AGY/Deploy/CURSEFORGE-DESCRIPTION.md)），方便少年欸直接開啟複製並貼上至 CurseForge 專案首頁。
+  - 發布完成後，在對話中**必須第一時間主動提供該檔案的完整絕對路徑**（包含可點擊之 Markdown 檔案連結：[`Deploy/CURSEFORGE-DESCRIPTION.md`](file:///d:/Project/AGY/EventAlertMod/Deploy/CURSEFORGE-DESCRIPTION.md)），方便少年欸直接開啟複製並貼上至 CurseForge 專案首頁。
 - **14 大展示圖片 CDN 映射表 (CurseForge Attachments CDN)**：
   - 主設定面板: `https://media.forgecdn.net/attachments/description/826042/description_04ac0707-5adb-4e9f-a51c-876fb3e1bc84.jpg`
   - 功能模組開關: `https://media.forgecdn.net/attachments/description/826042/description_e2998c73-1a7b-4cee-ada8-5a98d40888ac.jpg`

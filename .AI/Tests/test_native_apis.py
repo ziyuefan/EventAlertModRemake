@@ -136,15 +136,176 @@ def check_lua_balance(filepath):
     assert brace_depth == 0, f'{filepath}: Unclosed brace ({brace_depth})'
     assert len(block_stack) == 0, f'{filepath}: Unclosed block {block_stack[-1]}'
 
+
+def check_lua_local_limit(filepath, max_locals=200):
+    with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
+        src = f.read()
+
+    toks = []
+    i, n, line = 0, len(src), 1
+    while i < n:
+        ch = src[i]
+        if ch == '\n':
+            line += 1
+            i += 1
+            continue
+        if ch in ' \t\r\f\v':
+            i += 1
+            continue
+        if ch == '-' and i + 1 < n and src[i + 1] == '-':
+            i += 2
+            if i < n and src[i] == '[':
+                eq = 0
+                j = i + 1
+                while j < n and src[j] == '=':
+                    eq += 1
+                    j += 1
+                if j < n and src[j] == '[':
+                    cl = ']' + ('=' * eq) + ']'
+                    pos = src.find(cl, j + 1)
+                    if pos == -1:
+                        break
+                    line += src[i:pos + len(cl)].count('\n')
+                    i = pos + len(cl)
+                    continue
+            while i < n and src[i] != '\n':
+                i += 1
+            continue
+        if ch == '[' and (i + 1 < n and (src[i + 1] == '[' or src[i + 1] == '=')):
+            eq = 0
+            j = i + 1
+            while j < n and src[j] == '=':
+                eq += 1
+                j += 1
+            if j < n and src[j] == '[':
+                cl = ']' + ('=' * eq) + ']'
+                pos = src.find(cl, j + 1)
+                if pos == -1:
+                    break
+                line += src[i:pos + len(cl)].count('\n')
+                i = pos + len(cl)
+                toks.append(('STR', '', line))
+                continue
+        if ch == '"' or ch == "'":
+            q = ch
+            i += 1
+            while i < n:
+                c = src[i]
+                if c == '\\':
+                    i += 2
+                    continue
+                if c == q:
+                    i += 1
+                    break
+                i += 1
+            toks.append(('STR', '', line))
+            continue
+        if ch.isalpha() or ch == '_':
+            s = i
+            while i < n and (src[i].isalnum() or src[i] == '_'):
+                i += 1
+            toks.append(('ID', src[s:i], line))
+            continue
+        toks.append(('SYM', ch, line))
+        i += 1
+
+    fstack = [{'line': 1, 'max': 0, 'max_line': 1, 'blocks': [0]}]
+    bstack = [('chunk', 1)]
+    results = []
+    pending_for_vars = 0
+    m = len(toks)
+    for idx, (kind, word, ln) in enumerate(toks):
+        prev = toks[idx - 1][1] if idx > 0 else ''
+        if kind == 'ID' and prev not in ('.', ':'):
+            if word == 'function':
+                j = idx + 1
+                has_colon = False
+                while j < m and toks[j][1] != '(':
+                    if toks[j][1] == ':':
+                        has_colon = True
+                    j += 1
+                params = 1 if has_colon else 0
+                if j < m and toks[j][1] == '(':
+                    j += 1
+                    while j < m and toks[j][1] != ')':
+                        if toks[j][0] == 'ID':
+                            params += 1
+                        j += 1
+                fstack.append({'line': ln, 'max': params, 'max_line': ln, 'blocks': [params]})
+                bstack.append(('function', ln))
+            elif word == 'local':
+                if idx + 1 < m and toks[idx + 1][1] == 'function':
+                    fstack[-1]['blocks'][-1] += 1
+                else:
+                    cnt = 0
+                    j = idx + 1
+                    while j < m and toks[j][0] == 'ID':
+                        cnt += 1
+                        if j + 1 < m and toks[j + 1][1] == ',':
+                            j += 2
+                        else:
+                            break
+                    fstack[-1]['blocks'][-1] += cnt
+            elif word == 'for':
+                cnt = 0
+                j = idx + 1
+                while j < m and toks[j][1] not in ('=', 'in', 'do'):
+                    if toks[j][0] == 'ID':
+                        cnt += 1
+                    j += 1
+                pending_for_vars = cnt + 3
+            elif word == 'do':
+                fstack[-1]['blocks'].append(pending_for_vars)
+                pending_for_vars = 0
+                bstack.append(('do', ln))
+            elif word == 'if':
+                fstack[-1]['blocks'].append(0)
+                bstack.append(('if', ln))
+            elif word in ('elseif', 'else'):
+                fstack[-1]['blocks'][-1] = 0
+            elif word == 'repeat':
+                fstack[-1]['blocks'].append(0)
+                bstack.append(('repeat', ln))
+            elif word == 'until':
+                bstack.pop()
+                fstack[-1]['blocks'].pop()
+            elif word == 'end':
+                top, _ = bstack.pop()
+                if top == 'function':
+                    fn = fstack.pop()
+                    results.append((fn['max'], fn['line'], fn['max_line']))
+                else:
+                    fstack[-1]['blocks'].pop()
+            cur = sum(fstack[-1]['blocks'])
+            if cur > fstack[-1]['max']:
+                fstack[-1]['max'] = cur
+                fstack[-1]['max_line'] = ln
+
+    results.append((fstack[0]['max'], 1, fstack[0]['max_line']))
+    peak_entry = max(results, key=lambda x: x[0])
+    assert peak_entry[0] <= max_locals, (
+        f'{filepath}:{peak_entry[1]}: function exceeds Lua 5.1 {max_locals}-local limit '
+        f'({peak_entry[0]} locals, peak at line {peak_entry[2]})'
+    )
+    return peak_entry
+
+
 total_checked = 0
+global_peak = (0, '', 0, 0)
 for root, _, files in os.walk('EventAlertMod'):
     for f in sorted(files):
         if f.endswith('.lua'):
             p = os.path.join(root, f).replace('\\', '/')
             check_lua_balance(p)
+            peak, fn_line, peak_line = check_lua_local_limit(p, 200)
+            if peak > global_peak[0]:
+                global_peak = (peak, p, fn_line, peak_line)
             total_checked += 1
 
-print(f'  [PASS] All {total_checked} Lua files in EventAlertMod verified perfectly balanced.')
+print(
+    f'  [PASS] All {total_checked} Lua files in EventAlertMod verified perfectly balanced '
+    f'and <=200 locals per function (peak={global_peak[0]} at {global_peak[1]}:{global_peak[2]}).'
+)
 
 print('=== 2. Testing Deflate Fallback RFC 1951 Compatibility ===')
 def fallback_deflate(s):
@@ -412,10 +573,25 @@ assert any(t.get('key') == 'forever' for t in dt.get('targets', [])), 'Missing f
 print('  [PASS] Forever 1.60.1 Dual-Flavor Architecture, ForeverCatalog, Classic Stats & Automation verified')
 
 
-print('=== 17. Testing Forever 16001 Modern Engine & Capability Routing ===')
+print('=== 17. Testing Forever 16001 & Retail 120105/120107 Modern Engine Routing ===')
 env_src = open('EventAlertMod/Core/Env.lua', 'r', encoding='utf-8').read()
 assert 'function EAM.isModernEngineInterface(interfaceVersion)' in env_src, 'Missing isModernEngineInterface in Env.lua'
 assert 'iv >= 16000 and iv < 20000' in env_src, 'Missing 16000-19999 range check in Env.lua'
+assert 'iv >= 120100' in env_src, 'Missing >= 120100 modern Retail check in Env.lua'
+
+toc_s17 = open('EventAlertMod/EventAlertMod.toc', 'r', encoding='utf-8').read()
+assert re.search(r'^##\s*Interface:.*\b120107\b', toc_s17, re.M), 'Missing 120107 in EventAlertMod.toc Interface line'
+assert re.search(r'^##\s*Interface:.*\b16001\b', toc_s17, re.M), 'Missing 16001 in EventAlertMod.toc Interface line'
+assert 'ForeverCatalog.lua [AllowLoadGameType camelot, forever]' in toc_s17, 'Missing conditional ForeverCatalog load directive in TOC'
+
+const_s17 = open('EventAlertMod/Core/Constants.lua', 'r', encoding='utf-8').read()
+assert 'TARGET_INTERFACE = 120107' in const_s17, 'Missing TARGET_INTERFACE = 120107 in Constants.lua'
+assert 'INTERFACE_120107 = 120107' in const_s17, 'Missing INTERFACE_120107 = 120107 in Constants.lua'
+assert 'INTERFACE_120105 = 120105' in const_s17, 'Missing INTERFACE_120105 = 120105 in Constants.lua'
+assert 'FOREVER_INTERFACE = 16001' in const_s17, 'Missing FOREVER_INTERFACE = 16001 in Constants.lua'
+
+we_s17 = open('EventAlertMod/Services/WeaponEnchantService.lua', 'r', encoding='utf-8').read()
+assert 'isSafeNumber(itemBest.enchantIconID) and itemBest.enchantIconID > 0' in we_s17, 'Missing > 0 & secret guard on C_Item.GetWeaponEnchantInfo enchantIconID'
 
 util_src = open('EventAlertMod/Core/Util.lua', 'r', encoding='utf-8').read()
 assert 'Util.isModernEngineInterface' in util_src, 'Missing isModernEngineInterface in Util.lua'
@@ -433,7 +609,7 @@ assert 'EAM.isModernEngineInterface' in res_cap_src, 'PlayerResourceCapability m
 lbg_src = open('EventAlertMod/Lib/LibButtonGlow-1.0.lua', 'r', encoding='utf-8').read()
 assert 'tocVersion >= 16000 and tocVersion < 20000' in lbg_src, 'LibButtonGlow must recognize Forever toc range as Midnight/Modern'
 assert 'isCdDurSafe' in lbg_src or 'issecretvalue(cdDur)' in lbg_src, 'LibButtonGlow must guard cdDur against Secret Numbers'
-print('  [PASS] Modern engine interface routing (16001->Native, 120007->Legacy, 120105->Native) verified')
+print('  [PASS] Modern engine interface routing (16001->Native, 120007->Legacy, 120105/120107->Native) verified')
 
 print('=== 18. Testing Secret Value Defense-in-Depth for Cooldown, Aura & CombatFlash ===')
 cd_src = open('EventAlertMod/Services/CooldownService.lua', 'r', encoding='utf-8').read()
@@ -565,7 +741,7 @@ for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
 # 2. SavedVariables.lua
 sv_src = open('EventAlertMod/Core/SavedVariables.lua', 'r', encoding='utf-8').read()
 assert 'hideAuraOutsideCombat = false,' in sv_src, 'defaults.config must have hideAuraOutsideCombat = false'
-assert 'local AURA_BEHAVIOR_FIELDS = { "hideAuraOutsideCombat" }' in sv_src, 'Missing AURA_BEHAVIOR_FIELDS in SavedVariables'
+assert 'local AURA_BEHAVIOR_FIELDS = { "hideAuraOutsideCombat", "auraFilter" }' in sv_src, 'Missing AURA_BEHAVIOR_FIELDS in SavedVariables'
 assert 'function SavedVariables.updateAuraBehavior(unit, spellID, field, value)' in sv_src, 'Missing updateAuraBehavior in SavedVariables'
 assert 'hideAuraOutsideCombat = true,' in sv_src, 'SavedVariables.updateConfigBoolean must allow hideAuraOutsideCombat'
 
@@ -904,6 +1080,199 @@ for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
         assert (f'L.{k}' in loc_src or f'L["{k}"]' in loc_src), f'Missing {k} in Locale/{loc}.lua'
 
 print('  [PASS] Independent TotemService Pipeline, Pre-warmed Combat HUD, TotemPanel & 5-Locale Sync verified')
-print('\n>>> ALL 27 DEEP TEST SUITES PASSED WITH ZERO ERRORS! <<<')
+
+print('=== 28. Testing Independent Aura/Cooldown Swipe Toggles, Edge Toggle & Edge Color Customization ===')
+sv_src = open('EventAlertMod/Core/SavedVariables.lua', 'r', encoding='utf-8').read()
+pc_src = open('EventAlertMod/Core/ProfileCodec.lua', 'r', encoding='utf-8').read()
+compiler_src = open('EventAlertMod/Managers/AuraRuleCompiler.lua', 'r', encoding='utf-8').read()
+nar28_src = open('EventAlertMod/UI/NativeAuraRenderer.lua', 'r', encoding='utf-8').read()
+pool_src = open('EventAlertMod/UI/IconPool.lua', 'r', encoding='utf-8').read()
+rend_src = open('EventAlertMod/UI/Renderer.lua', 'r', encoding='utf-8').read()
+prev_src = open('EventAlertMod/UI/PreviewPanel.lua', 'r', encoding='utf-8').read()
+totem28_src = open('EventAlertMod/Services/TotemService.lua', 'r', encoding='utf-8').read()
+opt28_src = open('EventAlertMod/UI/Options.lua', 'r', encoding='utf-8').read()
+
+assert 'showAuraCooldownSwipe = true' in sv_src and 'showCooldownSwipe = true' in sv_src, 'SavedVariables defaults missing independent swipe toggles'
+assert 'showCooldownEdge = false' in sv_src and 'cooldownEdgeColor = { r = 1.0, g = 0.82, b = 0.0 }' in sv_src, 'SavedVariables defaults missing edge toggle/color'
+assert 'config.showAuraCooldownSwipe' in sv_src and 'config.showCooldownSwipe' in sv_src and 'config.showCooldownEdge' in sv_src, 'SavedVariables normalization missing swipe/edge toggles'
+assert 'function SavedVariables.getCooldownEdgeColor()' in sv_src and 'function SavedVariables.setCooldownEdgeColor(color)' in sv_src, 'SavedVariables missing edge color accessors'
+assert 'showAuraCooldownSwipe =' in pc_src and 'showCooldownSwipe =' in pc_src and 'showCooldownEdge =' in pc_src and 'cooldownEdgeColor =' in pc_src, 'ProfileCodec missing swipe/edge toggles or edge color'
+assert 'showAuraCooldownSwipe' in compiler_src and 'showCooldownEdge' in compiler_src and 'edgeColorStr' in compiler_src, 'AuraRuleCompiler fingerprint must track aura swipe, edge toggle, and edge color'
+assert 'SetDrawEdge' in nar28_src and 'SetEdgeColor' in nar28_src and 'SetDrawBling' in nar28_src and 'SetDrawSwipe' in nar28_src, 'NativeAuraRenderer must control Edge/EdgeColor/Bling/DrawSwipe'
+assert 'effectiveSwipeEnabled or effectiveEdgeEnabled or style.dualCountdownProbe' in nar28_src, 'NativeAuraRenderer must gate SetDurationCooldown on swipe/edge'
+assert 'isAuraFrameName' in pool_src and 'isSwipeEnabledForFrame' in pool_src and 'normalizeEdgeColor' in pool_src and 'SetEdgeColor' in pool_src, 'IconPool must route aura/cooldown frames and apply edge color'
+assert 'IconPool.applyCooldownStyle(icon, config, frameName)' in rend_src and 'SetEdgeColor' in rend_src, 'Renderer must pass frameName and apply edge color in preview'
+assert 'safeCall(cd, "SetDrawEdge", false)' in rend_src, 'Renderer preview icon must default disable cooldown draw edge'
+assert 'cooldown:SetDrawEdge(false)' in prev_src and 'SetDrawBling' in prev_src and 'SetEdgeColor' in prev_src, 'PreviewPanel must support edge toggle & edge color'
+assert 'SetEdgeColor' in totem28_src and 'showEdge' in totem28_src, 'TotemService must support cooldown edge toggle and color'
+assert 'Options.showAuraSwipeCb' in opt28_src and 'Options.showCooldownSwipeCb' in opt28_src and 'Options.showCooldownEdgeCb' in opt28_src and 'Options.refreshEdgeColorButton' in opt28_src, 'Options.lua must wire swipe, edge toggle, and edge color picker'
+
+suite28_locale_keys = [
+    'EAM_OPT_SHOW_AURA_SWIPE',
+    'EAM_OPT_SHOW_AURA_SWIPE_TIP',
+    'EAM_OPT_SHOW_COOLDOWN_SWIPE',
+    'EAM_OPT_SHOW_COOLDOWN_SWIPE_TIP',
+    'EAM_OPT_SHOW_COOLDOWN_EDGE',
+    'EAM_OPT_SHOW_COOLDOWN_EDGE_TIP',
+    'EAM_OPT_EDGE_COLOR',
+    'EAM_OPT_EDGE_COLOR_TIP',
+]
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    for k in suite28_locale_keys:
+        assert (f'L.{k}' in loc_src or f'L["{k}"]' in loc_src), f'Missing {k} in Locale/{loc}.lua'
+
+print('  [PASS] Independent Aura/Cooldown Swipe Toggles, Edge Toggle, Edge Color & 5-Locale Sync verified')
+
+print('=== 29. Testing Target Aura Caster Name Toggle (showCasterName) & Forever 1.60.1 Raid Debuff Rank Families ===')
+
+fc_src = open('EventAlertMod/Data/Forever/ForeverCatalog.lua', 'r', encoding='utf-8').read()
+
+# 1. Verify showCasterName full pipeline (default false, SavedVariables, ProfileCodec, AuraRuleCompiler, NativeAuraRenderer, Options)
+assert 'showCasterName = false' in sv_src, 'SavedVariables defaults must initialize showCasterName = false'
+assert 'config.showCasterName = config.showCasterName == true' in sv_src, 'SavedVariables must normalize config.showCasterName'
+assert '"showCasterName"' in sv_src, 'SavedVariables general import fields must include showCasterName'
+assert 'showCasterName = config.showCasterName == true' in pc_src, 'ProfileCodec must normalize showCasterName'
+assert 'showCasterName' in compiler_src and 'rule.style.showCasterName' in compiler_src, 'AuraRuleCompiler must track showCasterName in rules and fingerprints'
+assert 'style.showCasterName == true and hasButtonMethod(auraButton, "SetCasterName")' in nar28_src, 'NativeAuraRenderer must gate SetCasterName on style.showCasterName == true'
+assert 'Options.showCasterNameCb' in opt28_src and 'EAM_OPT_SHOW_CASTER_NAME' in opt28_src, 'Options.lua must expose showCasterName checkbox on Tab 3'
+assert 'key == "showSpellName" or key == "showTimeVal" or key == "showCasterName"' in opt28_src, 'Options.lua createCheckbox must route showCasterName through notifyTextLayoutChanged'
+
+suite29_locale_keys = [
+    'EAM_OPT_SHOW_CASTER_NAME',
+    'EAM_OPT_SHOW_CASTER_NAME_TIP',
+]
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    for k in suite29_locale_keys:
+        assert (f'L.{k}' in loc_src or f'L["{k}"]' in loc_src), f'Missing {k} in Locale/{loc}.lua'
+
+# 2. Verify ForeverCatalog rank families fix & raid debuff additions + zero duplicate IDs across families
+assert 'WARLOCK_CURSE_OF_RECKLESSNESS = { 704, 7658, 7659, 11717 }' in fc_src, 'ForeverCatalog WARLOCK_CURSE_OF_RECKLESSNESS must contain 704, 7658, 7659, 11717 without 702'
+assert 'WARLOCK_CURSE_OF_WEAKNESS = { 702, 1108, 6205, 7646, 11707, 11708 }' in fc_src, 'ForeverCatalog missing WARLOCK_CURSE_OF_WEAKNESS'
+for fam in [
+    'WARLOCK_CURSE_OF_TONGUES',
+    'WARLOCK_SIPHON_LIFE',
+    'DRUID_DEMORALIZING_ROAR',
+    'PALADIN_JUDGEMENT_OF_WISDOM',
+    'PALADIN_JUDGEMENT_OF_LIGHT',
+    'PALADIN_JUDGEMENT_OF_THE_CRUSADER',
+    'HUNTER_SCORPID_STING',
+    'ROGUE_EXPOSE_ARMOR',
+]:
+    assert fam in fc_src, f'ForeverCatalog missing rank family {fam}'
+
+fam_block_m = re.search(r'local FOREVER_SPELL_RANK_FAMILIES\s*=\s*\{(.*?)\n\}', fc_src, re.S)
+assert fam_block_m, 'Could not locate FOREVER_SPELL_RANK_FAMILIES block'
+seen_rank_ids = {}
+for fam_name, body in re.findall(r'([A-Z0-9_]+)\s*=\s*\{([^}]+)\}', fam_block_m.group(1)):
+    for sid_str in re.findall(r'\d+', body):
+        sid = int(sid_str)
+        assert sid not in seen_rank_ids, f'Duplicate spellID {sid} across ForeverCatalog rank families: {seen_rank_ids[sid]} and {fam_name}'
+        seen_rank_ids[sid] = fam_name
+
+print(f'  [PASS] showCasterName toggle, 5-Locale sync & ForeverCatalog {len(seen_rank_ids)} unique rank IDs verified')
+
+print('=== 30. Testing Forever 1.60.1 Hunter Ranged Stats, Ammo Haste, Max Crit & Tooltip Calibration ===')
+stat30_src = open('EventAlertMod/Services/PlayerStatService.lua', 'r', encoding='utf-8').read()
+
+for req in [
+    'rangedAttackPower = {',
+    'rangedSpeed = {',
+    'function PlayerStatService.getForeverCritBreakdown()',
+    'function PlayerStatService.getForeverHasteBreakdown()',
+    'function PlayerStatService.getRangedWeaponInfo()',
+    'local ok, baseRanged, ammoHaste = pcall(getRanged)',
+    'local totalRanged = baseRanged + ammoSafe',
+    'local ok, val = pcall(GetCombatRatingBonus, cr)',
+    'elseif key == "rangedAttackPower" then',
+    'elseif key == "rangedSpeed" then',
+    'elseif key == "haste" then',
+    '永恆服獵人加速僅影響遠程攻擊速度，不影響近戰或施法速度',
+    'router.register("UNIT_RANGEDDAMAGE", onEvent)',
+    'router.register("UNIT_ATTACK_SPEED", onEvent)',
+]:
+    assert req in stat30_src, f'PlayerStatService missing Suite 30 requirement: {req}'
+
+for key in ['"rangedAttackPower"', '"rangedSpeed"']:
+    assert re.search(r'local FOREVER_ORDERED_KEYS\s*=\s*\{[^}]*' + re.escape(key), stat30_src, re.S), f'Missing {key} in FOREVER_ORDERED_KEYS'
+    assert not re.search(r'local RETAIL_ORDERED_KEYS\s*=\s*\{[^}]*' + re.escape(key), stat30_src, re.S), f'{key} must NOT be in RETAIL_ORDERED_KEYS'
+
+for skill_id in ['45', '46', '176', '226', '228']:
+    assert f'skillID = {skill_id}' in stat30_src, f'Missing ranged weapon skill ID {skill_id} in getRangedWeaponInfo'
+
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    for k in ['EAM_STAT_RANGED_ATTACK_POWER', 'EAM_STAT_RANGED_SPEED']:
+        assert (f'L.{k}' in loc_src or f'L["{k}"]' in loc_src), f'Missing {k} in Locale/{loc}.lua'
+
+print('  [PASS] Forever 1.60.1 Hunter Ranged Stats, Ammo Haste, Max Crit, Tooltip & 5-Locale Sync verified')
+
+print('=== 31. Testing Pre-Rendered Native Player Debuff Group, Polarity Toggle & 5-Locale Sync ===')
+constants31 = open('EventAlertMod/Core/Constants.lua', 'r', encoding='utf-8').read()
+sv31 = open('EventAlertMod/Core/SavedVariables.lua', 'r', encoding='utf-8').read()
+codec31 = open('EventAlertMod/Core/ProfileCodec.lua', 'r', encoding='utf-8').read()
+compiler31 = open('EventAlertMod/Managers/AuraRuleCompiler.lua', 'r', encoding='utf-8').read()
+container31 = open('EventAlertMod/Services/AuraContainerService.lua', 'r', encoding='utf-8').read()
+options31 = open('EventAlertMod/UI/Options.lua', 'r', encoding='utf-8').read()
+slash31 = open('EventAlertMod/UI/Slash.lua', 'r', encoding='utf-8').read()
+
+for req in ['SELF_DEBUFF_GROUP_MODES = freeze(', 'SELF_DEBUFF_MAX_COUNT_DEFAULT = 8', 'SELF_DEBUFF_MAX_COUNT_LIMIT = 10']:
+    assert req in constants31, f'Constants.lua missing {req}'
+
+for req in [
+    'local AURA_BEHAVIOR_FIELDS = { "hideAuraOutsideCombat", "auraFilter" }',
+    'selfDebuffGroupMode = "ALL",',
+    'selfDebuffMaxCount = 8,',
+    'selfDebuffNewLine = true,',
+    'function SavedVariables.updateSelfDebuffGroupMode(mode)',
+    'elseif field == "auraFilter" then',
+    'selfDebuffNewLine = true,',
+]:
+    assert req in sv31, f'SavedVariables.lua missing {req}'
+
+for req in [
+    'if config.selfDebuffGroupMode ~= nil then',
+    'return nil, "selfDebuffGroupModeInvalid"',
+    'if config.selfDebuffNewLine ~= nil then',
+]:
+    assert req in codec31, f'ProfileCodec.lua missing {req}'
+
+for req in [
+    'local function buildPlayerDebuffGroupRule(db, layout)',
+    'groupKey = "EAM_GROUP_PLAYER_DEBUFF_AUTO"',
+    'not hasLimitation(rule, "secretIdentityFilterMayBeRejected")',
+    'rule.maxFrameCount',
+]:
+    assert req in compiler31, f'AuraRuleCompiler.lua missing {req}'
+
+assert 'rule.maxFrameCount' in container31, 'AuraContainerService.lua must honor rule.maxFrameCount'
+assert 'selfDebuffModeBtn' in options31 and 'auraPolarityBtn' in options31 and 'selfDebuffNewLineCb' in options31, 'Options.lua missing player debuff / polarity controls'
+assert 'normalizedFilter == "harmful" or normalizedFilter == "debuff"' in slash31, 'Slash.lua missing harmful/helpful token support'
+
+locale31_keys = [
+    'EAM_OPT_SELF_DEBUFF_MODE_PREFIX',
+    'EAM_OPT_SELF_DEBUFF_MODE_ALL',
+    'EAM_OPT_SELF_DEBUFF_MODE_TYPED_DISPEL',
+    'EAM_OPT_SELF_DEBUFF_MODE_PLAYER_DISPEL',
+    'EAM_OPT_SELF_DEBUFF_MODE_BOSS',
+    'EAM_OPT_SELF_DEBUFF_MODE_OFF',
+    'EAM_OPT_SELF_DEBUFF_MODE_TITLE',
+    'EAM_OPT_SELF_DEBUFF_MODE_TIP',
+    'EAM_OPT_SELF_DEBUFF_NEWLINE',
+    'EAM_OPT_SELF_DEBUFF_NEWLINE_TIP',
+    'EAM_OPT_COND_AURA_POLARITY',
+    'EAM_OPT_COND_AURA_POLARITY_AUTO',
+    'EAM_OPT_COND_AURA_POLARITY_BUFF',
+    'EAM_OPT_COND_AURA_POLARITY_DEBUFF',
+    'EAM_OPT_COND_AURA_POLARITY_TIP',
+]
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    for k in locale31_keys:
+        assert (f'L.{k}' in loc_src or f'L["{k}"]' in loc_src), f'Missing {k} in Locale/{loc}.lua'
+
+print('  [PASS] Pre-rendered player debuff group, polarity toggle, hijack guard & 5-Locale sync verified')
+print('\n>>> ALL 31 DEEP TEST SUITES PASSED WITH ZERO ERRORS! <<<')
 
 

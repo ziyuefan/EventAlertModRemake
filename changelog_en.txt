@@ -1,4 +1,39 @@
-﻿-- [Retail][Forever][MN 12.1.5][1.60.1][Alpha 9.0][Totem & Weapon Enchant Independent Modules, Forever Character Attributes Engine, Mana 5SR Soft Glow & Aura Out-of-Combat Visibility] 2026.11.16
+﻿-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.1][Retail 12.1.7 Support, Pre-Rendered Self Debuff Group, Per-Alert Aura Polarity, Independent Swipe Toggles, Custom Edge Needle, Target Caster Name Toggle, Options Compiler Fix, Forever Raid Debuff Ranks & Forever Hunter Ranged Stats Calibration] 2026.12.25
+     -- [Features]:
+        -- Retail 12.1.7 (Interface 120107) Compatibility Support:
+           -- Updated TOC Interface support to include Retail 12.1.7 (120107, backward compatible with 120105 / 120100 / 120007) while fully preserving Forever 1.60.1 (16001) dual-engine support;
+           -- Hardened weapon enchant icon sampling against zero/protected return values on shared 12.1.7 & 1.60.1 native APIs and updated the Runtime Status panel to report the live client patch dynamically.
+        -- Pre-Rendered Native Self Debuff Group & Per-Alert Aura Polarity:
+           -- Because modern WoW (Retail 12.1+ and Forever 1.60.1) forbids SpellID filtering on player debuffs, added an out-of-combat pre-rendered native Self Debuff group (EAM_GROUP_PLAYER_DEBUFF_AUTO) that pre-allocates 8-10 native debuff slots (without includeSpellIDs) so Blizzard's engine populates all combat/raid/boss debuffs with zero taint;
+           -- Added a 5-mode filter cycle button in Self Aura options (All Debuffs [default], Magic/Curse/Disease/Poison, Player Dispellable Only, Boss/Priority Only, Off) and a "Self Debuffs on New Line" toggle (sharing the Self Aura anchor below Self Buffs);
+           -- Added a per-alert Aura Polarity cycle toggle in Condition Settings (Default / Buff HELPFUL / Debuff HARMFUL), slash syntax /eam add <unit> <spellID> [buff|debuff], Fixed-Slot hijack guard, and full ProfileCodec import/export support.
+        -- Independent Aura & Cooldown Swipe Toggles:
+           -- Split cooldown swipe visibility on Tab 4 (Cooldown & Charge) into "Show Aura Cooldown Swipe" (Self, Target, Cross-Class, and Pet Auras) and "Show Cooldown Swipe" (Spell Cooldown, Item Cooldown, and Ground Effects; Totem frames remain independently configured in Totem options);
+           -- Disabling a swipe toggle cleanly suppresses swipe shading, sweep edge needle, and completion bling (SetDrawSwipe / SetDrawEdge / SetDrawBling) with live preview and safe Native Aura container rebuilds.
+        -- Cooldown Sweep Edge Toggle & Color Picker:
+           -- Added "Show Cooldown Edge" (disabled by default) and an "Edge Color" swatch picker (default classic gold, or pure white for Blizzard's original glow) on Tab 4;
+           -- Supports setting swipe opacity to 0% to display only the rotating edge needle, synchronized across Native Aura containers, generic Renderer, standalone Totem HUD, live Preview Panel, and ProfileCodec sharing.
+        -- Target Aura Caster Name Toggle (showCasterName):
+           -- Added "Show Target Aura Caster Name" checkbox (disabled by default) on Tab 3 (Fonts & Text) so target debuff icons no longer display caster character names above icons unless explicitly enabled;
+           -- Toggling triggers a safe Native Aura container rebuild across Retail 12.1.5+ and Forever 1.60.1.
+        -- Forever 1.60.1 (zhTW: 永恆 / zhCN: 无限) Hunter & Ranged Character Stats Calibration:
+           -- Added Forever-exclusive Ranged Attack Power (rangedAttackPower) and Ranged Speed (rangedSpeed, 2 decimals with seconds suffix e.g. 2.55s), refreshed via UNIT_RANGEDDAMAGE and UNIT_ATTACK_SPEED events;
+           -- Upgraded rangedSpeed tooltip with live attack speed, damage range, DPS, and equipped Bow/Gun/Crossbow/Thrown/Wand weapon skill rank, plus quiver/ranged haste explanation;
+           -- Separated Melee Attack Power (cross-referencing live Ranged AP) from Ranged Attack Power (Agility-scaled, 14 RAP = 1 DPS) and added Hunter/Warrior/Rogue Ranged AP scaling to Agility tooltips;
+           -- Added Melee/Ranged (including quiver bonus)/Spell breakdowns to Haste and Crit tooltips, clarifying that Hunter haste on Forever affects ranged attack speed only.
+     -- [Bug Fixes]:
+        -- Fixed Main Options Frame Exceeding Lua 5.1 200-Local-Variable Compiler Limit:
+           -- Isolated 8 independent tab and popup sections inside UI/Options.lua createFrame() into explicit block scopes, eliminating the "function at line 1979 has more than 200 local variables" load error.
+        -- Fixed & Expanded Forever 1.60.1 (zhTW: 永恆 / zhCN: 无限) Cross-Class Raid Debuff Rank Families:
+           -- Fixed Warlock Curse of Recklessness erroneously containing Curse of Weakness Rank 1-4 IDs, separating complete Curse of Recklessness (R1-R4) and Curse of Weakness (R1-R6) families;
+           -- Added full rank families for Curse of Tongues, Siphon Life, Demoralizing Roar, Judgement of Wisdom/Light/the Crusader, Scorpid Sting, and Expose Armor to match all teammate spell ranks on hostile targets (note: non-NeverSecret debuffs on friendly targets remain restricted by Blizzard's native 12.1.5+ / Forever 1.60.1 container security).
+        -- Fixed Missing Forever Quiver Ranged Haste & Crit 3-School Max Calculation:
+           -- Aligned Forever haste sampling with Blizzard's paperdoll logic to sum both return values of GetRangedHaste() (base ranged haste + quiver/ammo pouch speed, e.g. 10.0%), take max(melee, ranged, spell), and allow clean reset to 0.0% upon unequipping a quiver;
+           -- Aligned Forever crit sampling to take max(melee, ranged, spell) instead of returning melee crit unconditionally, and fixed a missing local variable assignment in the CombatRatingBonus fallback.
+     -- [Localization]:
+        -- Synchronized 27 new option and stat labels and tooltips across all 5 locales (enUS, zhTW, zhCN, koKR, ruRU) for the pre-rendered Self Debuff group, per-alert aura polarity, independent swipe toggles, edge toggle/color picker, target caster name toggle, Ranged Attack Power, and Ranged Speed.
+
+-- [Retail][Forever][MN 12.1.5][1.60.1][Alpha 9.0][Totem & Weapon Enchant Independent Modules, Forever Character Attributes Engine, Mana 5SR Soft Glow & Aura Out-of-Combat Visibility] 2026.11.16
      -- [Features]:
         -- Independent Totem Monitor Service & Standalone Settings Panel:
            -- Upgraded totem tracking into a completely decoupled standalone module (TotemService) with pre-created out-of-combat HUD slot frames (EAM_TotemFrame / EAM_TotemSlotFrame1..4) and a dedicated AlertManager route guard, fixing the issue where totems dropped in combat failed to appear due to generic Renderer combatDeferred allocation or strict secret early returns;

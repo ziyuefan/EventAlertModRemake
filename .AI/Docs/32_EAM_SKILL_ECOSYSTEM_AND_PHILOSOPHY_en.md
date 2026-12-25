@@ -49,7 +49,7 @@ To decisively eliminate these bottlenecks, EventAlertMod (EAM) implements an ind
    - When a specific task is triggered, the system dynamically injects only the corresponding `SKILL.md` into context.
 2. **Zero Cold-Start Continuity across Sessions & Models**:
    - Chat trajectories are ephemeral, but persisted skills are permanent.
-   - New conversations or alternate models (e.g. Gemini Flash / Pro / Claude) consult the designated skill and instantly align with authoritative project standards.
+   - New conversations or alternate sessions consult the designated skill and instantly align with authoritative project standards.
 3. **Anti-Regression Safeguards**:
    - Months of hard-earned engineering solutions (e.g. 12.x Secret Value table key protections, Cloudflare WAF bypass, LSM dual-source deduplication, JIT abort prevention) are codified as strict "Violations" and "Best Practices".
 4. **Capability Equalization**:
@@ -90,5 +90,4 @@ To decisively eliminate these bottlenecks, EventAlertMod (EAM) implements an ind
 18. **`eam-curseforge-publisher`**: Automated CurseForge uploads, Cloudflare WAF bypass, MIME payload validation, and DryRun simulation.
 19. **`eam-local-wow-deployer`**: Windows Registry root discovery, Reparse Point / Symlink fail-closed guards, and WTF backups.
 20. **`eam-docs-site-builder`**: Automated HTML documentation site generator (`batch_convert_docs.py`), navbar injection, and bilingual content switching.
-21. **`eam-project-continuity-governor`**: Single source of truth governance, `ProjectContinuity.json`, and context compression handoff.
-22. **`eam-dual-track-orchestration`**: Track A (`Argon High`) / Track B (`Hydrogen XHigh`) Chief Arbiter switching, 4-tier `Hydrogen` self-routing, Index-First anti-drift guardrails, Level 3 closed `<argon_ticket>` XML schema, and Cold-Context Drift Audit. (Note: Total active EAM skills in `.AI/skills/` have grown beyond 22 to include release curation, MiliUI publishing, API change intelligence, native aura/flow validation, and skill discovery utilities.)
+21. **`eam-project-continuity-governor`**: Single source of truth governance, `ProjectContinuity.json`, and context compression handoff. (Note: Total active EAM skills in `.AI/skills/` have grown beyond 21 to include release curation, MiliUI publishing, API change intelligence, native aura/flow validation, and skill discovery utilities; legacy dual-track model orchestration has been removed.)

@@ -2,11 +2,11 @@
 # EventAlertMod Remake 說明文件導航中心 / Documentation Hub
 
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717)](https://github.com/ziyuefan/EventAlertModRemake)
-[![Release](https://img.shields.io/badge/release-Alpha%209.0-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
-[![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.5%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
-[![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
+[![Release](https://img.shields.io/badge/release-Alpha%209.1-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
+[![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
+[![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
 
-> 🚀 **專為《魔獸世界：正式服 (Retail 12.1.5 / 12.1 / 12.0+)》與《魔獸世界：永恆 / 無限 (Forever 1.60.1)》（繁中客戶端為「永恆」、簡中客戶端為「無限」）打造的超輕量、零污染、純事件驅動法術監控與戰鬥告警插件！**
+> 🚀 **專為《魔獸世界：正式服 (Retail 12.1.7 / 12.1.5 / 12.1 / 12.0+)》與《魔獸世界：永恆 / 無限 (Forever 1.60.1)》（繁中客戶端為「永恆」、簡中客戶端為「無限」）打造的超輕量、零污染、純事件驅動法術監控與戰鬥告警插件！**
 
 歡迎使用 EventAlertMod (EAM) 正式服重構版本說明文件中心。本中心為**插件使用者 (Players & Users)** 以及**代理開發者 (AI & Human Developers)** 提供完整的資訊導覽與架構參考。
 
@@ -42,6 +42,13 @@ EAM 擁有 10 個完全解耦、獨立排版、自由拖曳的專業監控模組
 
 ## 🔥 近期版本重大里程碑 (Recent Release Milestones)
 
+- 🌟 **[Retail 12.1.7 & Forever 1.60.1 Alpha 9.1] - 2026.12.25**
+    - **正式服 12.1.7 (`120107`) 相容更新與雙引擎保護**：完成 Wiki（`revid=6919765`）、`Gethe/wow-ui-source`（Build `71263`）與 `Ketho/BlizzardInterfaceResources`（Build `71087`）全量比對；TOC 納入 `120107` 並完整保留 `16001`，`Constants.lua` 推進至 `TARGET_INTERFACE = 120107`，`WeaponEnchantService` 增設 `enchantIconID > 0` 防禦守衛，`DebugCenterPanel` 動態顯示實際客戶端版號。
+    - **自身減益預渲染原生群組 (`EAM_GROUP_PLAYER_DEBUFF_AUTO`) 與單筆光環極性切換 (`auraFilter`) [雙版本共通]**：於脫戰預先建立 8~10 顆原生自身減益槽位由暴雪引擎在戰鬥／副本／首領戰中零污染自動填入，提供 5 種模式循環與獨立換行顯示，並於單筆條件新增光環極性切換、`/eam add <unit> <spellID> [buff|debuff]`、固定槽位防劫持守衛與 `ProfileCodec` 支援。
+    - **光環與冷卻獨立倒數陰影、掃描指針開關與調色盤 (`showAuraCooldownSwipe` / `showCooldownSwipe` / `showCooldownEdge`) [雙版本共通]**：於 Tab 4 拆分為光環與冷卻獨立倒數陰影開關，並新增「顯示倒數掃描指針」（預設關閉）與「指針顏色」調色盤（預設經典金色 `#FFD100`）；支援 `0%` 陰影透明度純指針模式，完整貫穿原生光環、通用渲染器、圖騰模組、即時預覽與 `ProfileCodec`。
+    - **目標光環施法者名稱開關 (`showCasterName`) [雙版本共通]**：於 Tab 3 新增「顯示目標光環施法者名稱」（預設關閉），僅於開啟時綁定 `SetCasterName` 並觸發原生光環容器安全重建。
+    - **主設定面板編譯期上限修復 (`Options.lua:1979`)、永恆團本 DEBUFF 與獵人遠程屬性校準**：以 8 組 `do ... end` 隔離將 `createFrame()` 區域變數峰值由 `203` 降至 `84`，於 `test_native_apis.py` 補齊 `MAXVARS <= 200` 靜態門禁；修復 `ForeverCatalog` 魯莽／虛弱詛咒與 8 組團本 DEBUFF（443 個唯一 ID）；新增 Forever 遠程攻強／遠程攻速並修復箭袋加速與三系最大致命一擊；5 語系同步 27 組詞條。
+    - **AI 治理憲章升級 v1.6**：撤除 Argon / Flash 模型治理，確立 AGY 內建 `Orchestrator (Neon)` 優先與 `Neon (Extra High)` ＋ `Hydrogen` 動態雙模型架構。
 - 🌟 **[Retail 12.1.5 & Forever 1.60.1 Alpha 9.0] - 2026.11.16**
     - **獨立圖騰狀態監控模組與專屬設定面板 (`TotemService` & `TotemPanel`) [雙版本共通]**：預先建立非戰鬥安全 HUD 槽位框體並與通用 Renderer 解耦，徹底修復戰鬥中施放圖騰因 `combatDeferred` 或過嚴 Secret 檢查而不顯示的問題；提供主題連動設定面板 (`/eam totem`) 與 15 秒模擬預覽 (`/eam totem test`)。
     - **獨立武器臨時附魔模組、專屬面板與雙 Tooltip (`WeaponEnchantService`) [雙版本共通]**：雙軌採樣 `C_PaperDollInfo.GetTemporaryEnchantmentInfo` 與 `C_Item.GetWeaponEnchantInfo`，提供主題連動獨立面板 (`/eam enchant`)、框外角落小圖示 (`badgeOutside`) 防 Glow 遮擋、並排武器介紹＋附魔內容雙重 Tooltip 與節流音效警示。
@@ -159,9 +166,9 @@ EAM 擁有 10 個完全解耦、獨立排版、自由拖曳的專業監控模組
 *   🚀 **[Antigravity 接手理解基準檔 (Baseline Assessment)](31_TAKEOVER_UNDERSTANDING_BASELINE_20260823_200615.md.html)**
     *   AI 治理、WoW Retail 12.x API 邊界、零 GC 效能架構、多職業資源與發布體系之權威理解基準點。
 *   🧠 **[EAM 核心技能體系與 Agentic AI 治理哲學 (Skill Ecosystem & Philosophy)](32_EAM_SKILL_ECOSYSTEM_AND_PHILOSOPHY.md.html)**
-    *   **全面技能化（Everything as a Skill）核心手冊**。涵蓋 5 大領域 29 項 `eam-*` 專用技能（含 `eam-dual-track-orchestration`）、漸進式揭露（Progressive Disclosure）、確定性交付與永續維護哲學。
+    *   **全面技能化（Everything as a Skill）核心手冊**。涵蓋 5 大領域 28 項 `eam-*` 專用技能、漸進式揭露（Progressive Disclosure）、確定性交付與永續維護哲學。
 *   📜 **[AI 代理人專用結構化 XML 治理指引 (AI Governance Directive)](33_AI_GOVERNANCE_DIRECTIVE.md.html)**
-    *   **大語言模型與子代理人專用結構化 XML 指導檔 (v1.4)**。定義何時增設/加載 XML 準則、不可逾越鐵律、Track A / Track B 雙軌動態模型調度（現行啟用 **Track B：`Gemini 4 Hydrogen (XHigh)` 仲裁 + `Hydrogen` 四階強度**）、Retail 12.x Secret 哨兵防線、主動故障預測協議，以及補完 Level 3 閉合 `<argon_ticket>` XML 派工契約。實體 XML 儲存於 `AI_GOVERNANCE_DIRECTIVE.xml`。
+    *   **大語言模型與子代理人專用結構化 XML 指導檔 (v1.6)**。定義何時增設/加載 XML 準則、不可逾越鐵律、`Gemini 4 Neon (Extra High)` 規劃派工審核 ＋ `Gemini 4 Hydrogen` 動態思考強度執行（選用 AGY `Orchestrator (Neon)` 時以內建雙模型為主）、Retail 12.x Secret 哨兵防線、主動故障預測協議，以及 Level 3 閉合 `<eam_ticket>` XML 派工契約。實體 XML 儲存於 `AI_GOVERNANCE_DIRECTIVE.xml`。
 *   📝 **[CurseForge 專案說明與更新日誌 Markdown 語法權威規範](34_CURSEFORGE_MARKDOWN_AUTHORING_GUIDE.md.html)**
     *   **CurseForge 與 GitHub 雙平台發布排版標準**。涵蓋 HTML Sanitizer 白名單、禁用表格轉嵌套清單規範、安全警報框與自動化審計契約。
 *   🧭 **[WoW AddOn 開發之 MCP 與工具路由權威政策 (WoW MCP Tool Routing Policy)](35_WOW_MCP_TOOL_ROUTING_POLICY.md.html)**

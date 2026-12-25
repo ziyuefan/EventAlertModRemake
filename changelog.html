@@ -459,15 +459,15 @@
             <div class="header-meta">
                 <div class="meta-pill">
                     <span>🔥 最新版本:</span>
-                    <strong>Retail Forever MN 12.1.5 1.60.1 Alpha 8.9</strong>
+                    <strong>Retail Forever MN 12.1.5 1.60.1 Alpha 9.0</strong>
                 </div>
                 <div class="meta-pill">
                     <span>📅 發布日期:</span>
-                    <strong>2026.11.08</strong>
+                    <strong>2026.11.16</strong>
                 </div>
                 <div class="meta-pill">
                     <span>📦 歷史版本數:</span>
-                    <strong>154 個版本記錄</strong>
+                    <strong>155 個版本記錄</strong>
                 </div>
             </div>
         </header>
@@ -498,6 +498,90 @@
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
+                    <div class="badge-group"><span class="badge badge-retail">Retail</span><span class="badge badge-classic">Forever</span><span class="badge badge-mn">MN 12.1.5</span><span class="badge badge-classic">1.60.1</span><span class="badge badge-alpha">Alpha 9.0</span></div>
+                    <span class="version-subtitle">Totem &amp; Weapon Enchant Independent Modules, Forever Character Attributes Engine, Mana 5SR Soft Glow &amp; Aura Out-of-Combat Visibility</span>
+                </div>
+                <div class="summary-right">
+                    <span class="version-date">📅 2026.11.16</span>
+                </div>
+            </summary>
+            <div class="version-body">
+                <div class="category-block cat-feature">
+<div class="category-title">【✨ 新增功能 (Features)】</div>
+<ul class="changelog-list">
+<ul class="changelog-sublist">
+<li>獨立圖騰狀態監控模組與專屬設定面板 (Independent Totem Monitor Service &amp; Standalone Panel):</li>
+<li>將原併入通用渲染器的圖騰監控升級為完全解耦的獨立模組 TotemService，預先於非戰鬥期間建立專屬父框架與 4 個槽位框體 (EAM_TotemFrame / EAM_TotemSlotFrame1..4)，並接入 AlertManager 專用路由保護，徹底修復戰鬥中施放圖騰因通用 Renderer 延遲建框 (combatDeferred) 及 Secret 早期攔截而無法顯示之問題；</li>
+<li>獨立設定面板 (TotemPanel / 主選單第 10 項「★ 圖騰狀態監控設定 (Totem)」與 <code>/eam totem</code>)：完整連動全 11 套主題配色，支援火/地/水/風四槽位開關、圖騰名稱與剩餘秒數顯示、冷卻轉圈遮罩 (Swipe)、作用中發光高亮、即將到期警戒閾值 (2~30s) 與橘紅發光、30 秒節流警示音效、自訂 X/Y 座標與成長方向、自由拖曳錨點 (<code>/eam totem move</code>) 與 15 秒一鍵模擬預覽測試 (<code>/eam totem test</code>)；</li>
+<li>原生相容與右鍵互動：支援 12.x DurationObject 原生轉圈/Secret 數字渲染及 Forever 1.60.1 字串圖示路徑，滑鼠懸停呈現原生 GameTooltip:SetTotem(slot)（非戰鬥右鍵可單鍵收回圖騰）。</li>
+<li>獨立武器臨時附魔模組與專屬設定面板 (Independent Weapon Enchant Service &amp; Standalone Panel):</li>
+<li>建立專屬服務 WeaponEnchantService.lua，採樣優先串接暴雪原生 C_PaperDollInfo.GetTemporaryEnchantmentInfo(slot) 與永恆服 C_Item.GetWeaponEnchantInfo(slot - 16)（保留 GetWeaponEnchantInfo() 相容備援），完整追蹤主手 (Slot 16)、副手 (Slot 17) 與遠程 (Slot 18) 臨時附魔（磨刀石、平衡石、巫術/法力/暗影/冰霜之油、盜賊毒藥、薩滿全等級圖騰/武器灌注、聖騎士神聖儀式與魚餌）；</li>
+<li>獨立設定面板 (WeaponEnchantPanel / 主選單獨立分類「★ 武器臨時附魔監控」與 <code>/eam enchant</code>)：支援單槽位開關、自訂 X/Y 座標與成長方向、圖示大小與間距、作用中發光高亮 (Active Glow)、即將到期倒數閾值與橘紅警示、缺少武器附魔告警與 30 秒節流音效；</li>
+<li>角落附魔專屬小圖示與【置於框外】防遮擋模式：主圖示維持顯示裝備武器，角落或圖示框外側可獨立懸停顯示當前附魔圖示（支援四角位置與 30%~65% 縮放比例），並提高層級確保不被發光特效 (Glow) 遮擋；</li>
+<li>武器與附魔並排雙重 Tooltip (Equipped Weapon + Spell Enchant Dual Tooltip)：滑鼠懸停於武器圖示或附魔小圖示時，左側顯示已裝備武器完整介紹（SetInventoryItem），右側並排顯示該附魔之詳細法術效果說明（SetSpellByID / 綠字解析）與即時剩餘時間/次數；</li>
+<li>輕量高精度跳秒機制 (tickCountdown) 與獨立移動 HUD 定位保存（<code>/eam enchant 左鍵拖曳</code>、右鍵完成）。</li>
+<li>永恆服 11 大角色屬性機制校準與原生 Tooltip 知識引擎 (Forever 1.60.1 11 Stats Knowledge Base):</li>
+<li>依據實機面板數據精確校準 11 大屬性公式與換算比例，並為畫面 HUD 圖示/文字與面板 row 實裝原生 GameTooltip 浮動提示：</li>
+<li>力量：提高近戰 AP (1 力量 = 2 AP)，格擋值提高 = 力量 / 20；</li>
+<li>耐力：提高生命力上限 (1 耐力 = 10 生命力)；</li>
+<li>敏捷：提高護甲值 (1 敏捷 = 2 護甲)，提升近戰/遠程致命與閃躲機率；</li>
+<li>智力：提高法力與法術致命，【關鍵機制：提高武器技能/熟練度提升機率】；</li>
+<li>精神：HP5 非戰鬥回血、MP5 未施法回魔、5 秒規則 (5SR)，【關鍵機制：坐下或躺下時，生命力恢復速度提高 33%】；</li>
+<li>攻擊強度 (AP)：【核心換算：每 14 點攻擊強度提高 1 點武器 DPS (14 AP = 1 DPS)】；</li>
+<li>致命一擊：近戰致命造成 200% 傷害 (+100%)，法術/治療致命效果提高 50% (150% 效果)，多數週期性持續傷害/治療 (DoT/HoT) 可致命；</li>
+<li>防禦技能：提高閃躲/格擋/招架，生物致命 200%，【首領機制：高 3 級生物造成 150% 碾壓傷害；防禦達 440 點時團隊副本首領無法造成致命 (-5.60% 致命機率)】；</li>
+<li>閃躲機率：敏捷與防禦可提升，【核心機制：對玩家來說只有來自正面的近戰攻擊可閃躲；對生物來說來自任何方向均可閃躲】；</li>
+<li>招架機率：完全偏斜正面近戰攻擊，【成功招架時觸發招架提速 (Parry Haste)】；</li>
+<li>護甲值：減免物理傷害，【免傷上限：來自護甲的傷害減免不能超過 75.00%】。</li>
+<li>屬性清單擴充：新增 attackPower (攻擊強度)、dodge (閃躲機率)、parry (招架機率)、block (格擋機率與格擋值)，適配 Forever 與 Retail 雙端。</li>
+<li>光環脫戰自動隱藏 (Hide Auras Outside Combat):</li>
+<li>於一般設定新增「脫戰後隱藏光環 (脫戰消失)」全域開關，預設為關閉（保留既有非戰鬥常規提示習慣）；</li>
+<li>各技能條件設定支援單技能三態獨立覆寫（預設全域 / 覆寫：開 [強制脫戰消失] / 覆寫：關 [強制脫戰保留]）；</li>
+<li>雙核心引擎深度相容：完整支援 Legacy / Readable 光環後端（AuraService）與 Retail 12.1+ 原生光環容器（NativeAuraRenderer / AuraContainerService / AuraRuleCompiler）；</li>
+<li>戰鬥狀態即時切換：進入戰鬥 (PLAYER_REGEN_DISABLED) 即刻還原顯示，脫戰 (PLAYER_REGEN_ENABLED) 即刻安全淡出或隱藏；</li>
+<li>設定分享與備份：ProfileCodec 匯出與匯入完整支援單技能脫戰行為與全域設定遷移。</li>
+<li>法力屬性與 5 秒精神回魔三態醒目提醒 (Mana Stat &amp; 5SR Three-State Alerts):</li>
+<li>於人物屬性監控擴展法力 (Mana) 屬性，支援當前法力/最大法力 (百分比) 監控；</li>
+<li>深度整合精神 5 秒規則 (5SR) 狀態機，提供 StatusBar 進度條雙色反差（5SR 全速回魔作用中切換為耀眼冰晶藍色 (0.20, 0.85, 1.00)，5 秒施法懲罰期間切換為暗琥珀色 (0.85, 0.45, 0.15)）；</li>
+<li>圖示 (Icon) 於 5SR 作用中觸發 LibButtonGlow 冰藍/金色光環；</li>
+<li>文字於 5SR 作用中放大 1.32x 且明亮冰藍高亮，懲罰期間以 %.1fs 倒數等待時長；</li>
+<li>Tooltip 詳盡呈現坐下/躺下回血加成 33%、5 秒規則作用狀態與數值。</li>
+<li>模擬全螢幕持續柔和暗角藍色泛光 (Continuous Full-Screen Soft Blue Glow):</li>
+<li>於 CombatFlash.lua 建立專屬微光全螢幕圖層 EAM_SpiritActiveGlowFrame，採用 LowHealth 紋理與 ADD 混色；</li>
+<li>提供平滑淡入 (0 -&gt; 0.35 費時 0.40s) 與淡出 (0.35 -&gt; 0 費時 0.30s) 動畫；</li>
+<li>施法耗魔瞬間淡出，脫離 5 秒懲罰進入全速回魔瞬間平滑淡入，大幅提升經典版補師與法系控魔節奏感知；</li>
+<li>於屬性設定面板提供「全螢幕藍色泛光 (精神回魔作用中常駐)」獨立開關。</li>
+</ul>
+</ul>
+</div>
+<div class="category-block cat-improvement">
+<div class="category-title">【🐛 體驗優化與缺陷修復 (Optimizations &amp; Fixes)】</div>
+<ul class="changelog-list">
+<ul class="changelog-sublist">
+<li>預設倒數陰影透明度調整：將全域冷卻轉圈／倒數陰影遮罩透明度 (cooldownSwipeAlpha) 預設值與重設值由 80% 調降至 50%，提升圖示辨識清晰度（支援獨立圖騰框架轉圈遮罩）；</li>
+<li>永恆服 (Forever 1.60.1) 職業資源清單過濾與經典純淨化：修正 PlayerResourcePanel 職業資源列表過濾，自動對齊永恆服 60 級經典資源拓樸（法力、怒氣、能量、5 星連擊點數；獵人寵物快樂度由人物屬性面板獨立追蹤；徹底排除正式服專精資源與戰士/法/牧/術/薩/聖多餘選項）；</li>
+<li>永恆服法術全等級管理自動啟動：啟動初始化時自動載入並索引法術書全部技能等級，確保多等級法術匹配與系統診斷顯示正確計數；</li>
+<li>主題配色即時連動修復：修復武器臨時附魔獨立設定面板在 11 套主題切換時未能自動套用視窗背景、框線與按鈕配色的問題，並優化標籤換行與滑桿截斷排版。</li>
+</ul>
+</ul>
+</div>
+<div class="category-block cat-locale">
+<div class="category-title">【🌐 在地化支援 (Localization)】</div>
+<ul class="changelog-list">
+<ul class="changelog-sublist">
+<li>校準 Forever 雙語區官方客戶端名稱：繁體中文 (zhTW) 統一為「永恆」（《魔獸世界：永恆》）、簡體中文 (zhCN) 統一為「无限」（《魔兽世界：无限》）。</li>
+<li>5 語系（繁中、簡中、英文、韓文、俄文）100% 同步新增武器附魔獨立設定、框外小圖示、法力屬性、精神暗角藍色泛光、新屬性與快捷指令詞條。</li>
+</ul>
+</ul>
+</div>
+            </div>
+        </details>
+        
+
+        <details class="version-card" id="ver-1">
+            <summary class="version-summary">
+                <div class="summary-left">
+                    <span class="chevron">▶</span>
                     <div class="badge-group"><span class="badge badge-retail">Retail</span><span class="badge badge-classic">Forever</span><span class="badge badge-mn">MN 12.1.5</span><span class="badge badge-classic">1.60.1</span><span class="badge badge-alpha">Alpha 8.9</span></div>
                     <span class="version-subtitle">Multi-Flavor Unified Architecture, Forever 60-Level Resource Topology, Classic Stat Monitoring &amp; Retail 12.1.5 Native Aura Overhaul</span>
                 </div>
@@ -513,7 +597,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-1">
+        <details class="version-card" id="ver-2">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -535,7 +619,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-2">
+        <details class="version-card" id="ver-3">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -556,7 +640,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-3">
+        <details class="version-card" id="ver-4">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -579,7 +663,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-4">
+        <details class="version-card" id="ver-5">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -602,7 +686,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-5">
+        <details class="version-card" id="ver-6">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -625,7 +709,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-6">
+        <details class="version-card" id="ver-7">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -646,7 +730,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-7">
+        <details class="version-card" id="ver-8">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -668,7 +752,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-8">
+        <details class="version-card" id="ver-9">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -693,7 +777,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-9">
+        <details class="version-card" id="ver-10">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -714,7 +798,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-10">
+        <details class="version-card" id="ver-11">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -735,7 +819,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-11">
+        <details class="version-card" id="ver-12">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -756,7 +840,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-12">
+        <details class="version-card" id="ver-13">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -777,7 +861,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-13">
+        <details class="version-card" id="ver-14">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -798,7 +882,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-14">
+        <details class="version-card" id="ver-15">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -819,7 +903,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-15">
+        <details class="version-card" id="ver-16">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -841,7 +925,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-16">
+        <details class="version-card" id="ver-17">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -866,7 +950,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-17">
+        <details class="version-card" id="ver-18">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -889,7 +973,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-18">
+        <details class="version-card" id="ver-19">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -913,7 +997,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-19">
+        <details class="version-card" id="ver-20">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -936,7 +1020,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-20">
+        <details class="version-card" id="ver-21">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -958,7 +1042,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-21">
+        <details class="version-card" id="ver-22">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -981,7 +1065,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-22">
+        <details class="version-card" id="ver-23">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1002,7 +1086,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-23">
+        <details class="version-card" id="ver-24">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1052,7 +1136,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-24">
+        <details class="version-card" id="ver-25">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1165,7 +1249,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-25">
+        <details class="version-card" id="ver-26">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1275,7 +1359,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-26">
+        <details class="version-card" id="ver-27">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1397,7 +1481,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-27">
+        <details class="version-card" id="ver-28">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1429,7 +1513,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-28">
+        <details class="version-card" id="ver-29">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1459,7 +1543,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-29">
+        <details class="version-card" id="ver-30">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1493,7 +1577,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-30">
+        <details class="version-card" id="ver-31">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1527,7 +1611,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-31">
+        <details class="version-card" id="ver-32">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1567,7 +1651,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-32">
+        <details class="version-card" id="ver-33">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1601,7 +1685,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-33">
+        <details class="version-card" id="ver-34">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1634,7 +1718,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-34">
+        <details class="version-card" id="ver-35">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1672,7 +1756,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-35">
+        <details class="version-card" id="ver-36">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1705,7 +1789,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-36">
+        <details class="version-card" id="ver-37">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1733,7 +1817,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-37">
+        <details class="version-card" id="ver-38">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1771,7 +1855,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-38">
+        <details class="version-card" id="ver-39">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1793,7 +1877,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-39">
+        <details class="version-card" id="ver-40">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1817,7 +1901,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-40">
+        <details class="version-card" id="ver-41">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1839,7 +1923,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-41">
+        <details class="version-card" id="ver-42">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1861,7 +1945,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-42">
+        <details class="version-card" id="ver-43">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1882,7 +1966,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-43">
+        <details class="version-card" id="ver-44">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1904,7 +1988,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-44">
+        <details class="version-card" id="ver-45">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1925,7 +2009,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-45">
+        <details class="version-card" id="ver-46">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1947,7 +2031,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-46">
+        <details class="version-card" id="ver-47">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1968,7 +2052,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-47">
+        <details class="version-card" id="ver-48">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -1988,7 +2072,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-48">
+        <details class="version-card" id="ver-49">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2009,7 +2093,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-49">
+        <details class="version-card" id="ver-50">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2032,7 +2116,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-50">
+        <details class="version-card" id="ver-51">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2057,7 +2141,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-51">
+        <details class="version-card" id="ver-52">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2077,7 +2161,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-52">
+        <details class="version-card" id="ver-53">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2099,7 +2183,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-53">
+        <details class="version-card" id="ver-54">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2125,7 +2209,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-54">
+        <details class="version-card" id="ver-55">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2149,7 +2233,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-55">
+        <details class="version-card" id="ver-56">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2174,7 +2258,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-56">
+        <details class="version-card" id="ver-57">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2195,7 +2279,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-57">
+        <details class="version-card" id="ver-58">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2216,7 +2300,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-58">
+        <details class="version-card" id="ver-59">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2238,7 +2322,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-59">
+        <details class="version-card" id="ver-60">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2262,7 +2346,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-60">
+        <details class="version-card" id="ver-61">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2294,7 +2378,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-61">
+        <details class="version-card" id="ver-62">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2318,7 +2402,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-62">
+        <details class="version-card" id="ver-63">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2345,7 +2429,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-63">
+        <details class="version-card" id="ver-64">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2384,7 +2468,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-64">
+        <details class="version-card" id="ver-65">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2415,7 +2499,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-65">
+        <details class="version-card" id="ver-66">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2449,7 +2533,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-66">
+        <details class="version-card" id="ver-67">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2474,7 +2558,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-67">
+        <details class="version-card" id="ver-68">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2491,7 +2575,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-68">
+        <details class="version-card" id="ver-69">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2510,7 +2594,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-69">
+        <details class="version-card" id="ver-70">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2527,7 +2611,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-70">
+        <details class="version-card" id="ver-71">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2553,7 +2637,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-71">
+        <details class="version-card" id="ver-72">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2570,7 +2654,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-72">
+        <details class="version-card" id="ver-73">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2593,7 +2677,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-73">
+        <details class="version-card" id="ver-74">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2610,7 +2694,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-74">
+        <details class="version-card" id="ver-75">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2631,7 +2715,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-75">
+        <details class="version-card" id="ver-76">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2648,7 +2732,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-76">
+        <details class="version-card" id="ver-77">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2668,7 +2752,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-77">
+        <details class="version-card" id="ver-78">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2685,7 +2769,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-78">
+        <details class="version-card" id="ver-79">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2706,7 +2790,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-79">
+        <details class="version-card" id="ver-80">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2723,7 +2807,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-80">
+        <details class="version-card" id="ver-81">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2744,7 +2828,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-81">
+        <details class="version-card" id="ver-82">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2767,7 +2851,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-82">
+        <details class="version-card" id="ver-83">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2790,7 +2874,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-83">
+        <details class="version-card" id="ver-84">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2811,7 +2895,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-84">
+        <details class="version-card" id="ver-85">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2828,7 +2912,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-85">
+        <details class="version-card" id="ver-86">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2847,7 +2931,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-86">
+        <details class="version-card" id="ver-87">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2864,7 +2948,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-87">
+        <details class="version-card" id="ver-88">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2884,7 +2968,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-88">
+        <details class="version-card" id="ver-89">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2901,7 +2985,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-89">
+        <details class="version-card" id="ver-90">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2922,7 +3006,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-90">
+        <details class="version-card" id="ver-91">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2939,7 +3023,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-91">
+        <details class="version-card" id="ver-92">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2959,7 +3043,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-92">
+        <details class="version-card" id="ver-93">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2976,7 +3060,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-93">
+        <details class="version-card" id="ver-94">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -2996,7 +3080,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-94">
+        <details class="version-card" id="ver-95">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3013,7 +3097,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-95">
+        <details class="version-card" id="ver-96">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3032,7 +3116,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-96">
+        <details class="version-card" id="ver-97">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3049,7 +3133,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-97">
+        <details class="version-card" id="ver-98">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3072,7 +3156,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-98">
+        <details class="version-card" id="ver-99">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3089,7 +3173,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-99">
+        <details class="version-card" id="ver-100">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3109,7 +3193,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-100">
+        <details class="version-card" id="ver-101">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3126,7 +3210,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-101">
+        <details class="version-card" id="ver-102">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3145,7 +3229,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-102">
+        <details class="version-card" id="ver-103">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3164,7 +3248,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-103">
+        <details class="version-card" id="ver-104">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3183,7 +3267,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-104">
+        <details class="version-card" id="ver-105">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3204,7 +3288,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-105">
+        <details class="version-card" id="ver-106">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3223,7 +3307,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-106">
+        <details class="version-card" id="ver-107">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3245,7 +3329,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-107">
+        <details class="version-card" id="ver-108">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3264,7 +3348,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-108">
+        <details class="version-card" id="ver-109">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3284,7 +3368,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-109">
+        <details class="version-card" id="ver-110">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3304,7 +3388,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-110">
+        <details class="version-card" id="ver-111">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3323,7 +3407,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-111">
+        <details class="version-card" id="ver-112">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3344,7 +3428,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-112">
+        <details class="version-card" id="ver-113">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3368,7 +3452,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-113">
+        <details class="version-card" id="ver-114">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3391,7 +3475,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-114">
+        <details class="version-card" id="ver-115">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3410,7 +3494,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-115">
+        <details class="version-card" id="ver-116">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3438,7 +3522,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-116">
+        <details class="version-card" id="ver-117">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3468,7 +3552,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-117">
+        <details class="version-card" id="ver-118">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3490,7 +3574,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-118">
+        <details class="version-card" id="ver-119">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3516,7 +3600,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-119">
+        <details class="version-card" id="ver-120">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3535,7 +3619,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-120">
+        <details class="version-card" id="ver-121">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3555,7 +3639,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-121">
+        <details class="version-card" id="ver-122">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3576,7 +3660,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-122">
+        <details class="version-card" id="ver-123">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3600,7 +3684,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-123">
+        <details class="version-card" id="ver-124">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3623,7 +3707,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-124">
+        <details class="version-card" id="ver-125">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3642,7 +3726,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-125">
+        <details class="version-card" id="ver-126">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3661,7 +3745,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-126">
+        <details class="version-card" id="ver-127">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3682,7 +3766,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-127">
+        <details class="version-card" id="ver-128">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3710,7 +3794,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-128">
+        <details class="version-card" id="ver-129">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3731,7 +3815,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-129">
+        <details class="version-card" id="ver-130">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3752,7 +3836,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-130">
+        <details class="version-card" id="ver-131">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3771,7 +3855,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-131">
+        <details class="version-card" id="ver-132">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3794,7 +3878,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-132">
+        <details class="version-card" id="ver-133">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3817,7 +3901,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-133">
+        <details class="version-card" id="ver-134">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3838,7 +3922,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-134">
+        <details class="version-card" id="ver-135">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3859,7 +3943,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-135">
+        <details class="version-card" id="ver-136">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3882,7 +3966,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-136">
+        <details class="version-card" id="ver-137">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3901,7 +3985,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-137">
+        <details class="version-card" id="ver-138">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3921,7 +4005,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-138">
+        <details class="version-card" id="ver-139">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3942,7 +4026,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-139">
+        <details class="version-card" id="ver-140">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3972,7 +4056,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-140">
+        <details class="version-card" id="ver-141">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -3991,7 +4075,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-141">
+        <details class="version-card" id="ver-142">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -4020,7 +4104,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-142">
+        <details class="version-card" id="ver-143">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -4047,23 +4131,6 @@
 <li class="item-title"><strong>顯示value,value,value3 的功能以一個下限值EA_Config.ShowAuraValueWhenOver來決定是否顯示。</strong></li>
 <li class="item-title"><strong>目前預設下限值為1000</strong></li>
 </ul>
-            </div>
-        </details>
-        
-
-        <details class="version-card" id="ver-143">
-            <summary class="version-summary">
-                <div class="summary-left">
-                    <span class="chevron">▶</span>
-                    <div class="badge-group"><span class="badge badge-generic">未完成</span></div>
-                    
-                </div>
-                <div class="summary-right">
-                    
-                </div>
-            </summary>
-            <div class="version-body">
-                
             </div>
         </details>
         
@@ -4106,6 +4173,23 @@
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
+                    <div class="badge-group"><span class="badge badge-generic">未完成</span></div>
+                    
+                </div>
+                <div class="summary-right">
+                    
+                </div>
+            </summary>
+            <div class="version-body">
+                
+            </div>
+        </details>
+        
+
+        <details class="version-card" id="ver-147">
+            <summary class="version-summary">
+                <div class="summary-left">
+                    <span class="chevron">▶</span>
                     <div class="badge-group"><span class="badge badge-leg">LEG</span></div>
                     
                 </div>
@@ -4136,7 +4220,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-147">
+        <details class="version-card" id="ver-148">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -4158,7 +4242,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-148">
+        <details class="version-card" id="ver-149">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -4180,7 +4264,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-149">
+        <details class="version-card" id="ver-150">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -4206,7 +4290,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-150">
+        <details class="version-card" id="ver-151">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -4231,7 +4315,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-151">
+        <details class="version-card" id="ver-152">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -4276,7 +4360,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-152">
+        <details class="version-card" id="ver-153">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>
@@ -4296,7 +4380,7 @@
         </details>
         
 
-        <details class="version-card" id="ver-153">
+        <details class="version-card" id="ver-154">
             <summary class="version-summary">
                 <div class="summary-left">
                     <span class="chevron">▶</span>

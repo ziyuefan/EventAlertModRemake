@@ -622,9 +622,10 @@ end
 function Renderer.applyCooldownStyle()
     local config = EAM.db and EAM.db.config or nil
     local updated = 0
-    for _, frameState in pairs(Renderer.frames) do
+    for frameName, frameState in pairs(Renderer.frames) do
         for _, icon in pairs(frameState.icons or {}) do
-            if IconPool.applyCooldownStyle(icon, config) then
+            icon.eamFrameName = frameName
+            if IconPool.applyCooldownStyle(icon, config, frameName) then
                 updated = updated + 1
             end
         end
@@ -1478,7 +1479,8 @@ function Renderer.render(alertState, frameName)
     else
         applyTextLayoutToIcon(icon, config)
     end
-    IconPool.applyCooldownStyle(icon, config)
+    icon.eamFrameName = frameName
+    IconPool.applyCooldownStyle(icon, config, frameName)
 
     local chargeText = formatChargeText(alertState)
     if chargeText ~= nil then
@@ -2342,7 +2344,7 @@ local function getOrCreatePreviewIcon(parent, index)
     local cd = api.CreateFrame("Cooldown", nil, icon, "CooldownFrameTemplate")
     if cd then
         safeCall(cd, "SetAllPoints", icon)
-        safeCall(cd, "SetDrawEdge", true)
+        safeCall(cd, "SetDrawEdge", false)
         safeCall(cd, "SetDrawBling", false)
         safeCall(cd, "SetDrawSwipe", true)
         safeCall(cd, "SetReverse", true)
@@ -2430,6 +2432,11 @@ function Renderer.refreshPreviewLayout()
     local swipeR = tonumber(swipeColor.r) or 0
     local swipeG = tonumber(swipeColor.g) or 0
     local swipeB = tonumber(swipeColor.b) or 0
+    local showEdge = cfg.showCooldownEdge == true
+    local edgeColor = cfg.cooldownEdgeColor or {}
+    local edgeR = tonumber(edgeColor.r) or 1.0
+    local edgeG = tonumber(edgeColor.g) or 0.82
+    local edgeB = tonumber(edgeColor.b) or 0.0
     local selfDebuffRed = cfg.selfDebuffRed or 0.5
     local targetDebuffGreen = cfg.targetDebuffGreen or 0.5
 
@@ -2620,20 +2627,33 @@ function Renderer.refreshPreviewLayout()
                         pIcon.stackText:SetText(slot.sampleStack and tostring(slot.sampleStack) or "")
 
                         -- 扇形倒數轉圈與透明度即時預覽
+                        local isAuraPreview = (fName == "selfAura" or fName == "targetAura" or fName == "petAlert")
+                        local swipeToggleOn = (cfg.cooldownShadow ~= false)
+                            and ((isAuraPreview and (cfg.showAuraCooldownSwipe ~= false))
+                                or ((not isAuraPreview) and (cfg.showCooldownSwipe ~= false)))
+                        local showPreviewSwipe = swipeToggleOn and (swipeAlpha > 0)
+                        local showPreviewEdge = swipeToggleOn and showEdge
+                        if slot.sampleCD then
+                            pIcon.timerText:SetText(string.format("%.1f", math.max(0.1, slot.sampleCD - 2)))
+                        else
+                            pIcon.timerText:SetText("TIME LEFT")
+                        end
                         local cd = rawget(pIcon, "cooldown")
                         if cd then
-                            if cfg.cooldownShadow == false then
-                                safeCall(cd, "Hide")
-                            else
-                                safeCall(cd, "SetSwipeColor", swipeR, swipeG, swipeB, swipeAlpha)
-                                if slot.sampleCD then
-                                    safeCall(cd, "SetCooldown", now - 2, slot.sampleCD)
-                                    safeCall(cd, "Show")
-                                    pIcon.timerText:SetText(string.format("%.1f", math.max(0.1, slot.sampleCD - 2)))
-                                else
-                                    safeCall(cd, "Hide")
-                                    pIcon.timerText:SetText("TIME LEFT")
+                            safeCall(cd, "SetDrawBling", false)
+                            if (showPreviewSwipe or showPreviewEdge) and slot.sampleCD then
+                                safeCall(cd, "SetDrawEdge", showPreviewEdge)
+                                if showPreviewEdge then
+                                    safeCall(cd, "SetEdgeColor", edgeR, edgeG, edgeB, 1.0)
                                 end
+                                safeCall(cd, "SetDrawSwipe", showPreviewSwipe)
+                                safeCall(cd, "SetSwipeColor", swipeR, swipeG, swipeB, showPreviewSwipe and swipeAlpha or 0)
+                                safeCall(cd, "SetCooldown", now - 2, slot.sampleCD)
+                                safeCall(cd, "Show")
+                            else
+                                safeCall(cd, "SetDrawEdge", false)
+                                safeCall(cd, "SetDrawSwipe", false)
+                                safeCall(cd, "Hide")
                             end
                         end
 

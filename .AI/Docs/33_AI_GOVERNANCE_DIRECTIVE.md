@@ -10,7 +10,7 @@
 本檔案所規範之 **.xml 治理文件**，與魔獸世界插件前端所使用的 FrameXML（如 UI 佈局 XML）具有本質上的區別：
 
 - ❌ **非插件運行時 XML (Not AddOn FrameXML)**：不參與遊戲內 UI 繪製、不載入於 `EventAlertMod.toc`。
-- ✅ **AI 代理人治理專用 XML (Agentic AI Governance XML)**：作為大型語言模型（LLMs，如 Claude、Gemini Pro、Codex）與子代理集群（Subagents）的高保真度（High-Fidelity）、零歧義結構化指導檔。實體 XML 儲存於 [`.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml`](file:///d:/Project_EventAlertMod_AGY/.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml)。
+- ✅ **AI 代理人治理專用 XML (Agentic AI Governance XML)**：作為大型語言模型（LLMs，如 Claude、Gemini Pro、Codex）與子代理集群（Subagents）的高保真度（High-Fidelity）、零歧義結構化指導檔。實體 XML 儲存於 [`.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml`](file:///d:/Project/AGY/EventAlertMod/.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml)。
 
 ```
                        EAM 雙軌治理體系 (Dual Governance Tracks)
@@ -36,7 +36,7 @@
 2. **子代理零負擔動態切片注入（Subagent Subtree Injection）**：
    - 當調用 `invoke_subagent` 派發任務時，主代理無需將上百頁文檔全部發送，只需抽取 XML 中對應的 `<section>`（如派發審查任務時僅提取 `<secret_values_sentinel>` 與 `<hot_path_rules>`），極致節約 Token 且達成 100% 約束力。
 3. **模型換代與上下文截斷的「零暖機錨點」（Zero Cold-Start Anchor）**：
-   - 當使用者更換底層模型（例如由 Pro 切換至 Flash、或交接給其他 Agent）時，新 Agent 首要讀取 `AI_GOVERNANCE_DIRECTIVE.xml` 即可在毫秒級瞬間完全恢復記憶，確保架構絕不漂移。
+   - 當對話歷程截斷或跨會話接手專案時，Agent 首要讀取 `AI_GOVERNANCE_DIRECTIVE.xml` 即可在毫秒級瞬間完全恢復記憶，確保架構絕不漂移。
 
 ---
 
@@ -56,10 +56,10 @@
 
 ## 🛡️ 4. 核心治理節點架構一覽 (XML Directives Overview)
 
-實體 XML 檔案包含 13 大核心模組節點（v1.4 最新版次，已補完雙軌模型調度與 Level 3 閉合 XML 契約）：
+實體 XML 檔案包含 13 大核心模組節點（v1.6 最新版次，確立 Neon Extra High 規劃審核 ＋ Hydrogen 動態強度執行，並以 AGY 內建 Orchestrator (Neon) 為優先）：
 
 ```xml
-<eam_ai_governance version="1.4" last_updated="2026-11-13">
+<eam_ai_governance version="1.6" last_updated="2026-11-24">
     <!-- 1. 元資料與受眾：界定專案路徑、台灣繁中與「少年欸」稱呼習慣 -->
     <metadata> ... </metadata>
 
@@ -93,11 +93,11 @@
     <!-- 11. 對話協同指引：主動同步文檔、問題記錄、嚴格事實查核、開發完成主動執行故障預測與威脅推論 (<failure_prediction_protocol>) -->
     <agent_behavior_protocol> ... </agent_behavior_protocol>
 
-    <!-- 12. 雙軌動態模型調度與防漂移鐵律：Track A (Argon High 仲裁) / Track B (Hydrogen XHigh 仲裁, 現行) + 四階強度自檢 -->
-    <dual_track_model_routing active_track="TRACK_B"> ... </dual_track_model_routing>
+    <!-- 12. 雙模型治理架構：Neon Extra High 規劃派工審核 + Hydrogen 動態強度執行（選用 AGY Orchestrator (Neon) 時以內建雙模型為主） -->
+    <dual_model_governance architecture="NEON_XHIGH_AND_HYDROGEN_DYNAMIC"> ... </dual_model_governance>
 
     <!-- 13. Level 3 高風險核心大改專用：完整閉合 XML 派工契約範本與冷面審查 (Cold-Context Drift Audit) -->
-    <level3_closed_xml_ticket_standard schema_version="1.0"> ... </level3_closed_xml_ticket_standard>
+    <level3_closed_xml_ticket_standard schema_version="1.2"> ... </level3_closed_xml_ticket_standard>
 </eam_ai_governance>
 ```
 
@@ -105,8 +105,7 @@
 
 ## 📌 5. 權威實體檔案位置 (Physical File Reference)
 
-- **AI 治理專用 XML 實體檔**：[`.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml`](file:///d:/Project_EventAlertMod_AGY/.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml)
-- **語法合規驗證**：已通過 Python `xml.etree.ElementTree` 完整語法與結構檢定（13 大核心子節點完整就位，v1.4 版次；含 `<dual_track_model_routing active_track="TRACK_B">` 雙軌調度與 `<level3_closed_xml_ticket_standard>` 完整閉合 XML 派工契約）。
-- **關聯技能手冊**：[`.AI/skills/eam-dual-track-orchestration/SKILL.md`](../skills/eam-dual-track-orchestration/SKILL.md) 定義 Track A (`Gemini 4 Argon (High)`) 與現行 **Track B (`Gemini 4 Hydrogen (XHigh)` 仲裁 + `Hydrogen` 四階動態強度)** 切換及冷面審查規範。
+- **AI 治理專用 XML 實體檔**：[`.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml`](file:///d:/Project/AGY/EventAlertMod/.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml)
+- **語法合規驗證**：已通過 Python `xml.etree.ElementTree` 完整語法與結構檢定（13 大核心子節點完整就位，v1.6 版次；含 `<dual_model_governance architecture="NEON_XHIGH_AND_HYDROGEN_DYNAMIC">` 與 `<level3_closed_xml_ticket_standard>` 完整閉合 `<eam_ticket>` XML 派工契約）。
 - **抗漂移備援機制**：當 Markdown 文本在多輪對話或上下文截斷中出現記憶漂移時，本 XML 作為最高結構化備援保險箱，所有 Agent 必須無條件回溯並以 XML 標籤為唯一硬性約束基準。
 

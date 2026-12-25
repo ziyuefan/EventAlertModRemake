@@ -5,9 +5,48 @@
 
 本文件是上下文壓縮、代理交接或長時間中斷後的第一個人類可讀續接點。機器可讀的當前狀態以 `Data/ProjectContinuity.json` 為準；詳細試錯時間線保留在 `Docs/15_DEVELOPMENT_ISSUE_LOG.md`；真人實機案例定義保留在 `Data/LiveValidationMatrix.json`。三者不得互相複製整段內容。
 
-目前快照版本：2026-11-16.02 (Alpha 9.0 獨立圖騰監控模組 `TotemService`/`TotemPanel` 修復戰鬥中不顯示、預設冷卻陰影透明度 50%、武器附魔框外小圖示與雙 Tooltip、Forever 1.60.1 實機修復，以及全平台發布前文件定稿)。
+目前快照版本：2026-12-25.01 (Retail 12.1.7 `120107` & Forever 1.60.1 `16001` Alpha 9.1 正式雙平台封裝與發布收斂：補齊自身減益預渲染原生群組 `EAM_GROUP_PLAYER_DEBUFF_AUTO`、單筆光環極性切換、Forever 獵人遠程屬性與 CurseForge 官方雙分支版本 ID 對齊，離線門禁 31/31 Deep Suites、80/80 Lua Syntax、113/113 Flow、508/508 Contracts 全部綠燈，AI 治理維持 `AI_GOVERNANCE_DIRECTIVE.xml` v1.6)。
 
-## 2026-11-16 多進度儲存點：Alpha 9.0 獨立圖騰模組、預設陰影透明度 50% 與全平台發布文件定稿（現行儲存點）
+## 2026-12-25 多進度儲存點：Retail 12.1.7 (`120107`) & Forever 1.60.1 (`16001`) Alpha 9.1 正式雙平台發布（現行儲存點）
+
+- **自身減益預渲染原生群組 (`EAM_GROUP_PLAYER_DEBUFF_AUTO`) 與單筆光環極性切換 (`2026-12-18` 實作，`2026-12-25` 納入 Alpha 9.1 發布)**：
+  - 經本機 WoW CASC（Build `71423`）實證暴雪 `CustomAuraContainer` 對玩家自身減益禁止 `includeSpellIDs` 點名過濾；改採脫戰 `CreateFrameBatch()` 預渲染 8~10 顆原生減益槽位（零 `includeSpellIDs`），提供 5 種循環模式（`ALL` / `TYPED_DISPEL` / `PLAYER_DISPELLABLE` / `BOSS_OR_PRIORITY` / `OFF`）、獨立換行（`selfDebuffNewLine`, `layoutIndex = 50`）、固定槽位防劫持守衛、單筆條件極性切換（`auraFilter`: `Default` / `HELPFUL` / `HARMFUL`）、`/eam add <unit> <spellID> [buff|debuff]`、5 語系 +15 詞條與 `ProfileCodec` 支援。
+- **Alpha 9.1 全平台文檔與 CurseForge 版本 ID 校正**：
+  - 補完 `changelog*`、`README*`、`changelog.md`、`changelog.html`、`Deploy/CURSEFORGE-DESCRIPTION.md`、`Deploy/addons_miliui_eventalertmod.html`、`Deploy/BAHAMUT-README.bbcode.txt`、`Dist/RELEASE_NOTES_Alpha_9.1.md`、`Dist/GITHUB_RELEASE_NOTES_alpha-9.1.md`、`00_INDEX*.md` 與 `.AI/docs_html/`。
+  - 向 CurseForge `/api/game/versions` 實時核實並更新 `Deploy/Upload-CurseForge.ps1` 預設 `$GameVersionIds` 為 `@(17314, 16984, 16519, 16238, 17053)`（Retail `12.1.7` / `12.1.5` / `12.1.0` / `12.0.7` + Forever `1.60.1`），嚴格排除未上線 PTR `12.2.0` (`17542`) 與 `1.60.2` (`17629`)。
+  - 完成 Git `main` 提交推送、`alpha-9.1` GitHub Pre-Release 發布與 CurseForge Alpha 9.1 檔案上傳。
+
+## 2026-12-03 多進度儲存點：Retail 12.1.7 (`120107`) 相容升級與雙引擎守護（前一儲存點）
+
+- **Retail 12.1.7 API 變更盤點與程式碼升級（完整保留 Forever 1.60.1 / `16001`）**：
+  - 完成 Warcraft Wiki（`Patch 12.1.7/API changes` revid `6919765`、`Patch 1.60.1/API changes` revid `6919762`）、`Gethe/wow-ui-source`（`ab5cb85...7e99107`, Build `71263`）與 `Ketho/BlizzardInterfaceResources`（`12.1.5...12.1.7`, Build `71087`）三方全量比對，確認 **零 P0 阻斷**。
+  - 更新 `EventAlertMod.toc`（`## Interface: 120007, 120100, 120105, 120107, 16001`、Version 與 Notes；原封保留 `16001` 與 `ForeverCatalog.lua [AllowLoadGameType camelot, forever]`）、`Core/Env.lua`（`EAM.version = "Retail_12.1.7_Forever_1.60.1_Alpha_9.1"`）與 `Core/Constants.lua`（`TARGET_INTERFACE = 120107`、新增 `INTERFACE_120107 = 120107`，保留 `INTERFACE_120105` 與 `FOREVER_INTERFACE = 16001`）。
+  - 於 `Services/WeaponEnchantService.lua:453` 增設 `isSafeNumber(itemBest.enchantIconID) and itemBest.enchantIconID > 0` 防禦守衛，防護 Retail 12.1.7 新合併之 `C_Item.GetWeaponEnchantInfo`（及 Forever 1.60.1）；將 `UI/DebugCenterPanel.lua:81` 改為 `GetBuildInfo()` 動態偵測實際版號。
+  - 於 `.AI/Tools/Test-ValidationContracts.ps1` 增補 `120107` 與 `16001` TOC 雙重斷言（506 → 508 項），於 `.AI/Tests/test_native_apis.py` Suite 17 增補 `120107`/`16001` 與 `WeaponEnchantService` 守衛驗證；同步建置 `.AI/Diagrams/` 雙軌 SVG 藍圖系統與全平台 Alpha 9.1 文案。
+
+## 2026-12-02 多進度儲存點：Retail 12.1.5 & Forever 1.60.1 Alpha 9.1 功能收斂與全平台發布資訊整備
+
+- **Alpha 9.1 核心功能與相容性修正**：
+  - 補齊圖示與冷卻計時系統之獨立控制選項：`showAuraCooldownSwipe`（一般增益／減益倒數轉盤開關）、`showCooldownSwipe`（獨立冷卻／圖騰／附魔倒數轉盤開關）、`showCooldownEdge`（冷卻扇形邊緣指示針／邊緣線開關）與 `cooldownEdgeColor`（自訂邊緣線顏色，支援 8 組 Profile 獨立匯出／匯入與舊版設定向後相容）。
+  - 新增 `showCasterName`（目標圖示顯示施法者／來源名稱，預設 `false`），於「主要設定 > 位置與樣式設定」提供獨立核取方塊，解決玩家名字誤判與預設關閉干擾問題。
+  - 重構 `Options.lua` `createFrame` 為 8 個獨立 `do...end` 作用域區塊，徹底消除 Lua 5.1 200 local 變數上限風險（局部變數由 `203` 降至 `84`）。
+  - 擴充並修正永恆經典版 `Data/Forever/ForeverCatalog.lua`（合計 `443` 個唯一等級 SpellID）：補齊魯莽／虛弱詛咒與團隊減益 8 大類群多階技能 ID，補足目標減益無法識別顯示的缺漏。
+  - 新增 `.AI/Tests/test_native_apis.py` Suite 1 `MAXVARS <= 200` 靜態契約檢查、Suite 28 與 Suite 29（驗證施法者名稱預設隱藏與跨服陣列一致性），並修正 `.AI/Schemas/EAM_ProjectContinuity.schema.json`（`maxItems: 4` 與 `FOREVER_1_60_1`）。
+- **Alpha 9.1 全平台發布資訊同步**：
+  - 同步更新 `EventAlertMod.toc`、`Core/Env.lua`、根目錄與插件雙份 `README.md` / `README_en.md` / `changelog.txt` / `changelog_en.txt` / `changelog.html`、`changelog.md`、`Deploy/CURSEFORGE-DESCRIPTION.md`、`Deploy/addons_miliui_eventalertmod.html`、`Deploy/BAHAMUT-README.bbcode.txt`、`Dist/RELEASE_NOTES_Alpha_9.1.md`、`Dist/GITHUB_RELEASE_NOTES_alpha-9.1.md` 與 `.AI/Docs/00_INDEX*.md`。
+
+## 2026-11-24 多進度儲存點：移除 Argon / Flash 模型治理，確立 Neon Extra High ＋ Hydrogen 動態雙模型與 Orchestrator (Neon) 優先原則 (v1.6)
+
+- current-of-truth：因應 `Flash` 已從 AGY 移除、`Argon` 即將從 AGY 移除且不再具備獨立額度池，全面清除舊 Argon / Flash 治理架構，並定錨最新雙模型治理架構：
+  1. **治理架構升級至 v1.6 (`.AI/Docs/AI_GOVERNANCE_DIRECTIVE.xml`, `.AI/AGENTS.md`, `.AI/AGENTS_en.md`)**：
+     - 確立 **AGY 內建優先原則**：若少年欸於 AGY 選用 **`Orchestrator (Neon)`**，則直接以 AGY 內建雙模型調度為主，不另行衝突覆寫；
+     - 確立 **手動雙模型分工**：以 **`Gemini 4 Neon (Extra High)`** 擔任主要規劃、派工與冷面審查模型，搭配 **`Gemini 4 Hydrogen`** 動態思考強度 (`LOW / MEDIUM / HIGH / XHIGH`) 擔任執行派工模型；
+     - 將 `<dual_track_model_routing>` 替換為 `<dual_model_governance architecture="NEON_XHIGH_AND_HYDROGEN_DYNAMIC">`，將 Level 3 閉合 XML 契約 `<argon_ticket>` 更名為 `<eam_ticket>`，審查者定為 `Gemini 4 Neon (Extra High)（或 AGY 內建 Orchestrator (Neon)）`；
+     - 更新強制首行狀態標籤格式為 `【任務階段：＜階段名稱＞｜建議模型與檔位：Neon (Extra High) / Hydrogen (LOW / MEDIUM / HIGH / XHIGH) / Orchestrator (Neon)｜治理模式：輕量 / L1+L2 / 完整 XML】`。
+  2. **移除舊雙軌治理技能與同步文件 (`.AI/skills/`, `.AI/Docs/`)**：
+     - 撤除 `eam-dual-track-orchestration` 技能引用（原檔已備份至 `.AI/backup/`），同步更新 `17_SUBAGENT_WORKFLOW.md`、`32_EAM_SKILL_ECOSYSTEM_AND_PHILOSOPHY.md(.en)`、`33_AI_GOVERNANCE_DIRECTIVE.md(.en)`、`00_INDEX.md(.en)`、`eam-project-continuity-governor/SKILL.md`、`PROJECT_MEMORY.md`、`15_DEVELOPMENT_ISSUE_LOG.md` 與 `.AI/docs_html/`。
+
+## 2026-11-16 多進度儲存點：Alpha 9.0 獨立圖騰模組、預設陰影透明度 50% 與全平台發布文件定稿（前一儲存點）
 
 - current-of-truth：完成 Alpha 9.0 發布前最終機能補完與全域文件定稿：
   1. **獨立圖騰狀態監控模組與戰鬥安全預建框 (`TotemService.lua`, `SavedVariables.lua`, `AlertManager.lua`, `Options.lua`, `Slash.lua`, `Env.lua`)**：

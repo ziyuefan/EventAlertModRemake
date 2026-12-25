@@ -1,14 +1,19 @@
-# EventAlertMod Retail 12.1.5 & Forever 1.60.1 (EAM)
+# EventAlertMod Retail 12.1.7 & Forever 1.60.1 (EAM)
 
+[![CurseForge](https://img.shields.io/badge/CurseForge-EventAlertMod-f16436)](https://www.curseforge.com/wow/addons/eventalertmod)
+[![MiliUI](https://img.shields.io/badge/MiliUI%20奇樂-EventAlertMod-00897b)](https://addons.miliui.com/wow/28)
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717)](https://github.com/ziyuefan/EventAlertModRemake)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blueviolet)](https://ziyuefan.github.io/EventAlertModRemake/)
-[![Release](https://img.shields.io/badge/release-Alpha%209.0-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
-[![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.5%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
-[![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
+[![Release](https://img.shields.io/badge/release-Alpha%209.1-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
+[![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
+[![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
 
-> 🚀 **專為《魔獸世界：正式服 (Retail 12.1.5 / 12.1 / 12.0+)》與《永恆 / 無限 (Forever 1.60.1)》打造的超輕量、零污染、純事件驅動法術監控與戰鬥告警插件！**
+> 🚀 **專為《魔獸世界：正式服 (Retail 12.1.7 / 12.1.5 / 12.1 / 12.0+)》與《永恆 / 無限 (Forever 1.60.1)》打造的超輕量、零污染、純事件驅動法術監控與戰鬥告警插件！**
 >
-> 🌐 **官方線上說明文件與導航中心**：[https://ziyuefan.github.io/EventAlertModRemake/](https://ziyuefan.github.io/EventAlertModRemake/)
+> - 🔥 **CurseForge 專案頁面**：[https://www.curseforge.com/wow/addons/eventalertmod](https://www.curseforge.com/wow/addons/eventalertmod)
+> - 🌸 **奇樂 (MiliUI) 專案頁面**：[https://addons.miliui.com/wow/28](https://addons.miliui.com/wow/28)
+> - 📦 **GitHub Releases 下載頁面**：[https://github.com/ziyuefan/EventAlertModRemake/releases](https://github.com/ziyuefan/EventAlertModRemake/releases)
+> - 🌐 **官方線上說明文件與導航中心**：[https://ziyuefan.github.io/EventAlertModRemake/](https://ziyuefan.github.io/EventAlertModRemake/)
 
 ---
 
@@ -161,7 +166,27 @@ EAM 提供豐富完整的斜線命令，主入口為 `/eam` 或 `/eventalertmod`
 ## 📜 版本更新歷史 (Beautified CHANGELOG.TXT)
 
 <details open markdown="1">
-<summary><b>🔥 Retail 12.1.5 & Forever 1.60.1 重構與 Alpha 系列更新紀錄 (點擊展開/收合)</b></summary>
+<summary><b>🔥 Retail 12.1.7 & Forever 1.60.1 重構與 Alpha 系列更新紀錄 (點擊展開/收合)</b></summary>
+
+### 🌟 [Retail 12.1.7 & Forever 1.60.1 Alpha 9.1] - 2026.12.25
+- **正式服 12.1.7 (Interface `120107`) 支援與跨版本相容更新 [雙版本共通]**：
+  - 補齊正式服 12.1.7（`120107`，向下相容 `120105` / `120100` / `120007`）TOC 介面支援並完整保留 Forever 1.60.1 (`16001`) 雙引擎功能；強化共用武器附魔原生採樣之安全數值守衛，即時狀態面板改為動態讀取實際客戶端版號。
+- **自身減益預渲染原生群組 (`EAM_GROUP_PLAYER_DEBUFF_AUTO`) 與單筆光環極性切換 (`auraFilter`) [雙版本共通]**：
+  - 因應正式服 12.1+ 與永恆 1.60.1 原生光環政策禁止對玩家自身減益依 SpellID 點名過濾，EAM 於脫戰時預先渲染 8~10 顆原生減益槽位並交由暴雪引擎在戰鬥／副本／首領戰中零污染自動填入；
+  - 於「自身光環」介面提供 5 種模式切換（全部減益 [預設] / 魔法・詛咒・疾病・中毒 / 僅自身可驅散 / 僅首領・重要減益 / 關閉）與「自身減益獨立換行顯示」開關（共用自身光環錨點）；
+  - 單筆條件視窗新增「光環極性」（預設 / 增益 `HELPFUL` / 減益 `HARMFUL`）循環按鈕、支援 `/eam add <unit> <spellID> [buff|debuff]`、固定槽位防劫持守衛與 `ProfileCodec` 分享。
+- **光環與冷卻獨立倒數陰影、掃描指針開關與調色盤 [雙版本共通]**：
+  - 於「冷卻與充能 (Tab 4)」拆分為「顯示光環倒數陰影」與「顯示冷卻倒數陰影」，關閉時同步抑制扇形陰影、掃描指針與冷卻完成閃光；
+  - 新增「顯示倒數掃描指針」（預設關閉）與「指針顏色」調色盤（預設經典金色，設純白可還原暴雪原始亮光），支援 0% 透明度純指針模式，貫穿原生光環、通用渲染器、圖騰模組、即時預覽與 `ProfileCodec`。
+- **目標光環施法者名稱開關 (`showCasterName`) [雙版本共通]**：
+  - 於「字型與文字 (Tab 3)」新增「顯示目標光環施法者名稱」（預設關閉），消除預設狀態下目標 DEBUFF 圖示上方自動顯示施法者玩家名字的干擾，開啟時即時觸發原生容器安全重建。
+- **主設定面板編譯期限制修復**：對 `UI/Options.lua` 內 8 個獨立分頁與彈窗區段實作作用域隔離，徹底解決超過 Lua 5.1 200 區域變數上限導致設定介面無法載入的問題。
+- **永恆 1.60.1 (繁中: 永恆 / 簡中: 无限) 團本跨職業 DEBUFF 等級家族修復與補齊 [Forever 1.60.1 專屬]**：
+  - 修正魯莽詛咒誤混入虛弱詛咒 ID 的問題並拆出完整魯莽／虛弱詛咒家族，同時補齊語言詛咒、生命虹吸、挫志咆哮、智慧／光明／十字軍審判、毒蠍釘刺與盜賊破甲全等級家族，提升監控隊友各等級 DEBUFF 之命中率。
+- **永恆 1.60.1 (繁中: 永恆 / 簡中: 无限) 獵人／遠程角色屬性監控與知識校準 [Forever 1.60.1 專屬]**：
+  - 新增 Forever 專屬「遠程攻擊強度 (`rangedAttackPower`)」與「遠程攻速 (`rangedSpeed`, 預設 2 位小數與秒數後綴 e.g. `2.55s`)」，懸停 Tooltip 即時顯示攻速、傷害區間、DPS 與弓／槍／弩／投擲／魔杖熟練度；
+  - 修復 `GetRangedHaste()` 雙回傳箭袋加速（如 `10.0%`）遺失與卸下箭袋未歸零問題，修正 `crit` 改取近戰／遠程／法術三系最大值，並於 `haste`／`crit`／`attackPower`／`agility` Tooltip 補齊明細與獵人加速僅影響遠程說明。
+- **5 語系完整同步**：繁中、簡中、英文、韓文、俄文同步新增 27 組設定、屬性與懸停提示詞條。
 
 ### 🌟 [Retail 12.1.5 & Forever 1.60.1 Alpha 9.0] - 2026.11.16
 - **獨立圖騰狀態監控模組與專屬設定面板 (`TotemService` & `TotemPanel`) [雙版本共通]**：
@@ -602,4 +627,5 @@ EAM 提供豐富完整的斜線命令，主入口為 `/eam` 或 `/eventalertmod`
 - 📖 **GitHub Pages 說明文件導航中心**：[https://ziyuefan.github.io/EventAlertModRemake/](https://ziyuefan.github.io/EventAlertModRemake/)
 - 📦 **GitHub 專案原始碼與 Release 發布**：[https://github.com/ziyuefan/EventAlertModRemake](https://github.com/ziyuefan/EventAlertModRemake)
 - 📜 **CurseForge 專案發布頁面**：[https://www.curseforge.com/wow/addons/eventalertmod](https://www.curseforge.com/wow/addons/eventalertmod)
+- 🌸 **奇樂 (MiliUI) 專案發布頁面**：[https://addons.miliui.com/wow/28](https://addons.miliui.com/wow/28)
 - 💬 **WoWInterface 專案發布頁面**：[https://www.wowinterface.com/downloads/info26550-EventAlertMod.html](https://www.wowinterface.com/downloads/info26550-EventAlertMod.html)

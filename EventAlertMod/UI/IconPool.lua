@@ -123,14 +123,66 @@ local function normalizeSwipeColor(config)
     return r, g, b
 end
 
-function IconPool.applyCooldownStyle(icon, config)
+local function normalizeEdgeColor(config)
+    local color = config and config.cooldownEdgeColor
+    if type(color) ~= "table" then
+        return 1.0, 0.82, 0.0
+    end
+    local r = tonumber(color.r)
+    local g = tonumber(color.g)
+    local b = tonumber(color.b)
+    if not EAM.Util.isSafeNumber(r) or not EAM.Util.isSafeNumber(g) or not EAM.Util.isSafeNumber(b) then
+        return 1.0, 0.82, 0.0
+    end
+    r = math.min(1, math.max(0, r))
+    g = math.min(1, math.max(0, g))
+    b = math.min(1, math.max(0, b))
+    return r, g, b
+end
+
+local function isAuraFrameName(frameName)
+    if type(frameName) ~= "string" then
+        return false
+    end
+    return frameName == "selfAura"
+        or frameName == "targetAura"
+        or frameName == "crossClassAura"
+        or frameName == "petAlert"
+end
+
+local function isSwipeEnabledForFrame(config, frameName)
+    if type(config) ~= "table" then
+        return true
+    end
+    if config.cooldownShadow == false then
+        return false
+    end
+    if isAuraFrameName(frameName) then
+        return config.showAuraCooldownSwipe ~= false
+    end
+    return config.showCooldownSwipe ~= false
+end
+
+function IconPool.applyCooldownStyle(icon, config, frameName)
     local cooldown = icon and icon.cooldown
     if not cooldown then
         return false
     end
+    local resolvedFrameName = frameName or (icon and icon.eamFrameName)
+    local moduleEnabled = isSwipeEnabledForFrame(config, resolvedFrameName)
+    local alpha = normalizeSwipeAlpha(config)
+    local swipeEnabled = moduleEnabled and (alpha > 0)
+    local edgeEnabled = moduleEnabled and (type(config) == "table" and config.showCooldownEdge == true)
     local setDrawEdge = getMethod(cooldown, "SetDrawEdge")
     if setDrawEdge then
-        pcall(setDrawEdge, cooldown, false)
+        pcall(setDrawEdge, cooldown, edgeEnabled)
+    end
+    if edgeEnabled then
+        local setEdgeColor = getMethod(cooldown, "SetEdgeColor")
+        if setEdgeColor then
+            local er, eg, eb = normalizeEdgeColor(config)
+            pcall(setEdgeColor, cooldown, er, eg, eb, 1.0)
+        end
     end
     local setDrawBling = getMethod(cooldown, "SetDrawBling")
     if setDrawBling then
@@ -138,12 +190,12 @@ function IconPool.applyCooldownStyle(icon, config)
     end
     local setDrawSwipe = getMethod(cooldown, "SetDrawSwipe")
     if setDrawSwipe then
-        pcall(setDrawSwipe, cooldown, true)
+        pcall(setDrawSwipe, cooldown, swipeEnabled)
     end
     local setSwipeColor = getMethod(cooldown, "SetSwipeColor")
     if setSwipeColor then
         local r, g, b = normalizeSwipeColor(config)
-        pcall(setSwipeColor, cooldown, r, g, b, normalizeSwipeAlpha(config))
+        pcall(setSwipeColor, cooldown, r, g, b, swipeEnabled and alpha or 0)
         return true
     end
     return false
@@ -1090,6 +1142,7 @@ function IconPool.release(icon)
         end
         icon.cooldown:Hide()
     end
+    icon.eamFrameName = nil
     if icon.typeBorder then
         icon.typeBorder:Hide()
     end
