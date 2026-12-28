@@ -170,16 +170,25 @@ local function indexAlert(list, unit)
     end
     for key, alert in pairs(list) do
         if type(alert) == "table" and alert.enabled ~= false and alert.spellID then
-            local spellID = tonumber(alert.spellID) or alert.spellID
-            local alertID = alert.id or (type(key) == "string" and key) or ("aura:" .. unit .. ":" .. tostring(spellID))
-            alert.id = alertID
-            alert.unit = alert.unit or unit
-            local spellAlerts = index[spellID]
-            if not spellAlerts then
-                spellAlerts = {}
-                index[spellID] = spellAlerts
+            local scope = alert.unitScope or "PLAYER_AND_PET"
+            local allow = true
+            if unit == "player" and scope == "PET_ONLY" then
+                allow = false
+            elseif unit == "pet" and scope == "PLAYER_ONLY" then
+                allow = false
             end
-            spellAlerts[alert.id] = alert
+            if allow then
+                local spellID = tonumber(alert.spellID) or alert.spellID
+                local alertID = alert.id or (type(key) == "string" and key) or ("aura:" .. unit .. ":" .. tostring(spellID))
+                alert.id = alertID
+                alert.unit = alert.unit or unit
+                local spellAlerts = index[spellID]
+                if not spellAlerts then
+                    spellAlerts = {}
+                    index[spellID] = spellAlerts
+                end
+                spellAlerts[alert.id] = alert
+            end
         end
     end
 end

@@ -58,6 +58,32 @@ EAM.Constants = freeze({
     ALERT_KIND_ITEM_COOLDOWN = "itemCooldown",
     ALERT_KIND_GROUND_EFFECT = "groundEffect",
     ALERT_KIND_WEAPON_ENCHANT = "weaponEnchant",
+    ALERT_KIND_SYNERGY_FOCUS = "synergyFocus",
+    ALERT_KIND_EXECUTE = "executeAlert",
+    ALERT_KIND_GROUP_CAP_AURA = "groupCapAura",
+    AURA_UNIT_SCOPE_DEFAULT = "PLAYER_AND_PET",
+    AURA_UNIT_SCOPES = freeze({
+        PLAYER_ONLY = "PLAYER_ONLY",
+        PET_ONLY = "PET_ONLY",
+        PLAYER_AND_PET = "PLAYER_AND_PET",
+    }),
+    SYNERGY_SOURCE_TYPES = freeze({
+        AURA = "aura",
+        SPELL_COOLDOWN = "spellCooldown",
+        ITEM_COOLDOWN = "itemCooldown",
+        WEAPON_ENCHANT = "weaponEnchant",
+        TOTEM = "totem",
+        PLAYER_RESOURCE = "playerResource",
+        PLAYER_STAT = "playerStat",
+        STANCE = "stance",
+        TARGET_HEALTH = "targetHealth",
+    }),
+    SYNERGY_VISUAL_MODES = freeze({
+        CORNER_BADGE = "CORNER_BADGE",
+        SIDE_WING = "SIDE_WING",
+        OUTER_RING = "OUTER_RING",
+        LED_BAR = "LED_BAR",
+    }),
     AURA_CATALOG_SCOPE_SELF = "SELF",
     AURA_CATALOG_SCOPE_CROSS_CLASS = "CROSS_CLASS",
     AURA_FILTERS = freeze({
@@ -126,9 +152,12 @@ EAM.Constants = freeze({
         tooltipMonitor = "tooltipMonitor",
         petAlert = "petAlert",
         weaponEnchant = "weaponEnchant",
+        synergyFocus = "synergyFocus",
+        executeAlert = "executeAlert",
+        groupCapAura = "groupCapAura",
     }),
 
-    -- 10 大獨立告警框架名稱
+    -- 13 大獨立告警框架名稱
     ALERT_FRAME_TYPES = freeze({
         selfAura = "selfAura",
         targetAura = "targetAura",
@@ -140,6 +169,9 @@ EAM.Constants = freeze({
         playerStat = "playerStat",
         petAlert = "petAlert",
         weaponEnchant = "weaponEnchant",
+        synergyFocus = "synergyFocus",
+        executeAlert = "executeAlert",
+        groupCapAura = "groupCapAura",
     }),
 
     ALERT_BORDER_STYLE_KEYS = freeze({

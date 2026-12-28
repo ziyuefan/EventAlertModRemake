@@ -1,7 +1,7 @@
 <!-- EAM_DOCUMENTATION_SOURCE: zh-TW -->
 # EventAlertMod 專案接續記憶
 
-> 最後更新：2026-12-25（Asia/Taipei）
+> 最後更新：2026-12-28（Asia/Taipei）
 > 用途：提供 Codex／AI Agent 在對話中斷、內容壓縮或工作轉交後的最短接續路徑。
 > 證據界線：本檔只做索引與工作狀態摘要，不可取代程式碼、測試報告、實機報告或結構化事實檔。
 
@@ -33,7 +33,7 @@
 - 🚨 部署腳本異動通報義務：若因應需求修改 `Deploy/` 目錄下任何腳本（如 `Deploy-EventAlertMod.ps1`、`Build-Package.ps1`、`Upload-CurseForge.ps1` 等），必須主動明確向少年欸報告具體改動內容。
 - 🚨 正式服 (Retail 12.1.7) 與 PTR (12.2.0) 部署包／分支強制隔離鐵律（Strict Retail vs. PTR Isolation Rule）：
   - `main` 分支僅服務現行正式服（Retail 12.1.7 / `120107`）與永恆服（Forever 1.60.1 / `16001`）；**嚴禁**在 `main` 混入未上線 PTR 12.2.0 (`120200`) 內容。
-  - 啟動 12.2.0 PTR 開發時必須於獨立分支（如 `ptr/12.2.0` 或獨立 worktree）作業，且打包必須明確加註 PTR 標籤（如 `-PackageLabel PTR1220`）形成獨立 PTR 部署包，與正式服 `EventAlertMod_MN_*.zip` 徹底分離。
+  - 啟動 12.2.0 PTR 開發時必須於獨立分支（如 `ptr/12.2.0` 或獨立 worktree）作業，且打包必須明確加註 PTR 標籤（如 `-PackageLabel PTR1220`）形成獨立 PTR 部署包，與正式服／永恆雙分支包 `EventAlertMod_MN_Forever_*.zip` 徹底分離。
   - **零誤裝紅線**：含 PTR 12.2.0 內容之來源或套件**嚴禁**部署至 `_retail_`（正式服 12.1.7）、`_forever_`（永恆服 1.60.1）或以 `-Action All` 批次部署，亦不得誤推至 CurseForge 正式服 12.1.7 通道；正式動工前須於 `Deploy/Deploy-EventAlertMod.ps1` 與 `Deploy/Build-Package.ps1` 落地 fail-closed 防呆守衛。
 - 🚨 每輪任務結束必做建議：每輪任務完成時，必須主動向少年欸推薦當前情境可使用的 Antigravity 內建斜線指令（如 `/goal`, `/plan`, `/boost`, `/learn` 等）或適用之 Agent SKILL。
 - 🚨 每輪需求與 Subagent 派工必查 Wiki：主代理每輪規劃與派發涉及 API/架構之子代理時，必須主動檢索 `https://warcraft.wiki.gg/wiki/Patch_12.1.7/API_changes` 與 `https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes`（並對照 `Patch_12.1.5/API_changes`）掌握最新正式服與 PTR Build 演進（當前正式服基準：Retail `12.1.7` Build `71263`；PTR 基準：`12.2.0` Build `71601`，Wiki Blue Post 至 PTR 3 `71509`）。
@@ -49,7 +49,7 @@
 
 - `EventAlertMod/`：唯一可打包的插件目錄，必須包含 TOC、Core、Data、Debug、Locale、Managers、Media、Services、UI、README 與 changelog。
 - `Deploy/`：部署與插件包封裝工具（GitHub Release 原生自動打包 Source，本機與發布已停用專案 SRC 打包）。
-- `Dist/`：僅存放本機生成的 ZIP／摘要；不再保留 `Dist/EventAlertMod` 中介副本。
+- `Dist/`：僅存放本機生成的 ZIP／摘要；不再保留 `Dist/EventAlertMod` 中介副本。正式與開發封裝檔名一律包含 `_MN_Forever_`（例如 `EventAlertMod_MN_Forever_alpha_9.2_yyyyMMdd_HHmmss.zip`、`EventAlertMod_MN_Forever_DEV_yyyyMMdd_HHmmss.zip` 與 GitHub Release `EventAlertMod_MN_Forever_yyyyMMdd_HHmmss-<Tag>_AGY.zip`），避免僅標示 `MN` 讓人誤以為只支援 Midnight 單通道；PTR 專用隔離包（`-PackageLabel PTR*`）例外不附加 `_Forever_`。
 - `.AI/`：AGENTS、PROJECT_MEMORY、Docs、Tools、Tests、Schemas、TestResults、候選資料、歷史參考、備份與專案 Skills（唯一定義真理來源）。
 - `.agents/`：Antigravity 工作區擴充入口，僅存放 `skills.json` 轉址導向 `.AI/skills/`，杜絕技能雙重維護。
 - `scratch/`：專案根目錄禁止放置草稿/暫存夾，臨時腳本一律集中於 `.AI/scratch/`。
@@ -73,6 +73,9 @@
    - 建立 50 條核心開發與路由規範（[`.AI/Docs/35_WOW_MCP_TOOL_ROUTING_POLICY.md`](.AI/Docs/35_WOW_MCP_TOOL_ROUTING_POLICY.md) 及專屬技能 `wow-mcp-tool-routing`）。
    - 確立「禁止相信模型記憶」原則、Evidence Ladder 實證層級、強制 Lint/驗證管線與標準報告結構。
 7. 本輪文件、Continuity JSON 與 `.AI/docs_html/` 同步。依規範嚴格限制零自動部署（鐵律 R1）。
+16. 2026-12-28 完成 **Retail 12.1.7 (`120107`) & Forever 1.60.1 (`16001`) Alpha 9.2 全平台文件更新、34 張 CDN 圖床重整與 GitHub／CurseForge 雙平台正式發布**：
+    - 納入主題連動右鍵選單、聯動焦點監控、隊友定額光環追蹤、斬殺／反斬殺提醒、雙軌姿態服務、`unitScope`、無效法術清理、`Ctrl+Alt` 跨職業加入、`tooltipShowAuraCasterNames` CVar、雙版本法術庫更新、Showcase Studio 攝影棚與 ProfileCodec 全管線修復；
+    - 完成 34 張多平台說明圖包與 `attachments/2520/...` CDN 映射更新，離線門禁推進至 **37/37 Deep Suites、90/90 Lua Syntax、125/125 Flow、538/538 Validation Contracts** 全數綠燈，並發布 `alpha-9.2` GitHub Pre-Release 與 CurseForge Alpha 9.2（奇樂與 CurseForge 首頁 Description 仍需手動貼上／上傳，本機 WoW 部署依鐵律 R1 保持手動）。
 15. 2026-12-18 ~ 2026-12-25 完成 **自身減益預渲染原生群組 (`EAM_GROUP_PLAYER_DEBUFF_AUTO`)、單筆光環極性切換與 Retail 12.1.7 & Forever 1.60.1 Alpha 9.1 雙平台（GitHub + CurseForge）正式發布**：
     - 依據本機 WoW CASC（Build `71423`）實證暴雪 `CustomAuraContainer` 政策限制，實裝脫戰 `CreateFrameBatch()` 預渲染 8~10 顆原生自身減益槽位（5 模式循環 + 獨立換行 `layoutIndex = 50`）、固定槽位防劫持守衛、單筆條件光環極性切換 (`auraFilter`)、`/eam add <unit> <spellID> [buff|debuff]`、5 語系 +15 詞條與 `ProfileCodec` 支援，離線門禁推進至 Deep Suites 31/31、Lua Syntax 80/80、Flow 113/113、Validation Contracts 508/508 全數綠燈。
     - 實時向 CurseForge `/api/game/versions` 核實並更新 `Deploy/Upload-CurseForge.ps1` 預設版本 ID 為 Retail `12.1.7/12.1.5/12.1.0/12.0.7` (`17314, 16984, 16519, 16238`) ＋ Forever `1.60.1` (`17053`)，全平台同步 Alpha 9.1 文檔並完成 GitHub `alpha-9.1` Pre-Release 與 CurseForge 上傳（下次開發週期依斷點規則自動推進至 Alpha 9.2）。

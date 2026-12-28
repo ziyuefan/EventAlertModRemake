@@ -19,6 +19,11 @@ local AuraContainerService = {
     pending = false,
     pendingRevision = nil,
     current = nil,
+    petContainer = nil,
+    petPending = false,
+    lastPetFingerprint = nil,
+    petContainerCreatedCount = 0,
+    maxPetContainerCreatedCount = 6,
     createdContainerCount = 0,
     maxCreatedContainerCount = 18,
     retiredContainerCount = 0,
@@ -120,8 +125,9 @@ local function configureContainer(container, unit, plan)
 
     local layout = nil
     local slotIndex = 0
-    for index = 1, #plan.rules do
-        local rule = plan.rules[index]
+    local ruleList = (unit == "pet" and plan.petRules) or plan.rules or {}
+    for index = 1, #ruleList do
+        local rule = ruleList[index]
         if rule.unit == unit and rule.backend == Constants.AURA_RULE_NATIVE_SLOT then
             slotIndex = slotIndex + 1
             local options = buildCommonOptions(rule, container, slotIndex)
@@ -147,7 +153,7 @@ local function configureContainer(container, unit, plan)
         elementSpacing = EAM.db and EAM.db.config and EAM.db.config.iconSpacing or 6,
     }
     container:SetSize((layout.elementWidth + layout.elementSpacing) * 10, layout.elementHeight * 2)
-    local frameKey = unit == "player" and "selfAura" or "targetAura"
+    local frameKey = (unit == "player" and "selfAura") or (unit == "pet" and "petAlert") or "targetAura"
     local dbFrames = EAM.db and EAM.db.layout and EAM.db.layout.frames
     local frameConfig = dbFrames and dbFrames[frameKey]
     local point = frameConfig and frameConfig.point or "CENTER"
@@ -333,6 +339,7 @@ function AuraContainerService.requestRebuild(reason)
     if nativeRenderer and nativeRenderer.updateCombatVisibility then
         nativeRenderer.updateCombatVisibility(inCombat())
     end
+    AuraContainerService.syncPetContainer(plan)
 
     local router = EAM.Modules and EAM.Modules.EventRouter
     if router and router.fire then
@@ -367,6 +374,8 @@ end
 function AuraContainerService.onCombatEnd()
     if AuraContainerService.pending or AuraContainerService.settingsDirty then
         AuraContainerService.requestRebuild("PLAYER_REGEN_ENABLED")
+    elseif AuraContainerService.petPending and AuraContainerService.lastPlan then
+        AuraContainerService.syncPetContainer(AuraContainerService.lastPlan)
     end
     local nativeRenderer = EAM.UI and EAM.UI.NativeAuraRenderer
     if nativeRenderer and nativeRenderer.onCombatEnd then
@@ -431,6 +440,74 @@ function AuraContainerService.onTargetChanged()
     end
 end
 
+-- Independent lazy pet AuraContainer (does NOT consume player/target createdContainerCount!)
+function AuraContainerService.syncPetContainer(plan)
+    local activePlan = plan or AuraContainerService.lastPlan
+    if not activePlan or activePlan.hasPetRules ~= true then
+        if AuraContainerService.petContainer then
+            disableContainer(AuraContainerService.petContainer)
+        end
+        AuraContainerService.petPending = false
+        return true, "noPetRules"
+    end
+    local petExists = (api.UnitExists and api.UnitExists("pet") == true) or (_G.UnitExists and _G.UnitExists("pet") == true) or false
+    if not petExists and not activePlan.hasExplicitPetOnlyRules then
+        if AuraContainerService.petContainer then
+            disableContainer(AuraContainerService.petContainer)
+        end
+        AuraContainerService.petPending = false
+        return true, "noPet"
+    end
+    if inCombat() then
+        AuraContainerService.petPending = true
+        return false, "combatDeferred"
+    end
+    local dbFrames = EAM.db and EAM.db.layout and EAM.db.layout.frames
+    local petCfg = dbFrames and dbFrames.petAlert
+    local desiredFp = activePlan.petFingerprint
+    if AuraContainerService.petContainer and AuraContainerService.lastPetFingerprint == desiredFp then
+        local c = AuraContainerService.petContainer
+        if c.SetEnabled then pcall(c.SetEnabled, c, true) end
+        if c.SetUnit then pcall(c.SetUnit, c, "pet") end
+        if c.SetPoint then
+            c:ClearAllPoints()
+            c:SetPoint(petCfg and petCfg.point or "CENTER", UIParent, petCfg and petCfg.point or "CENTER", petCfg and petCfg.x or -120, petCfg and petCfg.y or 120)
+        end
+        if c.Show then c:Show() end
+        AuraContainerService.petPending = false
+        return true, "unchanged"
+    end
+    if AuraContainerService.petContainer then
+        disableContainer(AuraContainerService.petContainer)
+        AuraContainerService.petContainer = nil
+        AuraContainerService.lastPetFingerprint = nil
+    end
+    if (AuraContainerService.petContainerCreatedCount or 0) >= (AuraContainerService.maxPetContainerCreatedCount or 6) then
+        AuraContainerService.petPending = false
+        return false, "petContainerReloadRequired"
+    end
+    if not api.CreateFrame then return false, "createFrameUnavailable" end
+    local okC, created = pcall(api.CreateFrame, "AuraContainer", nil, UIParent, "CustomAuraContainerTemplate")
+    if not okC or not created then
+        return false, "petContainerCreationFailed"
+    end
+    AuraContainerService.petContainerCreatedCount = (AuraContainerService.petContainerCreatedCount or 0) + 1
+    AuraContainerService.petContainer = created
+    pcall(configureContainer, created, "pet", activePlan)
+    AuraContainerService.lastPetFingerprint = desiredFp
+    if created.SetPoint then
+        created:ClearAllPoints()
+        created:SetPoint(petCfg and petCfg.point or "CENTER", UIParent, petCfg and petCfg.point or "CENTER", petCfg and petCfg.x or -120, petCfg and petCfg.y or 120)
+    end
+    AuraContainerService.petPending = false
+    return true, "synced"
+end
+
+function AuraContainerService.onUnitPet(_, unit)
+    if unit and unit ~= "player" then return end
+    AuraContainerService.syncPetContainer(AuraContainerService.lastPlan)
+end
+
 function AuraContainerService.initialize()
     if AuraContainerService.initialized then
         return
@@ -444,6 +521,7 @@ function AuraContainerService.initialize()
         router.register("PLAYER_REGEN_ENABLED", AuraContainerService.onCombatEnd)
         router.register("PLAYER_REGEN_DISABLED", AuraContainerService.onCombatStart)
         router.register("PLAYER_TARGET_CHANGED", AuraContainerService.onTargetChanged)
+        router.register("UNIT_PET", AuraContainerService.onUnitPet)
         router.register("PLAYER_SPECIALIZATION_CHANGED", AuraContainerService.requestRebuild)
         router.register("EAM_AURA_CONFIG_CHANGED", AuraContainerService.requestRebuild)
         router.register("EAM_AURA_STYLE_CHANGED", AuraContainerService.requestRebuild)

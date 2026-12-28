@@ -362,10 +362,12 @@ local function onHealthUpdate(unit)
     end
 
     local alpha = 0
+    local isSecretAlpha = false
     if _G.UnitHealthPercent and CombatFlash.healthCurve then
         local ok, val = pcall(_G.UnitHealthPercent, "player", true, CombatFlash.healthCurve)
-        if ok and isSafeNumber(val) then
+        if ok and val ~= nil then
             alpha = val
+            isSecretAlpha = not isSafeNumber(val)
         end
     elseif _G.UnitHealth and _G.UnitHealthMax then
         local cur = _G.UnitHealth("player")
@@ -383,11 +385,64 @@ local function onHealthUpdate(unit)
     local frame = CombatFlash.getLowHealthFrame()
     if not frame then return end
 
-    if isSafeNumber(alpha) and alpha > 0.05 then
+    if isSecretAlpha then
+        -- Secret float: pass straight to C-level SetAlpha (AllowedWhenTainted), never branch in Lua!
+        frame:Show()
+        pcall(frame.SetAlpha, frame, alpha)
+    elseif isSafeNumber(alpha) and alpha > 0.05 then
         frame:Show()
         frame:SetAlpha(math.min(alpha, 0.95))
     else
         frame:Hide()
+    end
+end
+
+local function createTargetFlashFrame(name, r, g, b)
+    local parent = _G.UIParent
+    if not parent or not api.CreateFrame then return nil end
+    local frame = api.CreateFrame("Frame", name, parent)
+    if not frame then return nil end
+    frame:SetAllPoints(parent)
+    frame:SetFrameStrata("BACKGROUND")
+    frame:EnableMouse(false)
+    local texture = frame:CreateTexture(nil, "BACKGROUND")
+    texture:SetAllPoints(frame)
+    texture:SetTexture("Interface\\FullScreenTextures\\LowHealth")
+    texture:SetBlendMode("ADD")
+    texture:SetVertexColor(r, g, b, 0.85)
+    frame.texture = texture
+    frame:SetAlpha(0)
+    frame:Hide()
+    return frame
+end
+
+function CombatFlash.updateExecuteFlash(execAlpha, revAlpha, hasValidTarget)
+    local saved = EAM.Modules and EAM.Modules.SavedVariables
+    local cfg = saved and type(saved.get) == "function" and saved.get()
+    local config = (cfg and (cfg.config or cfg)) or (EAM.db and EAM.db.config) or {}
+
+    local wantExec = hasValidTarget == true and config.executeFlash == true
+    if wantExec then
+        CombatFlash.executeFlashFrame = CombatFlash.executeFlashFrame or createTargetFlashFrame("EAM_ExecuteFlashFrame", 1.00, 0.22, 0.10)
+        if CombatFlash.executeFlashFrame then
+            CombatFlash.executeFlashFrame:Show()
+            pcall(CombatFlash.executeFlashFrame.SetAlpha, CombatFlash.executeFlashFrame, execAlpha or 0)
+        end
+    elseif CombatFlash.executeFlashFrame then
+        CombatFlash.executeFlashFrame:SetAlpha(0)
+        CombatFlash.executeFlashFrame:Hide()
+    end
+
+    local wantRev = hasValidTarget == true and config.reverseExecuteFlash == true
+    if wantRev then
+        CombatFlash.reverseExecuteFlashFrame = CombatFlash.reverseExecuteFlashFrame or createTargetFlashFrame("EAM_ReverseExecuteFlashFrame", 0.20, 0.82, 1.00)
+        if CombatFlash.reverseExecuteFlashFrame then
+            CombatFlash.reverseExecuteFlashFrame:Show()
+            pcall(CombatFlash.reverseExecuteFlashFrame.SetAlpha, CombatFlash.reverseExecuteFlashFrame, revAlpha or 0)
+        end
+    elseif CombatFlash.reverseExecuteFlashFrame then
+        CombatFlash.reverseExecuteFlashFrame:SetAlpha(0)
+        CombatFlash.reverseExecuteFlashFrame:Hide()
     end
 end
 

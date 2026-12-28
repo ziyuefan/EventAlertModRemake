@@ -1012,6 +1012,14 @@ local function getOrCreateSlotFrame(slot)
     badgeFrame:SetScript("OnLeave", function()
         WeaponEnchantService.hideEnchantTooltip()
     end)
+    badgeFrame:SetScript("OnMouseUp", function(self, button)
+        if button ~= "RightButton" then return end
+        if not ((_G.IsShiftKeyDown and _G.IsShiftKeyDown()) == true) or inCombat() or WeaponEnchantService.isMoving then return end
+        if type(frame.IsShown) == "function" and not frame:IsShown() then return end
+        if EAM.UI.ContextMenuBuilders and EAM.UI.ContextMenuBuilders.openHudIconMenu then
+            EAM.UI.ContextMenuBuilders.openHudIconMenu(self, "weaponEnchant", frame.slot)
+        end
+    end)
     badgeFrame:Hide()
     frame.badgeFrame = badgeFrame
     frame.badgeIcon = badgeIcon
@@ -1048,6 +1056,14 @@ local function getOrCreateSlotFrame(slot)
     end)
     frame:SetScript("OnLeave", function()
         WeaponEnchantService.hideEnchantTooltip()
+    end)
+    frame:SetScript("OnMouseUp", function(self, button)
+        if button ~= "RightButton" then return end
+        if not ((_G.IsShiftKeyDown and _G.IsShiftKeyDown()) == true) or inCombat() or WeaponEnchantService.isMoving then return end
+        if type(self.IsShown) == "function" and not self:IsShown() then return end
+        if EAM.UI.ContextMenuBuilders and EAM.UI.ContextMenuBuilders.openHudIconMenu then
+            EAM.UI.ContextMenuBuilders.openHudIconMenu(self, "weaponEnchant", self.slot)
+        end
     end)
 
     WeaponEnchantService.frames[slot] = frame
@@ -1406,6 +1422,9 @@ function WeaponEnchantService.setActiveAnchors(enable)
             end
             parent.moverHUD:Show()
 
+            parent:SetScript("OnDragStart", nil)
+            parent:SetScript("OnDragStop", nil)
+            parent:SetScript("OnMouseUp", nil)
             parent:SetScript("OnDragStart", parent.StartMoving)
             parent:SetScript("OnDragStop", function(self)
                 self:StopMovingOrSizing()
@@ -1422,8 +1441,13 @@ function WeaponEnchantService.setActiveAnchors(enable)
                 end
                 print("|cff00ff96EAM|r " .. string.format("武器附魔框架已儲存: X: %.1f, Y: %.1f", rx, ry))
             end)
-            parent:SetScript("OnMouseUp", function(_, button)
+            parent:SetScript("OnMouseUp", function(self, button)
                 if button == "RightButton" and WeaponEnchantService.isMoving then
+                    local isShift = (_G.IsShiftKeyDown and _G.IsShiftKeyDown()) == true
+                    if isShift and EAM.UI.ContextMenuBuilders and EAM.UI.ContextMenuBuilders.openMoverMenu then
+                        EAM.UI.ContextMenuBuilders.openMoverMenu(self, "weaponEnchant", "weaponEnchant")
+                        return
+                    end
                     WeaponEnchantService.setActiveAnchors(false)
                     print("|cff00ff96EAM|r 已關閉武器附魔移動模式。")
                 end
@@ -1434,6 +1458,9 @@ function WeaponEnchantService.setActiveAnchors(enable)
             WeaponEnchantService.parentFrame:SetMovable(false)
             WeaponEnchantService.parentFrame:EnableMouse(false)
             WeaponEnchantService.parentFrame:SetFrameStrata("MEDIUM")
+            WeaponEnchantService.parentFrame:SetScript("OnDragStart", nil)
+            WeaponEnchantService.parentFrame:SetScript("OnDragStop", nil)
+            WeaponEnchantService.parentFrame:SetScript("OnMouseUp", nil)
             if WeaponEnchantService.parentFrame.moverHUD then
                 WeaponEnchantService.parentFrame.moverHUD:Hide()
             end

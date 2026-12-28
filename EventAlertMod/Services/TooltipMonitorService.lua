@@ -52,6 +52,10 @@ local Service = {
     auraCVarReadResult = "notAttempted",
     auraCVarSetResult = "notAttempted",
     auraIDDisplayEnabled = false,
+    auraCasterNameCVarEnabled = false,
+    auraCasterNameCVarReadResult = "notApplied",
+    auraCasterNameCVarSetResult = "notApplied",
+    pendingCasterNameCVar = nil,
     lastReason = "notInitialized",
 }
 
@@ -75,6 +79,7 @@ Service.ACTION_SPELL_COOLDOWN = "spellCooldown"
 Service.ACTION_ITEM_COOLDOWN = "itemCooldown"
 Service.ACTION_AURA_PLAYER = "auraPlayer"
 Service.ACTION_AURA_TARGET = "auraTarget"
+Service.ACTION_AURA_CROSS_CLASS = "auraCrossClass"
 Service.ACTION_GROUND_EFFECT = "groundEffect"
 
 local function isKnownAction(action)
@@ -85,6 +90,7 @@ local function isKnownAction(action)
         or action == Service.ACTION_ITEM_COOLDOWN
         or action == Service.ACTION_AURA_PLAYER
         or action == Service.ACTION_AURA_TARGET
+        or action == Service.ACTION_AURA_CROSS_CLASS
         or action == Service.ACTION_GROUND_EFFECT
 end
 
@@ -836,14 +842,21 @@ function Service.commitCandidate(source, action, manualID)
             operation = saved.addAuraAlert
             options = {
                 catalogScope = EAM.Constants.AURA_CATALOG_SCOPE_SELF,
-                fromPlayer = true,
+                fromPlayer = false,
             }
         elseif action == Service.ACTION_AURA_TARGET then
             unit = "target"
             operation = saved.addAuraAlert
             options = {
                 catalogScope = EAM.Constants.AURA_CATALOG_SCOPE_SELF,
-                fromPlayer = true,
+                fromPlayer = false,
+            }
+        elseif action == Service.ACTION_AURA_CROSS_CLASS then
+            unit = "player"
+            operation = saved.addAuraAlert
+            options = {
+                catalogScope = EAM.Constants.AURA_CATALOG_SCOPE_CROSS_CLASS,
+                fromPlayer = false,
             }
         end
     elseif source.kind == "item" and action == Service.ACTION_ITEM_COOLDOWN then
@@ -857,13 +870,21 @@ function Service.commitCandidate(source, action, manualID)
             unit = "player"
             options = {
                 catalogScope = EAM.Constants.AURA_CATALOG_SCOPE_SELF,
-                fromPlayer = true,
+                fromPlayer = false,
             }
         elseif action == Service.ACTION_AURA_TARGET then
             unit = "target"
+            operation = saved.addAuraAlert
             options = {
                 catalogScope = EAM.Constants.AURA_CATALOG_SCOPE_SELF,
-                fromPlayer = true,
+                fromPlayer = false,
+            }
+        elseif action == Service.ACTION_AURA_CROSS_CLASS then
+            unit = "player"
+            operation = saved.addAuraAlert
+            options = {
+                catalogScope = EAM.Constants.AURA_CATALOG_SCOPE_CROSS_CLASS,
+                fromPlayer = false,
             }
         else
             operation = nil
@@ -883,7 +904,7 @@ function Service.commitCandidate(source, action, manualID)
             operation = saved.addAuraAlert
             options = {
                 catalogScope = EAM.Constants.AURA_CATALOG_SCOPE_SELF,
-                fromPlayer = true,
+                fromPlayer = false,
             }
         elseif action == Service.ACTION_AURA_TARGET then
             identifier = safePositiveInteger(source.spellID) or safePositiveInteger(manualID)
@@ -891,7 +912,15 @@ function Service.commitCandidate(source, action, manualID)
             operation = saved.addAuraAlert
             options = {
                 catalogScope = EAM.Constants.AURA_CATALOG_SCOPE_SELF,
-                fromPlayer = true,
+                fromPlayer = false,
+            }
+        elseif action == Service.ACTION_AURA_CROSS_CLASS then
+            identifier = safePositiveInteger(source.spellID) or safePositiveInteger(manualID)
+            unit = "player"
+            operation = saved.addAuraAlert
+            options = {
+                catalogScope = EAM.Constants.AURA_CATALOG_SCOPE_CROSS_CLASS,
+                fromPlayer = false,
             }
         end
     end
@@ -958,6 +987,60 @@ local function onCombatStarted()
     end
 end
 
+function Service.applyAuraCasterNameCVar(enabled)
+    local targetOn = enabled == true
+    local combatLocked = (type(inCombat) == "function" and inCombat() == true)
+        or (api.InCombatLockdown and api.InCombatLockdown() == true)
+        or (_G.InCombatLockdown and _G.InCombatLockdown() == true)
+        or false
+    if combatLocked then
+        Service.pendingCasterNameCVar = targetOn
+        Service.auraCasterNameCVarSetResult = "combatDeferred"
+        return false, "combatDeferred"
+    end
+
+    local cvar = api.C_CVar or _G.C_CVar
+    local getCVar = (cvar and type(cvar.GetCVar) == "function") and cvar.GetCVar or _G.GetCVar
+    local setCVar = (cvar and type(cvar.SetCVar) == "function") and cvar.SetCVar or _G.SetCVar
+    if type(getCVar) ~= "function" or type(setCVar) ~= "function" then
+        Service.auraCasterNameCVarReadResult = "unavailable"
+        Service.auraCasterNameCVarSetResult = "unavailable"
+        Service.auraCasterNameCVarEnabled = false
+        Service.pendingCasterNameCVar = nil
+        return false, "cvarUnavailable"
+    end
+
+    local ok, current = pcall(getCVar, "tooltipShowAuraCasterNames")
+    if not ok or current == nil then
+        Service.auraCasterNameCVarReadResult = "readUnavailable"
+        Service.auraCasterNameCVarSetResult = "unavailable"
+        Service.auraCasterNameCVarEnabled = false
+        Service.pendingCasterNameCVar = nil
+        return false, "cvarUnsupported"
+    end
+    Service.auraCasterNameCVarReadResult = "readSafe"
+
+    local setOK, setAccepted = pcall(setCVar, "tooltipShowAuraCasterNames", targetOn and "1" or "0")
+    if not setOK or setAccepted == false then
+        Service.auraCasterNameCVarSetResult = "rejected"
+        return false, "cvarSetFailed"
+    end
+    Service.auraCasterNameCVarSetResult = "accepted"
+
+    local vOk, verified = pcall(getCVar, "tooltipShowAuraCasterNames")
+    Service.auraCasterNameCVarEnabled = (vOk == true and verified == "1")
+    Service.pendingCasterNameCVar = nil
+    return true, Service.auraCasterNameCVarEnabled
+end
+
+local function onCombatEnded()
+    if Service.pendingCasterNameCVar ~= nil then
+        local target = Service.pendingCasterNameCVar
+        Service.pendingCasterNameCVar = nil
+        Service.applyAuraCasterNameCVar(target)
+    end
+end
+
 function Service.initialize()
     if Service.initialized then
         return
@@ -966,6 +1049,10 @@ function Service.initialize()
 
     if moduleEnabled() then
         enableAuraIDDisplay()
+    end
+    local cfg = EAM.db and EAM.db.config
+    if cfg and (cfg.tooltipShowAuraCasterNames == true or cfg.showCasterName == true) then
+        Service.applyAuraCasterNameCVar(true)
     end
     local types = api.TooltipDataType
     if types then
@@ -982,6 +1069,7 @@ function Service.initialize()
     if router and type(router.register) == "function" then
         router.register("MODIFIER_STATE_CHANGED", onModifierStateChanged)
         router.register("PLAYER_REGEN_DISABLED", onCombatStarted)
+        router.register("PLAYER_REGEN_ENABLED", onCombatEnded)
     end
 
     if Service.postCallCount > 0 and Service.auraIDDisplayEnabled then
@@ -1033,6 +1121,9 @@ function Service.getStatus()
         lastModifierAt = Service.lastModifierAt,
         auraCVarReadResult = Service.auraCVarReadResult,
         auraCVarSetResult = Service.auraCVarSetResult,
+        auraCasterNameCVarEnabled = Service.auraCasterNameCVarEnabled,
+        auraCasterNameCVarReadResult = Service.auraCasterNameCVarReadResult,
+        auraCasterNameCVarSetResult = Service.auraCasterNameCVarSetResult,
         lastReason = Service.lastReason,
     }
 end

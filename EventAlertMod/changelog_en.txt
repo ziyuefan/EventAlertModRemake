@@ -1,4 +1,48 @@
-﻿-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.1][Retail 12.1.7 Support, Pre-Rendered Self Debuff Group, Per-Alert Aura Polarity, Independent Swipe Toggles, Custom Edge Needle, Target Caster Name Toggle, Options Compiler Fix, Forever Raid Debuff Ranks & Forever Hunter Ranged Stats Calibration] 2026.12.25
+﻿-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.2][Themed Right-Click Context Menus, Synergy Focus Module, Group Cap Aura Tracker, Execute & Reverse Execute Alerts, Dual-Track Stance Service, UnitScope, Invalid Alert Cleanup, Dual-Flavor Spell Catalog Overhaul, Native Caster Name CVar, Showcase Studio & Profile Codec Repair] 2026.12.28
+     -- [Features]:
+        -- Themed Right-Click Context Menus:
+           -- Added a custom themed right-click menu engine (UI/ContextMenu.lua & UI/ContextMenuBuilders.lua) synced to all 11 built-in UI themes across 8 major targets (alert list rows, minimap button quick menu, player stats, player resources, group manager rows, main category buttons, spell catalog tree nodes, and Shift+Right-Click on movers);
+           -- Fully combat-safe (disabled during lockdown) with 5-gate cancelable item-name hydration (ContinueWithCancelOnItemLoad) that automatically cancels on close or stale generation.
+        -- Dedicated Synergy Focus Module (SynergyFocusService & SynergyFocusPanel):
+           -- Added a standalone Synergy Focus module and configuration panel (Main Options entry & /eam synergy [move|test]) grouping up to 9 sources (player/target auras, spell CDs, item CDs, weapon enchants, totems, player resources, player stats, stances, and target health);
+           -- Supports 0-4 customizable linked entries per cluster across 4 visual modes (Corner Badge, Side Wing, Outer Ring, Indicator Bar) with one-click right-click enrollment from alert lists.
+        -- Group Cap Aura Tracker (GroupCapAuraService & GroupCapAuraPanel):
+           -- Added a dedicated tracker and settings panel (/eam groupaura [move|test]) for key friendly HoTs/shields capped at 1-4 targets (e.g., Lifebloom, Prayer of Mending, Beacon of Light, Earth Shield);
+           -- Includes dual-flavor class presets, missing-target highlights, 15s test preview, and quick right-click enrollment.
+        -- Execute & Reverse Execute Three-Track Alerts (ExecuteAlertService):
+           -- Added Execute and Reverse Execute threshold controls on Tab 5 (Visuals & Alerts) and /eam execute [move|test], using native Secret-safe Step Curves to detect high/low target HP thresholds across Retail 12.1+ and Forever 1.60.1;
+           -- Supports standalone HUD alerts, fullscreen screen flash warnings, and Synergy Focus targetHealth linking.
+        -- Dual-Track Stance Service (StanceService):
+           -- Added dual-track stance detection to work around Forever 1.60.1 stances without corresponding auras, feeding both Self Auras and Synergy Focus.
+        -- Player Aura Unit Scope Filter (unitScope):
+           -- Added a 3-way scope filter (Player Only / Pet Only / Player & Pet [default]) routed consistently through Native Aura compiling, Legacy scanning, right-click menus, and ProfileCodec sharing.
+        -- Two-Stage Invalid Alert Cleanup (InvalidAlertCleanup):
+           -- Added a "Cleanup Invalid" button on alert lists to scan obsolete IDs or empty-description entries and safely remove selected alerts in batch.
+        -- Ctrl+Alt Cross-Class Quick-Add & Default Filter Refinement:
+           -- Added "Add to Cross-Class Auras" inside the Ctrl+Alt hover popup;
+           -- Newly added auras from all entry points (Ctrl+Alt, manual ID input, Spell Catalog) now default "Caster: Player Only" to unchecked so teammate/boss auras are not silently missed.
+        -- Native Caster Name CVar Integration (tooltipShowAuraCasterNames):
+           -- Integrated Blizzard's native /console tooltipShowAuraCasterNames 1 CVar with safe combat deferral so target aura tooltips can display caster names even during combat.
+        -- Dual-Flavor Master Spell Catalog & Default Presets Overhaul:
+           -- Retail 12.1.7 adds Demon Hunter Devourer (Spec 1480) and excludes invalid starter spec 1229376;
+           -- Forever 1.60.1 now routes its tree catalog and default alerts exclusively through ForeverCatalog.
+        -- Fullscreen Showcase Studio (ShowcaseStudio):
+           -- Added a one-click fullscreen gallery studio ("Showcase" button & /eam showcase [0-8|profile|shoot|close]) featuring 9 zero-overlap scenes, +8px neon-magenta crop guides with cyan corner ticks, backdrop/guide toggles, 1.30s anti-overwrite batch capture, and manual Ctrl+C manifest JSON export.
+     -- [Bug Fixes]:
+        -- Complete Profile Import/Export Pipeline Repair & Panel Overhaul:
+           -- Overhauled ProfileCodecPanel with a visible dark scroll container (scrollBG), proper editBox height & scrollbar, click-to-focus, mousewheel scrolling, placeholder hint, aligned bottom buttons, and a "Clear" button, plus direct export/preview entry helpers;
+           -- Fixed ProfileCodec failing entire exports on empty strings or legacy dirty fields (priority, catalogScope, auraFilter, empty sound tables, etc.);
+           -- Fixed SavedVariables applyProfileImport calling non-existent EAM.Managers.Renderer (now EAM.UI.Renderer), dropping slotID on gear-slot item cooldowns, and overwriting resources.schema/globalDefaults and numeric spec keys in "replace" mode;
+           -- Fixed Util.compressString passing an explicit nil 3rd argument when compression level is omitted.
+        -- Fixed Intermittent Nil Call Opening Spell Conditions:
+           -- Fixed an "attempt to call a nil value" error inside UI/Options.lua openConditionsFrame.
+        -- Fixed Post-Exit Unclickable Buttons & S8 Duplicate Tab in Showcase Studio:
+           -- Split UI panel vs HUD snapshots with two-phase parent-first restoration; on close, disables backdropFrame mouse and hides it first, restores UI hierarchy before closing ContextMenu and HUD previews, preventing stray overlays from blocking clicks;
+           -- Synced ContextMenu row frame levels above parent panels, fixed TotemService/StanceService preview cleanup, guarded delayed timers with sessionGen, and fixed showScene("profile", 2) failing to update currentProfileTab.
+     -- [Localization]:
+        -- Synchronized 200+ new strings across all 5 locales (enUS, zhTW, zhCN, koKR, ruRU) covering themed context menus, Synergy Focus, Group Cap Auras, Execute/Reverse Execute, unitScope, invalid cleanup, Profile Codec repair, and Showcase Studio.
+
+-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.1][Retail 12.1.7 Support, Pre-Rendered Self Debuff Group, Per-Alert Aura Polarity, Independent Swipe Toggles, Custom Edge Needle, Target Caster Name Toggle, Options Compiler Fix, Forever Raid Debuff Ranks & Forever Hunter Ranged Stats Calibration] 2026.12.25
      -- [Features]:
         -- Retail 12.1.7 (Interface 120107) Compatibility Support:
            -- Updated TOC Interface support to include Retail 12.1.7 (120107, backward compatible with 120105 / 120100 / 120007) while fully preserving Forever 1.60.1 (16001) dual-engine support;

@@ -105,6 +105,16 @@ local function isSafeString(value, maxBytes)
     return not stringFind(value, "[%z\1-\31]")
 end
 
+local function isSafeJSONString(value, maxBytes)
+    if type(Util.isSafeString) == "function" and not Util.isSafeString(value) then
+        return false
+    end
+    if type(value) ~= "string" or (maxBytes and #value > maxBytes) then
+        return false
+    end
+    return not stringFind(value, "[%z\1-\31]")
+end
+
 local function isSafeInteger(value, minimum, maximum)
     if type(Util.isSafeNumber) == "function" then
         if not Util.isSafeNumber(value) then
@@ -198,7 +208,7 @@ local function encodeJSON(value, stack, forcedArrays)
         end
         return stringFormat("%.17g", value)
     elseif valueType == "string" then
-        if not isSafeString(value, LIMITS.maxStringBytes) then
+        if not isSafeJSONString(value, LIMITS.maxStringBytes) then
             return nil, "unsafeString"
         end
         return '"' .. escapeJSON(value) .. '"'
@@ -783,7 +793,7 @@ end
 
 local function normalizeAuraRecord(record)
     local ok, reason = hasOnlyKeys(record, {
-        spellID = true, enabled = true, fromPlayer = true, catalogScope = true, auraFilter = true,
+        spellID = true, enabled = true, fromPlayer = true, catalogScope = true, unitScope = true, auraFilter = true,
         showStacks = true, showName = true, showCountdown = true, priority = true,
         sound = true, hideAuraOutsideCombat = true,
     })
@@ -810,6 +820,12 @@ local function normalizeAuraRecord(record)
             return nil, "catalogScopeInvalid"
         end
         normalized.catalogScope = record.catalogScope
+    end
+    if record.unitScope ~= nil then
+        if record.unitScope ~= "PLAYER_ONLY" and record.unitScope ~= "PET_ONLY" and record.unitScope ~= "PLAYER_AND_PET" then
+            return nil, "unitScopeInvalid"
+        end
+        normalized.unitScope = record.unitScope
     end
     if record.showStacks ~= nil and type(record.showStacks) ~= "boolean" then return nil, "showStacksInvalid" end
     if record.showName ~= nil and type(record.showName) ~= "boolean" then return nil, "showNameInvalid" end
@@ -1031,6 +1047,32 @@ local function normalizeLayoutRecord(layout)
     return normalized
 end
 
+local function sanitizeSerializableTable(value, depth)
+    depth = depth or 0
+    if depth > 6 or type(value) ~= "table" or not isSafeValue(value) then
+        return nil
+    end
+    local clean = {}
+    for k, v in pairs(value) do
+        if type(k) == "string" and isSafeString(k, 128) then
+            local vt = type(v)
+            if vt == "boolean" then
+                clean[k] = v
+            elseif vt == "number" and isSafeFiniteNumber(v, -9007199254740991, 9007199254740991) then
+                clean[k] = v
+            elseif vt == "string" and isSafeJSONString(v, LIMITS.maxStringBytes) then
+                clean[k] = v
+            elseif vt == "table" then
+                local sub = sanitizeSerializableTable(v, depth + 1)
+                if sub then
+                    clean[k] = sub
+                end
+            end
+        end
+    end
+    return clean
+end
+
 local function normalizePlayerResourcesRecord(classToken, resources)
     if type(resources) ~= "table" or not isSafeValue(resources) then return nil, "playerResourcesInvalid" end
     local normalized = {
@@ -1048,7 +1090,10 @@ local function normalizePlayerResourcesRecord(classToken, resources)
         if type(resources.classDefaults.settings) == "table" then
             for k, s in pairs(resources.classDefaults.settings) do
                 if type(k) == "string" and type(s) == "table" then
-                    normalized.classDefaults.settings[k] = copySerializable(s)
+                    local sanitized = sanitizeSerializableTable(s)
+                    if sanitized then
+                        normalized.classDefaults.settings[k] = sanitized
+                    end
                 end
             end
         end
@@ -1067,7 +1112,10 @@ local function normalizePlayerResourcesRecord(classToken, resources)
                 if type(specData.settings) == "table" then
                     for k, s in pairs(specData.settings) do
                         if type(k) == "string" and type(s) == "table" then
-                            specObj.settings[k] = copySerializable(s)
+                            local sanitized = sanitizeSerializableTable(s)
+                            if sanitized then
+                                specObj.settings[k] = sanitized
+                            end
                         end
                     end
                 end
@@ -1122,6 +1170,52 @@ local function normalizeGeneralConfigRecord(config)
             return nil, "generalConfigBooleanInvalid"
         end
         normalized.selfDebuffNewLine = config.selfDebuffNewLine
+    end
+    if config.tooltipShowAuraCasterNames ~= nil then
+        if type(config.tooltipShowAuraCasterNames) ~= "boolean" then
+            return nil, "generalConfigBooleanInvalid"
+        end
+        if config.tooltipShowAuraCasterNames == true then
+            normalized.tooltipShowAuraCasterNames = true
+        end
+    end
+    if config.enableReverseExecute ~= nil then
+        if type(config.enableReverseExecute) ~= "boolean" then
+            return nil, "generalConfigBooleanInvalid"
+        end
+        if config.enableReverseExecute == true then
+            normalized.enableReverseExecute = true
+        end
+    end
+    if config.reverseExecuteThreshold ~= nil then
+        if not isSafeFiniteNumber(config.reverseExecuteThreshold, 0.50, 0.99) then
+            return nil, "reverseExecuteThresholdInvalid"
+        end
+        normalized.reverseExecuteThreshold = config.reverseExecuteThreshold
+    end
+    if config.executeOnlyEliteOrBoss ~= nil then
+        if type(config.executeOnlyEliteOrBoss) ~= "boolean" then
+            return nil, "generalConfigBooleanInvalid"
+        end
+        if config.executeOnlyEliteOrBoss == true then
+            normalized.executeOnlyEliteOrBoss = true
+        end
+    end
+    if config.executeFlash ~= nil then
+        if type(config.executeFlash) ~= "boolean" then
+            return nil, "generalConfigBooleanInvalid"
+        end
+        if config.executeFlash == true then
+            normalized.executeFlash = true
+        end
+    end
+    if config.reverseExecuteFlash ~= nil then
+        if type(config.reverseExecuteFlash) ~= "boolean" then
+            return nil, "generalConfigBooleanInvalid"
+        end
+        if config.reverseExecuteFlash == true then
+            normalized.reverseExecuteFlash = true
+        end
     end
     return normalized
 end
@@ -1227,27 +1321,46 @@ local function exportRecord(moduleName, alert)
         end
     end
     if moduleName == "playerAura" or moduleName == "targetAura" then
+        local safePriority = tonumber(alert.priority)
+        safePriority = (safePriority and isSafeFiniteNumber(safePriority, 1, 20)) and mathFloor(safePriority) or 10
+        local safeCatalogScope = nil
+        if alert.catalogScope == EAM.Constants.AURA_CATALOG_SCOPE_SELF
+            or alert.catalogScope == EAM.Constants.AURA_CATALOG_SCOPE_CROSS_CLASS
+        then
+            safeCatalogScope = alert.catalogScope
+        end
+        local safeAuraFilter = (alert.auraFilter == "HELPFUL" or alert.auraFilter == "HARMFUL") and alert.auraFilter or nil
+        local safeSound = nil
+        if type(alert.sound) == "table" then
+            local normSound = normalizeAuraSound(alert.sound)
+            if normSound then
+                safeSound = normSound
+            end
+        end
         local record = normalizeAuraRecord({
             spellID = id,
             enabled = alert.enabled ~= false,
             fromPlayer = alert.fromPlayer == true,
-            catalogScope = alert.catalogScope,
-            auraFilter = alert.auraFilter,
+            catalogScope = safeCatalogScope,
+            unitScope = (alert.unitScope == "PLAYER_ONLY" or alert.unitScope == "PET_ONLY") and alert.unitScope or nil,
+            auraFilter = safeAuraFilter,
             showStacks = alert.showStacks ~= false,
             showName = alert.showName ~= false,
             showCountdown = alert.showCountdown ~= false,
-            priority = alert.priority or 10,
-            sound = alert.sound,
+            priority = safePriority,
+            sound = safeSound,
             hideAuraOutsideCombat = type(alert.hideAuraOutsideCombat) == "boolean" and alert.hideAuraOutsideCombat or nil,
         })
         return record
     elseif moduleName == "groundEffect" then
+        local safeMode = VALID_DURATION_MODES[alert.durationMode] and alert.durationMode or "AUTO"
+        local safeDuration = isSafeFiniteNumber(alert.manualDuration, 0.1, 3600) and alert.manualDuration or 8
         return normalizeModuleRecord(moduleName, {
             spellID = id,
             enabled = alert.enabled ~= false,
-            durationMode = alert.durationMode,
-            manualDuration = alert.manualDuration,
-            groundEffectPreRender = alert.groundEffectPreRender,
+            durationMode = safeMode,
+            manualDuration = safeDuration,
+            groundEffectPreRender = (type(alert.groundEffectPreRender) == "boolean") and alert.groundEffectPreRender or nil,
         })
     elseif moduleName == "spellCooldown" or moduleName == "itemCooldown" then
         local record = {
@@ -1612,7 +1725,9 @@ function Codec.previewImport(encoded, options)
     return {
         envelope = envelope,
         payload = envelope.payload,
+        sourceClassToken = envelope.scope.classToken,
         targetClassToken = targetClassToken,
+        mode = options.mode or "merge",
         counts = counts,
         sections = sections,
         alertCount = total,

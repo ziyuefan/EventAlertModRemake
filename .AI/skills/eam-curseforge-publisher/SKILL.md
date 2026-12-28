@@ -15,10 +15,10 @@ description: >-
 pwsh -NoProfile -File .\Deploy\Upload-CurseForge.ps1
 
 # 2. Dry-Run 模擬驗證 (全真負載檢驗但不實際發送請求)
-pwsh -NoProfile -File .\Deploy\Upload-CurseForge.ps1 -DryRun -NonInteractive -ReleaseType alpha -DisplayName "EventAlertMod Retail 12.1.0 Alpha 8.5" -ZipPath "Dist\EventAlertMod_*.zip" -ReleaseNotesPath "Dist\RELEASE_NOTES_Alpha_8.5.md"
+pwsh -NoProfile -File .\Deploy\Upload-CurseForge.ps1 -DryRun -NonInteractive -ReleaseType alpha -DisplayName "EventAlertMod Retail 12.1.7 & Forever 1.60.1 Alpha 9.2" -ZipPath "Dist\EventAlertMod_MN_Forever_*.zip" -ReleaseNotesPath "Dist\RELEASE_NOTES_Alpha_9.2.md"
 
 # 3. 非互動式自動化發布 (適用於 CI/CD 與腳本調用)
-pwsh -NoProfile -File .\Deploy\Upload-CurseForge.ps1 -NonInteractive -ReleaseType alpha -DisplayName "EventAlertMod Retail 12.1.0 Alpha 8.5" -ZipPath "Dist\EventAlertMod_*.zip" -ReleaseNotesPath "Dist\RELEASE_NOTES_Alpha_8.5.md"
+pwsh -NoProfile -File .\Deploy\Upload-CurseForge.ps1 -NonInteractive -ReleaseType alpha -DisplayName "EventAlertMod Retail 12.1.7 & Forever 1.60.1 Alpha 9.2" -ZipPath "Dist\EventAlertMod_MN_Forever_*.zip" -ReleaseNotesPath "Dist\RELEASE_NOTES_Alpha_9.2.md"
 ```
 
 ## 2. 核心規範與安全防護
@@ -45,21 +45,41 @@ pwsh -NoProfile -File .\Deploy\Upload-CurseForge.ps1 -NonInteractive -ReleaseTyp
 - **每次發布必產出與回報**：
   - 每次執行版本發布或版本整理時，必須同步產出或更新 `Deploy/CURSEFORGE-DESCRIPTION.md`。
   - 發布完成後，在對話中**必須第一時間主動提供該檔案的完整絕對路徑**（包含可點擊之 Markdown 檔案連結：[`Deploy/CURSEFORGE-DESCRIPTION.md`](file:///d:/Project/AGY/EventAlertMod/Deploy/CURSEFORGE-DESCRIPTION.md)），方便少年欸直接開啟複製並貼上至 CurseForge 專案首頁。
-- **14 大展示圖片 CDN 映射表 (CurseForge Attachments CDN)**：
-  - 主設定面板: `https://media.forgecdn.net/attachments/description/826042/description_04ac0707-5adb-4e9f-a51c-876fb3e1bc84.jpg`
-  - 功能模組開關: `https://media.forgecdn.net/attachments/description/826042/description_e2998c73-1a7b-4cee-ada8-5a98d40888ac.jpg`
-  - 關於插件資訊: `https://media.forgecdn.net/attachments/description/826042/description_2b46c72f-8515-493e-a3a2-5d5271fd2b90.jpg`
-  - 主題樣式下拉選單: `https://media.forgecdn.net/attachments/description/826042/description_8fb2f296-64fd-4fdd-9881-876e63a748d9.jpg`
-  - 提示音效下拉選單: `https://media.forgecdn.net/attachments/description/826042/description_4961ea26-688a-4c99-bc3c-404101ab6fe9.jpg`
-  - 多國語系下拉選單: `https://media.forgecdn.net/attachments/description/826042/description_1a8c7c49-0ce4-4c0d-ae21-1aa64dc7f25b.jpg`
-  - 自身光環細部條件: `https://media.forgecdn.net/attachments/1891/207/07_eaeoacae-aec-e-aeae-a_selfauraconditions-jpg.jpg`
-  - 技能冷卻覆寫設定: `https://media.forgecdn.net/attachments/1891/208/08_aee12aacaeeecoea-e-a_spellcooldownoptions-jpg.jpg`
-  - 物品冷卻監控設定: `https://media.forgecdn.net/attachments/1891/209/09_c-c-aaacaee-a_itemcooldownoptions-jpg.jpg`
-  - 地面效果階層吸附: `https://media.forgecdn.net/attachments/1891/210/10_aeaeaecaeea-c-eaa-e_groundeffectdocking-jpg.jpg`
-  - 玩家職業資源面板: `https://media.forgecdn.net/attachments/1891/211/11_c-c-aeaee3aeoe-aeae_playerresourcepanel-jpg.jpg`
-  - 角色屬性監控面板: `https://media.forgecdn.net/attachments/1891/212/12_ee2aaeea-aeecaeeae_playerstatspanel-jpg.jpg`
-  - 告警框架排版位置: `https://media.forgecdn.net/attachments/1891/213/13_aeaeaea12c12aeceae-aaeco_layoutpositionoptions.jpg`
-  - 職業 Profile 分享: `https://media.forgecdn.net/attachments/1891/214/14_eaeprofileaaoea-aa-aoeae_profilecodecpanel-jpg.jpg`
+- **34 大展示圖片 CDN 映射表 (CurseForge Attachments CDN — 2026-12-28 驗證更新)**：
+  - `01_main_options`: `https://media.forgecdn.net/attachments/2520/316/01_main_options-jpg.jpg`
+  - `02_spell_list`: `https://media.forgecdn.net/attachments/2520/278/02_spell_list-jpg.jpg`
+  - `03_spell_conditions`: `https://media.forgecdn.net/attachments/2520/279/03_spell_conditions-jpg.jpg`
+  - `04_live_preview`: `https://media.forgecdn.net/attachments/2520/280/04_live_preview-jpg.jpg`
+  - `05_settings_t1_general`: `https://media.forgecdn.net/attachments/2520/281/05_settings_t1_general-jpg.jpg`
+  - `06_settings_t2_layout`: `https://media.forgecdn.net/attachments/2520/282/06_settings_t2_layout-jpg.jpg`
+  - `07_settings_t3_text`: `https://media.forgecdn.net/attachments/2520/283/07_settings_t3_text-jpg.jpg`
+  - `08_settings_t4_cooldown`: `https://media.forgecdn.net/attachments/2520/284/08_settings_t4_cooldown-jpg.jpg`
+  - `09_settings_t5_fx`: `https://media.forgecdn.net/attachments/2520/285/09_settings_t5_fx-jpg.jpg`
+  - `10_module_toggles`: `https://media.forgecdn.net/attachments/2520/286/10_module_toggles-jpg.jpg`
+  - `11_about_panel`: `https://media.forgecdn.net/attachments/2520/287/11_about_panel-jpg.jpg`
+  - `12_minimap_context_menu`: `https://media.forgecdn.net/attachments/2520/288/12_minimap_context_menu-jpg.jpg`
+  - `13_player_resource`: `https://media.forgecdn.net/attachments/2520/289/13_player_resource-jpg.jpg`
+  - `14_player_stat`: `https://media.forgecdn.net/attachments/2520/290/14_player_stat-jpg.jpg`
+  - `15_synergy_focus`: `https://media.forgecdn.net/attachments/2520/291/15_synergy_focus-jpg.jpg`
+  - `16_group_cap_aura`: `https://media.forgecdn.net/attachments/2520/292/16_group_cap_aura-jpg.jpg`
+  - `17_weapon_enchant`: `https://media.forgecdn.net/attachments/2520/293/17_weapon_enchant-jpg.jpg`
+  - `18_totem_panel`: `https://media.forgecdn.net/attachments/2520/294/18_totem_panel-jpg.jpg`
+  - `19_spell_catalog`: `https://media.forgecdn.net/attachments/2520/295/19_spell_catalog-jpg.jpg`
+  - `20_group_manager`: `https://media.forgecdn.net/attachments/2520/296/20_group_manager-jpg.jpg`
+  - `21_profile_codec_export`: `https://media.forgecdn.net/attachments/2520/300/21_profile_codec_export-jpg.jpg`
+  - `22_invalid_cleanup`: `https://media.forgecdn.net/attachments/2520/301/22_invalid_cleanup-jpg.jpg`
+  - `23_hud_spell_cd`: `https://media.forgecdn.net/attachments/2520/302/23_hud_spell_cd-jpg.jpg`
+  - `24_hud_player_resource`: `https://media.forgecdn.net/attachments/2520/303/24_hud_player_resource-jpg.jpg`
+  - `25_hud_execute_alert`: `https://media.forgecdn.net/attachments/2520/304/25_hud_execute_alert-jpg.jpg`
+  - `26_hud_group_cap_aura`: `https://media.forgecdn.net/attachments/2520/305/26_hud_group_cap_aura-jpg.jpg`
+  - `27_hud_widgets_showcase`: `https://media.forgecdn.net/attachments/2520/306/27_hud_widgets_showcase-jpg.jpg`
+  - `28_debug_center`: `https://media.forgecdn.net/attachments/2520/307/28_debug_center-jpg.jpg`
+  - `29_flow_test`: `https://media.forgecdn.net/attachments/2520/308/29_flow_test-jpg.jpg`
+  - `30_tooltip_popup`: `https://media.forgecdn.net/attachments/2520/309/30_tooltip_popup-jpg.jpg`
+  - `31_dropdown_theme`: `https://media.forgecdn.net/attachments/2520/310/31_dropdown_theme-jpg.jpg`
+  - `32_dropdown_sound`: `https://media.forgecdn.net/attachments/2520/311/32_dropdown_sound-jpg.jpg`
+  - `33_dropdown_locale`: `https://media.forgecdn.net/attachments/2520/312/33_dropdown_locale-jpg.jpg`
+  - `34_context_menu_spell_row`: `https://media.forgecdn.net/attachments/2520/313/34_context_menu_spell_row-jpg.jpg`
 
 ## 4. CurseForge 描述檔 HTML 語意化排版規範 (HTML-First Architecture)
 

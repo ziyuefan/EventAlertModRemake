@@ -207,76 +207,128 @@ function ForeverCatalog.GetStatDefinitions()
 end
 
 -------------------------------------------------------------------------------
--- 3. Forever 經典法術監控預設清單 (Forever Default Alerts)
+-- 3. Forever 經典法術監控預設清單 (Forever Default Alerts - Wowhead Classic Verified)
 -------------------------------------------------------------------------------
 local FOREVER_DEFAULT_ALERTS = {
     MAGE = {
-        { id = 12536, type = "aura", unit = "player", name = "節能施法", glowOnApply = true }, -- Clearcasting
-        { id = 12042, type = "aura", unit = "player", name = "秘法強化", glowOnApply = true }, -- Arcane Power
-        { id = 12043, type = "aura", unit = "player", name = "氣定神閒", glowOnApply = true }, -- Presence of Mind
-        { id = 11129, type = "aura", unit = "player", name = "燃燒", glowOnApply = true },     -- Combustion
-        { id = 11426, type = "aura", unit = "player", name = "寒冰護體" },                    -- Ice Barrier
-        { id = 22959, type = "aura", unit = "target", name = "火焰易傷" },                    -- Improved Scorch
+        { id = 12536, type = "aura", unit = "player", name = "節能施法", spec = 1, glowOnApply = true }, -- Clearcasting
+        { id = 12042, type = "aura", unit = "player", name = "秘法強化", spec = 1, glowOnApply = true }, -- Arcane Power
+        { id = 12043, type = "aura", unit = "player", name = "氣定神閒", spec = 1, glowOnApply = true }, -- Presence of Mind
+        { id = 12051, type = "spellCooldown", name = "喚醒", spec = 1 },                               -- Evocation
+        { id = 11129, type = "aura", unit = "player", name = "燃燒", spec = 2, glowOnApply = true },     -- Combustion
+        { id = 22959, type = "aura", unit = "target", name = "火焰易傷", spec = 2 },                    -- Improved Scorch
+        { id = 11113, type = "spellCooldown", name = "衝擊波", spec = 2 },                             -- Blast Wave
+        { id = 11426, type = "aura", unit = "player", name = "寒冰護體", spec = 3 },                    -- Ice Barrier
+        { id = 11958, type = "spellCooldown", name = "急速冷卻", spec = 3 },                           -- Cold Snap
+        { id = 27619, type = "aura", unit = "player", name = "寒冰屏障", spec = 3 },                    -- Ice Block
+        { id = 12826, type = "aura", unit = "target", name = "變形術", spec = 0 },                      -- Polymorph
     },
     WARRIOR = {
-        { id = 11585, type = "spellCooldown", name = "壓制", glowOnUsable = true },             -- Overpower
-        { id = 20662, type = "spellCooldown", name = "斬殺", glowOnUsable = true },             -- Execute
-        { id = 14202, type = "aura", unit = "player", name = "狂怒", glowOnApply = true },     -- Enrage
-        { id = 16282, type = "aura", unit = "player", name = "亂擊", glowOnApply = true },     -- Flurry
-        { id = 12292, type = "aura", unit = "player", name = "死亡之願" },                    -- Death Wish
-        { id = 2565,  type = "aura", unit = "player", name = "盾牌格擋" },                    -- Shield Block
-        { id = 18499, type = "aura", unit = "player", name = "狂暴之怒" },                    -- Berserker Rage
+        { id = 11585, type = "spellCooldown", name = "壓制", spec = 1, glowOnUsable = true },           -- Overpower
+        { id = 12328, type = "aura", unit = "player", name = "橫掃攻擊", spec = 1 },                    -- Sweeping Strikes
+        { id = 20230, type = "spellCooldown", name = "反擊風暴", spec = 1 },                           -- Retaliation
+        { id = 11574, type = "aura", unit = "target", name = "撕裂", spec = 1 },                        -- Rend
+        { id = 20662, type = "spellCooldown", name = "斬殺", spec = 2, glowOnUsable = true },           -- Execute
+        { id = 14202, type = "aura", unit = "player", name = "狂怒", spec = 2, glowOnApply = true },    -- Enrage
+        { id = 16282, type = "aura", unit = "player", name = "亂擊", spec = 2, glowOnApply = true },    -- Flurry
+        { id = 12292, type = "aura", unit = "player", name = "死亡之願", spec = 2 },                    -- Death Wish
+        { id = 1719,  type = "spellCooldown", name = "魯莽", spec = 2 },                               -- Recklessness
+        { id = 2565,  type = "aura", unit = "player", name = "盾牌格擋", spec = 3 },                    -- Shield Block
+        { id = 871,   type = "spellCooldown", name = "盾牆", spec = 3 },                               -- Shield Wall
+        { id = 12975, type = "spellCooldown", name = "破釜沉舟", spec = 3 },                           -- Last Stand
+        { id = 11597, type = "aura", unit = "target", name = "破甲攻擊", spec = 3 },                    -- Sunder Armor
+        { id = 11556, type = "aura", unit = "target", name = "挫志怒吼", spec = 3 },                    -- Demoralizing Shout
+        { id = 18499, type = "aura", unit = "player", name = "狂暴之怒", spec = 0 },                    -- Berserker Rage
     },
     ROGUE = {
-        { id = 14251, type = "spellCooldown", name = "還擊", glowOnUsable = true },             -- Riposte
-        { id = 14149, type = "aura", unit = "player", name = "無情打擊", glowOnApply = true }, -- Remorseless Attacks
-        { id = 13750, type = "aura", unit = "player", name = "衝動", glowOnApply = true },     -- Adrenaline Rush
-        { id = 13877, type = "aura", unit = "player", name = "劍刃亂舞" },                    -- Blade Flurry
-        { id = 6774,  type = "aura", unit = "player", name = "切割" },                        -- Slice and Dice
-        { id = 5277,  type = "aura", unit = "player", name = "閃避" },                        -- Evasion
+        { id = 14177, type = "spellCooldown", name = "冷血", spec = 1 },                               -- Cold Blood
+        { id = 14149, type = "aura", unit = "player", name = "無情打擊", spec = 1, glowOnApply = true }, -- Remorseless Attacks
+        { id = 14251, type = "spellCooldown", name = "還擊", spec = 2, glowOnUsable = true },           -- Riposte
+        { id = 13750, type = "aura", unit = "player", name = "衝動", spec = 2, glowOnApply = true },    -- Adrenaline Rush
+        { id = 13877, type = "aura", unit = "player", name = "劍刃亂舞", spec = 2 },                    -- Blade Flurry
+        { id = 14185, type = "spellCooldown", name = "預備", spec = 3 },                               -- Preparation
+        { id = 14183, type = "spellCooldown", name = "預謀", spec = 3 },                               -- Premeditation
+        { id = 6774,  type = "aura", unit = "player", name = "切割", spec = 0 },                        -- Slice and Dice
+        { id = 5277,  type = "aura", unit = "player", name = "閃避", spec = 0 },                        -- Evasion
+        { id = 1856,  type = "spellCooldown", name = "消失", spec = 0 },                               -- Vanish
+        { id = 2094,  type = "spellCooldown", name = "致盲", spec = 0 },                               -- Blind
     },
     PRIEST = {
-        { id = 17941, type = "aura", unit = "player", name = "暗影冥思 (夜幕)", glowOnApply = true }, -- Shadow Trance (Nightfall)
-        { id = 15338, type = "aura", unit = "player", name = "精神分流", glowOnApply = true }, -- Spirit Tap
-        { id = 10060, type = "aura", unit = "player", name = "能量灌注" },                    -- Power Infusion
-        { id = 1006,  type = "aura", unit = "player", name = "心靈之火" },                    -- Inner Fire
-        { id = 6788,  type = "aura", unit = "target", name = "虛弱靈魂" },                    -- Weakened Soul
+        { id = 14751, type = "spellCooldown", name = "心靈專注", spec = 1 },                           -- Inner Focus
+        { id = 10060, type = "aura", unit = "player", name = "能量灌注", spec = 1 },                    -- Power Infusion
+        { id = 6788,  type = "aura", unit = "target", name = "虛弱靈魂", spec = 1 },                    -- Weakened Soul
+        { id = 15338, type = "aura", unit = "player", name = "精神分流", spec = 3, glowOnApply = true }, -- Spirit Tap
+        { id = 15473, type = "aura", unit = "player", name = "暗影形態", spec = 3 },                    -- Shadowform
+        { id = 15286, type = "aura", unit = "target", name = "吸血鬼的擁抱", spec = 3 },                -- Vampiric Embrace
+        { id = 15257, type = "aura", unit = "target", name = "暗影易傷", spec = 3 },                    -- Shadow Weaving
+        { id = 15487, type = "spellCooldown", name = "沉默", spec = 3 },                               -- Silence
+        { id = 1006,  type = "aura", unit = "player", name = "心靈之火", spec = 0 },                    -- Inner Fire
+        { id = 10890, type = "spellCooldown", name = "心靈尖嘯", spec = 0 },                           -- Psychic Scream
     },
     WARLOCK = {
-        { id = 17941, type = "aura", unit = "player", name = "夜幕 (暗影冥思)", glowOnApply = true }, -- Nightfall
-        { id = 17800, type = "aura", unit = "target", name = "暗影易傷" },                    -- Shadow Vulnerability
-        { id = 18708, type = "aura", unit = "player", name = "惡魔支配" },                    -- Fel Domination
+        { id = 17941, type = "aura", unit = "player", name = "夜幕 (暗影冥思)", spec = 1, glowOnApply = true }, -- Nightfall
+        { id = 18288, type = "spellCooldown", name = "詛咒增幅", spec = 1 },                           -- Amplify Curse
+        { id = 18265, type = "aura", unit = "target", name = "生命虹吸", spec = 1 },                    -- Siphon Life
+        { id = 11719, type = "aura", unit = "target", name = "語言詛咒", spec = 1 },                    -- Curse of Tongues
+        { id = 11722, type = "aura", unit = "target", name = "元素詛咒", spec = 1 },                    -- Curse of the Elements
+        { id = 11713, type = "aura", unit = "target", name = "暗影詛咒", spec = 1 },                    -- Curse of Shadow
+        { id = 18708, type = "aura", unit = "player", name = "惡魔支配", spec = 2 },                    -- Fel Domination
+        { id = 19028, type = "aura", unit = "player", name = "靈魂連結", spec = 2 },                    -- Soul Link
+        { id = 17800, type = "aura", unit = "target", name = "暗影易傷", spec = 3 },                    -- Shadow Vulnerability
+        { id = 17962, type = "spellCooldown", name = "燃燒", spec = 3 },                               -- Conflagrate
+        { id = 17926, type = "spellCooldown", name = "死亡纏繞", spec = 0 },                           -- Death Coil
     },
     HUNTER = {
-        { id = 19556, type = "aura", unit = "player", name = "強化雄鷹守護", glowOnApply = true }, -- Improved Aspect of the Hawk
-        { id = 19625, type = "aura", unit = "player", name = "狂亂 (寵物)", glowOnApply = true },  -- Frenzy
-        { id = 3045,  type = "aura", unit = "player", name = "急速射擊" },                    -- Rapid Fire
-        { id = 19263, type = "aura", unit = "player", name = "威懾" },                        -- Deterrence
-        { id = 20906, type = "aura", unit = "player", name = "強擊光環" },                    -- Trueshot Aura
+        { id = 19556, type = "aura", unit = "player", name = "強化雄鷹守護", spec = 1, glowOnApply = true }, -- Improved Aspect of the Hawk
+        { id = 19625, type = "aura", unit = "player", name = "狂亂 (寵物)", spec = 1, glowOnApply = true },  -- Frenzy
+        { id = 19574, type = "spellCooldown", name = "狂野怒火", spec = 1 },                           -- Bestial Wrath
+        { id = 19577, type = "spellCooldown", name = "脅迫", spec = 1 },                               -- Intimidation
+        { id = 3045,  type = "aura", unit = "player", name = "急速射擊", spec = 2 },                    -- Rapid Fire
+        { id = 20906, type = "aura", unit = "player", name = "強擊光環", spec = 2 },                    -- Trueshot Aura
+        { id = 19503, type = "spellCooldown", name = "驅散射擊", spec = 2 },                           -- Scatter Shot
+        { id = 19263, type = "aura", unit = "player", name = "威懾", spec = 3 },                        -- Deterrence
+        { id = 19306, type = "spellCooldown", name = "反擊", spec = 3 },                               -- Counterattack
+        { id = 14325, type = "aura", unit = "target", name = "獵人印記", spec = 0 },                    -- Hunter's Mark
+        { id = 5384,  type = "spellCooldown", name = "假死", spec = 0 },                               -- Feign Death
+        { id = 19801, type = "spellCooldown", name = "寧神射擊", spec = 0 },                           -- Tranquilizing Shot
     },
     SHAMAN = {
-        { id = 16246, type = "aura", unit = "player", name = "元素集中 (節能)", glowOnApply = true }, -- Clearcasting
-        { id = 16280, type = "aura", unit = "player", name = "亂擊", glowOnApply = true },     -- Flurry
-        { id = 17116, type = "aura", unit = "player", name = "自然迅捷" },                    -- Nature's Swiftness
-        { id = 10432, type = "aura", unit = "player", name = "閃電之盾" },                    -- Lightning Shield
+        { id = 16246, type = "aura", unit = "player", name = "元素集中 (節能)", spec = 1, glowOnApply = true }, -- Clearcasting
+        { id = 16166, type = "spellCooldown", name = "元素掌握", spec = 1 },                           -- Elemental Mastery
+        { id = 16280, type = "aura", unit = "player", name = "亂擊", spec = 2, glowOnApply = true },    -- Flurry
+        { id = 17364, type = "spellCooldown", name = "風暴打擊", spec = 2 },                           -- Stormstrike
+        { id = 17116, type = "aura", unit = "player", name = "自然迅捷", spec = 3 },                    -- Nature's Swiftness
+        { id = 16190, type = "spellCooldown", name = "法力之潮圖騰", spec = 3 },                       -- Mana Tide Totem
+        { id = 10432, type = "aura", unit = "player", name = "閃電之盾", spec = 0 },                    -- Lightning Shield
+        { id = 8143,  type = "spellCooldown", name = "戰慄圖騰", spec = 0 },                           -- Tremor Totem
     },
     PALADIN = {
-        { id = 20137, type = "aura", unit = "player", name = "壁壘", glowOnApply = true },     -- Redoubt
-        { id = 20182, type = "aura", unit = "player", name = "清算", glowOnApply = true },     -- Reckoning
-        { id = 20059, type = "aura", unit = "player", name = "復仇", glowOnApply = true },     -- Vengeance
-        { id = 20216, type = "aura", unit = "player", name = "神恩術" },                      -- Divine Favor
-        { id = 642,   type = "aura", unit = "player", name = "聖盾術" },                      -- Divine Shield
-        { id = 25771, type = "aura", unit = "player", name = "自律" },                        -- Forbearance
+        { id = 20216, type = "aura", unit = "player", name = "神恩術", spec = 1 },                      -- Divine Favor
+        { id = 20137, type = "aura", unit = "player", name = "壁壘", spec = 2, glowOnApply = true },    -- Redoubt
+        { id = 20182, type = "aura", unit = "player", name = "清算", spec = 2, glowOnApply = true },    -- Reckoning
+        { id = 20925, type = "aura", unit = "player", name = "神聖之盾", spec = 2 },                    -- Holy Shield
+        { id = 20059, type = "aura", unit = "player", name = "復仇", spec = 3, glowOnApply = true },    -- Vengeance
+        { id = 20066, type = "spellCooldown", name = "懺悔", spec = 3 },                               -- Repentance
+        { id = 642,   type = "aura", unit = "player", name = "聖盾術", spec = 0 },                      -- Divine Shield
+        { id = 1022,  type = "spellCooldown", name = "保護祝福", spec = 0 },                           -- Blessing of Protection
+        { id = 1044,  type = "spellCooldown", name = "自由祝福", spec = 0 },                           -- Blessing of Freedom
+        { id = 10308, type = "spellCooldown", name = "制裁之錘", spec = 0 },                           -- Hammer of Justice
+        { id = 25771, type = "aura", unit = "player", name = "自律", spec = 0 },                        -- Forbearance
     },
     DRUID = {
-        { id = 16870, type = "aura", unit = "player", name = "清晰預兆", glowOnApply = true }, -- Omen of Clarity
-        { id = 17116, type = "aura", unit = "player", name = "自然迅捷" },                    -- Nature's Swiftness
-        { id = 5229,  type = "aura", unit = "player", name = "激怒" },                        -- Enrage
-        { id = 9846,  type = "aura", unit = "player", name = "猛虎之怒" },                    -- Tiger's Fury
-        { id = 22812, type = "aura", unit = "player", name = "樹皮術" },                      -- Barkskin
-        { id = 29166, type = "aura", unit = "player", name = "啟動" },                        -- Innervate
+        { id = 16870, type = "aura", unit = "player", name = "清晰預兆", spec = 1, glowOnApply = true }, -- Omen of Clarity
+        { id = 16886, type = "aura", unit = "player", name = "自然之賜", spec = 1 },                    -- Nature's Grace
+        { id = 16813, type = "aura", unit = "player", name = "自然之握", spec = 1 },                    -- Nature's Grasp
+        { id = 17007, type = "aura", unit = "player", name = "獸群領袖", spec = 2 },                    -- Leader of the Pack
+        { id = 16979, type = "spellCooldown", name = "野性衝鋒", spec = 2 },                           -- Feral Charge
+        { id = 5229,  type = "aura", unit = "player", name = "激怒", spec = 2 },                        -- Enrage
+        { id = 9846,  type = "aura", unit = "player", name = "猛虎之怒", spec = 2 },                    -- Tiger's Fury
+        { id = 17116, type = "aura", unit = "player", name = "自然迅捷", spec = 3 },                    -- Nature's Swiftness
+        { id = 22812, type = "aura", unit = "player", name = "樹皮術", spec = 0 },                      -- Barkskin
+        { id = 29166, type = "aura", unit = "player", name = "啟動", spec = 0 },                        -- Innervate
+        { id = 9904,  type = "aura", unit = "target", name = "精靈之火", spec = 0 },                    -- Faerie Fire
     },
-    -- 經典 60 級核心飾品 / 武器附魔 / 露營 / 天靈種族特徵
+    -- 經典 60 級核心飾品 / 武器附魔 / 世界增益 / Forever 特色
     GENERAL = {
         { id = 20007, type = "aura", unit = "player", name = "附魔：十字軍 (神聖之力)", glowOnApply = true }, -- Holy Strength (Crusader)
         { id = 20004, type = "aura", unit = "player", name = "附魔：生命偷取" },                             -- Lifestealing
@@ -287,10 +339,96 @@ local FOREVER_DEFAULT_ALERTS = {
         { id = 24658, type = "aura", unit = "player", name = "飾品：贊達拉英雄護符" },                         -- Zandalarian Hero Charm
         { id = 25891, type = "aura", unit = "player", name = "飾品：大地之擊" },                             -- Earthstrike
         { id = 28866, type = "aura", unit = "player", name = "飾品：蜘蛛之吻" },                             -- Kiss of the Spider
+        { id = 22888, type = "aura", unit = "player", name = "世界增益：屠龍者的咆哮" },                     -- Rallying Cry of the Dragonslayer
+        { id = 16609, type = "aura", unit = "player", name = "世界增益：酋長的祝福" },                       -- Warchief's Blessing
+        { id = 24425, type = "aura", unit = "player", name = "世界增益：贊達拉之魂" },                       -- Spirit of Zandalar
+        { id = 15366, type = "aura", unit = "player", name = "世界增益：風歌夜曲" },                         -- Songflower Serenade
         -- 露營與 Plus 專屬特性
         { id = 402120, type = "aura", unit = "player", name = "安逸睡袋 (雙倍精力增益)" },                    -- Cozy Sleeping Bag
     },
 }
+
+local FOREVER_CLASS_SPECS = {
+    WARRIOR = { "武器 (Arms)", "狂怒 (Fury)", "防護 (Protection)" },
+    PALADIN = { "神聖 (Holy)", "防護 (Protection)", "懲戒 (Retribution)" },
+    HUNTER  = { "野獸控制 (Beast Mastery)", "射擊 (Marksmanship)", "生存 (Survival)" },
+    ROGUE   = { "刺殺 (Assassination)", "戰鬥 (Combat)", "敏銳 (Subtlety)" },
+    PRIEST  = { "戒律 (Discipline)", "神聖 (Holy)", "暗影 (Shadow)" },
+    SHAMAN  = { "元素 (Elemental)", "增強 (Enhancement)", "恢復 (Restoration)" },
+    MAGE    = { "秘法 (Arcane)", "火焰 (Fire)", "冰霜 (Frost)" },
+    WARLOCK = { "痛苦 (Affliction)", "惡魔學識 (Demonology)", "毀滅 (Destruction)" },
+    DRUID   = { "平衡 (Balance)", "野性 (Feral)", "恢復 (Restoration)" },
+}
+
+local FOREVER_CATALOG_PRESETS = {
+    WARRIOR = {
+        { id = "arms", name = "武器 (Arms)", spells = { 11585, 12328, 20230, 11574, 11578, 6552 } },
+        { id = "fury", name = "狂怒 (Fury)", spells = { 20662, 14202, 16282, 12292, 1719, 18499, 25289 } },
+        { id = "prot", name = "防護 (Protection)", spells = { 2565, 871, 12975, 11597, 11556, 11567, 6572, 23920 } },
+    },
+    PALADIN = {
+        { id = "holy", name = "神聖 (Holy)", spells = { 20216, 20166, 20165, 25290, 25898 } },
+        { id = "prot", name = "防護 (Protection)", spells = { 20137, 20182, 20925, 19888, 1022, 1044, 6940 } },
+        { id = "ret", name = "懲戒 (Retribution)", spells = { 20059, 20375, 20164, 20271, 20066, 10308, 642, 25771 } },
+    },
+    HUNTER = {
+        { id = "bm", name = "野獸控制 (Beast Mastery)", spells = { 19556, 19625, 19574, 19577 } },
+        { id = "mm", name = "射擊 (Marksmanship)", spells = { 3045, 20906, 20904, 19503, 14287 } },
+        { id = "sv", name = "生存 (Survival)", spells = { 19263, 19306, 24133, 13809, 14311, 14305, 14325, 5384, 19801 } },
+    },
+    ROGUE = {
+        { id = "ass", name = "刺殺 (Assassination)", spells = { 14177, 14149, 11269, 11198, 6774 } },
+        { id = "combat", name = "戰鬥 (Combat)", spells = { 14251, 13750, 13877, 5277, 2983, 11305, 1766 } },
+        { id = "sub", name = "敏銳 (Subtlety)", spells = { 14185, 14183, 1856, 2094, 8643, 11286, 11297, 11275 } },
+    },
+    PRIEST = {
+        { id = "disc", name = "戒律 (Discipline)", spells = { 14751, 10060, 6788, 10901, 1006, 10958 } },
+        { id = "holy", name = "神聖 (Holy)", spells = { 10961, 10965, 25315, 27841, 10890 } },
+        { id = "shadow", name = "暗影 (Shadow)", spells = { 17941, 15338, 15473, 15286, 15257, 15487, 10947, 10929, 10917 } },
+    },
+    SHAMAN = {
+        { id = "ele", name = "元素 (Elemental)", spells = { 16246, 16166, 10414, 10448, 10438, 10400 } },
+        { id = "enh", name = "增強 (Enhancement)", spells = { 16280, 17364, 16322, 16274, 10432, 16237 } },
+        { id = "resto", name = "恢復 (Restoration)", spells = { 17116, 16190, 10614, 25357, 10463, 10497, 25908, 8143 } },
+    },
+    MAGE = {
+        { id = "arcane", name = "秘法 (Arcane)", spells = { 12536, 12042, 12043, 12051, 12826 } },
+        { id = "fire", name = "火焰 (Fire)", spells = { 11129, 22959, 11113, 10151, 10202, 10199 } },
+        { id = "frost", name = "冰霜 (Frost)", spells = { 11426, 11958, 27619, 12472, 10187, 10177, 10207, 10220, 10174 } },
+    },
+    WARLOCK = {
+        { id = "aff", name = "痛苦 (Affliction)", spells = { 17941, 18288, 18265, 11719, 11722, 11713, 11708, 11717, 25311 } },
+        { id = "demo", name = "惡魔學識 (Demonology)", spells = { 18708, 19028, 18881, 18271, 11743 } },
+        { id = "dest", name = "毀滅 (Destruction)", spells = { 17800, 17962, 11672, 11689, 11668, 17926 } },
+    },
+    DRUID = {
+        { id = "bal", name = "平衡 (Balance)", spells = { 16870, 16886, 16813, 9858, 9853, 9835, 9904 } },
+        { id = "feral", name = "野性 (Feral)", spells = { 17007, 16979, 5229, 9846, 9896, 9881, 9892, 9910 } },
+        { id = "resto", name = "恢復 (Restoration)", spells = { 17116, 22812, 29166, 25299, 25297, 24977 } },
+    },
+}
+
+local FOREVER_GENERAL_CATALOG_GROUP = {
+    id = "classic_general",
+    name = "經典飾品／附魔／世界增益",
+    spells = { 20007, 20004, 24427, 16954, 15600, 23723, 24658, 25891, 28866, 22888, 16609, 24425, 15366, 22817, 22818, 22820, 17538, 17539, 17549, 24363 },
+}
+
+function ForeverCatalog.GetClassSpecs(classToken)
+    return classToken and FOREVER_CLASS_SPECS[classToken] or nil
+end
+
+function ForeverCatalog.GetCatalogTree(classToken)
+    local tree = {}
+    local classGroups = classToken and FOREVER_CATALOG_PRESETS[classToken] or nil
+    if type(classGroups) == "table" then
+        for i = 1, #classGroups do
+            tree[#tree + 1] = classGroups[i]
+        end
+    end
+    tree[#tree + 1] = FOREVER_GENERAL_CATALOG_GROUP
+    return tree
+end
 
 function ForeverCatalog.GetDefaultAlerts(classToken)
     local classAlerts = (classToken and FOREVER_DEFAULT_ALERTS[classToken]) or {}

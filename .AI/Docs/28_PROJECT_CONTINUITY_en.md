@@ -10,7 +10,14 @@ This document serves as the authoritative primary human-readable continuity poin
 
 ---
 
-## 2. Current State Snapshot: Retail 12.1.7 & Forever 1.60.1 Alpha 9.1 Compatibility & Dual-Track SVG Governance (Active Baseline, 2026-12-03)
+## 2. Current State Snapshot: Retail 12.1.7 & Forever 1.60.1 Alpha 9.2 Release (Active Baseline, 2026-12-28)
+
+- **Retail 12.1.7 (`120107`) & Forever 1.60.1 (`16001`) Alpha 9.2 Release (`2026-12-28.01`)**:
+  - Shipped themed right-click menus (`ContextMenu` / `ContextMenuBuilders`), `SynergyFocusService`/`Panel` (9 sources, 0–4 linked entries, 4 modes), `GroupCapAuraService`/`Panel` (1–4 capped HoTs/shields), `ExecuteAlertService` (Step Curve Execute/Reverse Execute), dual-track `StanceService`, player aura `unitScope`, two-stage `InvalidAlertCleanup`, `Ctrl+Alt` cross-class quick-add with unchecked caster-only default, native `tooltipShowAuraCasterNames` CVar, dual-flavor catalog overhaul (DH Devourer `1480` + `ForeverCatalog`), and fullscreen `ShowcaseStudio`.
+  - Repaired the full `ProfileCodec` / `ProfileCodecPanel` / `SavedVariables` / `Util` export-import pipeline, fixed intermittent `openConditionsFrame` nil call, and fixed post-exit unclickable buttons & duplicate `S8` tab in `ShowcaseStudio`.
+  - Built 34-asset zero-bleed screenshot pack, updated all 34 CurseForge `attachments/2520/...` CDN mappings across `Deploy/CURSEFORGE-DESCRIPTION.md`, `addons_miliui_eventalertmod.html`, and `BAHAMUT-README.bbcode.txt`, regenerated `.AI/docs_html/`, and verified all 4 offline gates (37/37 Deep Suites, 90/90 Lua Syntax, 125/125 Flow, 538/538 Contracts).
+
+## 2.1 Previous Snapshot: Retail 12.1.7 & Forever 1.60.1 Alpha 9.1 Compatibility & Dual-Track SVG Governance (2026-12-03)
 
 - **Retail 12.1.7 (`120107`) Compatibility Update (Forever 1.60.1 / `16001` Preserved)**:
   - Audited `Patch 12.1.7/API changes` (`revid=6919765`), `Patch 1.60.1/API changes` (`revid=6919762`), `Gethe/wow-ui-source` (`ab5cb85...7e99107`, Build `71263`), and `Ketho/BlizzardInterfaceResources` (`12.1.5...12.1.7`, Build `71087`): **zero P0 blockers** across all 84 active Lua files.

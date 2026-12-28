@@ -64,6 +64,11 @@ local Options = {
 EAM.UI.Options = Options
 
 local api = EAM.API
+local function isCombatLocked()
+    return (api.InCombatLockdown and api.InCombatLockdown() == true)
+        or (_G.InCombatLockdown and _G.InCombatLockdown() == true)
+        or false
+end
 local Theme = EAM.Theme
 local Locale = EAM.Locale
 local Util = EAM.Util
@@ -749,6 +754,18 @@ function Options.refreshAuraBehaviorControls()
     if condFrame.auraPolarityBtn then
         condFrame.auraPolarityBtn:SetText(((EAM.L and EAM.L.EAM_OPT_COND_AURA_POLARITY) or "光環極性") .. ": " .. auraPolarityStateLabel(condFrame.auraPolarityBtn.eamValue))
     end
+    if condFrame.unitScopeBtn then
+        local scopeVal = condFrame.unitScopeBtn.eamValue or "PLAYER_AND_PET"
+        local scopeLabel
+        if scopeVal == "PLAYER_ONLY" then
+            scopeLabel = (EAM.L and EAM.L.EAM_UNIT_SCOPE_PLAYER) or "僅玩家"
+        elseif scopeVal == "PET_ONLY" then
+            scopeLabel = (EAM.L and EAM.L.EAM_UNIT_SCOPE_PET) or "僅寵物"
+        else
+            scopeLabel = (EAM.L and EAM.L.EAM_UNIT_SCOPE_BOTH) or "僅玩家及寵物"
+        end
+        condFrame.unitScopeBtn:SetText(((EAM.L and EAM.L.EAM_UNIT_SCOPE_LABEL) or "單位對象範圍") .. ": " .. scopeLabel)
+    end
 end
 
 function Options.refreshItemTypeControls()
@@ -904,6 +921,16 @@ Options.currentSpecFilter = nil
 local function getSpellSpec(spellID)
     if not spellID then return nil end
     local classToken = select(2, UnitClass("player"))
+    if EAM.isForever and EAM.Data and EAM.Data.ForeverCatalog and type(EAM.Data.ForeverCatalog.GetDefaultAlerts) == "function" then
+        local foreverAlerts = EAM.Data.ForeverCatalog.GetDefaultAlerts(classToken)
+        for i = 1, #foreverAlerts do
+            local sp = foreverAlerts[i]
+            if sp and sp.id == spellID then
+                return sp.spec or 0
+            end
+        end
+        return nil
+    end
     local classData = EAM.Data.SpellArray and EAM.Data.SpellArray[classToken]
     if not classData then return nil end
 
@@ -1064,7 +1091,7 @@ local function addAlertToCategory(category, id, deferCommit, force)
         end
         local scope = (force == true) and EAM.Constants.AURA_CATALOG_SCOPE_SELF or resolveAuraCatalogScope(id)
         options.catalogScope = scope
-        options.fromPlayer = scope == EAM.Constants.AURA_CATALOG_SCOPE_SELF
+        options.fromPlayer = false
         reclassified = (not force) and (scope == EAM.Constants.AURA_CATALOG_SCOPE_CROSS_CLASS)
         ok, alertID, status = saved.addAuraAlert("player", id, options)
     elseif category == 2 then
@@ -1079,7 +1106,7 @@ local function addAlertToCategory(category, id, deferCommit, force)
             return false, nil, "savedVariablesMethodUnavailable"
         end
         options.catalogScope = resolveAuraCatalogScope(id)
-        options.fromPlayer = true
+        options.fromPlayer = false
         ok, alertID, status = saved.addAuraAlert("target", id, options)
     elseif category == 4 then
         if type(saved.addSpellCooldownAlert) ~= "function" then
@@ -1622,10 +1649,16 @@ local function safeClosePanel(panel)
 end
 
 function Options.closeAllSidePanels(except)
+    if EAM.UI and EAM.UI.showcaseActive then
+        return
+    end
     if except ~= "list" and Options.listFrame then
         Options.listFrame:Hide()
         if Options.condFrame then Options.condFrame:Hide() end
         if Options.batchFrame then Options.batchFrame:Hide() end
+        if EAM.UI and EAM.UI.InvalidAlertCleanup and EAM.UI.InvalidAlertCleanup.close then
+            EAM.UI.InvalidAlertCleanup.close()
+        end
     end
     if except ~= "pos" and Options.posFrame then
         Options.posFrame:Hide()
@@ -1659,6 +1692,12 @@ function Options.closeAllSidePanels(except)
     end
     if except ~= "totem" then
         safeClosePanel(EAM.UI and EAM.UI.TotemPanel)
+    end
+    if except ~= "synergyFocus" then
+        safeClosePanel(EAM.UI and EAM.UI.SynergyFocusPanel)
+    end
+    if except ~= "groupCapAura" then
+        safeClosePanel(EAM.UI and EAM.UI.GroupCapAuraPanel)
     end
     if not except and EAM.UI.Renderer and EAM.UI.Renderer.setActiveAnchors then
         EAM.UI.Renderer.setActiveAnchors(nil)
@@ -2042,7 +2081,7 @@ local function createFrame()
     -- ==========================================
     local frame = api.CreateFrame("Frame", "EAM_MainOptionsFrame", UIParent, "BackdropTemplate")
     frame:SetFrameStrata("DIALOG")
-    frame:SetSize(380, 476)
+    frame:SetSize(380, 528)
     frame:SetPoint("LEFT", UIParent, "LEFT", 100, 0)
     frame:SetMovable(true)
     frame:SetClampedToScreen(true)
@@ -2097,6 +2136,9 @@ local function createFrame()
         frame:Hide()
     end)
     frame:SetScript("OnHide", function()
+        if EAM.UI and EAM.UI.showcaseActive then
+            return
+        end
         Options.closeAllSidePanels()
         if EAM.UI.PreviewPanel and EAM.UI.PreviewPanel.hide then
             EAM.UI.PreviewPanel.hide()
@@ -2118,7 +2160,7 @@ local function createFrame()
     inner:SetBackdropBorderColor(0.5, 0.35, 0.2, 0.8)
     if Theme and Theme.registerFrame then Theme.registerFrame(inner, "panel") end
 
-    -- 13 個主要功能大按鈕（職業資源第 7 項、角色屬性第 8 項、武器附魔第 9 項、圖騰監控第 10 項、群組管理第 11 項、全量法術庫第 12 項、設定第 13 項）
+    -- 14 個主要功能大按鈕（職業資源第 7、角色屬性第 8、武器附魔第 9、圖騰監控第 10、聯動焦點第 11、群組管理第 12、全量法術庫第 13、設定第 14）
     local categories = {
         { key = "EAM_OPT_CAT_SELF", fallback = "自身增益/減益提醒 (Self)", tip = "設定玩家自身身上觸發的 Buff 與 Debuff 告警清單" },
         { key = "EAM_OPT_CAT_CLASS", fallback = "跨職業增益/減益提醒 (Class)", tip = "設定所有其他職業之通用或重要光環監控" },
@@ -2130,6 +2172,8 @@ local function createFrame()
         { key = "EAM_OPT_CAT_STAT", fallback = localized("EAM_STAT_OPEN", "★ 角色屬性與吸收量監控 (Player Stats)"), tip = "設定力量/敏捷/致命/加速/精通/跑速/飛龍騎術/護甲/吸收盾等即時監控" },
         { key = "EAM_OPT_CAT_WEAPON_ENCHANT", fallback = localized("EAM_WEAPON_ENCHANT_OPEN", "★ 武器臨時附魔監控 (Weapon Enchant)"), tip = "設定主副手與遠程武器臨時附魔之位置、角落附魔小圖示、作用中/未附魔高亮與到期倒數" },
         { key = "EAM_OPT_CAT_TOTEM", fallback = localized("EAM_TOTEM_OPEN", "★ 圖騰狀態監控設定 (Totem)"), tip = "設定薩滿四系圖騰（火／地／水／風）或通用召喚圖騰之位置、發光高亮、到期警示與預覽" },
+        { key = "EAM_OPT_CAT_SYNERGY", fallback = localized("EAM_SYNERGY_OPEN", "★ 聯動焦點監控 (Focus Synergy)"), tip = "將光環、技能冷卻、物品冷卻、武器附魔與圖騰自由聚光配對（角落／側邊／外環／燈號細條）" },
+        { key = "EAM_OPT_CAT_GROUP_CAP_AURA", fallback = localized("EAM_GROUP_CAP_OPEN", "★ 隊友定額光環追蹤 (Group Cap)"), tip = "追蹤全隊僅限 1~2 個（最高 4 個）的關鍵友善光環（如生命之花、癒合禱言、信標、大地之盾）" },
         { key = "EAM_OPT_CAT_GROUP", fallback = localized("EAM_GROUP_OPEN", "★ 群組分類與標籤管理 (Group Management)"), tip = "管理戰術分類與自訂標籤群組，支援多對多法術複選與情境過濾" },
         { key = "EAM_OPT_CAT_CATALOG", fallback = localized("EAM_CATALOG_OPEN", "★ 全量法術庫與智慧預設 (Spell Catalog)"), tip = "以階層樹狀檢視全職業核心技能，支援三態勾選與依天賦智慧同步" },
         { key = "EAM_OPT_CAT_LAYOUT", fallback = "設定 (Settings)", tip = "全域核心開關、排版、字型、冷卻充能與視覺警示設定" },
@@ -2153,7 +2197,7 @@ local function createFrame()
     }
 
     for idx, category in ipairs(categories) do
-        createThemedButton(inner, localized(category.key, category.fallback), 12, -14 - (idx - 1) * 26, 332, 22, function()
+        local function onCategoryLeftClick()
             if idx <= 6 then
                 Options.closeAllSidePanels("list")
                 Options.currentCategory = idx
@@ -2200,12 +2244,24 @@ local function createFrame()
                     panel.open()
                 end
             elseif idx == 11 then
+                Options.closeAllSidePanels("synergyFocus")
+                local panel = EAM.UI and EAM.UI.SynergyFocusPanel
+                if panel and type(panel.open) == "function" then
+                    panel.open()
+                end
+            elseif idx == 12 then
+                Options.closeAllSidePanels("groupCapAura")
+                local panel = EAM.UI and EAM.UI.GroupCapAuraPanel
+                if panel and type(panel.open) == "function" then
+                    panel.open()
+                end
+            elseif idx == 13 then
                 Options.closeAllSidePanels("group")
                 local panel = EAM.UI and EAM.UI.GroupManagerPanel
                 if panel and type(panel.open) == "function" then
                     panel.open()
                 end
-            elseif idx == 12 then
+            elseif idx == 14 then
                 Options.closeAllSidePanels("catalog")
                 local panel = EAM.UI and EAM.UI.SpellCatalogTreePanel
                 if panel and type(panel.open) == "function" then
@@ -2220,11 +2276,27 @@ local function createFrame()
                     Options.posFrame:Show()
                 end
             end
-        end, category.tip, category.fallback)
+        end
+        local catBtn = createThemedButton(inner, localized(category.key, category.fallback), 12, -14 - (idx - 1) * 26, 332, 22, onCategoryLeftClick, category.tip, category.fallback)
+        catBtn.eamMenuContext = idx
+        Options.categoryButtons = Options.categoryButtons or {}
+        Options.categoryButtons[idx] = catBtn
+        if EAM.UI.ContextMenu and EAM.UI.ContextMenu.bindRightClick then
+            EAM.UI.ContextMenu.bindRightClick(catBtn, {
+                isButton = true,
+                onLeftClick = onCategoryLeftClick,
+                onRightClick = function(self, catIndex)
+                    local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+                    if builders and builders.openCategoryMenu then
+                        builders.openCategoryMenu(self, catIndex)
+                    end
+                end,
+            })
+        end
     end
 
     -- 底部操作按鈕：Profile 匯入/匯出、整合診斷中心與關閉按鈕
-    createThemedButton(inner, localized("EAM_OPT_PROFILE_BTN", "Profile 匯入／匯出"), 12, -360, 162, 22, function()
+    createThemedButton(inner, localized("EAM_OPT_PROFILE_BTN", "Profile 匯入／匯出"), 12, -412, 162, 22, function()
         Options.closeAllSidePanels("profile")
         local profilePanel = EAM.UI and EAM.UI.ProfileCodecPanel
         if profilePanel and type(profilePanel.open) == "function" then
@@ -2234,7 +2306,7 @@ local function createFrame()
         end
     end, "將當前職業設定匯出為 JSON/Base64 字串，或從其他玩家字串匯入", "Profile 匯入／匯出")
 
-    createThemedButton(inner, localized("EAM_OPT_DEBUG_CENTER_BTN", "除錯與測試診斷中心"), 182, -360, 162, 22, function()
+    createThemedButton(inner, localized("EAM_OPT_DEBUG_CENTER_BTN", "除錯與測試診斷中心"), 182, -412, 162, 22, function()
         Options.closeAllSidePanels("debug")
         local debugCenter = EAM.UI and EAM.UI.DebugCenterPanel
         if debugCenter and type(debugCenter.open) == "function" then
@@ -2246,11 +2318,11 @@ local function createFrame()
         end
     end, "執行流程自動化驗證、實機回報、運行探針與 AI 診斷報告輸出", "除錯與測試診斷中心")
 
-    createThemedButton(inner, localized("EAM_OPT_CLOSE_BTN", "關閉設定 (Close)"), 12, -388, 108, 24, function()
+    createThemedButton(inner, localized("EAM_OPT_CLOSE_BTN", "關閉設定 (Close)"), 12, -440, 80, 24, function()
         frame:Hide()
     end, "關閉主設定面板與所有二級子視窗", "關閉設定")
 
-    createThemedButton(inner, localized("EAM_DIAG_BTN_SHORT", "系統診斷"), 124, -388, 108, 24, function()
+    createThemedButton(inner, localized("EAM_DIAG_BTN_SHORT", "系統診斷"), 96, -440, 80, 24, function()
         if EAM.Diagnostics and EAM.Diagnostics.showReportDialog then
             EAM.Diagnostics.showReportDialog()
         elseif EAM.UI and EAM.UI.PreviewPanel and EAM.UI.PreviewPanel.showDiagnosticDialog then
@@ -2258,11 +2330,18 @@ local function createFrame()
         end
     end, "採集並開啟外掛目前運行狀態之診斷報告，方便一鍵複製回報", "系統診斷報告")
 
-    createThemedButton(inner, localized("EAM_PREVIEW_BTN", "效果預覽"), 236, -388, 108, 24, function()
+    createThemedButton(inner, localized("EAM_PREVIEW_BTN", "效果預覽"), 180, -440, 80, 24, function()
         if EAM.UI.PreviewPanel and EAM.UI.PreviewPanel.toggle then
             EAM.UI.PreviewPanel.toggle(1)
         end
     end, "開啟或關閉各設定畫面的即時獨立效果預覽小視窗", "效果預覽")
+
+    createThemedButton(inner, localized("EAM_SHOWCASE_BTN", "展示截圖"), 264, -440, 80, 24, function()
+        local studio = EAM.UI and EAM.UI.ShowcaseStudio
+        if studio and studio.open then
+            studio.open("core")
+        end
+    end, localized("EAM_SHOWCASE_BTN_TIP", "開啟一鍵全螢幕展示截圖攝影棚（含洋紅 AI 裁切框與全套連拍）"), localized("EAM_SHOWCASE_BTN", "展示截圖"))
 
     Options.frame = frame
 
@@ -2272,13 +2351,16 @@ local function createFrame()
     -- ===================================================
     local posFrame = api.CreateFrame("Frame", "EAM_PositionOptionsFrame", frame, "BackdropTemplate")
     posFrame:SetFrameStrata("DIALOG")
-    posFrame:SetSize(620, 520)
+    posFrame:SetSize(620, 668)
     posFrame:SetPoint("TOPLEFT", frame, "TOPRIGHT", 2, 0)
     posFrame:EnableMouse(true)
     posFrame:RegisterForDrag("LeftButton")
     posFrame:SetScript("OnDragStart", function() frame:StartMoving() end)
     posFrame:SetScript("OnDragStop", function() frame:StopMovingOrSizing() end)
     posFrame:SetScript("OnHide", function()
+        if EAM.UI and EAM.UI.showcaseActive then
+            return
+        end
         if not posFrame.suppressAnchorClear and EAM.UI.Renderer and EAM.UI.Renderer.setActiveAnchors then
             EAM.UI.Renderer.setActiveAnchors(nil)
         end
@@ -2973,8 +3055,21 @@ local function createFrame()
             EAM.db.config.showCooldownEdge = false
             EAM.db.config.cooldownEdgeColor = { r = 1.0, g = 0.82, b = 0.0 }
             EAM.db.config.showCasterName = false
+            EAM.db.config.tooltipShowAuraCasterNames = false
+            local tmsReset = EAM.Services and EAM.Services.TooltipMonitorService
+            if tmsReset and type(tmsReset.applyAuraCasterNameCVar) == "function" then
+                pcall(tmsReset.applyAuraCasterNameCVar, false)
+            end
             EAM.db.config.bossExecuteThreshold = 0.2
             EAM.db.config.enableBossExecute = false
+            EAM.db.config.reverseExecuteThreshold = 0.80
+            EAM.db.config.enableReverseExecute = false
+            EAM.db.config.executeOnlyEliteOrBoss = false
+            EAM.db.config.executeFlash = false
+            EAM.db.config.reverseExecuteFlash = false
+            if EAM.Services and EAM.Services.ExecuteAlertService and EAM.Services.ExecuteAlertService.refreshConfig then
+                EAM.Services.ExecuteAlertService.refreshConfig()
+            end
             EAM.db.config.lowHealthThreshold = 0.35
             EAM.db.config.lowHealthFlash = true
             EAM.db.config.cooldownProgressCurve = "LINEAR"
@@ -3028,6 +3123,9 @@ local function createFrame()
             end
             if Options.showCasterNameCb and Options.showCasterNameCb.SetChecked then
                 Options.showCasterNameCb:SetChecked(false)
+            end
+            if Options.tooltipShowAuraCasterNamesCb and Options.tooltipShowAuraCasterNamesCb.SetChecked then
+                Options.tooltipShowAuraCasterNamesCb:SetChecked(false)
             end
             
             local defaults = EAM.Modules.SavedVariables.defaults
@@ -3084,14 +3182,41 @@ local function createFrame()
         function()
             markAuraSettingsDirty("OPTIONS_NATIVE_STRUCTURE_CHANGED")
             triggerSafeRebuild("OPTIONS_CASTER_NAME_TOGGLED")
+            if EAM.db and EAM.db.config and EAM.db.config.showCasterName == true then
+                EAM.db.config.tooltipShowAuraCasterNames = true
+                if Options.tooltipShowAuraCasterNamesCb and Options.tooltipShowAuraCasterNamesCb.SetChecked then
+                    Options.tooltipShowAuraCasterNamesCb:SetChecked(true)
+                end
+                local tms = EAM.Services and EAM.Services.TooltipMonitorService
+                if tms and type(tms.applyAuraCasterNameCVar) == "function" then
+                    pcall(tms.applyAuraCasterNameCVar, true)
+                end
+            end
         end,
         localized("EAM_OPT_SHOW_CASTER_NAME_TIP", "開啟後於目標光環圖示上方顯示施法者角色名稱（預設關閉，適用於正式服 12.1.5+ 與永恆 1.60.1 原生光環）"),
         localized("EAM_OPT_SHOW_CASTER_NAME", "顯示目標光環施法者名稱")
     )
 
-    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_SPELL", "法術名稱字型 (Spell Font)"), "fontSizeSpellName", 8, 32, 1, 16, -104, 250, nil, nil, "調整顯示在圖示上方之法術與物品名稱的文字大小", "法術名稱字型")
-    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_CD", "秒數倒數字型 (CD Font)"), "fontSizeTimeVal", 8, 32, 1, 16, -152, 250, nil, nil, "調整顯示在圖示上之剩餘秒數倒數計時數字大小", "秒數倒數字型")
-    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_STACK", "堆疊層數字型 (Stack Font)"), "fontSizeStack", 8, 32, 1, 16, -200, 250, nil, nil, "調整顯示在圖示上之 Buff/Debuff 堆疊層數數字大小", "堆疊層數字型")
+    Options.tooltipShowAuraCasterNamesCb = createCheckbox(
+        pageText,
+        localized("EAM_OPT_TOOLTIP_CASTER_NAME", "光環提示顯示施法者 (原生 CVar)"),
+        "tooltipShowAuraCasterNames",
+        16,
+        -84,
+        function()
+            local tms = EAM.Services and EAM.Services.TooltipMonitorService
+            if tms and type(tms.applyAuraCasterNameCVar) == "function" then
+                local enabled = EAM.db and EAM.db.config and EAM.db.config.tooltipShowAuraCasterNames == true
+                pcall(tms.applyAuraCasterNameCVar, enabled)
+            end
+        end,
+        localized("EAM_OPT_TOOLTIP_CASTER_NAME_TIP", "啟用暴雪原生 tooltipShowAuraCasterNames CVar，戰鬥中滑鼠懸停光環提示仍可安全顯示施法者名稱（無 taint，適用於支援該 CVar 的客戶端）"),
+        localized("EAM_OPT_TOOLTIP_CASTER_NAME", "光環提示顯示施法者 (原生 CVar)")
+    )
+
+    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_SPELL", "法術名稱字型 (Spell Font)"), "fontSizeSpellName", 8, 32, 1, 16, -124, 250, nil, nil, "調整顯示在圖示上方之法術與物品名稱的文字大小", "法術名稱字型")
+    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_CD", "秒數倒數字型 (CD Font)"), "fontSizeTimeVal", 8, 32, 1, 16, -170, 250, nil, nil, "調整顯示在圖示上之剩餘秒數倒數計時數字大小", "秒數倒數字型")
+    createSlider(pageText, localized("EAM_OPT_SLIDER_FONT_STACK", "堆疊層數字型 (Stack Font)"), "fontSizeStack", 8, 32, 1, 16, -216, 250, nil, nil, "調整顯示在圖示上之 Buff/Debuff 堆疊層數數字大小", "堆疊層數字型")
 
     local fontLabel = pageText:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     fontLabel:SetPoint("TOPLEFT", pageText, "TOPLEFT", 300, -16)
@@ -3871,8 +3996,16 @@ local function createFrame()
 
     createCheckbox(pageFX, localized("EAM_OPT_OVERDRIVE_GLOW", "啟用滿層過曝炫光 (ADD Overdrive)"), "overdriveGlow", 16, -195, nil, "當光環堆疊至滿層或爆發狀態時，啟用純 GPU 加法過曝炫光與 FrameLevel 圖層提權", "滿層過曝炫光")
 
-    createCheckbox(pageFX, localized("EAM_OPT_ENABLE_EXECUTE", "啟用斬殺線"), "enableBossExecute", 16, -230, nil, "啟用目標進入斬殺血量時之高亮提示與警示外框", "啟用斬殺線")
-    createSlider(pageFX, localized("EAM_OPT_SLIDER_EXECUTE_LIMIT", "斬殺血量閾值 (Execute Limit)"), "bossExecuteThreshold", 0.0, 1.0, 0.05, 16, -265, 250, true, nil, "設定目標斬殺血量比例門檻（例如 20% 或 35%）", "斬殺血量閾值")
+    createCheckbox(pageFX, localized("EAM_OPT_ENABLE_EXECUTE", "啟用斬殺線"), "enableBossExecute", 16, -230, function()
+        if EAM.Services and EAM.Services.ExecuteAlertService and EAM.Services.ExecuteAlertService.refreshConfig then
+            EAM.Services.ExecuteAlertService.refreshConfig()
+        end
+    end, "啟用目標進入斬殺血量時之高亮提示與警示外框", "啟用斬殺線")
+    createSlider(pageFX, localized("EAM_OPT_SLIDER_EXECUTE_LIMIT", "斬殺血量閾值 (Execute Limit)"), "bossExecuteThreshold", 0.0, 1.0, 0.05, 16, -265, 250, true, function()
+        if EAM.Services and EAM.Services.ExecuteAlertService and EAM.Services.ExecuteAlertService.refreshConfig then
+            EAM.Services.ExecuteAlertService.refreshConfig()
+        end
+    end, "設定目標斬殺血量比例門檻（例如 20% 或 35%）", "斬殺血量閾值")
 
     -- 右側：全螢幕閃爍、瀕死動態呼吸紅框與減益著色
     createCheckbox(pageFX, localized("EAM_OPT_SHOW_FLASH", "啟用全螢幕閃爍"), "showFlash", 300, -14, nil, "當特定重大光環觸發或進入戰鬥時，全螢幕邊緣閃爍紅框", "啟用全螢幕閃爍")
@@ -4052,8 +4185,60 @@ local function createFrame()
         triggerSafeRebuild("BORDER_SETTINGS_CHANGED")
     end)
 
+    -- ---------------------------------------------------
+    -- 斬殺／反斬殺三軌警示與全螢幕閃爍 (Execute & Reverse Execute)
+    -- ---------------------------------------------------
+    do
+        local function refreshExecuteSvc()
+            local svc = EAM.Services and EAM.Services.ExecuteAlertService
+            if svc and svc.refreshConfig then
+                svc.refreshConfig()
+            end
+            return false
+        end
+
+        createCheckbox(pageFX, localized("EAM_OPT_ENABLE_REVERSE_EXECUTE", "啟用反斬殺線"), "enableReverseExecute", 16, -496, refreshExecuteSvc, "啟用目標高血量進入反斬殺區間時的警示提醒", "啟用反斬殺線")
+        createCheckbox(pageFX, localized("EAM_OPT_EXECUTE_ELITE_ONLY", "僅限首領／菁英目標"), "executeOnlyEliteOrBoss", 300, -496, refreshExecuteSvc, "僅在目標為首領或菁英單位時觸發斬殺／反斬殺警示", "僅限首領／菁英")
+        createSlider(pageFX, localized("EAM_OPT_SLIDER_REVERSE_EXECUTE", "反斬殺血量閾值 (目標 >= Y%)"), "reverseExecuteThreshold", 0.50, 0.99, 0.05, 16, -536, 250, true, refreshExecuteSvc, "設定目標反斬殺血量比例門檻（例如 80%）", "反斬殺血量閾值")
+        createCheckbox(pageFX, localized("EAM_OPT_EXECUTE_FLASH", "斬殺全螢幕紅金邊框"), "executeFlash", 300, -524, refreshExecuteSvc, "目標進入斬殺血量時顯示全螢幕紅金呼吸邊框", "斬殺全螢幕邊框")
+        createCheckbox(pageFX, localized("EAM_OPT_REVERSE_EXECUTE_FLASH", "反斬殺全螢幕藍金邊框"), "reverseExecuteFlash", 300, -550, refreshExecuteSvc, "目標處於反斬殺血量時顯示全螢幕藍金呼吸邊框", "反斬殺全螢幕邊框")
+
+        local moveExecBtn = api.CreateFrame("Button", nil, pageFX, "UIPanelButtonTemplate")
+        if Theme and Theme.registerButton then Theme.registerButton(moveExecBtn) end
+        moveExecBtn:SetSize(125, 22)
+        moveExecBtn:SetPoint("TOPLEFT", pageFX, "TOPLEFT", 16, -578)
+        setWidgetText(moveExecBtn, "移動斬殺錨點")
+        setTooltip(moveExecBtn, "切換斬殺／反斬殺獨立警示視窗的拖曳錨點 (/eam execute move)", "移動斬殺錨點")
+        moveExecBtn:SetScript("OnClick", function()
+            local svc = EAM.Services and EAM.Services.ExecuteAlertService
+            if svc and svc.setActiveAnchors then
+                local ok, reason = svc.setActiveAnchors(not svc.isMoving)
+                if not ok and reason == "combatDeferred" then
+                    printError("戰鬥中無法切換斬殺錨點。")
+                end
+            end
+        end)
+
+        local testExecBtn = api.CreateFrame("Button", nil, pageFX, "UIPanelButtonTemplate")
+        if Theme and Theme.registerButton then Theme.registerButton(testExecBtn) end
+        testExecBtn:SetSize(125, 22)
+        testExecBtn:SetPoint("TOPLEFT", pageFX, "TOPLEFT", 150, -578)
+        setWidgetText(testExecBtn, "測試斬殺預覽")
+        setTooltip(testExecBtn, "立即啟動 10 秒斬殺／反斬殺視覺預覽 (/eam execute test)", "測試斬殺預覽")
+        testExecBtn:SetScript("OnClick", function()
+            local svc = EAM.Services and EAM.Services.ExecuteAlertService
+            if svc and svc.triggerTestPreview then
+                local ok, reason = svc.triggerTestPreview(10)
+                if not ok and reason == "combatDeferred" then
+                    printError("戰鬥中無法啟動斬殺預覽。")
+                end
+            end
+        end)
+    end
+
     -- 初始化分頁選取
     selectTab(1)
+    Options.selectSettingsTab = selectTab
 
     local function onPosFrameShow()
         selectTab(currentTab or 1)
@@ -4104,8 +4289,14 @@ local function createFrame()
     listFrame:SetScript("OnDragStart", function() frame:StartMoving() end)
     listFrame:SetScript("OnDragStop", function() frame:StopMovingOrSizing() end)
     listFrame:SetScript("OnHide", function()
+        if EAM.UI and EAM.UI.showcaseActive then
+            return
+        end
         if Options.condFrame then Options.condFrame:Hide() end
         if Options.batchFrame then Options.batchFrame:Hide() end
+        if EAM.UI and EAM.UI.InvalidAlertCleanup and EAM.UI.InvalidAlertCleanup.close then
+            EAM.UI.InvalidAlertCleanup.close()
+        end
         if EAM.UI.Renderer and EAM.UI.Renderer.setActiveAnchors then
             EAM.UI.Renderer.setActiveAnchors(nil)
         end
@@ -4144,7 +4335,7 @@ local function createFrame()
     -- 頂部批次 Action 按鈕
     local selectAllBtn = api.CreateFrame("Button", nil, listInner, "UIPanelButtonTemplate")
     if Theme and Theme.registerButton then Theme.registerButton(selectAllBtn) end
-    selectAllBtn:SetSize(86, 22)
+    selectAllBtn:SetSize(68, 22)
     selectAllBtn:SetPoint("TOPLEFT", listInner, "TOPLEFT", 8, -8)
     bindText(selectAllBtn, "EAM_OPT_SELECT_ALL", "全部選擇")
     setTooltip(selectAllBtn, "一鍵勾選啟用清單中的所有監控項目", "全部選擇")
@@ -4152,16 +4343,16 @@ local function createFrame()
 
     local deselectAllBtn = api.CreateFrame("Button", nil, listInner, "UIPanelButtonTemplate")
     if Theme and Theme.registerButton then Theme.registerButton(deselectAllBtn) end
-    deselectAllBtn:SetSize(86, 22)
-    deselectAllBtn:SetPoint("LEFT", selectAllBtn, "RIGHT", 4, 0)
+    deselectAllBtn:SetSize(68, 22)
+    deselectAllBtn:SetPoint("LEFT", selectAllBtn, "RIGHT", 3, 0)
     bindText(deselectAllBtn, "EAM_OPT_DESELECT_ALL", "全部取消")
     setTooltip(deselectAllBtn, "一鍵取消勾選清單中的所有監控項目", "全部取消")
     deselectAllBtn:SetScript("OnClick", function() batchOperation("deselect") end)
 
     local defaultsBtn = api.CreateFrame("Button", nil, listInner, "UIPanelButtonTemplate")
     if Theme and Theme.registerButton then Theme.registerButton(defaultsBtn) end
-    defaultsBtn:SetSize(86, 22)
-    defaultsBtn:SetPoint("LEFT", deselectAllBtn, "RIGHT", 4, 0)
+    defaultsBtn:SetSize(60, 22)
+    defaultsBtn:SetPoint("LEFT", deselectAllBtn, "RIGHT", 3, 0)
     bindText(defaultsBtn, "EAM_OPT_DEFAULTS_BTN", "預設值")
     setTooltip(defaultsBtn, "自動載入當前職業之推薦常用法術監控清單", "載入預設值")
     defaultsBtn:SetScript("OnClick", function()
@@ -4174,12 +4365,6 @@ local function createFrame()
         end
 
         local classToken = select(2, UnitClass("player"))
-        local classData = EAM.Data.SpellArray and EAM.Data.SpellArray[classToken]
-        if not classData then
-            print("|cff00ff96EAM|r " .. (EAM.L.EAM_OPT_DEFAULTS_FAIL or "未找到當前職業的預設法術配置。"))
-            return
-        end
-
         local changed = false
         local accepted = 0
         local function loadDefaultList(sourceList)
@@ -4189,6 +4374,7 @@ local function createFrame()
                 local matches = (Options.currentCategory == 1 and spell.type == "aura" and spell.unit == "player")
                     or (Options.currentCategory == 3 and spell.type == "aura" and spell.unit == "target")
                     or (Options.currentCategory == 4 and spell.type == "spellCooldown")
+                    or (Options.currentCategory == 6 and spell.type == "groundEffect")
                 if matches then
                     local ok, _, status = addAlertToCategory(Options.currentCategory, spell.id, true)
                     if ok then
@@ -4201,9 +4387,18 @@ local function createFrame()
             end
         end
 
-        loadDefaultList(classData.general)
-        for index = 1, 4 do
-            loadDefaultList(classData[index])
+        if EAM.isForever and EAM.Data and EAM.Data.ForeverCatalog and type(EAM.Data.ForeverCatalog.GetDefaultAlerts) == "function" then
+            loadDefaultList(EAM.Data.ForeverCatalog.GetDefaultAlerts(classToken))
+        else
+            local classData = EAM.Data.SpellArray and EAM.Data.SpellArray[classToken]
+            if not classData then
+                print("|cff00ff96EAM|r " .. (EAM.L.EAM_OPT_DEFAULTS_FAIL or "未找到當前職業的預設法術配置。"))
+                return
+            end
+            loadDefaultList(classData.general)
+            for index = 1, 4 do
+                loadDefaultList(classData[index])
+            end
         end
 
         local saved = EAM.Modules and EAM.Modules.SavedVariables
@@ -4224,10 +4419,23 @@ local function createFrame()
             ))
         end
     end)
+    local cleanupInvalidBtn = api.CreateFrame("Button", nil, listInner, "UIPanelButtonTemplate")
+    if Theme and Theme.registerButton then Theme.registerButton(cleanupInvalidBtn) end
+    cleanupInvalidBtn:SetSize(82, 22)
+    cleanupInvalidBtn:SetPoint("LEFT", defaultsBtn, "RIGHT", 3, 0)
+    bindText(cleanupInvalidBtn, "EAM_OPT_CLEANUP_INVALID", "清理無效")
+    setTooltip(cleanupInvalidBtn, EAM.L.EAM_OPT_CLEANUP_INVALID_TIP or "掃描並預覽不存在或說明文字為空的無效法術／物品，確認後批次刪除", "清理無效法術")
+    cleanupInvalidBtn:SetScript("OnClick", function()
+        local cleanup = EAM.UI and EAM.UI.InvalidAlertCleanup
+        if cleanup and type(cleanup.openForCategory) == "function" then
+            cleanup.openForCategory(Options.currentCategory)
+        end
+    end)
+
     local deleteAllBtn = api.CreateFrame("Button", nil, listInner, "UIPanelButtonTemplate")
     if Theme and Theme.registerButton then Theme.registerButton(deleteAllBtn) end
-    deleteAllBtn:SetSize(86, 22)
-    deleteAllBtn:SetPoint("LEFT", defaultsBtn, "RIGHT", 4, 0)
+    deleteAllBtn:SetSize(72, 22)
+    deleteAllBtn:SetPoint("LEFT", cleanupInvalidBtn, "RIGHT", 3, 0)
     bindText(deleteAllBtn, "EAM_OPT_DELETE_ALL", "全部刪除")
     setTooltip(deleteAllBtn, "清空當前分類下的所有法術與物品監控項目", "全部刪除")
     deleteAllBtn:SetScript("OnClick", function() batchOperation("delete") end)
@@ -4338,23 +4546,32 @@ local function createFrame()
         specMenu.buttons = {}
 
         local classToken = select(2, UnitClass("player"))
-        local classData = EAM.Data.SpellArray and EAM.Data.SpellArray[classToken]
         local menuItems = {
             { name = EAM.L.EAM_OPT_FILTER_ALL_VAL or "全部法術", val = nil },
             { name = EAM.L.EAM_OPT_FILTER_GENERAL or "通用技能/自訂", val = 0 }
         }
-        if classData and classData.specs then
-            local classID = CLASS_TOKEN_TO_ID[classToken]
-            for idx, specName in ipairs(classData.specs) do
-                local localizedSpecName
-                if classID and GetSpecializationInfoForClassID then
-                    local _, name = GetSpecializationInfoForClassID(classID, idx)
-                    if name then
-                        localizedSpecName = name
-                    end
+        if EAM.isForever and EAM.Data and EAM.Data.ForeverCatalog and type(EAM.Data.ForeverCatalog.GetClassSpecs) == "function" then
+            local foreverSpecs = EAM.Data.ForeverCatalog.GetClassSpecs(classToken)
+            if type(foreverSpecs) == "table" then
+                for idx = 1, #foreverSpecs do
+                    table.insert(menuItems, { name = foreverSpecs[idx], val = idx })
                 end
-                localizedSpecName = localizedSpecName or specName
-                table.insert(menuItems, { name = localizedSpecName, val = idx })
+            end
+        else
+            local classData = EAM.Data.SpellArray and EAM.Data.SpellArray[classToken]
+            if classData and classData.specs then
+                local classID = CLASS_TOKEN_TO_ID[classToken]
+                for idx, specName in ipairs(classData.specs) do
+                    local localizedSpecName
+                    if classID and GetSpecializationInfoForClassID then
+                        local _, name = GetSpecializationInfoForClassID(classID, idx)
+                        if name then
+                            localizedSpecName = name
+                        end
+                    end
+                    localizedSpecName = localizedSpecName or specName
+                    table.insert(menuItems, { name = localizedSpecName, val = idx })
+                end
             end
         end
 
@@ -4758,37 +4975,57 @@ local function createFrame()
             moveAlertInCurrentList(data, 1)
         end)
 
-        -- Drag and drop reordering
-        itemFrame:RegisterForDrag("LeftButton")
-        itemFrame:SetScript("OnDragStart", function(self)
-            Options.draggingAlert = data
-        end)
-        itemFrame:SetScript("OnReceiveDrag", function(self)
-            if Options.draggingAlert and Options.draggingAlert ~= data then
-                swapAlertsInCurrentList(Options.draggingAlert, data)
-                Options.draggingAlert = nil
-            end
-        end)
-        itemFrame:SetScript("OnMouseUp", function(self)
-            if Options.draggingAlert and Options.draggingAlert ~= data then
-                swapAlertsInCurrentList(Options.draggingAlert, data)
-                Options.draggingAlert = nil
-            end
-        end)
-        
-        -- Click row item to auto-populate Spell ID and set selected
-        itemFrame:SetScript("OnMouseDown", function()
-            Options.selectedAlert = data
-            if Options.scrollBox and Options.scrollBox.ForEachFrame then
-                Options.scrollBox:ForEachFrame(function(f)
-                    if f.updateHighlight then f:updateHighlight(false) end
-                end)
-            end
-            local idVal = data.slotID or data.spellID or data.itemID
-            if idVal and Options.addEditBox then
-                Options.addEditBox:SetText(tostring(idVal))
-            end
-        end)
+        -- Drag and drop reordering (static handlers bound once per pooled row to eliminate closure churn)
+        itemFrame.eamAlertData = data
+        if not itemFrame.eamRowHandlersBound then
+            itemFrame.eamRowHandlersBound = true
+            itemFrame:RegisterForDrag("LeftButton")
+            itemFrame:SetScript("OnDragStart", function(self)
+                Options.draggingAlert = self.eamAlertData
+            end)
+            itemFrame:SetScript("OnReceiveDrag", function(self)
+                local targetData = self.eamAlertData
+                if Options.draggingAlert and targetData and Options.draggingAlert ~= targetData then
+                    swapAlertsInCurrentList(Options.draggingAlert, targetData)
+                    Options.draggingAlert = nil
+                end
+            end)
+            itemFrame:SetScript("OnMouseUp", function(self, button)
+                local targetData = self.eamAlertData
+                if button == "RightButton" then
+                    if not Options.draggingAlert and targetData then
+                        local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+                        if builders and builders.openAlertRowMenu then
+                            builders.openAlertRowMenu(self, targetData, Options.currentCategory)
+                        end
+                    end
+                    Options.draggingAlert = nil
+                    return
+                end
+                if Options.draggingAlert and targetData and Options.draggingAlert ~= targetData then
+                    swapAlertsInCurrentList(Options.draggingAlert, targetData)
+                    Options.draggingAlert = nil
+                end
+            end)
+            -- Click row item to auto-populate Spell ID ONLY on LeftButton
+            itemFrame:SetScript("OnMouseDown", function(self, button)
+                if button ~= "LeftButton" then
+                    return
+                end
+                local targetData = self.eamAlertData
+                if not targetData then return end
+                Options.selectedAlert = targetData
+                if Options.scrollBox and Options.scrollBox.ForEachFrame then
+                    Options.scrollBox:ForEachFrame(function(f)
+                        if f.updateHighlight then f:updateHighlight(false) end
+                    end)
+                end
+                local idVal = targetData.slotID or targetData.spellID or targetData.itemID
+                if idVal and Options.addEditBox then
+                    Options.addEditBox:SetText(tostring(idVal))
+                end
+            end)
+        end
 
         -- Tooltip Hover
         itemFrame:SetScript("OnEnter", function(self)
@@ -5863,6 +6100,22 @@ local function createFrame()
     auraHideOutsideBtn:Hide()
     condFrame.auraHideOutsideBtn = auraHideOutsideBtn
 
+    local unitScopeBtn = createThemedButton(condFrame, "", 175, -345, 160, 22, function(self)
+        local cur = self.eamValue or "PLAYER_AND_PET"
+        if cur == "PLAYER_AND_PET" then
+            self.eamValue = "PLAYER_ONLY"
+        elseif cur == "PLAYER_ONLY" then
+            self.eamValue = "PET_ONLY"
+        else
+            self.eamValue = "PLAYER_AND_PET"
+        end
+        if Options.refreshAuraBehaviorControls then
+            Options.refreshAuraBehaviorControls()
+        end
+    end, localized("EAM_UNIT_SCOPE_LABEL", "單位對象範圍"), localized("EAM_UNIT_SCOPE_LABEL", "單位對象範圍"))
+    unitScopeBtn:Hide()
+    condFrame.unitScopeBtn = unitScopeBtn
+
     -- 物品冷卻：冷卻目標類型 (物品 ID 或 裝備欄位)
     local itemTargetLabel = condFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     itemTargetLabel:SetPoint("TOPLEFT", condFrame, "TOPLEFT", 175, -272)
@@ -6502,6 +6755,9 @@ local function createFrame()
                 end
 
                 assignDetail("fromPlayer", condFrame.fromPlayerCb:GetChecked())
+                if isAura and condFrame.unitScopeBtn and condFrame.unitScopeBtn:IsShown() then
+                    assignDetail("unitScope", condFrame.unitScopeBtn.eamValue or "PLAYER_AND_PET")
+                end
                 assignDetail("showValue1", condFrame.val1Cb:GetChecked())
                 assignDetail("showValue2", condFrame.val2Cb:GetChecked())
                 assignDetail("showValue3", condFrame.val3Cb:GetChecked())
@@ -6620,10 +6876,73 @@ local function createFrame()
     return frame
 end
 
+function Options.ensureCreated()
+    if Options.frame then
+        return true, "existing"
+    end
+    if isCombatLocked() then
+        return false, "combatBlocked"
+    end
+    createFrame()
+    return Options.frame ~= nil, Options.frame and "created" or "unavailable"
+end
+
+function Options.openCategory(catIdx)
+    if isCombatLocked() then
+        print("|cff00ff96EAM|r " .. (EAM.L.EAM_OPT_COMBAT_WARNING or "少年欸！戰鬥中暫不開啟設定視窗，脫離戰鬥後會自動為你開啟。"))
+        return false, "combatBlocked"
+    end
+    local ok = Options.ensureCreated()
+    if not ok or not Options.frame then
+        return false, "frameUnavailable"
+    end
+    Options.frame:Show()
+    if EAM.UI.Renderer and EAM.UI.Renderer.unsuppressAlerts then
+        EAM.UI.Renderer.unsuppressAlerts("OPTIONS_OPEN")
+    end
+    local btn = Options.categoryButtons and Options.categoryButtons[catIdx]
+    local leftFn = btn and btn.eamBindOpts and btn.eamBindOpts.onLeftClick
+    if type(leftFn) == "function" then
+        leftFn(btn, "LeftButton")
+    end
+    Options.refreshLocalizedText()
+    return true, "opened"
+end
+
+function Options.moveAlertOrder(data, modeOrDelta)
+    if not data then return end
+    if modeOrDelta == "top" then
+        repositionAlertOrder(data, 1)
+    elseif modeOrDelta == "bottom" then
+        repositionAlertOrder(data, 999)
+    elseif type(modeOrDelta) == "number" then
+        moveAlertInCurrentList(data, modeOrDelta)
+    end
+end
+
+function Options.focusAddEditBox(idVal)
+    if not idVal or not Options.addEditBox then return false end
+    Options.addEditBox:SetText(tostring(idVal))
+    if EAM.Util and EAM.Util.prepareEditBoxManualCopy then
+        return EAM.Util.prepareEditBoxManualCopy(Options.addEditBox)
+    end
+    if Options.addEditBox.SetFocus and Options.addEditBox.HighlightText then
+        pcall(Options.addEditBox.SetFocus, Options.addEditBox)
+        pcall(Options.addEditBox.HighlightText, Options.addEditBox)
+        return true
+    end
+    return false
+end
+
 -- 開啟 Spell Conditions 子編輯框
 function Options.openConditionsFrame(data)
+    if isCombatLocked() then
+        print("|cff00ff96EAM|r " .. (EAM.L.EAM_CTX_COMBAT_BLOCKED or "戰鬥中無法開啟條件設定。"))
+        return false, "combatBlocked"
+    end
+    Options.ensureCreated()
     local cf = Options.condFrame
-    if not cf then return end
+    if not cf then return false, "frameUnavailable" end
 
     Options.currentEditingAlert = data
 
@@ -6869,6 +7188,18 @@ function Options.openConditionsFrame(data)
                 cf.auraHideOutsideBtn:Hide()
             end
         end
+        if cf.unitScopeBtn then
+            if isAura and (data.unit == "player" or Options.currentCategory <= 2) then
+                cf.unitScopeBtn.eamValue = data.unitScope or "PLAYER_AND_PET"
+                cf.unitScopeBtn:Show()
+                if Options.refreshAuraBehaviorControls then
+                    Options.refreshAuraBehaviorControls()
+                end
+            else
+                cf.unitScopeBtn.eamValue = nil
+                cf.unitScopeBtn:Hide()
+            end
+        end
 
         local isItemCooldown = (data.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN or data.kind == "itemCooldown")
         if isItemCooldown then
@@ -7089,7 +7420,10 @@ local function createMinimapButton()
             if IsShiftKeyDown() then
                 Options.resetPosition()
             else
-                if EAM.Debug.PromptExport and EAM.Debug.PromptExport.openWindow then
+                local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+                if builders and builders.openMinimapMenu then
+                    builders.openMinimapMenu(self)
+                elseif EAM.Debug.PromptExport and EAM.Debug.PromptExport.openWindow then
                     EAM.Debug.PromptExport.openWindow()
                 end
             end
@@ -7102,7 +7436,7 @@ local function createMinimapButton()
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:AddLine("EventAlertMod", 0.95, 0.85, 0.4)
         GameTooltip:AddLine(EAM.L.EAM_OPT_MINIMAP_LCLICK or "左鍵點擊: 開啟/關閉設定面板", 1, 1, 1)
-        GameTooltip:AddLine(EAM.L.EAM_OPT_MINIMAP_RCLICK or "右鍵點擊: 開啟系統除錯診斷", 1, 1, 1)
+        GameTooltip:AddLine(EAM.L.EAM_OPT_MINIMAP_RCLICK or "右鍵點擊: 開啟快捷功能選單", 1, 1, 1)
         GameTooltip:AddLine(EAM.L.EAM_OPT_MINIMAP_MCLICK or "中鍵 / Shift+點擊: 重置主視窗至螢幕中央", 0.2, 1, 0.2)
         GameTooltip:AddLine(EAM.L.EAM_OPT_MINIMAP_DRAG or "拖曳小圖示可移動位置", 0.8, 0.8, 0.8)
         GameTooltip:Show()

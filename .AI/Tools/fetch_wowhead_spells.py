@@ -60,7 +60,7 @@ SPECS_MAP = {
     264: {"names": {"en": "Restoration", "tw": "恢復", "cn": "恢复", "kr": "복원", "ru": "Исцеление"}, "class_id": 7},
     62: {"names": {"en": "Arcane", "tw": "奧術", "cn": "奥术", "kr": "비전", "ru": "Тайная магия"}, "class_id": 8},
     63: {"names": {"en": "Fire", "tw": "火焰", "cn": "火焰", "kr": "화염", "ru": "Огонь"}, "class_id": 8},
-    64: {"names": {"en": "Frost", "tw": "冰霜", "cn": "冰霜", "kr": "冰霜", "kr": "냉기", "ru": "Лед"}, "class_id": 8},
+    64: {"names": {"en": "Frost", "tw": "冰霜", "cn": "冰霜", "kr": "냉기", "ru": "Лед"}, "class_id": 8},
     265: {"names": {"en": "Affliction", "tw": "痛苦", "cn": "痛苦", "kr": "고통", "ru": "Колдовство"}, "class_id": 9},
     266: {"names": {"en": "Demonology", "tw": "惡魔學識", "cn": "恶魔学识", "kr": "악마", "ru": "Демонология"}, "class_id": 9},
     267: {"names": {"en": "Destruction", "tw": "毀滅", "cn": "毁灭", "kr": "파괴", "ru": "Разрушение"}, "class_id": 9},
@@ -76,8 +76,10 @@ SPECS_MAP = {
     1480: {"names": {"en": "Devourer", "tw": "噬滅", "cn": "噬灭", "kr": "삼키는 자", "ru": "Пожиратель"}, "class_id": 12},
     1467: {"names": {"en": "Devastation", "tw": "湮滅", "cn": "湮灭", "kr": "황폐", "ru": "Опустошитель"}, "class_id": 13},
     1468: {"names": {"en": "Preservation", "tw": "儲存", "cn": "恩赐", "kr": "보존", "ru": "Хранитель"}, "class_id": 13},
-    1473: {"names": {"en": "Augmentation", "tw": "增幅", "cn": "湮灭", "kr": "증강", "ru": "Насыщатель"}, "class_id": 13}
+    1473: {"names": {"en": "Augmentation", "tw": "增幅", "cn": "增辉", "kr": "증강", "ru": "Насыщатель"}, "class_id": 13}
 }
+
+EXCLUDED_UTILITY_IDS = {1229376}  # Single-Button Assistant (cross-class helper)
 
 def clean_html(html_str):
     if not html_str:
@@ -113,7 +115,7 @@ def fetch_class_urls():
     return class_urls
 
 def fetch_talents_payload(loc_key, loc_info):
-    url = f"https://nether.wowhead.com/data/talents-dragonflight?locale={loc_info['id']}&dv=41"
+    url = f"https://nether.wowhead.com/data/talents-dragonflight?locale={loc_info['id']}"
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
     print(f"  Fetching talent database for {loc_key.upper()} ({loc_info['name']}) from {url}...")
     with urllib.request.urlopen(req, timeout=20) as resp:
@@ -147,6 +149,13 @@ def process_all_locales_talents(all_page_data):
             spells_dict[s_id]['class_id'] = c_id
         return spells_dict[s_id]
 
+    def add_valid_spec(sp, spec_id):
+        if spec_id not in SPECS_MAP:
+            return
+        spec_class_id = SPECS_MAP[spec_id]['class_id']
+        if sp['class_id'] is None or spec_class_id == sp['class_id']:
+            sp['specs'].add(spec_id)
+
     for loc_key, page_data in all_page_data.items():
         trees = page_data.get('wow.talentCalcDragonflight.live.trees', [])
         abilities = page_data.get('wow.talentCalcDragonflight.live.abilities', [])
@@ -156,6 +165,8 @@ def process_all_locales_talents(all_page_data):
         for a in abilities:
             c_id = a.get('playerClass')
             s_id = a.get('id')
+            if s_id in EXCLUDED_UTILITY_IDS:
+                continue
             if s_id and c_id in CLASSES_MAP:
                 sp = get_or_create(s_id, c_id)
                 name = a.get('name')
@@ -164,23 +175,25 @@ def process_all_locales_talents(all_page_data):
                 spec_id = a.get('spec')
                 if spec_id:
                     sp['categories'].add('spec_ability')
-                    sp['specs'].add(spec_id)
+                    add_valid_spec(sp, spec_id)
                 else:
                     sp['categories'].add('class_ability')
 
         # 2. Process PvP talents
         for p in pvp:
             s_id = p.get('id')
+            if s_id in EXCLUDED_UTILITY_IDS:
+                continue
             if s_id:
-                specs_list = p.get('specs', [])
-                c_id = SPECS_MAP[specs_list[0]]['class_id'] if specs_list and specs_list[0] in SPECS_MAP else None
+                specs_list = [sid for sid in p.get('specs', []) if sid in SPECS_MAP]
+                c_id = SPECS_MAP[specs_list[0]]['class_id'] if specs_list else None
                 sp = get_or_create(s_id, c_id)
                 name = p.get('name')
                 if name: sp['names'][loc_key] = name
                 if p.get('icon'): sp['icon'] = p.get('icon')
                 sp['categories'].add('pvp_talent')
                 for spec_id in specs_list:
-                    sp['specs'].add(spec_id)
+                    add_valid_spec(sp, spec_id)
 
         # 3. Process Trees
         for t in trees:
@@ -199,6 +212,8 @@ def process_all_locales_talents(all_page_data):
                         spells = n.get('spells', [])
                         for node_spell in spells:
                             s_id = node_spell.get('spell')
+                            if s_id in EXCLUDED_UTILITY_IDS:
+                                continue
                             if s_id:
                                 sp = get_or_create(s_id, c_id)
                                 name = node_spell.get('name')
@@ -208,9 +223,9 @@ def process_all_locales_talents(all_page_data):
                                 if t_type == 3 and t_name:
                                     sp['hero_trees'][loc_key].add(t_name)
                                 for spec_id in shown_specs:
-                                    sp['specs'].add(spec_id)
-                                if t_type == 2 and t_id in SPECS_MAP:
-                                    sp['specs'].add(t_id)
+                                    add_valid_spec(sp, spec_id)
+                                if t_type == 2:
+                                    add_valid_spec(sp, t_id)
 
     print(f"Total unique spells extracted from trees & abilities: {len(spells_dict)}")
     return spells_dict
@@ -223,37 +238,80 @@ def fetch_single_spell_multilingual_tooltip(s_id):
         req = urllib.request.Request(url, headers={
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
         })
-        try:
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                data = json.loads(resp.read().decode('utf-8'))
-                buff_raw = data.get('buff', '')
-                tooltip_raw = data.get('tooltip', '')
-                has_aura = bool(buff_raw and buff_raw.strip())
-                clean_buff = clean_html(buff_raw) if has_aura else ""
-                clean_desc = clean_html(tooltip_raw)
+        last_err = None
+        for attempt in range(2):
+            try:
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    data = json.loads(resp.read().decode('utf-8'))
+                    buff_raw = data.get('buff', '')
+                    tooltip_raw = data.get('tooltip', '')
+                    has_aura = bool(buff_raw and buff_raw.strip())
+                    clean_buff = clean_html(buff_raw) if has_aura else ""
+                    clean_desc = clean_html(tooltip_raw)
 
-                results[loc_key] = {
-                    'name': data.get('name', ''),
-                    'icon': data.get('icon', ''),
-                    'has_aura': has_aura,
-                    'buff_text': clean_buff if has_aura else "",
-                    'description': clean_desc
-                }
-        except Exception as e:
+                    results[loc_key] = {
+                        'name': data.get('name', ''),
+                        'icon': data.get('icon', ''),
+                        'has_aura': has_aura,
+                        'buff_text': clean_buff if has_aura else "",
+                        'description': clean_desc
+                    }
+                    last_err = None
+                    break
+            except Exception as e:
+                last_err = e
+                time.sleep(0.25 * (attempt + 1))
+        if last_err is not None:
             results[loc_key] = {
                 'name': '',
                 'icon': '',
                 'has_aura': False,
                 'buff_text': '',
                 'description': '',
-                'error': str(e)
+                'error': str(last_err)
             }
     return s_id, results
 
+def load_cached_tooltips(cache_path):
+    cached = {}
+    if not os.path.exists(cache_path):
+        return cached
+    try:
+        with open(cache_path, 'r', encoding='utf-8') as f:
+            old = json.load(f)
+        for sp in old.get('spells', []):
+            sid = sp.get('spell_id')
+            names = sp.get('names') or {}
+            descs = sp.get('descriptions') or {}
+            auras = sp.get('aura_texts') or {}
+            icon = sp.get('icon') or ''
+            has_aura = bool(sp.get('has_aura'))
+            if sid and descs.get('en') and names.get('en'):
+                cached[sid] = {
+                    loc: {
+                        'name': names.get(loc, ''),
+                        'icon': icon,
+                        'has_aura': has_aura and bool(auras.get(loc, '')),
+                        'buff_text': auras.get(loc, '') if has_aura else '',
+                        'description': descs.get(loc, ''),
+                    }
+                    for loc in LOCALES
+                }
+    except Exception as e:
+        print(f"Warning: could not load cache from {cache_path}: {e}")
+    return cached
+
 def main():
+    incremental = '--incremental' in sys.argv
     start_time = time.time()
+    governance_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_dir = os.path.join(governance_root, 'Data')
+    os.makedirs(data_dir, exist_ok=True)
+    out_file = os.path.join(data_dir, 'wow_spells_and_auras.json')
+
     print("==================================================================")
     print("EventAlertMod Wowhead Multi-Lingual (5 Locales) Spell Extractor")
+    print(f"Mode: {'INCREMENTAL (reuse cached 5-locale tooltips)' if incremental else 'FULL'}")
     print("Locales: EN, TW, CN, KR, RU | Classes: 1 to 13 (and 14 traversed)")
     print("==================================================================")
 
@@ -274,19 +332,21 @@ def main():
     total_spells = len(spells_dict)
     spell_ids = sorted(list(spells_dict.keys()))
 
-    # 4. Fetch 5-locale tooltips concurrently
-    print(f"\n[3/5] Fetching 5-locale tooltips & auras for {total_spells} spells...")
-    tooltips_map = {}
+    # 4. Fetch 5-locale tooltips concurrently (reusing valid cache if --incremental)
+    tooltips_map = load_cached_tooltips(out_file) if incremental else {}
+    ids_to_fetch = [sid for sid in spell_ids if sid not in tooltips_map]
+    print(f"\n[3/5] Tooltips: total={total_spells}, cached={total_spells - len(ids_to_fetch)}, to_fetch={len(ids_to_fetch)}...")
     fetched_count = 0
-    with ThreadPoolExecutor(max_workers=30) as executor:
-        future_to_id = {executor.submit(fetch_single_spell_multilingual_tooltip, s_id): s_id for s_id in spell_ids}
-        for future in as_completed(future_to_id):
-            s_id, t_info_by_loc = future.result()
-            tooltips_map[s_id] = t_info_by_loc
-            fetched_count += 1
-            if fetched_count % 300 == 0 or fetched_count == total_spells:
-                elapsed = time.time() - start_time
-                print(f"  Progress: {fetched_count}/{total_spells} spells (5 locales each) ... [{elapsed:.1f}s]")
+    if ids_to_fetch:
+        with ThreadPoolExecutor(max_workers=16) as executor:
+            future_to_id = {executor.submit(fetch_single_spell_multilingual_tooltip, s_id): s_id for s_id in ids_to_fetch}
+            for future in as_completed(future_to_id):
+                s_id, t_info_by_loc = future.result()
+                tooltips_map[s_id] = t_info_by_loc
+                fetched_count += 1
+                if fetched_count % 150 == 0 or fetched_count == len(ids_to_fetch):
+                    elapsed = time.time() - start_time
+                    print(f"  Progress: {fetched_count}/{len(ids_to_fetch)} fetched ... [{elapsed:.1f}s]")
 
     # 5. Format output
     print("\n[4/5] Formatting multi-lingual records...")
@@ -400,11 +460,6 @@ def main():
         ],
         'spells': output_spells
     }
-
-    governance_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    data_dir = os.path.join(governance_root, 'Data')
-    os.makedirs(data_dir, exist_ok=True)
-    out_file = os.path.join(data_dir, 'wow_spells_and_auras.json')
 
     print(f"\n[5/5] Writing canonical dataset to {out_file}...")
     with open(out_file, 'w', encoding='utf-8') as f:

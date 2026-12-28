@@ -161,7 +161,45 @@ local defaults = {
             playerStat = { growDirection = 1, x = 0, y = -220, point = "CENTER", columns = 8 },
             petAlert = { growDirection = 1, x = -120, y = 120, point = "CENTER", columns = 8 },
             weaponEnchant = { growDirection = 1, x = 120, y = -120, point = "CENTER", columns = 4 },
+            synergyFocus = { growDirection = 1, x = 0, y = -180, point = "CENTER", columns = 6 },
+            executeAlert = { growDirection = 1, x = 0, y = -90, point = "CENTER", columns = 2 },
+            groupCapAura = { growDirection = 1, x = 0, y = 160, point = "CENTER", columns = 4 },
         }
+    },
+    executeAlert = {
+        enabled = true,
+        iconSize = 48,
+        showHealthBar = true,
+        point = "CENTER",
+        x = 0,
+        y = -90,
+        executeLabel = "斬殺",
+        reverseLabel = "反斬殺",
+    },
+    groupCapAura = {
+        enabled = true,
+        iconSize = 44,
+        spacing = 8,
+        point = "CENTER",
+        x = 0,
+        y = 160,
+        showTargetName = true,
+        alertWhenMissing = true,
+        rulesByClass = {},
+    },
+    synergyFocus = {
+        enabled = true,
+        iconSize = 48,
+        spacing = 12,
+        growDirection = "RIGHT",
+        columns = 6,
+        point = "CENTER",
+        x = 0,
+        y = -180,
+        showSwipe = true,
+        showCooldownText = true,
+        showName = false,
+        groups = {},
     },
     playerStats = {},
     groups = {},
@@ -229,10 +267,14 @@ local defaults = {
             tooltipMonitor = true,
             petAlert = true,
             weaponEnchant = true,
+            synergyFocus = true,
+            executeAlert = true,
+            groupCapAura = true,
         },
         showFrame = true,
         showSpellName = true,
         showCasterName = false,
+        tooltipShowAuraCasterNames = false,
         showTimeVal = true,
         showChangeInOut = true,
         showFlash = true,
@@ -253,6 +295,10 @@ local defaults = {
         enableItemCooldown = true,
         enableWeaponEnchant = true,
         enableTotem = true,
+        enableSynergyFocus = true,
+        enableExecuteAlert = true,
+        enableGroupCapAura = true,
+        defaultPlayerAuraUnitScope = "PLAYER_AND_PET",
         enableCDM = false,
         
         -- 滑桿數值
@@ -264,6 +310,11 @@ local defaults = {
         targetDebuffGreen = 0.5,
         bossExecuteThreshold = 0.2,
         enableBossExecute = false,
+        reverseExecuteThreshold = 0.80,
+        enableReverseExecute = false,
+        executeOnlyEliteOrBoss = false,
+        executeFlash = false,
+        reverseExecuteFlash = false,
         fontSizeSpellName = 12,
         fontSizeTimeVal = 14,
         fontSizeStack = 12,
@@ -323,6 +374,9 @@ local defaults = {
             groundEffect = true,
             petAlert = true,
             weaponEnchant = true,
+            synergyFocus = true,
+            executeAlert = true,
+            groupCapAura = true,
         },
         chargeBarLayout = "BOTTOM",
         chargeBarLengthPercent = 150,
@@ -1338,6 +1392,7 @@ local function normalizeCooldownSwipeConfig(db)
     end
     config.showCooldownEdge = config.showCooldownEdge == true
     config.showCasterName = config.showCasterName == true
+    config.tooltipShowAuraCasterNames = config.tooltipShowAuraCasterNames == true
     config.selfDebuffGroupMode = normalizeSelfDebuffGroupMode(config.selfDebuffGroupMode)
     config.selfDebuffMaxCount = normalizeSelfDebuffMaxCount(config.selfDebuffMaxCount)
     if config.selfDebuffNewLine == nil then
@@ -1843,7 +1898,15 @@ local function normalizeAlertPriority(value)
     return numberValue
 end
 
-local function normalizeAuraPriorityList(list)
+local function normalizePlayerAuraUnitScope(value)
+    if value == "PLAYER_ONLY" or value == "PET_ONLY" or value == "PLAYER_AND_PET" then
+        return value
+    end
+    return "PLAYER_AND_PET"
+end
+SavedVariables.normalizePlayerAuraUnitScope = normalizePlayerAuraUnitScope
+
+local function normalizeAuraPriorityList(list, applyDefaultUnitScope)
     if type(list) ~= "table" then
         return false
     end
@@ -1854,6 +1917,13 @@ local function normalizeAuraPriorityList(list)
             if alert.priority ~= normalized then
                 alert.priority = normalized
                 changed = true
+            end
+            if applyDefaultUnitScope then
+                local scope = normalizePlayerAuraUnitScope(alert.unitScope)
+                if alert.unitScope ~= scope then
+                    alert.unitScope = scope
+                    changed = true
+                end
             end
         end
     end
@@ -1869,18 +1939,18 @@ local function normalizeAuraPriorities(db)
             if isValidClassToken(classToken) and type(profile) == "table" then
                 local alerts = profile.alerts
                 if type(alerts) == "table" then
-                    if normalizeAuraPriorityList(alerts.playerAuras) then
+                    if normalizeAuraPriorityList(alerts.playerAuras, true) then
                         changed = true
                     end
-                    if normalizeAuraPriorityList(alerts.targetAuras) then
+                    if normalizeAuraPriorityList(alerts.targetAuras, false) then
                         changed = true
                     end
                 end
             end
         end
     elseif type(db and db.alerts) == "table" then
-        changed = normalizeAuraPriorityList(db.alerts.playerAuras)
-        if normalizeAuraPriorityList(db.alerts.targetAuras) then
+        changed = normalizeAuraPriorityList(db.alerts.playerAuras, true)
+        if normalizeAuraPriorityList(db.alerts.targetAuras, false) then
             changed = true
         end
     end
@@ -2295,13 +2365,6 @@ local function seedActiveProfileDefaults(profile, classToken)
     if not profile or profile.defaultsSeeded == true then
         return false, "alreadySeeded"
     end
-    local spellArray = EAM.Data and EAM.Data.SpellArray
-    local classData = spellArray and spellArray[classToken]
-    if type(classData) ~= "table" then
-        return false, "classDefaultsUnavailable"
-    end
-
-    profile.defaultsSeeded = true
     local function loadDefaultList(sourceList)
         if type(sourceList) ~= "table" then
             return
@@ -2309,18 +2372,46 @@ local function seedActiveProfileDefaults(profile, classToken)
         for index = 1, #sourceList do
             local spell = sourceList[index]
             if type(spell) == "table" then
+                local opts = {
+                    enabled = spell.enable ~= false,
+                    fromPlayer = false,
+                    glowOnApply = spell.glowOnApply,
+                    glowOnUsable = spell.glowOnUsable,
+                    pandemicTime = spell.pandemicTime,
+                    maxStacksAlert = spell.maxStacksAlert,
+                    minStacksAlert = spell.minStacksAlert,
+                    grayOnMove = spell.grayOnMove,
+                    moveBuffs = spell.moveBuffs,
+                    showValue = spell.showValue,
+                }
                 if spell.type == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN then
-                    SavedVariables.addAlert(spell.type, spell.unit, nil, spell.id, spell)
+                    SavedVariables.addAlert(spell.type, spell.unit, nil, spell.id, opts)
                 elseif spell.type == EAM.Constants.ALERT_KIND_AURA
                     or spell.type == EAM.Constants.ALERT_KIND_SPELL_COOLDOWN
                     or spell.type == EAM.Constants.ALERT_KIND_GROUND_EFFECT
                 then
-                    SavedVariables.addAlert(spell.type, spell.unit, spell.id, nil, spell)
+                    SavedVariables.addAlert(spell.type, spell.unit, spell.id, nil, opts)
                 end
             end
         end
     end
 
+    if EAM.isForever and EAM.Data and EAM.Data.ForeverCatalog and type(EAM.Data.ForeverCatalog.GetDefaultAlerts) == "function" then
+        local foreverDefaults = EAM.Data.ForeverCatalog.GetDefaultAlerts(classToken)
+        if type(foreverDefaults) == "table" and #foreverDefaults > 0 then
+            profile.defaultsSeeded = true
+            loadDefaultList(foreverDefaults)
+            return true, "seededForever"
+        end
+    end
+
+    local spellArray = EAM.Data and EAM.Data.SpellArray
+    local classData = spellArray and spellArray[classToken]
+    if type(classData) ~= "table" then
+        return false, "classDefaultsUnavailable"
+    end
+
+    profile.defaultsSeeded = true
     loadDefaultList(classData.general)
     for specializationIndex = 1, 4 do
         loadDefaultList(classData[specializationIndex])
@@ -2803,6 +2894,21 @@ function SavedVariables.updateModuleToggle(key, enabled)
         db.config.enableTotem = enabled
         if type(db.totem) == "table" then
             db.totem.enabled = enabled
+        end
+    elseif key == EAM.Constants.MODULE_KEYS.synergyFocus then
+        db.config.enableSynergyFocus = enabled
+        if type(db.synergyFocus) == "table" then
+            db.synergyFocus.enabled = enabled
+        end
+    elseif key == EAM.Constants.MODULE_KEYS.executeAlert then
+        db.config.enableExecuteAlert = enabled
+        if type(db.executeAlert) == "table" then
+            db.executeAlert.enabled = enabled
+        end
+    elseif key == EAM.Constants.MODULE_KEYS.groupCapAura then
+        db.config.enableGroupCapAura = enabled
+        if type(db.groupCapAura) == "table" then
+            db.groupCapAura.enabled = enabled
         end
     end
     touchRevision(db)
@@ -3307,7 +3413,14 @@ local function buildImportedAlert(moduleName, record)
     if type(numericID) ~= "number" or numericID % 1 ~= 0 or numericID <= 0 then
         return nil, "recordIDInvalid"
     end
-    local alertID = buildAlertID(definition.kind, definition.unit, definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN and nil or numericID, definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN and numericID or nil)
+    local isSlotItem = definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN and record.slotID ~= nil
+    local alertID = buildAlertID(
+        definition.kind,
+        definition.unit,
+        definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN and nil or numericID,
+        (definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN and not isSlotItem) and numericID or nil,
+        isSlotItem and normalizePositiveInteger(record.slotID) or nil
+    )
     if not alertID then
         return nil, "recordIDInvalid"
     end
@@ -3316,7 +3429,7 @@ local function buildImportedAlert(moduleName, record)
         id = alertID,
         kind = definition.kind,
         spellID = definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN and nil or numericID,
-        itemID = definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN and numericID or nil,
+        itemID = (definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN and not isSlotItem) and numericID or nil,
         unit = definition.unit,
         enabled = record.enabled ~= false,
     }
@@ -3327,6 +3440,8 @@ local function buildImportedAlert(moduleName, record)
         alert.catalogScope = (record.catalogScope == EAM.Constants.AURA_CATALOG_SCOPE_SELF
             or record.catalogScope == EAM.Constants.AURA_CATALOG_SCOPE_CROSS_CLASS)
             and record.catalogScope or nil
+        alert.unitScope = (record.unitScope == "PLAYER_ONLY" or record.unitScope == "PET_ONLY" or record.unitScope == "PLAYER_AND_PET")
+            and record.unitScope or nil
         alert.auraFilter = (record.auraFilter == "HELPFUL" or record.auraFilter == "HARMFUL") and record.auraFilter or nil
         alert.showStacks = record.showStacks ~= false
         alert.showName = record.showName ~= false
@@ -3347,6 +3462,9 @@ local function buildImportedAlert(moduleName, record)
     elseif definition.kind == EAM.Constants.ALERT_KIND_GROUND_EFFECT then
         alert.durationMode = normalizeGroundDurationMode(record.durationMode)
         alert.manualDuration = normalizeGroundDuration(record.manualDuration, 8)
+        if type(record.groundEffectPreRender) == "boolean" then
+            alert.groundEffectPreRender = record.groundEffectPreRender
+        end
     elseif definition.kind == EAM.Constants.ALERT_KIND_SPELL_COOLDOWN or definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN then
         for index = 1, #COOLDOWN_BEHAVIOR_FIELDS do
             local field = COOLDOWN_BEHAVIOR_FIELDS[index]
@@ -3379,6 +3497,7 @@ local function exportComparableImportedAlert(moduleName, alert)
         record.fromPlayer = alert.fromPlayer == true
         record.auraFilter = alert.auraFilter
         record.catalogScope = alert.catalogScope
+        record.unitScope = (alert.unitScope == "PLAYER_ONLY" or alert.unitScope == "PET_ONLY") and alert.unitScope or nil
         record.showStacks = alert.showStacks ~= false
         record.showName = alert.showName ~= false
         record.showCountdown = alert.showCountdown ~= false
@@ -3390,6 +3509,9 @@ local function exportComparableImportedAlert(moduleName, alert)
     elseif definition.kind == EAM.Constants.ALERT_KIND_GROUND_EFFECT then
         record.durationMode = normalizeGroundDurationMode(alert.durationMode)
         record.manualDuration = normalizeGroundDuration(alert.manualDuration, 8)
+        if type(alert.groundEffectPreRender) == "boolean" then
+            record.groundEffectPreRender = alert.groundEffectPreRender
+        end
     elseif definition.kind == EAM.Constants.ALERT_KIND_SPELL_COOLDOWN or definition.kind == EAM.Constants.ALERT_KIND_ITEM_COOLDOWN then
         for index = 1, #COOLDOWN_BEHAVIOR_FIELDS do
             local field = COOLDOWN_BEHAVIOR_FIELDS[index]
@@ -3571,7 +3693,7 @@ function SavedVariables.applyProfileImport(classToken, moduleRecordsOrPayload, m
             db.config.textLayout = copySerializable(layoutData.textLayout)
         end
         changed = true
-        local renderer = EAM.Managers and EAM.Managers.Renderer
+        local renderer = EAM.UI and EAM.UI.Renderer
         if renderer and type(renderer.requestLayout) == "function" then
             local framesToRefresh = { "selfAura", "targetAura", "spellCooldown", "itemCooldown", "classPower", "groundEffect", "totem" }
             for i = 1, #framesToRefresh do
@@ -3583,7 +3705,21 @@ function SavedVariables.applyProfileImport(classToken, moduleRecordsOrPayload, m
     if applyResources then
         profile.resources = profile.resources or { classDefaults = { enabled = {}, settings = {} }, specs = {} }
         if mode == "replace" then
-            profile.resources = copySerializable(playerResourcesData)
+            local existingSchema = profile.resources.schema
+            local existingGlobal = profile.resources.globalDefaults
+            local nextResources = {
+                schema = existingSchema or EAM.Constants.PLAYER_RESOURCE_SCHEMA_VERSION,
+                globalDefaults = existingGlobal,
+                classDefaults = copySerializable(playerResourcesData.classDefaults) or { enabled = {}, settings = {} },
+                specs = {},
+            }
+            if type(playerResourcesData.specs) == "table" then
+                for specKey, specData in pairs(playerResourcesData.specs) do
+                    local specNum = tonumber(specKey) or specKey
+                    nextResources.specs[specNum] = copySerializable(specData)
+                end
+            end
+            profile.resources = normalizePlayerResourceConfig(nextResources)
         else
             if type(playerResourcesData.classDefaults) == "table" then
                 profile.resources.classDefaults = profile.resources.classDefaults or { enabled = {}, settings = {} }
@@ -3616,7 +3752,7 @@ function SavedVariables.applyProfileImport(classToken, moduleRecordsOrPayload, m
 
     if applyConfig then
         db.config = db.config or {}
-        local fields = { "showFrame", "showSpellName", "showCasterName", "showTimeVal", "showFlash", "showSound", "soundName", "allowEscCancel", "showExtraAlert", "cooldownRemoveAura", "showSCDOutsideCombat", "glowSCDWhenUsable", "theme", "hideAuraOutsideCombat", "selfDebuffGroupMode", "selfDebuffNewLine" }
+        local fields = { "showFrame", "showSpellName", "showCasterName", "tooltipShowAuraCasterNames", "showTimeVal", "showFlash", "showSound", "soundName", "allowEscCancel", "showExtraAlert", "cooldownRemoveAura", "showSCDOutsideCombat", "glowSCDWhenUsable", "theme", "hideAuraOutsideCombat", "selfDebuffGroupMode", "selfDebuffNewLine", "enableReverseExecute", "reverseExecuteThreshold", "executeOnlyEliteOrBoss", "executeFlash", "reverseExecuteFlash" }
         for i = 1, #fields do
             local field = fields[i]
             if generalConfigData[field] ~= nil then
@@ -3632,6 +3768,12 @@ function SavedVariables.applyProfileImport(classToken, moduleRecordsOrPayload, m
             or generalConfigData.selfDebuffNewLine ~= nil
         then
             auraChanged = true
+        end
+        if generalConfigData.tooltipShowAuraCasterNames ~= nil or generalConfigData.showCasterName == true then
+            local tms = EAM.Services and EAM.Services.TooltipMonitorService
+            if tms and type(tms.applyAuraCasterNameCVar) == "function" then
+                pcall(tms.applyAuraCasterNameCVar, db.config.tooltipShowAuraCasterNames == true or db.config.showCasterName == true)
+            end
         end
         changed = true
     end

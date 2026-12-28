@@ -1148,6 +1148,7 @@ function Mock.install(interfaceVersion)
     Mock.secretValues = {}
     Mock.cvars = {
         tooltipShowAuraSpellIDs = "0",
+        tooltipShowAuraCasterNames = "0",
     }
     Mock.lastMenuCandidate = nil
     Mock.lastAuraButton = nil

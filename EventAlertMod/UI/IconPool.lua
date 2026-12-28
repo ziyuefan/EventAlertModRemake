@@ -1063,6 +1063,32 @@ local function createIcon()
     button:EnableMouse(true)
     button:SetScript("OnEnter", showIconTooltip)
     button:SetScript("OnLeave", hideIconTooltip)
+    button:SetScript("OnMouseUp", function(self, mouseBtn)
+        if mouseBtn ~= "RightButton" then
+            return
+        end
+        local isShift = (api.IsShiftKeyDown and api.IsShiftKeyDown()) or (_G.IsShiftKeyDown and _G.IsShiftKeyDown())
+        if not isShift or isCombatLocked() then
+            return
+        end
+        local renderer = EAM.UI and EAM.UI.Renderer
+        if renderer and renderer.isAlertsSuppressed == true then
+            return
+        end
+        if type(self.IsShown) == "function" and not self:IsShown() then
+            return
+        end
+        if type(self.GetAlpha) == "function" then
+            local ok, a = pcall(self.GetAlpha, self)
+            if ok and type(a) == "number" and a <= 0 then
+                return
+            end
+        end
+        local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+        if builders and builders.openHudIconMenu and self.alertState then
+            builders.openHudIconMenu(self, "alert", self.alertState)
+        end
+    end)
     IconPool.created = IconPool.created + 1
     return button
 end

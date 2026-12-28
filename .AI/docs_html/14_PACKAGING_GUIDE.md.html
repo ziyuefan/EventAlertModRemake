@@ -574,16 +574,27 @@
 <div class="codehilite"><pre><span></span><code>## Version: EventAlertMod_MN_20260504
 </code></pre></div>
 
-<h2 id="_4">備用檔名</h2>
-<p>zip檔名必須符合：</p>
-<div class="codehilite"><pre><span></span><code>EventAlertMod_資料片簡稱_打包年月日_打包時分秒.zip
+<h2 id="2026-12-25">備用檔名（雙通道標記規範，2026-12-25 起生效）</h2>
+<p>正式與開發插件包 ZIP 檔名一律同時標記 <code>MN_Forever</code>，避免僅見 <code>MN</code> 誤判為只支援正式服 Midnight 單通道：</p>
+<div class="codehilite"><pre><span></span><code># 本機標準發布包（Deploy/Build-Package.ps1）
+EventAlertMod_MN_Forever_&lt;semVer&gt;_yyyyMMdd_HHmmss.zip
+
+# 本機開發版（Deploy/Build-Package.ps1 -PackageLabel DEV）
+EventAlertMod_MN_Forever_DEV_yyyyMMdd_HHmmss.zip
+
+# GitHub Release 附件包（Deploy/Publish-GitHubRelease.ps1）
+EventAlertMod_MN_Forever_yyyyMMdd_HHmmss-&lt;Tag&gt;_AGY.zip
+
+# PTR 專用隔離包例外（-PackageLabel PTR1220，不附加 _Forever_）
+EventAlertMod_PTR1220_yyyyMMdd_HHmmss.zip
 </code></pre></div>
 
 <p>範例：</p>
-<div class="codehilite"><pre><span></span><code>EventAlertMod_MN_20260504_205216.zip
+<div class="codehilite"><pre><span></span><code>EventAlertMod_MN_Forever_alpha_9.2_20261225_130500.zip
+EventAlertMod_MN_Forever_20261225_130500-alpha-9.2_AGY.zip
 </code></pre></div>
 
-<h2 id="_5">插件包內容契約</h2>
+<h2 id="_4">插件包內容契約</h2>
 <ul>
 <li>唯一來源是專案根的完整 <code>EventAlertMod/</code> 實體目錄；ZIP 頂層固定為 <code>EventAlertMod/</code>。</li>
 <li>封裝整棵來源樹，不維護可能漏掉 <code>Managers/</code> 或未來模組的手工白名單。</li>
@@ -593,7 +604,7 @@
 </ul>
 <h2 id="wtf">WTF 存檔備份／還原</h2>
 <p>Deploy-EventAlertMod.ps1 的 W／U 選單與 Backup／Restore 命令只處理選定版本通道的 WTF EventAlertMod 相關檔案。備份保留相對於版本根目錄的 WTF/... 路徑，manifest.json 記錄通道、版本與 SHA-256；還原前會建立 rollback 備份。一般插件部署不檢查 Wow.exe／WowT.exe 執行狀態，也不會因程序仍在執行而拒絕覆蓋；Reparse Point、路徑越界與雜湊不符仍維持 fail-closed。</p>
-<h2 id="_6">可選參數</h2>
+<h2 id="_5">可選參數</h2>
 <p>只驗證、不建立 ZIP：</p>
 <div class="codehilite"><pre><span></span><code><span class="n">pwsh</span> <span class="n">-NoProfile</span> <span class="o">-File</span> <span class="p">.\</span><span class="n">Deploy</span><span class="p">\</span><span class="n">Build-Package</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-DryRun</span>
 <span class="n">pwsh</span> <span class="n">-NoProfile</span> <span class="o">-File</span> <span class="p">.\</span><span class="n">Deploy</span><span class="p">\</span><span class="n">Build-SourcePackage</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-DryRun</span>
@@ -604,7 +615,7 @@
 </code></pre></div>
 
 <p><code>-SkipLuaCheck</code> 與 <code>-SkipFlowValidation</code> 只供診斷工具故障；正式發布不得使用。專案 source 包只有 <code>-OutputDirectory</code> 與 <code>-DryRun</code>。</p>
-<h2 id="_7">驗證要求</h2>
+<h2 id="_6">驗證要求</h2>
 <p>正式插件包預設必須完成：</p>
 <ul>
 <li>TOC 與完整來源樹、必要 Managers、README/changelog 同步、敏感檔案及 Reparse Point 檢查。</li>
@@ -622,7 +633,7 @@
 </code></pre></div>
 
 <p>輸出位於 <code>.AI/docs_html/</code>。Markdown 原檔仍是 AI 與開發唯一 Facts-of-Truth；HTML 只供人類閱讀。離線模式不得把全文送往外部翻譯服務，也不再建立根目錄 <code>readme.html</code>。</p>
-<h2 id="_8">注意事項</h2>
+<h2 id="_7">注意事項</h2>
 <ul>
 <li>資源成功不代表WoW正式服實機驗證完成。</li>
 <li>若 TOC <code>## Version</code> 與當日日期不一致，壓縮工具會停止。</li>

@@ -2,7 +2,7 @@
 
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717)](https://github.com/ziyuefan/EventAlertModRemake)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blueviolet)](https://ziyuefan.github.io/EventAlertModRemake/)
-[![Release](https://img.shields.io/badge/release-Alpha%209.1-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
+[![Release](https://img.shields.io/badge/release-Alpha%209.2-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
 [![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
 [![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
 
@@ -155,6 +155,27 @@ In-game, you never need to manually look up Spell IDs:
 
 <details open markdown="1">
 <summary><b>🔥 Retail 12.1.7 & Forever 1.60.1 (zhTW: 永恆 / zhCN: 無限) Redux & Alpha Series Highlights (Click to Expand/Collapse)</b></summary>
+
+### 🌟 [Retail 12.1.7 & Forever 1.60.1 Alpha 9.2] - 2026.12.28
+- **Themed Right-Click Context Menus (`ContextMenu` & `ContextMenuBuilders`) [Shared]**:
+  - Custom menus synced to all 11 UI themes across 8 targets (alert rows, minimap quick menu, stats/resources, group manager, main categories, spell catalog tree nodes, and Shift+Right-Click on movers), fully combat-safe with 5-gate cancelable item-name hydration.
+- **Dedicated Synergy Focus Module (`SynergyFocusService` & `SynergyFocusPanel`) [Shared]**:
+  - Pairs up to 9 sources (auras, spell/item CDs, weapon enchants, totems, resources, stats, stances, target health) with 0–4 editable linked entries across 4 visual modes (Corner Badge, Side Wing, Outer Ring, Indicator Bar), `/eam synergy [move|test]`, and right-click enrollment.
+- **Group Cap Aura Tracker (`GroupCapAuraService` & `GroupCapAuraPanel`) [Shared]**:
+  - Tracks key friendly HoTs/shields capped at 1–4 targets (Lifebloom, Prayer of Mending, Beacon, Earth Shield) with dual-flavor presets, missing-target highlights, 15s preview, and `/eam groupaura [move|test]`.
+- **Execute & Reverse Execute Three-Track Alerts (`ExecuteAlertService`) [Shared]**:
+  - Secret-safe native Step Curve threshold detection on Tab 5 and `/eam execute [move|test]` with standalone icons, fullscreen flash warnings, and Synergy Focus linking.
+- **Dual-Track Stance Service (`StanceService`) & Player Aura `unitScope`**:
+  - Works around Forever 1.60.1 stances without auras; adds 3-way Player Aura scope filtering (Player Only / Pet Only / Player & Pet [default]) across both backends and Profile sharing.
+- **Invalid Alert Cleanup, Ctrl+Alt Cross-Class Add & Native Caster Name CVar**:
+  - Two-stage "Cleanup Invalid" scanner removes obsolete or empty-description entries; Ctrl+Alt adds a cross-class aura route and newly added auras default "Player Only" to unchecked; integrates `/console tooltipShowAuraCasterNames 1` with safe combat deferral.
+- **Dual-Flavor Spell Catalog Overhaul & Showcase Studio (`ShowcaseStudio`)**:
+  - Retail 12.1.7 includes DH Devourer (1480) and drops invalid starter spec 1229376; Forever uses `ForeverCatalog` for its tree catalog and default alerts. Added one-click fullscreen Showcase Studio (`/eam showcase`, 9 scenes, +8px magenta crop guides, 1.30s batch capture, manifest JSON).
+- **Bug Fixes & Stability**:
+  - Repaired the entire Profile export/import pipeline (overhauled `ProfileCodecPanel` dark scrollbox/wheel/clear/button alignment, fixed `ProfileCodec` empty-string & dirty-field sanitization, `SavedVariables` `EAM.UI.Renderer` routing & resource replace schema/numeric spec keys, and `Util.compressString` optional args);
+  - Fixed intermittent nil call in `Options.lua` `openConditionsFrame`;
+  - Fixed post-exit unclickable buttons and duplicate `S8` tab in Showcase Studio (UI/HUD snapshot split, two-phase parent-first restore, disabling backdrop mouse, syncing `ContextMenu` row levels, cleaning `TotemService`/`StanceService` previews, and fixing `currentProfileTab`).
+- **5-Locale Synchronization**: Synchronized 200+ new strings across `enUS`, `zhTW`, `zhCN`, `koKR`, and `ruRU`.
 
 ### 🌟 [Retail 12.1.7 & Forever 1.60.1 Alpha 9.1] - 2026.12.25
 - **Retail 12.1.7 (Interface `120107`) Compatibility Support [Shared]**:

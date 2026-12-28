@@ -189,6 +189,13 @@ local function configureForCandidate(source)
             EAM.L.EAM_POPUP_ADD_AURA_TARGET or "加入目標光環監控",
             service.ACTION_AURA_TARGET
         )
+        if Menu.actionButtons[5] then
+            showButton(
+                Menu.actionButtons[5],
+                EAM.L.EAM_POPUP_ADD_AURA_CROSS or "加入跨職業增減益清單",
+                service.ACTION_AURA_CROSS_CLASS
+            )
+        end
         return true
     end
 
@@ -243,6 +250,13 @@ local function configureForCandidate(source)
             EAM.L.EAM_POPUP_ADD_GROUND or "加入地面效果模組",
             service.ACTION_GROUND_EFFECT
         )
+        if Menu.actionButtons[4] then
+            showButton(
+                Menu.actionButtons[4],
+                EAM.L.EAM_POPUP_ADD_AURA_CROSS or "加入跨職業增減益清單",
+                service.ACTION_AURA_CROSS_CLASS
+            )
+        end
         return true
     end
 
@@ -277,6 +291,19 @@ local function configureForCandidate(source)
                 EAM.L.EAM_POPUP_ADD_GROUND or "加入地面效果模組",
                 service.ACTION_GROUND_EFFECT
             )
+            if source.spellID then
+                local auraOptions = {
+                    { EAM.L.EAM_POPUP_ADD_AURA_PLAYER or "加入玩家光環監控", service.ACTION_AURA_PLAYER },
+                    { EAM.L.EAM_POPUP_ADD_AURA_TARGET or "加入目標光環監控", service.ACTION_AURA_TARGET },
+                    { EAM.L.EAM_POPUP_ADD_AURA_CROSS or "加入跨職業增減益清單", service.ACTION_AURA_CROSS_CLASS },
+                }
+                for i = 1, #auraOptions do
+                    if actionCount < 6 and Menu.actionButtons[actionCount + 1] then
+                        actionCount = actionCount + 1
+                        showButton(Menu.actionButtons[actionCount], auraOptions[i][1], auraOptions[i][2])
+                    end
+                end
+            end
         else
             Menu.idLabel:Show()
             Menu.idEditBox:Show()
@@ -295,6 +322,27 @@ local function configureForCandidate(source)
                 EAM.L.EAM_POPUP_ADD_GROUND or "加入地面效果模組",
                 service.ACTION_GROUND_EFFECT
             )
+            if Menu.actionButtons[4] then
+                showButton(
+                    Menu.actionButtons[4],
+                    EAM.L.EAM_POPUP_ADD_AURA_PLAYER or "加入玩家光環監控",
+                    service.ACTION_AURA_PLAYER
+                )
+            end
+            if Menu.actionButtons[5] then
+                showButton(
+                    Menu.actionButtons[5],
+                    EAM.L.EAM_POPUP_ADD_AURA_TARGET or "加入目標光環監控",
+                    service.ACTION_AURA_TARGET
+                )
+            end
+            if Menu.actionButtons[6] then
+                showButton(
+                    Menu.actionButtons[6],
+                    EAM.L.EAM_POPUP_ADD_AURA_CROSS or "加入跨職業增減益清單",
+                    service.ACTION_AURA_CROSS_CLASS
+                )
+            end
         end
         return true
     end
@@ -330,7 +378,7 @@ end
 
 local function createFrame()
     local frame = CreateFrame("Frame", "EAMTooltipMonitorMenu", UIParent, "BackdropTemplate")
-    frame:SetSize(380, 280)
+    frame:SetSize(380, 316)
     frame:SetFrameStrata("DIALOG")
     frame:SetToplevel(true)
     frame:SetClampedToScreen(true)
@@ -386,6 +434,8 @@ local function createFrame()
     createActionButton(frame, 2, "TOPRIGHT", frame, "TOPRIGHT", -24, -150)
     createActionButton(frame, 3, "TOPLEFT", frame, "TOPLEFT", 24, -182)
     createActionButton(frame, 4, "TOPRIGHT", frame, "TOPRIGHT", -24, -182)
+    createActionButton(frame, 5, "TOPLEFT", frame, "TOPLEFT", 24, -214)
+    createActionButton(frame, 6, "TOPRIGHT", frame, "TOPRIGHT", -24, -214)
 
     local cancelButton = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
     if Theme and Theme.registerButton then Theme.registerButton(cancelButton) end
@@ -486,6 +536,10 @@ if EAM.FlowTestEnvironment == "offline-mock" then
     function Menu._getStateForTest()
         local actionOne = Menu.actionButtons and Menu.actionButtons[1]
         local actionTwo = Menu.actionButtons and Menu.actionButtons[2]
+        local actionThree = Menu.actionButtons and Menu.actionButtons[3]
+        local actionFour = Menu.actionButtons and Menu.actionButtons[4]
+        local actionFive = Menu.actionButtons and Menu.actionButtons[5]
+        local actionSix = Menu.actionButtons and Menu.actionButtons[6]
         return {
             kind = current.kind,
             spellID = current.spellID,
@@ -496,6 +550,10 @@ if EAM.FlowTestEnvironment == "offline-mock" then
             description = Menu.description and Menu.description:GetText() or nil,
             actionOne = actionOne and actionOne:IsShown() and actionOne.action or nil,
             actionTwo = actionTwo and actionTwo:IsShown() and actionTwo.action or nil,
+            actionThree = actionThree and actionThree:IsShown() and actionThree.action or nil,
+            actionFour = actionFour and actionFour:IsShown() and actionFour.action or nil,
+            actionFive = actionFive and actionFive:IsShown() and actionFive.action or nil,
+            actionSix = actionSix and actionSix:IsShown() and actionSix.action or nil,
         }
     end
 

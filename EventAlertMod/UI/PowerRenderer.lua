@@ -948,6 +948,11 @@ function PowerRenderer.setActiveAnchors(enable, targetKey)
                     end)
                     frame.container:SetScript("OnMouseUp", function(self, button)
                         if button == "RightButton" and PowerRenderer.isMoving then
+                            local isShift = (_G.IsShiftKeyDown and _G.IsShiftKeyDown()) == true
+                            if isShift and EAM.UI.ContextMenuBuilders and EAM.UI.ContextMenuBuilders.openMoverMenu then
+                                EAM.UI.ContextMenuBuilders.openMoverMenu(self, "power", key)
+                                return
+                            end
                             PowerRenderer.setActiveAnchors(false)
                             print("|cff00ff96EAM|r " .. ((EAM.L and EAM.L.EAM_MOVE_MODE_OFF) or "已關閉移動模式。"))
                         end

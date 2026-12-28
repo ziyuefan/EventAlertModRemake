@@ -1,3 +1,23 @@
+### 2026-12-28 EAM-20261228-ALPHA-9.2-RELEASE：Alpha 9.2 全平台文檔同步、34 張 CDN 圖床更新與 GitHub／CurseForge 雙平台發布
+
+- 狀態：完成 `Alpha 9.2` 版號同步、雙語 `changelog`/`README`/`changelog.md`、奇樂純 HTML5 (`Build-MiliUIDoc.py`)、巴哈 BBCode (`Build-BahamutBBCode.py`)、CurseForge Description（30 張不重複 `attachments/2520/...` CDN 網址）、`.AI/docs_html/` 離線文件站與 `ProjectContinuity` 連續性快照。
+- 驗證與產物：四大離線門禁全數綠燈（Deep Suites 37/37、Lua Syntax 90/90、Flow 125/125、Validation Contracts 538/538）；以 `Deploy/Build-Package.ps1 -PackageLabel alpha-9.2` 封裝 `_MN_Forever_` 雙通道插件包並完成 GitHub `alpha-9.2` Pre-Release 與 CurseForge Alpha 9.2 上傳（鐵律 R1：未自動部署至本機 WoW 目錄）。
+- 已知待手動操作：CurseForge 專案首頁 Description 貼上更新、奇樂 MiliUI (`https://addons.miliui.com/wow/28`) 手動上傳 ZIP 與 HTML、巴哈姆特（選用）貼上更新。
+
+### 2026-12-25 EAM-20261225-THEMED-CONTEXT-MENU-FULL-IMPL：主題色右鍵選單系統（全進度候選 1~8）＋ 4 項前置隱患防禦實裝
+
+- 狀態：已完成全進度程式碼實作、5 語系 88 詞條同步、Suite 32 與離線 Flow 案例（待少年欸決定部署至 `_retail_` `12.1.7` 與 `_forever_` `1.60.1` 實機簽收，嚴禁自動部署）。
+- 少年欸拍板決策：
+  1. 小地圖按鈕採 **方案 A**（裸右鍵開啟快捷選單，內含除錯中心與 `PromptExport`，保留 `Shift+右鍵` 與中鍵重置視窗位置，不動幾何程式碼）。
+  2. 選單外觀採 **依照 EAM 11 套主題色**（不依賴暴雪固定暗色 `MenuUtil`，自建 `UI/ContextMenu.lua` 接軌 `UI/Theme.lua` `role="menu"`，切主題即時熱換膚）。
+  3. **全進度一次完成**（Phase 1 候選 1~7 ＋ Phase 2 候選 8 非原生 HUD 與 5 大 Mover `Shift+右鍵`）。
+  4. **4 項隱患防禦同步實作**：`PromptExport` 戰鬥鎖、`ModuleController.ModuleOptions` 補齊 `weaponEnchant`、`SpellCatalogTreePanel` `L461` 收合 bug 與 `sRow` 復用靜態分派、`TotemService`/`WeaponEnchantService`/`PlayerStatService` 移動模式退出補齊 `SetScript(..., nil)`、`Options.ensureCreated()` 防 `openConditionsFrame` 靜默 return、`Renderer.suppressAlerts()` 同步關閉選單、`Options.lua` `itemFrame` 與 `GroupManagerPanel.lua` 復用列改靜態具名分派器。
+- 核心變更：
+  - 新增 `EventAlertMod/UI/ContextMenu.lua`（`EAM_ContextMenuRoot`/`Sub`/`Backdrop`、批次 Hide/Show、四象限防溢出、超長滾輪捲動、ESC 安全關閉不碰 `UISpecialFrames`、`PLAYER_REGEN_DISABLED` 精準關閉自身選單、5 道閘門 `ContinueWithCancelOnItemLoad`、`bindRightClick`）。
+  - 新增 `EventAlertMod/UI/ContextMenuBuilders.lua`（8 大候選建構器、5 路移動錨點／座標重置派發器、角色屬性外觀樣式剪貼簿）。
+  - 強化 `UI/Theme.lua`（匯出 `Theme.getPalette` 並於 `applyAll` 熱同步 `ContextMenu.applyTheme`）。
+  - 更新 `EventAlertMod.toc`（於 `UI\Theme.lua` 後載入，維持 `120007, 120100, 120105, 120107, 16001`）、5 語系、`FlowValidationHarness.lua`、`FlowTestRunner.lua`（`ui.context_menu.themed_lifecycle_and_guards`）、`test_native_apis.py`（Suite 32）與 `Test-ValidationContracts.ps1`。
+
 ### 2026-12-24 EAM-20261224-RETAIL-1220-71601-INTEL：Patch 12.2.0 Build 71601 (`Enum.SecretCapability` 6 能力位元重整) 定期 API 變更巡檢與增量校正（維持暫停開發與正式服隔離鎖定）
 
 - 狀態：已完成 Wiki ＋ `Gethe/wow-ui-source@12.2.0`（`f12160a6` Build `71509` → `f3b5d359` `71543` → `c774b447` `71569` → `a8c7d2407d7189ef471eba5a8b6057f14c15d174` Build `71601`, `2026-12-22T20:16:29Z`）C++ 生成契約複審與全 `EventAlertMod/` 84 支現役 Lua 交叉比對。因暴雪尚未開放 PTR 12.2.0 上線，依規範維持「暫停 12.2.0 代碼開發」，零修改任何生產 `.lua`/`.toc`/`Deploy/*.ps1`，`main` 持續純淨服務 Retail `12.1.7` (`120107`) ＋ Forever `1.60.1（繁中：永恆 / 簡中：無限，16001）`。

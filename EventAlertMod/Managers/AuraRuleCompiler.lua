@@ -111,13 +111,51 @@ end
 
 local function collectAlerts(db)
     local records = {}
+    local petRecords = {}
     local savedVariables = EAM.Modules and EAM.Modules.SavedVariables
     local alerts = savedVariables and savedVariables.getActiveAlerts
         and savedVariables.getActiveAlerts(db) or (db and db.alerts)
     if type(alerts) ~= "table" then
-        return records
+        return records, petRecords
     end
 
+    local function normalizeUnitScope(value)
+        if value == "PLAYER_ONLY" or value == "PET_ONLY" or value == "PLAYER_AND_PET" then
+            return value
+        end
+        return "PLAYER_AND_PET"
+    end
+
+    local function appendRecord(targetList, alertID, unit, alert, unitScope)
+        append(targetList, {
+            alertID = alertID,
+            unit = unit,
+            spellID = alert.spellID,
+            fromPlayer = alert.fromPlayer == true,
+            exactRankOnly = alert.exactRankOnly == true,
+            unitScope = unitScope,
+            priority = normalizePriority(alert.priority),
+            auraFilter = Util.isSafeString(alert.auraFilter) and alert.auraFilter or nil,
+            showStacks = alert.showStacks ~= false,
+            showName = alert.showName ~= false,
+            showCountdown = alert.showCountdown ~= false,
+            showPandemic = alert.showPandemic == true,
+            hideAuraOutsideCombat = type(alert.hideAuraOutsideCombat) == "boolean" and alert.hideAuraOutsideCombat or nil,
+            showApplicationBar = alert.showApplicationBar,
+            applicationBarMax = alert.applicationBarMax,
+            applicationBarMin = alert.applicationBarMin,
+            showDurationBar = alert.showDurationBar,
+            dispelMode = normalizeDispelMode(alert.dispelMode),
+            dispelShowAlways = alert.dispelShowAlways == true,
+            dispelStealableFilter = normalizeStealableFilter(alert.dispelStealableFilter),
+            dispelStyle = normalizeDispelStyle(alert.dispelStyle),
+            sound = type(alert.sound) == "table" and alert.sound or nil,
+            customName = (type(alert.customName) == "string" and alert.customName ~= "") and alert.customName or nil,
+            customIcon = alert.customIcon ~= "" and alert.customIcon or nil,
+        })
+    end
+
+    local moduleController = EAM.Modules and EAM.Modules.ModuleController
     local function collectUnit(list, unit)
         if type(list) ~= "table" then
             return
@@ -126,44 +164,30 @@ local function collectAlerts(db)
             if type(alert) == "table" and alert.enabled ~= false then
                 local spellID = alert.spellID
                 if Util.isSafePositiveNumber(spellID) and spellID % 1 == 0 then
-                    append(records, {
-                        alertID = Util.isSafeString(alert.id) and alert.id or tostring(id),
-                        unit = unit,
-                        spellID = spellID,
-                        fromPlayer = alert.fromPlayer == true,
-                        exactRankOnly = alert.exactRankOnly == true,
-                        priority = normalizePriority(alert.priority),
-                        auraFilter = Util.isSafeString(alert.auraFilter) and alert.auraFilter or nil,
-                        showStacks = alert.showStacks ~= false,
-                        showName = alert.showName ~= false,
-                        showCountdown = alert.showCountdown ~= false,
-                        showPandemic = alert.showPandemic == true,
-                        hideAuraOutsideCombat = type(alert.hideAuraOutsideCombat) == "boolean" and alert.hideAuraOutsideCombat or nil,
-                        showApplicationBar = alert.showApplicationBar,
-                        applicationBarMax = alert.applicationBarMax,
-                        applicationBarMin = alert.applicationBarMin,
-                        showDurationBar = alert.showDurationBar,
-                        dispelMode = normalizeDispelMode(alert.dispelMode),
-                        dispelShowAlways = alert.dispelShowAlways == true,
-                        dispelStealableFilter = normalizeStealableFilter(alert.dispelStealableFilter),
-                        dispelStyle = normalizeDispelStyle(alert.dispelStyle),
-                        sound = type(alert.sound) == "table" and alert.sound or nil,
-                        customName = (type(alert.customName) == "string" and alert.customName ~= "") and alert.customName or nil,
-                        customIcon = alert.customIcon ~= "" and alert.customIcon or nil,
-                    })
+                    local baseID = Util.isSafeString(alert.id) and alert.id or tostring(id)
+                    if unit == "player" then
+                        local scope = normalizeUnitScope(alert.unitScope)
+                        if scope ~= "PET_ONLY" then
+                            appendRecord(records, baseID, "player", alert, scope)
+                        end
+                        if scope ~= "PLAYER_ONLY" and (not moduleController or moduleController.isEnabled(Constants.MODULE_KEYS.petAlert)) then
+                            appendRecord(petRecords, baseID .. "::pet", "pet", alert, scope)
+                        end
+                    else
+                        appendRecord(records, baseID, unit, alert, nil)
+                    end
                 end
             end
         end
     end
 
-    local moduleController = EAM.Modules and EAM.Modules.ModuleController
     if not moduleController or moduleController.isAuraUnitEnabled("player") then
         collectUnit(alerts.playerAuras, "player")
     end
     if not moduleController or moduleController.isAuraUnitEnabled("target") then
         collectUnit(alerts.targetAuras, "target")
     end
-    table.sort(records, function(left, right)
+    local function compareRecords(left, right)
         if left.unit == right.unit then
             if left.priority ~= right.priority then
                 return left.priority > right.priority
@@ -174,8 +198,10 @@ local function collectAlerts(db)
             return left.spellID < right.spellID
         end
         return left.unit < right.unit
-    end)
-    return records
+    end
+    table.sort(records, compareRecords)
+    table.sort(petRecords, compareRecords)
+    return records, petRecords
 end
 
 local function resolveFilter(record, rule)
@@ -414,6 +440,7 @@ local function buildContainerFingerprint(plan)
         local rule = plan.rules[index]
         append(parts, rule.backend)
         append(parts, rule.unit)
+        append(parts, tostring(rule.unitScope or "-"))
         append(parts, rule.slotKey or rule.groupKey or "-")
         append(parts, tostring(rule.priority or 10))
         append(parts, rule.filterString or "-")
@@ -706,6 +733,7 @@ function AuraRuleCompiler.compile(db, capability)
         backend = selectedBackend,
         layout = layout,
         rules = {},
+        petRules = {},
         soundRules = {},
         limitations = {},
         visualFingerprint = buildVisualFingerprint(db),
@@ -713,14 +741,18 @@ function AuraRuleCompiler.compile(db, capability)
         nativeGroupCount = 0,
         legacyCount = 0,
         unsupportedCount = 0,
+        hasPetRules = false,
+        hasExplicitPetOnlyRules = false,
     }
 
-    local records = collectAlerts(db)
+    local records, petRecords = collectAlerts(db)
+
     local defaultSound = buildDefaultSound(db)
     local soundEnabled = db and db.config and db.config.showSound == true
     local nativeRules = {}
     for index = 1, #records do
         local rule = buildBaseRule(records[index], capability, defaultSound, soundEnabled, db)
+        rule.unitScope = records[index].unitScope
         if rule.sound then
             append(plan.soundRules, rule)
         end
@@ -788,6 +820,85 @@ function AuraRuleCompiler.compile(db, capability)
             plan.nativeGroupCount = plan.nativeGroupCount + 1
         end
     end
+
+    -- Compile isolated pet rules separately so player/target plan metrics & sound rules stay unpolluted
+    local petNativeRules = {}
+    for index = 1, #petRecords do
+        local petRec = petRecords[index]
+        local rule = buildBaseRule(petRec, capability, defaultSound, false, db)
+        rule.unitScope = petRec.unitScope
+        if petRec.unitScope == "PET_ONLY" then
+            plan.hasExplicitPetOnlyRules = true
+        end
+        if selectedBackend == Constants.AURA_BACKEND_NATIVE and rule.backend == Constants.AURA_RULE_NATIVE_SLOT then
+            append(petNativeRules, rule)
+        else
+            append(plan.petRules, rule)
+        end
+    end
+    if selectedBackend == Constants.AURA_BACKEND_NATIVE and #petNativeRules > 0 then
+        local petSlotAssigned = false
+        local petGroups = {}
+        for index = 1, #petNativeRules do
+            local rule = petNativeRules[index]
+            if not petSlotAssigned and not hasLimitation(rule, "secretIdentityFilterMayBeRejected") then
+                petSlotAssigned = true
+                append(plan.petRules, rule)
+            else
+                local groupID = rule.unit
+                    .. "_" .. rule.filterString
+                    .. "_" .. tostring(rule.candidateFilters.isFromPlayerOrPlayerPet == true)
+                    .. "_" .. tostring(rule.style.showStacks)
+                    .. "_" .. tostring(rule.style.showName)
+                    .. "_" .. tostring(rule.style.showCasterName == true)
+                    .. "_" .. tostring(rule.style.showCountdown)
+                    .. "_" .. tostring(rule.style.showPandemic)
+                    .. "_" .. tostring(rule.style.showApplicationBar)
+                    .. "_" .. tostring(rule.style.applicationBarMax or "-")
+                    .. "_" .. tostring(rule.style.applicationBarMin or "-")
+                    .. "_" .. tostring(rule.style.showDurationBar)
+                    .. "_" .. tostring(rule.style.dispelMode or "-")
+                    .. "_" .. tostring(rule.style.dispelShowAlways)
+                    .. "_" .. tostring(rule.style.dispelStealableFilter or "-")
+                    .. "_" .. tostring(rule.style.dispelStyle or "-")
+                    .. "_" .. tostring(rule.style.hideOutsideCombat == true)
+                    .. "_" .. tostring(rule.style.customName or "-")
+                    .. "_" .. tostring(rule.style.customIcon or "-")
+                local group = petGroups[groupID]
+                if not group then
+                    group = {}
+                    petGroups[groupID] = group
+                end
+                append(group, rule)
+            end
+        end
+        local petGroupIDs = {}
+        for groupID in pairs(petGroups) do
+            append(petGroupIDs, groupID)
+        end
+        table.sort(petGroupIDs)
+        for index = 1, #petGroupIDs do
+            append(plan.petRules, buildGroup(petGroupIDs[index], petGroups[petGroupIDs[index]], layout))
+        end
+    end
+    plan.hasPetRules = #plan.petRules > 0
+    local petFpParts = {
+        tostring(plan.schemaVersion),
+        tostring(plan.backend),
+        tostring(plan.visualFingerprint or "-"),
+        tostring(plan.layout and plan.layout.elementWidth or 40),
+        tostring(plan.layout and plan.layout.elementHeight or 40),
+        tostring(plan.layout and plan.layout.elementSpacing or 6),
+    }
+    for index = 1, #plan.petRules do
+        local r = plan.petRules[index]
+        append(petFpParts, tostring(r.backend or "-"))
+        append(petFpParts, tostring(r.slotKey or r.groupKey or "-"))
+        append(petFpParts, tostring(r.filterString or "-"))
+        append(petFpParts, tostring(r.spellID or "-"))
+        append(petFpParts, tostring(r.alertID or "-"))
+    end
+    plan.petFingerprint = table.concat(petFpParts, "|")
 
     plan.containerFingerprint = buildContainerFingerprint(plan)
     plan.soundFingerprint = buildSoundFingerprint(plan)

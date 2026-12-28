@@ -1,4 +1,48 @@
-﻿-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.1][Retail 12.1.7 Support, Pre-Rendered Self Debuff Group, Per-Alert Aura Polarity, Independent Swipe Toggles, Custom Edge Needle, Target Caster Name Toggle, Options Compiler Fix, Forever Raid Debuff Ranks & Forever Hunter Ranged Stats Calibration] 2026.12.25
+﻿-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.2][Themed Right-Click Context Menus, Synergy Focus Module, Group Cap Aura Tracker, Execute & Reverse Execute Alerts, Dual-Track Stance Service, UnitScope, Invalid Alert Cleanup, Dual-Flavor Spell Catalog Overhaul, Native Caster Name CVar, Showcase Studio & Profile Codec Repair] 2026.12.28
+     -- 【✨ 新增功能 (Features)】:
+        -- 主題連動右鍵選單系統 (Themed Right-Click Context Menus):
+           -- 新增自有主題右鍵選單引擎 (UI/ContextMenu.lua 與 UI/ContextMenuBuilders.lua)，完整同步 11 套內建視覺主題配色，覆蓋 8 大核心介面元件（監控清單列、小地圖快捷選單、角色屬性列、職業資源列、群組管理清單、主設定分類按鈕、全量法術庫樹節點與非原生移動錨點 Shift+右鍵）；
+           -- 全程採戰鬥中安全停用防護，並於物品名稱非同步補載加入 5 道安全閘門 (ContinueWithCancelOnItemLoad)，關閉或過期即自動取消。
+        -- 獨立聯動焦點監控模組 (SynergyFocusService & SynergyFocusPanel):
+           -- 新增完全獨立的聯動焦點監控模組與設定面板（主選單入口與 /eam synergy [move|test]），可將多達 9 大監控來源（自身／目標光環、技能冷卻、物品冷卻、武器臨時附魔、圖騰、職業資源、角色屬性、姿態與目標血量）聚光配對；
+           -- 每個聯動群組支援 0~4 項自由新增／移除聯動子項，提供角落小圖示、側邊雙翼、外環進度圈與燈號細條 4 種視覺模式，並可於既有清單右鍵一鍵加入。
+        -- 隊友定額光環追蹤模組 (GroupCapAuraService & GroupCapAuraPanel):
+           -- 新增專屬隊友定額友善光環追蹤模組與設定面板（主選單入口與 /eam groupaura [move|test]），鎖定全隊同時僅能存在 1~4 個的關鍵光環（如生命之花、癒合禱言、聖光信標、大地之盾）；
+           -- 內建雙版本職業預設規則、缺額即時高亮提醒、15 秒模擬預覽與清單右鍵快速加入入口。
+        -- 斬殺與反斬殺三軌提醒模組 (ExecuteAlertService):
+           -- 於「視覺與警示 (Tab 5)」新增獨立斬殺與反斬殺門檻設定與 /eam execute [move|test]，透過暴雪原生 Step Curve 安全偵測目標高低血量區間（零污染相容 Retail 12.1+ 與 Forever 1.60.1）；
+           -- 同步支援獨立 HUD 圖示提醒、全螢幕紅／藍框閃爍警示與聯動焦點目標血量來源。
+        -- 雙軌姿態偵測服務 (StanceService):
+           -- 新增雙軌姿態偵測服務解決永恆 1.60.1 部分姿態／形態無對應光環的限制，同步支援自身增減益模組顯示與聯動焦點姿態來源。
+        -- 自身光環單位對象篩選 (unitScope):
+           -- 自身光環新增「僅玩家 / 僅寵物 / 僅玩家及寵物（預設）」三段單位範圍篩選，完整貫穿原生光環編譯器、Legacy 掃描器、右鍵選單與 ProfileCodec 匯出入。
+        -- 兩階段無效法術／物品清理工具 (InvalidAlertCleanup):
+           -- 各監控清單新增「清理無效」按鈕，一鍵掃描說明文字空白或失效的法術／物品 ID，提供分類勾選預覽與安全批次移除。
+        -- Ctrl+Alt 跨職業快速加入與預設勾選優化:
+           -- 懸停 Ctrl+Alt 加入彈窗新增「加入跨職業增減益清單」選項；
+           -- 全管道（Ctrl+Alt、手動輸入 ID、全量法術庫）新加入的光環預設取消「僅顯示玩家施放」，避免遺漏隊友或首領光環。
+        -- 原生施法者名稱 CVar 整合 (tooltipShowAuraCasterNames):
+           -- 整合暴雪原生 /console tooltipShowAuraCasterNames 1 開關並支援戰鬥中安全遞延切換，讓目標光環 Tooltip 在戰鬥內亦能正確顯示施法者名稱。
+        -- 雙版本全量法術庫與預設清單大幅更新:
+           -- Retail 12.1.7 正式納入惡魔獵人「噬滅者 (Devourer, 專精 1480)」並排除無效起始專精 1229376；
+           -- Forever 1.60.1 (繁中: 永恆 / 簡中: 无限) 改由獨立 ForeverCatalog 提供專屬樹狀目錄與職業預設監控。
+        -- 全螢幕展示截圖攝影棚 (ShowcaseStudio):
+           -- 新增一鍵全螢幕展示截圖攝影棚（主設定「展示截圖」按鈕與 /eam showcase [0-8|profile|shoot|close]），提供 9 大零重疊展示場景、外擴 8px 洋紅裁切導引框與青色角標、背板／框線三段切換、1.30 秒防覆蓋自動連拍與座標 JSON 匯出（手動 Ctrl+C）。
+     -- 【🐛 缺陷修復與相容強化 (Bug Fixes)】:
+        -- 職業 Profile 匯出／匯入全管線修復與面板翻新:
+           -- 完整翻新 ProfileCodecPanel：補齊深色捲動外框 (scrollBG)、正常文字框高度與捲動條、點擊空白自動聚焦、滾輪捲動、佔位提示字、統一底部按鈕對齊與「清空」按鈕，並支援直接開啟匯出與預覽；
+           -- 修復 ProfileCodec 遇空字串或舊版髒資料（priority、catalogScope、auraFilter、空 sound 表等）即中止整個匯出的缺陷；
+           -- 修復 SavedVariables 套用匯入時錯呼 EAM.Managers.Renderer 的錯誤（改為 EAM.UI.Renderer）、裝備槽冷卻 slotID 遺失，以及資源「取代套用」模式覆蓋 schema／globalDefaults 與數值專精鍵問題；
+           -- 修正 Util.compressString 當壓縮等級為 nil 時仍傳入第 3 參數的相容缺陷。
+        -- 修復進階條件視窗開啟偶發報錯:
+           -- 修正 Options.lua openConditionsFrame 呼叫未定義函式引發的 attempt to call a nil value 錯誤。
+        -- 修復 Showcase 攝影棚退出後按鈕失效需 /reload 與 S8 分頁重複問題:
+           -- 將 UI 視窗與 HUD 快照分離並導入兩階段父優先還原；退出時先停用 backdropFrame 滑鼠與隱藏，再完成框架還原後關閉 ContextMenu 與 HUD 預覽，避免透明遮罩或錯誤層級擋住點擊；
+           -- 同步修正 ContextMenu 列層級低於面板、TotemService 與 StanceService 預覽殘留、延遲計時器 sessionGen 防護，以及 showScene("profile", 2) 遺漏更新 currentProfileTab 的缺陷。
+     -- 【🌐 在地化支援 (Localization)】:
+        -- 5 語系 (zhTW / zhCN / enUS / koKR / ruRU) 100% 同步新增逾 200 組右鍵選單、聯動焦點、隊友定額光環、斬殺／反斬殺、單位對象篩選、無效清理、Profile 分享修復與 Showcase 攝影棚詞條。
+
+-- [Retail][Forever][MN 12.1.7][1.60.1][Alpha 9.1][Retail 12.1.7 Support, Pre-Rendered Self Debuff Group, Per-Alert Aura Polarity, Independent Swipe Toggles, Custom Edge Needle, Target Caster Name Toggle, Options Compiler Fix, Forever Raid Debuff Ranks & Forever Hunter Ranged Stats Calibration] 2026.12.25
      -- 【✨ 新增功能 (Features)】:
         -- 正式服 12.1.7 (Interface 120107) 支援與跨版本相容更新:
            -- 同步支援《魔獸世界：至暗之夜》正式服 12.1.7（Interface 120107，向下相容 120105 / 120100 / 120007）並完整保留《永恆 / 無限 (Forever 1.60.1, Interface 16001)》雙引擎支援；

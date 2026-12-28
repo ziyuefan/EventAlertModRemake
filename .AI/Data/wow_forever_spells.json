@@ -1,0 +1,3890 @@
+{
+  "source": "https://nether.wowhead.com/classic/tooltip/spell",
+  "generated_at": "2026-12-25T15:48:47Z",
+  "total_unique": 203,
+  "valid_count": 203,
+  "invalid_count": 0,
+  "classes": {
+    "WARRIOR": [
+      11585,
+      20662,
+      14202,
+      16282,
+      12292,
+      2565,
+      18499,
+      12328,
+      1719,
+      871,
+      12975,
+      20230,
+      11578,
+      11574,
+      11567,
+      11597,
+      25289,
+      11556,
+      20559,
+      6552,
+      6572,
+      23920
+    ],
+    "PALADIN": [
+      20137,
+      20182,
+      20059,
+      20216,
+      642,
+      25771,
+      1022,
+      1044,
+      6940,
+      20925,
+      20375,
+      20166,
+      20165,
+      20164,
+      20271,
+      10308,
+      10326,
+      25290,
+      25898,
+      19888,
+      20066
+    ],
+    "HUNTER": [
+      19556,
+      19625,
+      3045,
+      19263,
+      20906,
+      19574,
+      19577,
+      20904,
+      14325,
+      14305,
+      13809,
+      14311,
+      20900,
+      19306,
+      24133,
+      19236,
+      5384,
+      19801,
+      19503,
+      14266,
+      14287
+    ],
+    "ROGUE": [
+      14251,
+      14149,
+      13750,
+      13877,
+      6774,
+      5277,
+      14177,
+      14185,
+      2983,
+      11305,
+      1856,
+      2094,
+      1766,
+      8643,
+      11286,
+      11269,
+      11297,
+      11275,
+      11198,
+      14183
+    ],
+    "PRIEST": [
+      17941,
+      15338,
+      10060,
+      1006,
+      6788,
+      14751,
+      10901,
+      10958,
+      10890,
+      15487,
+      15473,
+      15286,
+      15257,
+      10917,
+      10947,
+      10929,
+      10961,
+      10965,
+      25315,
+      27841
+    ],
+    "SHAMAN": [
+      16246,
+      16280,
+      17116,
+      10432,
+      16166,
+      16190,
+      17364,
+      16322,
+      16274,
+      10414,
+      10448,
+      10438,
+      10614,
+      25357,
+      10400,
+      10463,
+      10497,
+      25908,
+      16237,
+      8143
+    ],
+    "MAGE": [
+      12536,
+      12042,
+      12043,
+      11129,
+      11426,
+      22959,
+      11958,
+      12472,
+      27619,
+      11113,
+      10187,
+      10177,
+      10207,
+      10199,
+      12826,
+      12051,
+      10220,
+      10174,
+      10151,
+      10202
+    ],
+    "WARLOCK": [
+      17941,
+      17800,
+      18708,
+      18288,
+      18881,
+      18271,
+      11719,
+      11722,
+      11713,
+      11708,
+      11717,
+      11672,
+      11689,
+      11668,
+      18265,
+      19028,
+      17962,
+      11743,
+      25311,
+      17926
+    ],
+    "DRUID": [
+      16870,
+      17116,
+      5229,
+      9846,
+      22812,
+      29166,
+      16813,
+      16886,
+      17007,
+      16979,
+      9858,
+      9853,
+      9835,
+      9896,
+      9881,
+      9892,
+      9910,
+      9904,
+      25299,
+      25297,
+      24977
+    ],
+    "GENERAL": [
+      20007,
+      20004,
+      24427,
+      16954,
+      15600,
+      23723,
+      24658,
+      25891,
+      28866,
+      22888,
+      16609,
+      24425,
+      15366,
+      22817,
+      22818,
+      22820,
+      17538,
+      17539,
+      17549,
+      24363
+    ]
+  },
+  "spells": [
+    {
+      "spell_id": 642,
+      "valid": true,
+      "tw": {
+        "name": "聖盾術",
+        "icon": "spell_holy_divineintervention",
+        "has_aura": true,
+        "buff_text": "聖盾術免疫一切攻擊和法術，但 [S03 - 微調和超控被動 - 聖騎士: 你造成的所有傷害降低50% / 但你的攻擊間隔時間提高100%]。 持續10​秒",
+        "description": "聖盾術 75法力瞬發5​分鐘 冷卻需要 聖騎士需要等級 34 使聖騎士對所有的傷害和法術攻擊免疫，持續10秒，但是 [S03 - 微調和超控被動 - 聖騎士: 你造成的所有傷害降低50% / 攻擊間隔時間提高100%]。在受保護之後，聖盾術、保護祝福或聖佑術在1分鐘之內無法作用在你身上。"
+      },
+      "en": {
+        "name": "Divine Shield",
+        "icon": "spell_holy_divineintervention",
+        "has_aura": true,
+        "buff_text": "Divine ShieldImmune to all attacks and spells, but [S03 - Tuning and Overrides Passive - Paladin: reduces all damage you deal by 50% / increases the time between your attacks by 100%]. 10 seconds remaining",
+        "description": "Divine Shield 75 ManaInstant5 min cooldownRequires PaladinRequires level 34 Protects the paladin from all damage and spells for 10 sec, but [S03 - Tuning and Overrides Passive - Paladin: reduces all damage you deal by 50% / increases the time between your attacks by 100%].  Once protected, the target cannot be made invulnerable by Divine Shield, Divine Protection or Blessing of Protection again for 1 min."
+      }
+    },
+    {
+      "spell_id": 871,
+      "valid": true,
+      "tw": {
+        "name": "盾牆",
+        "icon": "ability_warrior_shieldwall",
+        "has_aura": true,
+        "buff_text": "盾牆傷害降低75%。 持續10​秒",
+        "description": "盾牆瞬發30​分鐘 冷卻需要 戰士需要等級 28 需要 防禦姿態使你在遭到近戰、遠程和法術攻擊時所承受的傷害值降低75%，持續10秒。"
+      },
+      "en": {
+        "name": "Shield Wall",
+        "icon": "ability_warrior_shieldwall",
+        "has_aura": true,
+        "buff_text": "Shield WallDamage reduced by 75%. 10 seconds remaining",
+        "description": "Shield WallInstant30 min cooldownRequires WarriorRequires level 28 Requires Defensive StanceReduces the damage taken from melee attacks, ranged attacks and spells by 75% for 10 sec."
+      }
+    },
+    {
+      "spell_id": 1006,
+      "valid": true,
+      "tw": {
+        "name": "心靈之火",
+        "icon": "spell_holy_innerfire",
+        "has_aura": true,
+        "buff_text": "心靈之火魔法護甲提高945點。 持續10​分鐘",
+        "description": "心靈之火 165法力 瞬發需要 牧師需要等級 40 聖潔的能量充滿施法者的體內，使護甲值提高945點。每次近戰、遠程傷害攻擊牧師將解除一次防護能量。持續10分鐘或直至防護能量被使用20次。"
+      },
+      "en": {
+        "name": "Inner Fire",
+        "icon": "spell_holy_innerfire",
+        "has_aura": true,
+        "buff_text": "Inner FireMagicIncreases armor by 945. 10 minutes remaining",
+        "description": "Inner Fire 165 Mana InstantRequires PriestRequires level 40 A burst of Holy energy fills the caster, increasing armor by 945.  Each melee or ranged damage hit against the priest will remove one charge.  Lasts 10 min or until 20 charges are used."
+      }
+    },
+    {
+      "spell_id": 1022,
+      "valid": true,
+      "tw": {
+        "name": "保護祝福",
+        "icon": "spell_holy_sealofprotection",
+        "has_aura": true,
+        "buff_text": "保護祝福魔法免疫物理攻擊。無法攻擊或使用物理技能。 持續6​秒",
+        "description": "保護祝福25法力30 碼範圍瞬發5​分鐘 冷卻需要 聖騎士需要等級 10 被施加此聖印的隊友將對一切物理攻擊免疫，同時也無法攻擊或使用物理技能，持續6秒。每個聖騎士在同一時間內只能給目標施加一種祝福，同類型的祝福不能重疊。在被聖佑術保護之後，聖盾術、保護祝福或聖佑術在1分鐘之內無法作用在該目標身上。"
+      },
+      "en": {
+        "name": "Blessing of Protection",
+        "icon": "spell_holy_sealofprotection",
+        "has_aura": true,
+        "buff_text": "Blessing of ProtectionMagicImmune to physical attacks.  Cannot attack or use physical abilities. 6 seconds remaining",
+        "description": "Blessing of Protection25 Mana30 yd rangeInstant5 min cooldownRequires PaladinRequires level 10 A targeted party member is protected from all physical attacks for 6 sec, but during that time they cannot attack or use physical abilities.  Players may only have one Blessing on them per Paladin at any one time.  Once protected, the target cannot be made invulnerable by Divine Shield, Divine Protection or Blessing of Protection again for 1 min."
+      }
+    },
+    {
+      "spell_id": 1044,
+      "valid": true,
+      "tw": {
+        "name": "自由祝福",
+        "icon": "spell_holy_sealofvalor",
+        "has_aura": true,
+        "buff_text": "自由祝福魔法對一切移動限制效果免疫。 持續10​秒",
+        "description": "自由祝福10% 法力 值30 碼範圍瞬發20​秒 冷卻需要 聖騎士需要等級 18 為友方目標施加祝福，使其免疫任何減緩移動速度的法術和技能效果，持續10秒。每個聖騎士在同一時間內只能給目標施加一種祝福，同類型的祝福不能重疊。"
+      },
+      "en": {
+        "name": "Blessing of Freedom",
+        "icon": "spell_holy_sealofvalor",
+        "has_aura": true,
+        "buff_text": "Blessing of FreedomMagicImmune to movement impairing effects. 10 seconds remaining",
+        "description": "Blessing of Freedom10% of base mana30 yd rangeInstant20 sec cooldownRequires PaladinRequires level 18 Places a Blessing on the friendly target, granting immunity to movement impairing effects for 10 sec.  Players may only have one Blessing on them per Paladin at any one time."
+      }
+    },
+    {
+      "spell_id": 1719,
+      "valid": true,
+      "tw": {
+        "name": "魯莽",
+        "icon": "ability_criticalstrike",
+        "has_aura": true,
+        "buff_text": "魯莽對恐懼效果免疫，致命一擊機率提高100%[，但受到的所有傷害提高20%]。 持續15​秒",
+        "description": "魯莽瞬發30​分鐘 冷卻需要 戰士需要等級 50 需要 狂暴姿態[S03 - 微調和超控被動 - 戰士: 戰士的致命一擊機率提高100% / 戰士大部分的攻擊都會造成致命一擊]，且在接下來的15秒內對恐懼效果免疫，但受到的所有傷害提高20%。"
+      },
+      "en": {
+        "name": "Recklessness",
+        "icon": "ability_criticalstrike",
+        "has_aura": true,
+        "buff_text": "RecklessnessImmune to Fear effects, 100% increased critical strike chance[, but all damage taken is increased by 20%]. 15 seconds remaining",
+        "description": "RecklessnessInstant30 min cooldownRequires WarriorRequires level 50 Requires Berserker Stance[S03 - Tuning and Overrides Passive - Warrior: The warrior will gain 100% increased critical strike chance / The warrior will cause critical hits with most attacks] and will be immune to Fear effects for the next 15 sec, but all damage taken is increased by 20%."
+      }
+    },
+    {
+      "spell_id": 1766,
+      "valid": true,
+      "tw": {
+        "name": "腳踢",
+        "icon": "ability_kick",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "腳踢25能量近戰範圍瞬發10​秒 冷卻需要 盜賊需要等級 12 用腳快速踢敵人，對其造成15點傷害，打斷其正在施放的法術，並使其在5秒內無法施放任何該系的法術。"
+      },
+      "en": {
+        "name": "Kick",
+        "icon": "ability_kick",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Kick25 EnergyMelee RangeInstant10 sec cooldownRequires RogueRequires level 12 A quick kick that injures a single foe for 15 damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for 5 sec."
+      }
+    },
+    {
+      "spell_id": 1856,
+      "valid": true,
+      "tw": {
+        "name": "消失",
+        "icon": "ability_vanish",
+        "has_aura": true,
+        "buff_text": "消失強化潛行。",
+        "description": "消失瞬發5​分鐘 冷卻需要 盜賊需要等級 22 施法材料: 閃光粉使盜賊消失，進入強化的潛行模式10秒。並且可解除移動限制效果。"
+      },
+      "en": {
+        "name": "Vanish",
+        "icon": "ability_vanish",
+        "has_aura": true,
+        "buff_text": "VanishImproved stealth.",
+        "description": "VanishInstant5 min cooldownRequires RogueRequires level 22 Reagents: Flash PowderAllows the rogue to vanish from sight, entering an improved stealth mode for 10 sec.  Also breaks movement impairing effects."
+      }
+    },
+    {
+      "spell_id": 2094,
+      "valid": true,
+      "tw": {
+        "name": "致盲",
+        "icon": "spell_shadow_mindsteal",
+        "has_aura": true,
+        "buff_text": "致盲中毒困惑。 持續10​秒",
+        "description": "致盲30能量10 碼範圍瞬發5​分鐘 冷卻需要 盜賊需要等級 34 施法材料: 致盲粉使目標暫時失明，在周圍盲目地遊蕩，持續最多10秒。任何對其造成的傷害都會解除此效果。"
+      },
+      "en": {
+        "name": "Blind",
+        "icon": "spell_shadow_mindsteal",
+        "has_aura": true,
+        "buff_text": "BlindPoisonDisoriented. 10 seconds remaining",
+        "description": "Blind30 Energy10 yd rangeInstant5 min cooldownRequires RogueRequires level 34 Reagents: Blinding PowderBlinds the target, causing it to wander disoriented for up to 10 sec.  Any damage caused will remove the effect."
+      }
+    },
+    {
+      "spell_id": 2565,
+      "valid": true,
+      "tw": {
+        "name": "盾牌格擋",
+        "icon": "ability_defend",
+        "has_aura": true,
+        "buff_text": "盾牌格擋下一次格擋攻擊的機率提高75%。 持續5​秒",
+        "description": "盾牌格擋 10怒氣瞬發5​秒 冷卻需要 戰士需要等級 16 需要 防禦姿態使你的格擋機率提高75%，效果持續5秒。最多只能格擋1次攻擊。"
+      },
+      "en": {
+        "name": "Shield Block",
+        "icon": "ability_defend",
+        "has_aura": true,
+        "buff_text": "Shield BlockBlock increased by 75% for next attack. 5 seconds remaining",
+        "description": "Shield Block 10 RageInstant cast5 sec cooldownRequires WarriorRequires level 16 Requires Defensive StanceIncreases chance to block by 75% for 5 sec, but will only block 1 attack."
+      }
+    },
+    {
+      "spell_id": 2983,
+      "valid": true,
+      "tw": {
+        "name": "疾跑",
+        "icon": "ability_rogue_sprint",
+        "has_aura": true,
+        "buff_text": "疾跑移動速度提高50%。 持續15​秒",
+        "description": "疾跑瞬發5​分鐘 冷卻需要 盜賊需要等級 10 使盜賊的移動速度提高50%，持續15秒。不會取消潛行狀態。"
+      },
+      "en": {
+        "name": "Sprint",
+        "icon": "ability_rogue_sprint",
+        "has_aura": true,
+        "buff_text": "SprintMovement speed increased by 50%. 15 seconds remaining",
+        "description": "SprintInstant5 min cooldownRequires RogueRequires level 10 Increases the rogue's movement speed by 50% for 15 sec.  Does not break stealth."
+      }
+    },
+    {
+      "spell_id": 3045,
+      "valid": true,
+      "tw": {
+        "name": "急速射擊",
+        "icon": "ability_hunter_runningshot",
+        "has_aura": true,
+        "buff_text": "急速射擊魔法提高40%遠程攻擊速度，[提高0%近戰攻擊速度]。 持續15​秒",
+        "description": "急速射擊 100法力瞬發5​分鐘 冷卻需要 獵人需要等級 26 提高40%遠程攻擊速度，，持續15秒。"
+      },
+      "en": {
+        "name": "Rapid Fire",
+        "icon": "ability_hunter_runningshot",
+        "has_aura": true,
+        "buff_text": "Rapid FireMagicIncreases ranged attack speed by 40%[and melee attack speed by 0%]. 15 seconds remaining",
+        "description": "Rapid Fire 100 ManaInstant5 min cooldownRequires HunterRequires level 26 Increases ranged attack speed by 40%  for 15 sec."
+      }
+    },
+    {
+      "spell_id": 5229,
+      "valid": true,
+      "tw": {
+        "name": "狂怒",
+        "icon": "ability_druid_enrage",
+        "has_aura": true,
+        "buff_text": "狂怒每秒獲得2點怒氣。[][基礎護甲值降低。] 持續10​秒",
+        "description": "狂怒瞬發1​分鐘 冷卻需要 德魯伊需要等級 12 需要 熊形態, 巨熊形態在10秒內產生20點怒氣，不過在熊形態下基礎護甲值降低27%，在巨熊形態下則降低16%。效果作用期間，德魯伊會被視為在戰鬥中。"
+      },
+      "en": {
+        "name": "Enrage",
+        "icon": "ability_druid_enrage",
+        "has_aura": true,
+        "buff_text": "EnrageGain 2 rage per second.[][Base armor reduced.] 10 seconds remaining",
+        "description": "EnrageInstant1 min cooldownRequires DruidRequires level 12 Requires Bear Form, Dire Bear FormGenerates 20 rage over 10 sec, but  reduces base armor by 27% in Bear Form and 16% in Dire Bear Form.  The druid is considered in combat  for the duration."
+      }
+    },
+    {
+      "spell_id": 5277,
+      "valid": true,
+      "tw": {
+        "name": "閃避",
+        "icon": "spell_shadow_shadowward",
+        "has_aura": true,
+        "buff_text": "閃避躲閃機率提高50%。 持續15​秒",
+        "description": "閃避瞬發5​分鐘 冷卻需要 盜賊需要等級 8 使盜賊的躲閃機率提高50%，持續15秒。"
+      },
+      "en": {
+        "name": "Evasion",
+        "icon": "spell_shadow_shadowward",
+        "has_aura": true,
+        "buff_text": "EvasionIncreases dodge chance by 50%. 15 seconds remaining",
+        "description": "EvasionInstant5 min cooldownRequires RogueRequires level 8 The rogue's dodge chance will increase by 50% for 15 sec."
+      }
+    },
+    {
+      "spell_id": 5384,
+      "valid": true,
+      "tw": {
+        "name": "假死",
+        "icon": "ability_rogue_feigndeath",
+        "has_aura": true,
+        "buff_text": "假死裝死。 持續6​分鐘",
+        "description": "假死 80法力瞬發30​秒 冷卻需要 獵人需要等級 30 假死，可能使敵人忽略你。持續最多6分鐘。"
+      },
+      "en": {
+        "name": "Feign Death",
+        "icon": "ability_rogue_feigndeath",
+        "has_aura": true,
+        "buff_text": "Feign DeathFeigning death. 6 minutes remaining",
+        "description": "Feign Death 80 ManaInstant30 sec cooldownRequires HunterRequires level 30 Feign death which may trick enemies into ignoring you.  Lasts up to 6 min."
+      }
+    },
+    {
+      "spell_id": 6552,
+      "valid": true,
+      "tw": {
+        "name": "拳擊",
+        "icon": "inv_gauntlets_04",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "拳擊10怒氣近戰範圍瞬發10​秒 冷卻需要 戰士需要等級 38 需要 狂暴姿態擊打目標，對其造成20點傷害，並且使其在4秒內不能施法。"
+      },
+      "en": {
+        "name": "Pummel",
+        "icon": "inv_gauntlets_04",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Pummel10 RageMelee RangeInstant cast10 sec cooldownRequires WarriorRequires level 38 Requires Berserker StancePummel the target for 20 damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for 4 sec."
+      }
+    },
+    {
+      "spell_id": 6572,
+      "valid": true,
+      "tw": {
+        "name": "復仇",
+        "icon": "ability_warrior_revenge",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "復仇5怒氣近戰範圍瞬發5​秒 冷卻需要 戰士需要等級 14 需要 近戰武器 需要 防禦姿態立即反擊敵人，對其造成12至14點傷害，並造成大量的威脅。復仇只有在成功格擋、躲閃或招架之後才能使用。"
+      },
+      "en": {
+        "name": "Revenge",
+        "icon": "ability_warrior_revenge",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Revenge5 RageMelee RangeInstant cast5 sec cooldownRequires WarriorRequires level 14 Requires Melee Weapon Requires Defensive StanceInstantly counterattack an enemy for 12 to 14 damage and a high amount of threat.   Revenge must follow a block, dodge or parry."
+      }
+    },
+    {
+      "spell_id": 6774,
+      "valid": true,
+      "tw": {
+        "name": "切割",
+        "icon": "ability_rogue_slicedice",
+        "has_aura": true,
+        "buff_text": "切割近戰攻擊速度提高30%。 持續6​秒",
+        "description": "切割25能量100 碼範圍瞬發需要 盜賊需要等級 42 終結技，使近戰攻擊速度提高30%。根據連擊點數的數量決定效果持續時間： 1點：9秒 2點：12秒 3點：15秒 4點：18秒 5點：21秒"
+      },
+      "en": {
+        "name": "Slice and Dice",
+        "icon": "ability_rogue_slicedice",
+        "has_aura": true,
+        "buff_text": "Slice and DiceMelee attack speed increased by 30%. 6 seconds remaining",
+        "description": "Slice and Dice25 Energy100 yd rangeInstantRequires RogueRequires level 42 Finishing move that increases melee attack speed by 30%.  Lasts longer per combo point: 1 point  : 9 seconds 2 points: 12 seconds 3 points: 15 seconds 4 points: 18 seconds 5 points: 21 seconds"
+      }
+    },
+    {
+      "spell_id": 6788,
+      "valid": true,
+      "tw": {
+        "name": "虛弱靈魂",
+        "icon": "spell_holy_ashestoashes",
+        "has_aura": true,
+        "buff_text": "虛弱靈魂無法被施放真言術：盾。 持續15​秒",
+        "description": "虛弱靈魂 無限範圍 瞬發需要 牧師需要 獵豹形態"
+      },
+      "en": {
+        "name": "Weakened Soul",
+        "icon": "spell_holy_ashestoashes",
+        "has_aura": true,
+        "buff_text": "Weakened SoulCannot be Power Word: Shielded. 15 seconds remaining",
+        "description": "Weakened Soul Unlimited range InstantRequires PriestRequires Cat Form"
+      }
+    },
+    {
+      "spell_id": 6940,
+      "valid": true,
+      "tw": {
+        "name": "犧牲祝福",
+        "icon": "spell_holy_sealofsacrifice",
+        "has_aura": true,
+        "buff_text": "犧牲祝福魔法每次被擊中時，聖騎士都將分擔45點傷害。 持續30​秒",
+        "description": "犧牲祝福80法力30 碼範圍瞬發需要 聖騎士需要等級 46 為小隊成員施加祝福，每次該隊友被擊中時，聖騎士都將分擔45點傷害，持續30秒。每個聖騎士在同一時間內只能給目標施加一種祝福，同類型的祝福不能重疊。"
+      },
+      "en": {
+        "name": "Blessing of Sacrifice",
+        "icon": "spell_holy_sealofsacrifice",
+        "has_aura": true,
+        "buff_text": "Blessing of SacrificeMagicTransfers 45 damage taken per hit to the paladin. 30 seconds remaining",
+        "description": "Blessing of Sacrifice80 Mana30 yd rangeInstantRequires PaladinRequires level 46 Places a Blessing on the party member, transfering 45 damage taken per hit to the caster.  Lasts 30 sec.  Players may only have one Blessing on them per Paladin at any one time."
+      }
+    },
+    {
+      "spell_id": 8143,
+      "valid": true,
+      "tw": {
+        "name": "戰慄圖騰",
+        "icon": "spell_nature_tremortotem",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "戰慄圖騰 60法力 瞬發需要 薩滿需要等級 18 工具: 大地圖騰在施法者身邊召喚一個生命力為5點的戰慄圖騰，它會震動附近的地面，驅散半徑30碼範圍內所有隊友身上的恐懼、魅惑和催眠效果。持續2分鐘。"
+      },
+      "en": {
+        "name": "Tremor Totem",
+        "icon": "spell_nature_tremortotem",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Tremor Totem 60 Mana InstantRequires ShamanRequires level 18 Tools: Earth TotemSummons a Tremor Totem with 5 health at the feet of the caster that shakes the ground around it, removing Fear, Charm and Sleep effects from party members within 30 yards.  Lasts 2 min."
+      }
+    },
+    {
+      "spell_id": 8643,
+      "valid": true,
+      "tw": {
+        "name": "腎擊",
+        "icon": "ability_rogue_kidneyshot",
+        "has_aura": true,
+        "buff_text": "腎擊昏迷。 持續1​秒",
+        "description": "腎擊25能量近戰範圍瞬發20​秒 冷卻需要 盜賊需要等級 50 需要 近戰武器終結技，使目標昏迷。根據連擊點數的數量決定效果持續時間： 1點：2秒 2點：3秒 3點：4秒 4點：5秒 5點：6秒"
+      },
+      "en": {
+        "name": "Kidney Shot",
+        "icon": "ability_rogue_kidneyshot",
+        "has_aura": true,
+        "buff_text": "Kidney ShotStunned. 1 second remaining",
+        "description": "Kidney Shot25 EnergyMelee RangeInstant20 sec cooldownRequires RogueRequires level 50 Requires Melee WeaponFinishing move that stuns the target.  Lasts longer per combo point: 1 point  : 2 seconds 2 points: 3 seconds 3 points: 4 seconds 4 points: 5 seconds 5 points: 6 seconds"
+      }
+    },
+    {
+      "spell_id": 9835,
+      "valid": true,
+      "tw": {
+        "name": "月火術",
+        "icon": "spell_nature_starfall",
+        "has_aura": true,
+        "buff_text": "月火術魔法每3秒96點秘法傷害。 持續12​秒",
+        "description": "月火術 等級60375法力30 碼範圍瞬發需要 德魯伊需要等級 58 灼燒敵人，對其造成195至228點傷害，並在12秒內造成額外的384點秘法傷害。"
+      },
+      "en": {
+        "name": "Moonfire",
+        "icon": "spell_nature_starfall",
+        "has_aura": true,
+        "buff_text": "MoonfireMagic96 Arcane damage every 3 seconds. 12 seconds remaining",
+        "description": "Moonfire Level 60375 Mana30 yd rangeInstantRequires DruidRequires level 58 Burns the enemy for 195 to 228 Arcane damage and then an additional 384 Arcane damage over 12 sec."
+      }
+    },
+    {
+      "spell_id": 9846,
+      "valid": true,
+      "tw": {
+        "name": "猛虎之怒",
+        "icon": "ability_mount_jungletiger",
+        "has_aura": true,
+        "buff_text": "猛虎之怒傷害提高40點。 持續6​秒",
+        "description": "猛虎之怒 30能量瞬發1​秒 冷卻需要 德魯伊需要等級 60 需要 獵豹形態使你對目標造成的傷害提高40點，持續6秒。"
+      },
+      "en": {
+        "name": "Tiger's Fury",
+        "icon": "ability_mount_jungletiger",
+        "has_aura": true,
+        "buff_text": "Tiger's FuryIncreases damage done by 40. 6 seconds remaining",
+        "description": "Tiger's Fury 30 EnergyInstant1 sec cooldownRequires DruidRequires level 60 Requires Cat FormIncreases damage done by 40 for 6 sec."
+      }
+    },
+    {
+      "spell_id": 9853,
+      "valid": true,
+      "tw": {
+        "name": "糾纏根鬚",
+        "icon": "spell_nature_stranglevines",
+        "has_aura": true,
+        "buff_text": "糾纏根鬚魔法被纏繞，造成每3秒30點自然傷害。 持續27​秒",
+        "description": "糾纏根鬚125法力30 碼範圍1.5​秒 施法時間需要 德魯伊需要等級 58 將目標固定在原地，並在27秒內對其造成總計270點自然傷害。任何傷害都有可能終止此效果。只能在戶外使用。"
+      },
+      "en": {
+        "name": "Entangling Roots",
+        "icon": "spell_nature_stranglevines",
+        "has_aura": true,
+        "buff_text": "Entangling RootsMagicRooted.  Causes 30 Nature damage every 3 seconds. 27 seconds remaining",
+        "description": "Entangling Roots125 Mana30 yd range1.5 sec castRequires DruidRequires level 58 Roots the target in place and causes 270 Nature damage over 27 sec.  Damage caused may interrupt the effect.  Only useable outdoors."
+      }
+    },
+    {
+      "spell_id": 9858,
+      "valid": true,
+      "tw": {
+        "name": "癒合",
+        "icon": "spell_nature_resistnature",
+        "has_aura": true,
+        "buff_text": "癒合魔法每3秒治療152點傷害。 持續21​秒",
+        "description": "癒合 等級60880法力40 碼範圍2​秒 施法時間需要 德魯伊需要等級 60 治療友方目標，恢復1003至1119點生命力，並在21秒內恢復額外的1064點生命力。"
+      },
+      "en": {
+        "name": "Regrowth",
+        "icon": "spell_nature_resistnature",
+        "has_aura": true,
+        "buff_text": "RegrowthMagicHeals 152 every 3 seconds. 21 seconds remaining",
+        "description": "Regrowth Level 60880 Mana40 yd range2 sec castRequires DruidRequires level 60 Heals a friendly target for 1003 to 1119 and another 1064 over 21 sec."
+      }
+    },
+    {
+      "spell_id": 9881,
+      "valid": true,
+      "tw": {
+        "name": "槌擊",
+        "icon": "ability_druid_maul",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "槌擊15怒氣近戰範圍下一個近戰需要 德魯伊需要等級 58 需要 熊形態, 巨熊形態使德魯伊的下一次攻擊造成額外的128點傷害。"
+      },
+      "en": {
+        "name": "Maul",
+        "icon": "ability_druid_maul",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Maul15 RageMelee RangeNext MeleeRequires DruidRequires level 58 Requires Bear Form, Dire Bear FormIncreases the druid's next attack by 128 damage."
+      }
+    },
+    {
+      "spell_id": 9892,
+      "valid": true,
+      "tw": {
+        "name": "畏縮",
+        "icon": "ability_druid_cower",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "畏縮20能量近戰範圍瞬發10​秒 冷卻需要 德魯伊需要等級 52 需要 獵豹形態在戰鬥中畏縮，不造成任何傷害，但是可以大量減少你的威脅值，降低敵人攻擊你的可能性。"
+      },
+      "en": {
+        "name": "Cower",
+        "icon": "ability_druid_cower",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Cower20 EnergyMelee RangeInstant10 sec cooldownRequires DruidRequires level 52 Requires Cat FormCower, causing no damage but lowering your threat a large amount, making the enemy less likely to attack you."
+      }
+    },
+    {
+      "spell_id": 9896,
+      "valid": true,
+      "tw": {
+        "name": "撕扯",
+        "icon": "ability_ghoulfrenzy",
+        "has_aura": true,
+        "buff_text": "撕扯每2秒因流血受到傷害。 持續12​秒",
+        "description": "撕扯30能量近戰範圍瞬發需要 德魯伊需要等級 60 需要 獵豹形態終結技，使目標在一段時間內受到持續的傷害。根據連擊點數和你的攻擊強度決定傷害量： 1點：12秒內[6 * 1 * (45)]點傷害。 2點：12秒內[6 * 1 * (73)]點傷害。 3點：12秒內[6 * 1 * (101)]點傷害。 4點：12秒內[6 * 1 * (129)]點傷害。 5點：12秒內[6 * 1 * (157)]點傷害。"
+      },
+      "en": {
+        "name": "Rip",
+        "icon": "ability_ghoulfrenzy",
+        "has_aura": true,
+        "buff_text": "RipBleed damage every 2 seconds. 12 seconds remaining",
+        "description": "Rip30 EnergyMelee RangeInstantRequires DruidRequires level 60 Requires Cat FormFinishing move that causes damage over time.  Damage increases per combo point and by your Attack Power: 1 point  : [6 * 1 * (45)] damage over 12 sec. 2 points: [6 * 1 * (73)] damage over 12 sec. 3 points: [6 * 1 * (101)] damage over 12 sec. 4 points: [6 * 1 * (129)] damage over 12 sec. 5 points: [6 * 1 * (157)] damage over 12 sec."
+      }
+    },
+    {
+      "spell_id": 9904,
+      "valid": true,
+      "tw": {
+        "name": "掃擊",
+        "icon": "ability_druid_disembowel",
+        "has_aura": true,
+        "buff_text": "掃擊因流血每3秒受到32點傷害。 持續9​秒",
+        "description": "掃擊40能量近戰範圍瞬發需要 德魯伊需要等級 54 需要 獵豹形態對目標造成58點傷害，並在9秒內造成總計96點額外傷害。獎勵1個連擊點數。"
+      },
+      "en": {
+        "name": "Rake",
+        "icon": "ability_druid_disembowel",
+        "has_aura": true,
+        "buff_text": "RakeBleeding for 32 damage every 3 seconds. 9 seconds remaining",
+        "description": "Rake40 EnergyMelee RangeInstantRequires DruidRequires level 54 Requires Cat FormRake the target for 58 damage and an additional 96 damage over 9 sec.  Awards 1 combo point."
+      }
+    },
+    {
+      "spell_id": 9910,
+      "valid": true,
+      "tw": {
+        "name": "荊棘術",
+        "icon": "spell_nature_thorns",
+        "has_aura": true,
+        "buff_text": "荊棘術魔法對攻擊者造成18點自然傷害。 持續10​分鐘",
+        "description": "荊棘術320法力30 碼範圍瞬發需要 德魯伊需要等級 54 使友方目標身上環繞著荊棘，對任何使用近戰手段擊中被保護者的敵人造成18點自然傷害，持續10分鐘。"
+      },
+      "en": {
+        "name": "Thorns",
+        "icon": "spell_nature_thorns",
+        "has_aura": true,
+        "buff_text": "ThornsMagicCauses 18 Nature damage to attackers. 10 minutes remaining",
+        "description": "Thorns320 Mana30 yd rangeInstantRequires DruidRequires level 54 Thorns sprout from the friendly target causing 18 Nature damage to attackers when hit.  Lasts 10 min."
+      }
+    },
+    {
+      "spell_id": 10060,
+      "valid": true,
+      "tw": {
+        "name": "注入能量",
+        "icon": "spell_holy_powerinfusion",
+        "has_aura": true,
+        "buff_text": "注入能量魔法提高法術傷害及治療效果20%。 持續15​秒",
+        "description": "注入能量天賦20% 法力 值30 碼範圍瞬發3​分鐘 冷卻需要 牧師對目標注入能量，使他們的法術傷害和法術治療提高20%。持續15秒。"
+      },
+      "en": {
+        "name": "Power Infusion",
+        "icon": "spell_holy_powerinfusion",
+        "has_aura": true,
+        "buff_text": "Power InfusionMagicSpell damage and healing done increased by 20%. 15 seconds remaining",
+        "description": "Power InfusionTalent20% of base mana30 yd rangeInstant3 min cooldownRequires PriestInfuses the target with power, increasing their spell damage and healing by 20%.  Lasts 15 sec."
+      }
+    },
+    {
+      "spell_id": 10151,
+      "valid": true,
+      "tw": {
+        "name": "火球術",
+        "icon": "spell_fire_flamebolt",
+        "has_aura": true,
+        "buff_text": "火球術每2秒18點火焰傷害。 持續8​秒",
+        "description": "火球術 等級60395法力35 碼範圍3.5​秒 施法時間需要 法師需要等級 60 發射一枚火球攻擊目標，對其造成561至715點火焰傷害，並在8秒內造成額外的72點傷害。"
+      },
+      "en": {
+        "name": "Fireball",
+        "icon": "spell_fire_flamebolt",
+        "has_aura": true,
+        "buff_text": "Fireball18 Fire damage every 2 seconds. 8 seconds remaining",
+        "description": "Fireball Level 60395 Mana35 yd range3.5 sec castRequires MageRequires level 60 Hurls a fiery ball that causes 561 to 715 Fire damage and an additional 72 Fire damage over 8 sec."
+      }
+    },
+    {
+      "spell_id": 10174,
+      "valid": true,
+      "tw": {
+        "name": "魔法抑制",
+        "icon": "spell_nature_abolishmagic",
+        "has_aura": true,
+        "buff_text": "魔法抑制魔法降低法術傷害，最多90點。 降低法術治療效果，最多180點。 持續10​分鐘",
+        "description": "魔法抑制500法力30 碼範圍瞬發需要 法師需要等級 60 降低施放於目標小隊成員身上的魔法效果，使其受到的法術傷害降低最多90點，治療法術恢復生命力的效果降低最多180點，持續10分鐘。"
+      },
+      "en": {
+        "name": "Dampen Magic",
+        "icon": "spell_nature_abolishmagic",
+        "has_aura": true,
+        "buff_text": "Dampen MagicMagicReduces magic damage taken by up to 90 and healing by up to 180. 10 minutes remaining",
+        "description": "Dampen Magic500 Mana30 yd rangeInstantRequires MageRequires level 60 Dampens magic used against the targeted party member, decreasing damage taken from spells by up to 90 and healing spells by up to 180.  Lasts 10 min."
+      }
+    },
+    {
+      "spell_id": 10177,
+      "valid": true,
+      "tw": {
+        "name": "防護冰霜結界",
+        "icon": "spell_frost_frostward",
+        "has_aura": true,
+        "buff_text": "防護冰霜結界魔法吸收冰霜傷害。 持續30​秒",
+        "description": "防護冰霜結界 255法力瞬發30​秒 冷卻需要 法師需要等級 52 吸收675點冰霜傷害，持續30秒。"
+      },
+      "en": {
+        "name": "Frost Ward",
+        "icon": "spell_frost_frostward",
+        "has_aura": true,
+        "buff_text": "Frost WardMagicAbsorbs Frost damage. 30 seconds remaining",
+        "description": "Frost Ward 255 ManaInstant30 sec cooldownRequires MageRequires level 52 Absorbs 675 Frost damage.  Lasts 30 sec."
+      }
+    },
+    {
+      "spell_id": 10187,
+      "valid": true,
+      "tw": {
+        "name": "暴風雪",
+        "icon": "spell_frost_icestorm",
+        "has_aura": true,
+        "buff_text": "暴風雪每1秒149點冰霜傷害。 持續8​秒",
+        "description": "暴風雪 等級601400法力30 碼範圍瞄准 (8​秒 施法時間)需要 法師需要等級 60 寒冰的裂片墜落在目標區域，在8秒內造成總計[149 * 8 * (1)]點冰霜傷害。"
+      },
+      "en": {
+        "name": "Blizzard",
+        "icon": "spell_frost_icestorm",
+        "has_aura": true,
+        "buff_text": "Blizzard149 Frost damage every 1 second. 8 seconds remaining",
+        "description": "Blizzard Level 601400 Mana30 yd rangeChanneled (8 sec cast)Requires MageRequires level 60 Ice shards pelt the target area doing [149 * 8 * (1)] Frost damage over 8 sec."
+      }
+    },
+    {
+      "spell_id": 10199,
+      "valid": true,
+      "tw": {
+        "name": "火焰衝擊",
+        "icon": "spell_fire_fireball",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "火焰衝擊 等級60340法力20 碼範圍瞬發8​秒 冷卻需要 法師需要等級 54 施放火焰衝擊敵人，對其造成446至524點火焰傷害。"
+      },
+      "en": {
+        "name": "Fire Blast",
+        "icon": "spell_fire_fireball",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Fire Blast Level 60340 Mana20 yd rangeInstant8 sec cooldownRequires MageRequires level 54 Blasts the enemy for 446 to 524 Fire damage."
+      }
+    },
+    {
+      "spell_id": 10202,
+      "valid": true,
+      "tw": {
+        "name": "魔爆術",
+        "icon": "spell_nature_wispsplode",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "魔爆術 等級60390法力 瞬發需要 法師需要等級 54 製造一次以施法者為中心的魔法爆炸，對半徑10碼範圍內的所有目標造成249至270點秘法傷害。"
+      },
+      "en": {
+        "name": "Arcane Explosion",
+        "icon": "spell_nature_wispsplode",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Arcane Explosion Level 60390 Mana InstantRequires MageRequires level 54 Causes an explosion of arcane magic around the caster, causing 249 to 270 Arcane damage to all targets within 10 yards."
+      }
+    },
+    {
+      "spell_id": 10207,
+      "valid": true,
+      "tw": {
+        "name": "灼燒",
+        "icon": "spell_fire_soulburn",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "灼燒 等級60150法力30 碼範圍1.5​秒 施法時間需要 法師需要等級 58 灼燒敵人，對其造成237至280點火焰傷害。"
+      },
+      "en": {
+        "name": "Scorch",
+        "icon": "spell_fire_soulburn",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Scorch Level 60150 Mana30 yd range1.5 sec castRequires MageRequires level 58 Scorch the enemy for 237 to 280 Fire damage."
+      }
+    },
+    {
+      "spell_id": 10220,
+      "valid": true,
+      "tw": {
+        "name": "冰甲術",
+        "icon": "spell_frost_frostarmor02",
+        "has_aura": true,
+        "buff_text": "冰甲術魔法使護甲提高560點，冰霜抗性提高15點，並可令攻擊者減速。 持續30​分鐘",
+        "description": "冰甲術 500法力 瞬發需要 法師需要等級 60 使護甲值提高560點，冰霜抗性提高15點。如果敵人使用近戰武器攻擊施法者，他們的移動速度就有可能被降低30%，攻擊間隔時間延長25%，持續5秒。同一時間內法師只能擁有一種護甲法術。冰甲術可持續30分鐘。"
+      },
+      "en": {
+        "name": "Ice Armor",
+        "icon": "spell_frost_frostarmor02",
+        "has_aura": true,
+        "buff_text": "Ice ArmorMagicIncreases Armor by 560, Frost resistance by 15 and may slow attackers. 30 minutes remaining",
+        "description": "Ice Armor 500 Mana InstantRequires MageRequires level 60 Increases Armor by 560 and frost resistance by 15.   If an enemy strikes the caster, they may have their movement slowed by 30% and the time between their attacks increased by 25% for 5 sec.  Only one type of Armor spell can be active on the Mage at any time.  Lasts 30 min."
+      }
+    },
+    {
+      "spell_id": 10308,
+      "valid": true,
+      "tw": {
+        "name": "制裁之錘",
+        "icon": "spell_holy_sealofmight",
+        "has_aura": true,
+        "buff_text": "制裁之錘魔法昏迷。 持續6​秒",
+        "description": "制裁之錘100法力10 碼範圍瞬發1​分鐘 冷卻需要 聖騎士需要等級 54 使目標昏迷6秒。"
+      },
+      "en": {
+        "name": "Hammer of Justice",
+        "icon": "spell_holy_sealofmight",
+        "has_aura": true,
+        "buff_text": "Hammer of JusticeMagicStunned. 6 seconds remaining",
+        "description": "Hammer of Justice100 Mana10 yd rangeInstant1 min cooldownRequires PaladinRequires level 54 Stuns the target for 6 sec."
+      }
+    },
+    {
+      "spell_id": 10326,
+      "valid": true,
+      "tw": {
+        "name": "超渡不死生物",
+        "icon": "spell_holy_turnundead",
+        "has_aura": true,
+        "buff_text": "超渡不死生物被強迫逃跑。 持續20​秒",
+        "description": "超渡不死生物75法力20 碼範圍1.5​秒 施法時間30​秒 冷卻需要 聖騎士需要等級 52 目標不死族將被強迫逃跑，最多20秒。任何傷害將會中止此效果。最多只能同時超渡一個目標。"
+      },
+      "en": {
+        "name": "Turn Undead",
+        "icon": "spell_holy_turnundead",
+        "has_aura": true,
+        "buff_text": "Turn UndeadCompelled to flee. 20 seconds remaining",
+        "description": "Turn Undead75 Mana20 yd range1.5 sec cast30 sec cooldownRequires PaladinRequires level 52 The targeted undead enemy will be compelled to flee for up to 20 sec.  Damage caused may interrupt the effect.  Only one target can be turned at a time."
+      }
+    },
+    {
+      "spell_id": 10400,
+      "valid": true,
+      "tw": {
+        "name": "石化武器（被動）",
+        "icon": "spell_nature_rockbiter",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "石化武器（被動）需要 薩滿需要等級 1"
+      },
+      "en": {
+        "name": "Rockbiter Weapon (Passive)",
+        "icon": "spell_nature_rockbiter",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Rockbiter Weapon (Passive)Requires ShamanRequires level 1"
+      }
+    },
+    {
+      "spell_id": 10414,
+      "valid": true,
+      "tw": {
+        "name": "地震術",
+        "icon": "spell_nature_earthshock",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "地震術 等級60450法力20 碼範圍瞬發6​秒 冷卻需要 薩滿需要等級 60 立即以震撼性的力量攻擊目標，對其造成517至545點自然傷害，並打斷敵人施法，使其在2秒內不能施放同系法術。產生大量威脅值。"
+      },
+      "en": {
+        "name": "Earth Shock",
+        "icon": "spell_nature_earthshock",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Earth Shock Level 60450 Mana20 yd rangeInstant6 sec cooldownRequires ShamanRequires level 60 Instantly shocks the target with concussive force, causing 517 to 545 Nature damage.  It also interrupts spellcasting and prevents any spell in that school from being cast for 2 sec.  Causes a high amount of threat."
+      }
+    },
+    {
+      "spell_id": 10432,
+      "valid": true,
+      "tw": {
+        "name": "閃電之盾",
+        "icon": "spell_nature_lightningshield",
+        "has_aura": true,
+        "buff_text": "閃電之盾魔法在被擊中後對攻擊者造成198點自然傷害。 持續10​分鐘",
+        "description": "閃電之盾 370法力 瞬發需要 薩滿需要等級 56 施法者被3個閃電球環繞。如果施法者受到了近戰、遠程或法術傷害，則攻擊者會受到198點自然傷害，並會消耗掉一個閃電球。一個攻擊者在短期內只會受到一次反噬傷害。持續10分鐘。（3.5秒 冷卻）"
+      },
+      "en": {
+        "name": "Lightning Shield",
+        "icon": "spell_nature_lightningshield",
+        "has_aura": true,
+        "buff_text": "Lightning ShieldMagicCauses 198 Nature damage to attacker on hit. 10 minutes remaining",
+        "description": "Lightning Shield 370 Mana InstantRequires ShamanRequires level 56 The caster is surrounded by 3 balls of lightning.  When a spell, melee or ranged attack hits the caster, the attacker will be struck for 198 Nature damage.  This expends one lightning ball.  Only one ball will fire every few seconds.  Lasts 10 min. (3.5s cooldown)"
+      }
+    },
+    {
+      "spell_id": 10438,
+      "valid": true,
+      "tw": {
+        "name": "灼熱圖騰",
+        "icon": "spell_fire_searingtotem",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "灼熱圖騰 170法力 瞬發需要 薩滿需要等級 60 工具: 火焰圖騰在施法者身邊召喚出一個生命力為5的灼熱圖騰，持續55秒。它可以頻繁攻擊半徑20碼範圍內的某個敵人，每次對其造成40至54點火焰傷害。"
+      },
+      "en": {
+        "name": "Searing Totem",
+        "icon": "spell_fire_searingtotem",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Searing Totem 170 Mana InstantRequires ShamanRequires level 60 Tools: Fire TotemSummons a Searing Totem with 5 health at your feet for 55 sec that repeatedly attacks an enemy within 20 yards for 40 to 54 Fire damage."
+      }
+    },
+    {
+      "spell_id": 10448,
+      "valid": true,
+      "tw": {
+        "name": "烈焰震擊",
+        "icon": "spell_fire_flameshock",
+        "has_aura": true,
+        "buff_text": "烈焰震擊魔法每3秒64點火焰傷害。 持續12​秒",
+        "description": "烈焰震擊 等級60345法力20 碼範圍瞬發6​秒 冷卻需要 薩滿需要等級 52 立刻用火焰燃燒目標，對其造成245點火焰傷害，並在隨後的12秒內造成總計256點火焰傷害。"
+      },
+      "en": {
+        "name": "Flame Shock",
+        "icon": "spell_fire_flameshock",
+        "has_aura": true,
+        "buff_text": "Flame ShockMagic64 Fire damage every 3 seconds. 12 seconds remaining",
+        "description": "Flame Shock Level 60345 Mana20 yd rangeInstant6 sec cooldownRequires ShamanRequires level 52 Instantly sears the target with fire, causing 245 Fire damage immediately and 256 Fire damage over 12 sec."
+      }
+    },
+    {
+      "spell_id": 10463,
+      "valid": true,
+      "tw": {
+        "name": "治療之泉圖騰",
+        "icon": "inv_spear_04",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "治療之泉圖騰 80法力 瞬發需要 薩滿需要等級 60 工具: 水之圖騰在施法者身邊召喚出一個生命力為5點的治療之泉圖騰，每2秒對半徑20碼範圍內的所有小隊成員恢復14點生命力，持續1分鐘。"
+      },
+      "en": {
+        "name": "Healing Stream Totem",
+        "icon": "inv_spear_04",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Healing Stream Totem 80 Mana InstantRequires ShamanRequires level 60 Tools: Water TotemSummons a Healing Stream Totem with 5 health at the feet of the caster for 1 min that heals group members within 20 yards for 14 every 2 seconds."
+      }
+    },
+    {
+      "spell_id": 10497,
+      "valid": true,
+      "tw": {
+        "name": "法力之泉圖騰",
+        "icon": "spell_nature_manaregentotem",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "法力之泉圖騰 100法力 瞬發需要 薩滿需要等級 56 工具: 水之圖騰在施法者身邊召喚一個生命力為5點的法力之泉圖騰，持續1分鐘。它可以為半徑20碼範圍內的小隊成員每2秒恢復10點法力。"
+      },
+      "en": {
+        "name": "Mana Spring Totem",
+        "icon": "spell_nature_manaregentotem",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Mana Spring Totem 100 Mana InstantRequires ShamanRequires level 56 Tools: Water TotemSummons a Mana Spring Totem with 5 health at the feet of the caster for 1 min that restores 10 mana every 2 seconds to group members within 20 yards."
+      }
+    },
+    {
+      "spell_id": 10614,
+      "valid": true,
+      "tw": {
+        "name": "風怒圖騰",
+        "icon": "spell_nature_windfury",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "風怒圖騰 250法力 瞬發需要 薩滿需要等級 52 工具: 空氣圖騰在施法者身邊召喚一個生命力為5點的風怒圖騰。它可以使半徑20碼範圍內的所有小隊成員的主手武器附帶風怒效果，每次命中敵人時都有20%的機率令攻擊者獲得額外的1次攻擊機會，並且該攻擊的近戰攻擊強度提高(315 * 1)點，持續2分鐘。"
+      },
+      "en": {
+        "name": "Windfury Totem",
+        "icon": "spell_nature_windfury",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Windfury Totem 250 Mana InstantRequires ShamanRequires level 52 Tools: Air TotemSummons a Windfury Totem with 5 health at the feet of the caster.  The totem enchants all party members main-hand weapons with wind, if they are within 20 yards.  Each hit has a 20% chance of granting the attacker 1 extra attack with (315 * 1) extra melee attack power.  Lasts 2 min."
+      }
+    },
+    {
+      "spell_id": 10890,
+      "valid": true,
+      "tw": {
+        "name": "心靈尖嘯",
+        "icon": "spell_shadow_psychicscream",
+        "has_aura": true,
+        "buff_text": "心靈尖嘯恐懼地逃跑。 持續8​秒",
+        "description": "心靈尖嘯 210法力瞬發30​秒 冷卻需要 牧師需要等級 56 施法者發出心靈尖嘯，使附近半徑8碼範圍內的5個敵人逃跑，持續8秒。逃跑中的目標受到傷害則可能中斷此效果。"
+      },
+      "en": {
+        "name": "Psychic Scream",
+        "icon": "spell_shadow_psychicscream",
+        "has_aura": true,
+        "buff_text": "Psychic ScreamRunning in Fear. 8 seconds remaining",
+        "description": "Psychic Scream 210 ManaInstant30 sec cooldownRequires PriestRequires level 56 The caster lets out a psychic scream, causing 5 enemies within 8 yards to flee for 8 sec.  Damage caused may interrupt the effect."
+      }
+    },
+    {
+      "spell_id": 10901,
+      "valid": true,
+      "tw": {
+        "name": "真言術：盾",
+        "icon": "spell_holy_powerwordshield",
+        "has_aura": true,
+        "buff_text": "真言術：盾魔法吸收傷害。 持續30​秒",
+        "description": "真言術：盾 等級60500法力40 碼範圍瞬發4​秒 冷卻需要 牧師需要等級 60 立即為隊友加上魔法護盾，可吸收942點傷害，持續30秒。只要護盾存在，受保護者的施法就不會被傷害打斷。目標在被加上護盾之後的15秒內無法再被加上護盾。"
+      },
+      "en": {
+        "name": "Power Word: Shield",
+        "icon": "spell_holy_powerwordshield",
+        "has_aura": true,
+        "buff_text": "Power Word: ShieldMagicAbsorbs damage. 30 seconds remaining",
+        "description": "Power Word: Shield Level 60500 Mana40 yd rangeInstant4 sec cooldownRequires PriestRequires level 60 Draws on the soul of the party member to shield them, absorbing 942 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec."
+      }
+    },
+    {
+      "spell_id": 10917,
+      "valid": true,
+      "tw": {
+        "name": "快速治療",
+        "icon": "spell_holy_flashheal",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "快速治療 等級60380法力40 碼範圍1.5​秒 施法時間需要 牧師需要等級 56 治療友方目標，恢復828至975點生命力。"
+      },
+      "en": {
+        "name": "Flash Heal",
+        "icon": "spell_holy_flashheal",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Flash Heal Level 60380 Mana40 yd range1.5 sec castRequires PriestRequires level 56 Heals a friendly target for 828 to 975."
+      }
+    },
+    {
+      "spell_id": 10929,
+      "valid": true,
+      "tw": {
+        "name": "恢復",
+        "icon": "spell_holy_renew",
+        "has_aura": true,
+        "buff_text": "恢復魔法每3秒治療162點傷害。 持續15​秒",
+        "description": "恢復365法力40 碼範圍瞬發需要 牧師需要等級 56 治療目標，在15秒內恢復總計810點生命力。"
+      },
+      "en": {
+        "name": "Renew",
+        "icon": "spell_holy_renew",
+        "has_aura": true,
+        "buff_text": "RenewMagicHealing 162 damage every 3 seconds. 15 seconds remaining",
+        "description": "Renew365 Mana40 yd rangeInstantRequires PriestRequires level 56 Heals the target of 810 damage over 15 sec."
+      }
+    },
+    {
+      "spell_id": 10947,
+      "valid": true,
+      "tw": {
+        "name": "心靈震爆",
+        "icon": "spell_shadow_unholyfrenzy",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "心靈震爆 等級60350法力30 碼範圍1.5​秒 施法時間8​秒 冷卻需要 牧師需要等級 58 用暗影魔法衝擊敵人，對敵人造成508至537點暗影傷害，同時產生很高的威脅值。"
+      },
+      "en": {
+        "name": "Mind Blast",
+        "icon": "spell_shadow_unholyfrenzy",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Mind Blast Level 60350 Mana30 yd range1.5 sec cast8 sec cooldownRequires PriestRequires level 58 Blasts the target for 508 to 537 Shadow damage, but causes a high amount of threat."
+      }
+    },
+    {
+      "spell_id": 10958,
+      "valid": true,
+      "tw": {
+        "name": "暗影防護",
+        "icon": "spell_shadow_antishadow",
+        "has_aura": true,
+        "buff_text": "暗影防護魔法暗影抗性提高60點。 持續10​分鐘",
+        "description": "暗影防護650法力30 碼範圍瞬發需要 牧師需要等級 56 使目標對暗影法術的抗性提高60點，持續10分鐘。"
+      },
+      "en": {
+        "name": "Shadow Protection",
+        "icon": "spell_shadow_antishadow",
+        "has_aura": true,
+        "buff_text": "Shadow ProtectionMagicShadow resistance increased by 60. 10 minutes remaining",
+        "description": "Shadow Protection650 Mana30 yd rangeInstantRequires PriestRequires level 56 Increases the target's resistance to Shadow spells by 60 for 10 min."
+      }
+    },
+    {
+      "spell_id": 10961,
+      "valid": true,
+      "tw": {
+        "name": "治療禱言",
+        "icon": "spell_holy_prayerofhealing02",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "治療禱言 等級601030法力 3​秒 施法時間需要 牧師需要等級 60 強大的禱言可治療30碼內的小隊成員恢愎939至991點生命力。"
+      },
+      "en": {
+        "name": "Prayer of Healing",
+        "icon": "spell_holy_prayerofhealing02",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Prayer of Healing Level 601030 Mana 3 sec castRequires PriestRequires level 60 A powerful prayer heals party members within 30 yards for 939 to 991."
+      }
+    },
+    {
+      "spell_id": 10965,
+      "valid": true,
+      "tw": {
+        "name": "強效治療術",
+        "icon": "spell_holy_greaterheal",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "強效治療術 等級60655法力40 碼範圍3​秒 施法時間需要 牧師需要等級 58 施法緩慢的法術，可以為單一目標治療1813至2021點傷害。"
+      },
+      "en": {
+        "name": "Greater Heal",
+        "icon": "spell_holy_greaterheal",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Greater Heal Level 60655 Mana40 yd range3 sec castRequires PriestRequires level 58 A slow casting spell that heals a single target for 1813 to 2021."
+      }
+    },
+    {
+      "spell_id": 11113,
+      "valid": true,
+      "tw": {
+        "name": "衝擊波",
+        "icon": "spell_holy_excorcism_02",
+        "has_aura": true,
+        "buff_text": "衝擊波眩暈。 持續6​秒",
+        "description": "衝擊波 等級60天賦215法力瞬發45​秒 冷卻需要 法師施法者放出一道火焰衝擊波，所有被衝擊波觸及的敵人都會受到160至192點火焰傷害並眩暈6秒。"
+      },
+      "en": {
+        "name": "Blast Wave",
+        "icon": "spell_holy_excorcism_02",
+        "has_aura": true,
+        "buff_text": "Blast WaveDazed. 6 seconds remaining",
+        "description": "Blast Wave Level 60Talent215 ManaInstant45 sec cooldownRequires MageA wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 160 to 192 Fire damage, and dazing them for 6 sec."
+      }
+    },
+    {
+      "spell_id": 11129,
+      "valid": true,
+      "tw": {
+        "name": "燃燒",
+        "icon": "spell_fire_sealoffire",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "燃燒天賦瞬發3​分鐘 冷卻需要 法師啟動之後，每一個火焰法術增加10%的火系法術致命一擊的機率。此效果持續到你的火系法術造成3次致命一擊後解除。"
+      },
+      "en": {
+        "name": "Combustion",
+        "icon": "spell_fire_sealoffire",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "CombustionTalentInstant3 min cooldownRequires MageWhen activated, this spell causes each of your Fire damage spell hits to increase your critical strike chance with Fire damage spells by 10%.  This effect lasts until you have caused 3 critical strikes with Fire spells."
+      }
+    },
+    {
+      "spell_id": 11198,
+      "valid": true,
+      "tw": {
+        "name": "破甲",
+        "icon": "ability_warrior_riposte",
+        "has_aura": true,
+        "buff_text": "破甲護甲降低。 持續30​秒",
+        "description": "破甲25能量近戰範圍瞬發需要 盜賊需要等級 56 需要 近戰武器終結技，降低目標的護甲值，持續30秒。根據連擊點數決定降低目標護甲值的效果： 1點：340護甲 2點：680護甲 3點：1020護甲 4點：1360護甲 5點：1700護甲"
+      },
+      "en": {
+        "name": "Expose Armor",
+        "icon": "ability_warrior_riposte",
+        "has_aura": true,
+        "buff_text": "Expose ArmorArmor decreased. 30 seconds remaining",
+        "description": "Expose Armor25 EnergyMelee RangeInstantRequires RogueRequires level 56 Requires Melee WeaponFinishing move that exposes the target for 30 sec, reducing armor per combo point: 1 point  : 340 armor 2 points: 680 armor 3 points: 1020 armor 4 points: 1360 armor 5 points: 1700 armor"
+      }
+    },
+    {
+      "spell_id": 11269,
+      "valid": true,
+      "tw": {
+        "name": "伏擊",
+        "icon": "ability_rogue_ambush",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "伏擊60能量近戰範圍瞬發需要 盜賊需要等級 58 需要 潛行伏擊目標，對其造成250%的武器傷害再加上290點額外傷害。必須在潛行狀態下從目標背後發動。獎勵1個連擊點數。"
+      },
+      "en": {
+        "name": "Ambush",
+        "icon": "ability_rogue_ambush",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Ambush60 EnergyMelee RangeInstantRequires RogueRequires level 58 Requires StealthAmbush the target, causing 250% weapon damage plus 290 to the target.  Must be stealthed and behind the target.  Requires a dagger in the main hand.  Awards 1 combo point."
+      }
+    },
+    {
+      "spell_id": 11275,
+      "valid": true,
+      "tw": {
+        "name": "割裂",
+        "icon": "ability_rogue_rupture",
+        "has_aura": true,
+        "buff_text": "割裂每2秒60 + (8 * 連擊點)點傷害。 持續6​秒",
+        "description": "割裂25能量近戰範圍瞬發需要 盜賊需要等級 60 需要 近戰武器終結技，使目標在一段時間內受到持續的傷害，以攻擊強度來提升。根據連擊點數決定持續時間： 1點：8秒內造成272點傷害 2點：10秒內造成380點傷害 3點：12秒內造成504點傷害 4點：14秒內造成644點傷害 5點：16秒內造成800點傷害"
+      },
+      "en": {
+        "name": "Rupture",
+        "icon": "ability_rogue_rupture",
+        "has_aura": true,
+        "buff_text": "Rupture60 + (8 * Combo Points) damage every 2 seconds. 6 seconds remaining",
+        "description": "Rupture25 EnergyMelee RangeInstantRequires RogueRequires level 60 Requires Melee WeaponFinishing move that causes damage over time, increased by your Attack Power.  Lasts longer per combo point: 1 point  : 272 damage over 8 secs 2 points: 380 damage over 10 secs 3 points: 504 damage over 12 secs 4 points: 644 damage over 14 secs 5 points: 800 damage over 16 secs"
+      }
+    },
+    {
+      "spell_id": 11286,
+      "valid": true,
+      "tw": {
+        "name": "鑿擊",
+        "icon": "ability_gouge",
+        "has_aura": true,
+        "buff_text": "鑿擊癱瘓。 持續4​秒",
+        "description": "鑿擊45能量近戰範圍瞬發10​秒 冷卻需要 盜賊需要等級 60 需要 近戰武器對目標造成75點傷害，令其眩暈4秒，並使你不再攻擊這個目標。這個技能必須在目標面對著你的時候發動，任何後繼的傷害都會令目標醒來。獎勵1個連擊點數。"
+      },
+      "en": {
+        "name": "Gouge",
+        "icon": "ability_gouge",
+        "has_aura": true,
+        "buff_text": "GougeIncapacitated. 4 seconds remaining",
+        "description": "Gouge45 EnergyMelee RangeInstant10 sec cooldownRequires RogueRequires level 60 Requires Melee WeaponCauses 75 damage, incapacitating the opponent for 4 sec, and turns off your attack.  Target must be facing you.  Any damage caused will revive the target.  Awards 1 combo point."
+      }
+    },
+    {
+      "spell_id": 11297,
+      "valid": true,
+      "tw": {
+        "name": "悶棍",
+        "icon": "ability_sap",
+        "has_aura": true,
+        "buff_text": "悶棍癱瘓。 持續45​秒",
+        "description": "悶棍65能量近戰範圍瞬發需要 盜賊需要等級 48 需要 近戰武器 需要 潛行將目標癱瘓45秒，只能在潛行時使用，且只能作用於非作戰狀態下的人型生物。任何對目標造成傷害的行為都會讓它甦醒，每個盜賊同一時間內只能擊昏一個目標。"
+      },
+      "en": {
+        "name": "Sap",
+        "icon": "ability_sap",
+        "has_aura": true,
+        "buff_text": "SapIncapacitated. 45 seconds remaining",
+        "description": "Sap65 EnergyMelee RangeInstantRequires RogueRequires level 48 Requires Melee Weapon Requires StealthIncapacitates the target for up to 45 sec.  Must be stealthed.  Only works on Humanoids that are not in combat.    Any damage caused will revive the target.  Only 1 target may be sapped at a time."
+      }
+    },
+    {
+      "spell_id": 11305,
+      "valid": true,
+      "tw": {
+        "name": "疾跑",
+        "icon": "ability_rogue_sprint",
+        "has_aura": true,
+        "buff_text": "疾跑移動速度提高70%。 持續15​秒",
+        "description": "疾跑瞬發5​分鐘 冷卻需要 盜賊需要等級 58 使盜賊的移動速度提高70%，持續15秒。不會取消潛行狀態。"
+      },
+      "en": {
+        "name": "Sprint",
+        "icon": "ability_rogue_sprint",
+        "has_aura": true,
+        "buff_text": "SprintMovement speed increased by 70%. 15 seconds remaining",
+        "description": "SprintInstant5 min cooldownRequires RogueRequires level 58 Increases the rogue's movement speed by 70% for 15 sec.  Does not break stealth."
+      }
+    },
+    {
+      "spell_id": 11426,
+      "valid": true,
+      "tw": {
+        "name": "寒冰護體",
+        "icon": "spell_ice_lament",
+        "has_aura": true,
+        "buff_text": "寒冰護體魔法吸收傷害。 持續1​分鐘",
+        "description": "寒冰護體 等級60天賦305法力瞬發30​秒 冷卻需要 法師立即為目標加上魔法護盾，可吸收455點傷害，持續1分鐘。只要護盾存在，受保護者的施法就不會被打斷。"
+      },
+      "en": {
+        "name": "Ice Barrier",
+        "icon": "spell_ice_lament",
+        "has_aura": true,
+        "buff_text": "Ice BarrierMagicAbsorbs damage. 1 minute remaining",
+        "description": "Ice Barrier Level 60Talent305 ManaInstant30 sec cooldownRequires MageInstantly shields you, absorbing 455 damage.  Lasts 1 min.  While the shield holds, spells will not be interrupted."
+      }
+    },
+    {
+      "spell_id": 11556,
+      "valid": true,
+      "tw": {
+        "name": "挫志怒吼",
+        "icon": "ability_warrior_warcry",
+        "has_aura": true,
+        "buff_text": "挫志怒吼近戰攻擊強度降低146點。 持續30​秒",
+        "description": "挫志怒吼 等級6010怒氣 瞬發需要 戰士需要等級 54 使半徑10碼範圍內的敵人的近戰攻擊強度降低146，持續30秒。"
+      },
+      "en": {
+        "name": "Demoralizing Shout",
+        "icon": "ability_warrior_warcry",
+        "has_aura": true,
+        "buff_text": "Demoralizing ShoutReduces melee attack power by 146. 30 seconds remaining",
+        "description": "Demoralizing Shout Level 6010 Rage Instant castRequires WarriorRequires level 54 Reduces the melee attack power of all enemies within 10 yards by 146 for 30 sec."
+      }
+    },
+    {
+      "spell_id": 11567,
+      "valid": true,
+      "tw": {
+        "name": "英勇打擊",
+        "icon": "ability_rogue_ambush",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "英勇打擊15怒氣近戰範圍下一個近戰需要 戰士需要等級 56 需要 近戰武器強力的攻擊，使近戰攻擊所造成的傷害提高138點，並造成大量的威脅。"
+      },
+      "en": {
+        "name": "Heroic Strike",
+        "icon": "ability_rogue_ambush",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Heroic Strike15 RageMelee RangeNext MeleeRequires WarriorRequires level 56 Requires Melee WeaponA strong attack that increases melee damage by 138 and causes a high amount of threat."
+      }
+    },
+    {
+      "spell_id": 11574,
+      "valid": true,
+      "tw": {
+        "name": "撕裂",
+        "icon": "ability_gouge",
+        "has_aura": true,
+        "buff_text": "撕裂因流血每3秒受到21點傷害。 持續21​秒",
+        "description": "撕裂10怒氣近戰範圍瞬發需要 戰士需要等級 60 需要 近戰武器 需要 戰鬥姿態, 防禦姿態使目標的傷口不斷流血，在21秒內造成累計147點傷害。"
+      },
+      "en": {
+        "name": "Rend",
+        "icon": "ability_gouge",
+        "has_aura": true,
+        "buff_text": "RendBleeding for 21 damage every 3 seconds. 21 seconds remaining",
+        "description": "Rend10 RageMelee RangeInstant castRequires WarriorRequires level 60 Requires Melee Weapon Requires Battle Stance, Defensive StanceWounds the target causing them to bleed for 147 damage over 21 sec."
+      }
+    },
+    {
+      "spell_id": 11578,
+      "valid": true,
+      "tw": {
+        "name": "衝鋒",
+        "icon": "ability_warrior_charge",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "衝鋒 8 - 25 碼範圍瞬發15​秒 冷卻需要 戰士需要等級 46 需要 戰鬥姿態向敵人衝鋒，產生15點怒氣，並使其昏迷1秒。無法在戰鬥中使用。"
+      },
+      "en": {
+        "name": "Charge",
+        "icon": "ability_warrior_charge",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Charge 8 - 25 yd rangeInstant15 sec cooldownRequires WarriorRequires level 46 Requires Battle StanceCharge an enemy, generate 15 rage, and stun it for 1 sec.  Cannot be used in combat."
+      }
+    },
+    {
+      "spell_id": 11585,
+      "valid": true,
+      "tw": {
+        "name": "壓制",
+        "icon": "ability_meleedamage",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "壓制5怒氣近戰範圍瞬發5​秒 冷卻需要 戰士需要等級 60 需要 近戰武器 需要 戰鬥姿態立刻壓制敵人，對其造成武器傷害外加35點傷害。只能在目標躲閃之後使用。壓制無法被格擋、躲閃或招架。"
+      },
+      "en": {
+        "name": "Overpower",
+        "icon": "ability_meleedamage",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Overpower5 RageMelee RangeInstant cast5 sec cooldownRequires WarriorRequires level 60 Requires Melee Weapon Requires Battle StanceInstantly overpower the enemy, causing weapon damage plus 35.  Only useable after the target dodges.  The Overpower cannot be blocked, dodged or parried."
+      }
+    },
+    {
+      "spell_id": 11597,
+      "valid": true,
+      "tw": {
+        "name": "破甲攻擊",
+        "icon": "ability_warrior_sunder",
+        "has_aura": true,
+        "buff_text": "破甲攻擊護甲值降低450點。 持續30​秒",
+        "description": "破甲攻擊15怒氣近戰範圍瞬發需要 戰士需要等級 58 需要 近戰武器擊破目標的護甲，每次破甲攻擊都會使其護甲值降低450點，同時造成大量的威脅，最多可累加5次，持續30秒。"
+      },
+      "en": {
+        "name": "Sunder Armor",
+        "icon": "ability_warrior_sunder",
+        "has_aura": true,
+        "buff_text": "Sunder ArmorArmor decreased by 450. 30 seconds remaining",
+        "description": "Sunder Armor15 RageMelee RangeInstant castRequires WarriorRequires level 58 Requires Melee WeaponSunders the target's armor, reducing it by 450 per Sunder Armor and causes a high amount of threat.  Can be applied up to 5 times.  Lasts 30 sec."
+      }
+    },
+    {
+      "spell_id": 11668,
+      "valid": true,
+      "tw": {
+        "name": "獻祭",
+        "icon": "spell_fire_immolation",
+        "has_aura": true,
+        "buff_text": "獻祭魔法每3秒97點火焰傷害。 持續15​秒",
+        "description": "獻祭 等級60370法力30 碼範圍2​秒 施法時間需要 術士需要等級 60 灼燒敵人，對其造成[258 * (((1)))]點火焰傷害，並在15秒內額外造成485點火焰傷害。"
+      },
+      "en": {
+        "name": "Immolate",
+        "icon": "spell_fire_immolation",
+        "has_aura": true,
+        "buff_text": "ImmolateMagic97 Fire damage every 3 seconds. 15 seconds remaining",
+        "description": "Immolate Level 60370 Mana30 yd range2 sec castRequires WarlockRequires level 60 Burns the enemy for [258 * (((1)))] Fire damage and then an additional 485 Fire damage over 15 sec."
+      }
+    },
+    {
+      "spell_id": 11672,
+      "valid": true,
+      "tw": {
+        "name": "腐蝕術",
+        "icon": "spell_shadow_abominationexplosion",
+        "has_aura": true,
+        "buff_text": "腐蝕術魔法每3秒111點暗影傷害。 持續18​秒",
+        "description": "腐蝕術290法力30 碼範圍2​秒 施法時間需要 術士需要等級 54 腐蝕目標，在18秒內造成累計666點傷害。"
+      },
+      "en": {
+        "name": "Corruption",
+        "icon": "spell_shadow_abominationexplosion",
+        "has_aura": true,
+        "buff_text": "CorruptionMagic111 Shadow damage every 3 seconds. 18 seconds remaining",
+        "description": "Corruption290 Mana30 yd range2 sec castRequires WarlockRequires level 54 Corrupts the target, causing 666 Shadow damage over 18 sec."
+      }
+    },
+    {
+      "spell_id": 11689,
+      "valid": true,
+      "tw": {
+        "name": "生命分流",
+        "icon": "spell_shadow_burningspirit",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "生命分流 等級60瞬發需要 術士需要等級 56 將424點生命力轉化為424點法力"
+      },
+      "en": {
+        "name": "Life Tap",
+        "icon": "spell_shadow_burningspirit",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Life Tap Level 60InstantRequires WarlockRequires level 56 Converts 424 health into 424 mana"
+      }
+    },
+    {
+      "spell_id": 11708,
+      "valid": true,
+      "tw": {
+        "name": "虛弱詛咒",
+        "icon": "spell_shadow_curseofmannoroth",
+        "has_aura": true,
+        "buff_text": "虛弱詛咒詛咒對目標造成的物理傷害降低31點。 持續2​分鐘",
+        "description": "虛弱詛咒175法力30 碼範圍瞬發需要 術士需要等級 52 目標所能造成的傷害降低31點，持續2分鐘。每個術士只能對一個目標施加一種詛咒，且同類詛咒不能疊加。"
+      },
+      "en": {
+        "name": "Curse of Weakness",
+        "icon": "spell_shadow_curseofmannoroth",
+        "has_aura": true,
+        "buff_text": "Curse of WeaknessCursePhysical damage done reduced by 31. 2 minutes remaining",
+        "description": "Curse of Weakness175 Mana30 yd rangeInstantRequires WarlockRequires level 52 Damage caused by the target is reduced by 31 for 2 min.  Only one Curse per Warlock can be active on any one target."
+      }
+    },
+    {
+      "spell_id": 11713,
+      "valid": true,
+      "tw": {
+        "name": "痛苦詛咒",
+        "icon": "spell_shadow_curseofsargeras",
+        "has_aura": true,
+        "buff_text": "痛苦詛咒詛咒在24秒內造成總計1044點暗影傷害。 持續24​秒",
+        "description": "痛苦詛咒215法力30 碼範圍瞬發需要 術士需要等級 58 給目標施加痛苦的詛咒，使其在24秒內受到1044點傷害。這種傷害在初期會緩慢生效，但是會在作用效果期間不斷加速，直到結束。每個術士只能對一個目標施加一種詛咒，且同類詛咒不能疊加。"
+      },
+      "en": {
+        "name": "Curse of Agony",
+        "icon": "spell_shadow_curseofsargeras",
+        "has_aura": true,
+        "buff_text": "Curse of AgonyCurse1044 Shadow damage over 24 sec. 24 seconds remaining",
+        "description": "Curse of Agony215 Mana30 yd rangeInstantRequires WarlockRequires level 58 Curses the target with agony, causing 1044 Shadow damage over 24 sec.  This damage is dealt slowly at first, and builds up as the Curse reaches its full duration.  Only one Curse per Warlock can be active on any one target."
+      }
+    },
+    {
+      "spell_id": 11717,
+      "valid": true,
+      "tw": {
+        "name": "魯莽詛咒",
+        "icon": "spell_shadow_unholystrength",
+        "has_aura": true,
+        "buff_text": "魯莽詛咒詛咒近戰攻擊強度提高90點，護甲值降低640點。目標不會逃跑，且免疫恐懼效果。 持續2​分鐘",
+        "description": "魯莽詛咒115法力30 碼範圍瞬發需要 術士需要等級 56 給目標施加魯莽的詛咒，使其近戰攻擊強度提高90點，但護甲值降低640點，持續2分鐘。被詛咒的敵人不會逃跑，也不會受到恐懼的影響。每個術士只能對一個目標施加一種詛咒，且同類詛咒不能疊加。"
+      },
+      "en": {
+        "name": "Curse of Recklessness",
+        "icon": "spell_shadow_unholystrength",
+        "has_aura": true,
+        "buff_text": "Curse of RecklessnessCurseIncreases melee attack power by 90 and decreases armor by 640.   Target will not flee and will ignore Fear and Horror effects. 2 minutes remaining",
+        "description": "Curse of Recklessness115 Mana30 yd rangeInstantRequires WarlockRequires level 56 Curses the target with recklessness, increasing melee attack power by 90 but reducing armor by 640 for 2 min.  Cursed enemies will not flee and will ignore Fear and Horror effects.  Only one Curse per Warlock can be active on any one target."
+      }
+    },
+    {
+      "spell_id": 11719,
+      "valid": true,
+      "tw": {
+        "name": "語言詛咒",
+        "icon": "spell_shadow_curseoftounges",
+        "has_aura": true,
+        "buff_text": "語言詛咒詛咒以惡魔語念出咒語，使施法時間延長60%。 持續30​秒",
+        "description": "語言詛咒110法力30 碼範圍瞬發需要 術士需要等級 50 強迫目標使用惡魔語，使其所有法術的施放時間延長60%，持續30秒。每個術士只能對一個目標施加一種詛咒，且同類詛咒不能疊加。"
+      },
+      "en": {
+        "name": "Curse of Tongues",
+        "icon": "spell_shadow_curseoftounges",
+        "has_aura": true,
+        "buff_text": "Curse of TonguesCurseSpeaking Demonic increasing casting time by 60%. 30 seconds remaining",
+        "description": "Curse of Tongues110 Mana30 yd rangeInstantRequires WarlockRequires level 50 Forces the target to speak in Demonic, slowing the casting time of all spells by 60%.  Only one Curse per Warlock can be active on any one target.  Lasts 30 sec."
+      }
+    },
+    {
+      "spell_id": 11722,
+      "valid": true,
+      "tw": {
+        "name": "元素詛咒",
+        "icon": "spell_shadow_chilltouch",
+        "has_aura": true,
+        "buff_text": "元素詛咒詛咒火焰和冰霜抗性降低75點。受到火焰和冰霜系攻擊時所承受的傷害提高10%。 持續5​分鐘",
+        "description": "元素詛咒200法力30 碼範圍瞬發需要 術士需要等級 60 對目標施放詛咒，使其火焰和冰霜抗性降低75點，受到火焰和冰霜系攻擊時所承受的傷害提高10%，效果持續5分鐘。每個術士只能對一個目標施加一種詛咒，且同類詛咒不能疊加。"
+      },
+      "en": {
+        "name": "Curse of the Elements",
+        "icon": "spell_shadow_chilltouch",
+        "has_aura": true,
+        "buff_text": "Curse of the ElementsCurseReduces Fire and Frost resistances by 75.  Increases Fire and Frost damage taken by 10%. 5 minutes remaining",
+        "description": "Curse of the Elements200 Mana30 yd rangeInstantRequires WarlockRequires level 60 Curses the target for 5 min, reducing Fire and Frost resistances by 75 and increasing Fire and Frost damage taken by 10%.  Only one Curse per Warlock can be active on any one target."
+      }
+    },
+    {
+      "spell_id": 11743,
+      "valid": true,
+      "tw": {
+        "name": "偵測強效隱形",
+        "icon": "spell_shadow_detectinvisibility",
+        "has_aura": true,
+        "buff_text": "偵測強效隱形魔法偵測強效隱形術。 持續10​分鐘",
+        "description": "偵測強效隱形140法力30 碼範圍瞬發需要 術士需要等級 50 讓友方目標能夠偵查到強效隱形術，持續10分鐘。"
+      },
+      "en": {
+        "name": "Detect Greater Invisibility",
+        "icon": "spell_shadow_detectinvisibility",
+        "has_aura": true,
+        "buff_text": "Detect Greater InvisibilityMagicDetect greater invisibility. 10 minutes remaining",
+        "description": "Detect Greater Invisibility140 Mana30 yd rangeInstantRequires WarlockRequires level 50 Allows the friendly target to detect greater invisibility for 10 min."
+      }
+    },
+    {
+      "spell_id": 11958,
+      "valid": true,
+      "tw": {
+        "name": "寒冰屏障",
+        "icon": "spell_frost_frost",
+        "has_aura": true,
+        "buff_text": "寒冰屏障對所有攻擊和法術免疫。無法攻擊、移動或施法。 持續10​秒",
+        "description": "寒冰屏障天賦15法力瞬發5​分鐘 冷卻需要 法師你被一道寒冰屏障所籠罩，在10秒內不會受到任何物理和法術傷害，但是在這期間你也無法攻擊、移動或施法。"
+      },
+      "en": {
+        "name": "Ice Block",
+        "icon": "spell_frost_frost",
+        "has_aura": true,
+        "buff_text": "Ice BlockImmune to all attacks and spells.  Cannot attack, move or use spells. 10 seconds remaining",
+        "description": "Ice BlockTalent15 ManaInstant5 min cooldownRequires MageYou become encased in a block of ice, protecting you from all physical attacks and spells for 10 sec, but during that time you cannot attack, move or cast spells."
+      }
+    },
+    {
+      "spell_id": 12042,
+      "valid": true,
+      "tw": {
+        "name": "秘法強化",
+        "icon": "spell_nature_lightning",
+        "has_aura": true,
+        "buff_text": "秘法強化魔法你的法術可以造成更高傷害，但是需要消耗更多法力才能施放。 持續15​秒",
+        "description": "秘法強化天賦瞬發3​分鐘 冷卻需要 法師啟動之後，你的法術會造成30%的額外傷害，但同時也要消耗30%的額外法力才能施放。這個效果可以持續15秒。"
+      },
+      "en": {
+        "name": "Arcane Power",
+        "icon": "spell_nature_lightning",
+        "has_aura": true,
+        "buff_text": "Arcane PowerMagicIncreased damage and mana cost for your spells. 15 seconds remaining",
+        "description": "Arcane PowerTalentInstant3 min cooldownRequires MageWhen activated, your spells deal 30% more damage while costing 30% more mana to cast.  This effect lasts 15 sec."
+      }
+    },
+    {
+      "spell_id": 12043,
+      "valid": true,
+      "tw": {
+        "name": "氣定神閒",
+        "icon": "spell_nature_enchantarmor",
+        "has_aura": true,
+        "buff_text": "氣定神閒魔法你的下一個施法時間低於10秒的法師法術會成為瞬發法術。",
+        "description": "氣定神閒天賦瞬發3​分鐘 冷卻需要 法師啟動之後，你的下一個施法時間低於10秒的法師法術會成為瞬發法術。"
+      },
+      "en": {
+        "name": "Presence of Mind",
+        "icon": "spell_nature_enchantarmor",
+        "has_aura": true,
+        "buff_text": "Presence of MindMagicYour next Mage spell with a casting time less than 10 sec will be an instant cast spell.",
+        "description": "Presence of MindTalentInstant3 min cooldownRequires MageWhen activated, your next Mage spell with a casting time less than 10 sec becomes an instant cast spell."
+      }
+    },
+    {
+      "spell_id": 12051,
+      "valid": true,
+      "tw": {
+        "name": "喚醒",
+        "icon": "spell_nature_purge",
+        "has_aura": true,
+        "buff_text": "喚醒法力回復速度提高1500%。 持續8​秒",
+        "description": "喚醒瞄准 (8​秒 施法時間)8​分鐘 冷卻需要 法師需要等級 20 在引導此法術時，你的法力回復速度提高1500%。持續8秒。"
+      },
+      "en": {
+        "name": "Evocation",
+        "icon": "spell_nature_purge",
+        "has_aura": true,
+        "buff_text": "EvocationMana regeneration increased by 1500%. 8 seconds remaining",
+        "description": "EvocationChanneled (8 sec cast)8 min cooldownRequires MageRequires level 20 While channeling this spell, your mana regeneration is active and increased by 1500%.  Lasts 8 sec."
+      }
+    },
+    {
+      "spell_id": 12292,
+      "valid": true,
+      "tw": {
+        "name": "橫掃攻擊",
+        "icon": "ability_rogue_slicedice",
+        "has_aura": true,
+        "buff_text": "橫掃攻擊你在接下來的5次近戰攻擊中可以攻擊到一個額外的敵人。 持續20​秒",
+        "description": "橫掃攻擊天賦30怒氣瞬發30​秒 冷卻需要 戰士需要 戰鬥姿態你在接下來的5次近戰攻擊中可以攻擊到一個額外的敵人。"
+      },
+      "en": {
+        "name": "Sweeping Strikes",
+        "icon": "ability_rogue_slicedice",
+        "has_aura": true,
+        "buff_text": "Sweeping StrikesYour next 5 melee attacks strike an additional nearby opponent. 20 seconds remaining",
+        "description": "Sweeping StrikesTalent30 RageInstant cast30 sec cooldownRequires WarriorRequires Battle StanceYour next 5 melee attacks strike an additional nearby opponent."
+      }
+    },
+    {
+      "spell_id": 12328,
+      "valid": true,
+      "tw": {
+        "name": "死亡之願",
+        "icon": "spell_shadow_deathpact",
+        "has_aura": true,
+        "buff_text": "死亡之願物理傷害能力提高20%。護甲值和所有抗性降低20%。免疫恐懼效果。 持續30​秒",
+        "description": "死亡之願天賦10怒氣瞬發3​分鐘 冷卻需要 戰士啟動之後，你的物理攻擊傷害提高20%，並免疫恐懼效果，但是對所有攻擊的防禦力都降低20%。持續30秒。"
+      },
+      "en": {
+        "name": "Death Wish",
+        "icon": "spell_shadow_deathpact",
+        "has_aura": true,
+        "buff_text": "Death WishIncreases physical damage by 20%.  Reduces armor and all resistances by 20%.  Immune to Fear effects. 30 seconds remaining",
+        "description": "Death WishTalent10 RageInstant cast3 min cooldownRequires WarriorWhen activated, increases your physical damage by 20% and makes you immune to Fear effects, but lowers your armor and all resistances by 20%.  Lasts 30 sec."
+      }
+    },
+    {
+      "spell_id": 12472,
+      "valid": true,
+      "tw": {
+        "name": "急速冷卻",
+        "icon": "spell_frost_wizardmark",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "急速冷卻天賦瞬發10​分鐘 冷卻需要 法師啟動之後，使你所有冰霜法術的冷卻時間結束。"
+      },
+      "en": {
+        "name": "Cold Snap",
+        "icon": "spell_frost_wizardmark",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Cold SnapTalentInstant10 min cooldownRequires MageWhen activated, this spell finishes the cooldown on all of your Frost spells."
+      }
+    },
+    {
+      "spell_id": 12536,
+      "valid": true,
+      "tw": {
+        "name": "節能施法",
+        "icon": "spell_shadow_manaburn",
+        "has_aura": true,
+        "buff_text": "節能施法魔法你的下一個傷害法術所消耗的法力值減少100%。 持續15​秒",
+        "description": "節能施法 100 碼範圍 瞬發需要 法師需要等級 10 Modifies Power Cost -1000%： 冰錐術，冰錐術，冰錐術，冰錐術，冰錐術，冰霜新星，冰霜新星，冰霜新星，冰霜新星，冰霜長矛，寒冰箭，寒冰箭，寒冰箭，寒冰箭，寒冰箭，寒冰箭，寒冰箭，寒冰箭，寒冰箭，寒冰箭，寒冰箭，暴風雪，暴風雪，暴風雪，暴風雪，暴風雪，暴風雪，法霜箭，活化烈焰，活化烈焰，活體爆彈，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火焰衝擊，火球術，火球術，火球術，火球術，火球術，火球術，火球術，火球術，火球術，火球術，火球術，火球術，灼燒，灼燒，灼燒，灼燒，灼燒，灼燒，灼燒，炎爆術，炎爆術，炎爆術，炎爆術，炎爆術，炎爆術，炎爆術，炎爆術，烈焰風暴，烈焰風暴，烈焰風暴，烈焰風暴，烈焰風暴，烈焰風暴，秘法奔騰，秘法彈幕，秘法衝擊，秘法飛彈，秘法飛彈，秘法飛彈，秘法飛彈，秘法飛彈，秘法飛彈，秘法飛彈，秘法飛彈，衝擊波，衝擊波，衝擊波，衝擊波，衝擊波，野火箭，霜火箭，魔爆術，魔爆術，魔爆術，魔爆術，魔爆術，魔爆術"
+      },
+      "en": {
+        "name": "Clearcasting",
+        "icon": "spell_shadow_manaburn",
+        "has_aura": true,
+        "buff_text": "ClearcastingMagicYour next damage spell has its mana cost reduced by 100%. 15 seconds remaining",
+        "description": "Clearcasting 100 yd range InstantRequires MageRequires level 10 Modifies Power Cost -1000%: Arcane Barrage, Arcane Blast, Arcane Explosion, Arcane Explosion, Arcane Explosion, Arcane Explosion, Arcane Explosion, Arcane Explosion, Arcane Missiles, Arcane Missiles, Arcane Missiles, Arcane Missiles, Arcane Missiles, Arcane Missiles, Arcane Missiles, Arcane Missiles, Arcane Surge, Balefire Bolt, Blast Wave, Blast Wave, Blast Wave, Blast Wave, Blast Wave, Blizzard, Blizzard, Blizzard, Blizzard, Blizzard, Blizzard, Cone of Cold, Cone of Cold, Cone of Cold, Cone of Cold, Cone of Cold, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fire Blast, Fireball, Fireball, Fireball, Fireball, Fireball, Fireball, Fireball, Fireball, Fireball, Fireball, Fireball, Fireball, Flamestrike, Flamestrike, Flamestrike, Flamestrike, Flamestrike, Flamestrike, Frost Nova, Frost Nova, Frost Nova, Frost Nova, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostfire Bolt, Ice Lance, Living Bomb, Living Flame, Living Flame, Pyroblast, Pyroblast, Pyroblast, Pyroblast, Pyroblast, Pyroblast, Pyroblast, Pyroblast, Scorch, Scorch, Scorch, Scorch, Scorch, Scorch, Scorch, Spellfrost Bolt"
+      }
+    },
+    {
+      "spell_id": 12826,
+      "valid": true,
+      "tw": {
+        "name": "變形術",
+        "icon": "spell_nature_polymorph",
+        "has_aura": true,
+        "buff_text": "變形術魔法不能攻擊或施法。回復速度提高。 持續50​秒",
+        "description": "變形術150法力30 碼範圍1.5​秒 施法時間需要 法師需要等級 60 將敵人變成綿羊，使其在周圍到處閒逛，最多持續50秒。在此期間，綿羊無法攻擊或施法，但會以極快的速度恢復生命力，任何傷害都會讓綿羊恢復正常狀態。每個法師在同一時間內只能將一個目標變成綿羊，只能對野獸、人型生物和小動物施放。"
+      },
+      "en": {
+        "name": "Polymorph",
+        "icon": "spell_nature_polymorph",
+        "has_aura": true,
+        "buff_text": "PolymorphMagicCannot attack or cast spells.  Increased regeneration. 50 seconds remaining",
+        "description": "Polymorph150 Mana30 yd range1.5 sec castRequires MageRequires level 60 Transforms the enemy into a sheep, forcing it to wander around for up to 50 sec.  While wandering, the sheep cannot attack or cast spells but will regenerate very quickly.  Any damage will transform the target back into its normal form.  Only one target can be polymorphed at a time.  Only works on Beasts, Humanoids and Critters."
+      }
+    },
+    {
+      "spell_id": 12975,
+      "valid": true,
+      "tw": {
+        "name": "破釜沉舟",
+        "icon": "spell_holy_ashestoashes",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "破釜沉舟天賦瞬發10​分鐘 冷卻需要 戰士啟動之後，使你暫時獲得30%的生命力，持續20秒。在效果解除之後，這些生命力會被扣除。"
+      },
+      "en": {
+        "name": "Last Stand",
+        "icon": "spell_holy_ashestoashes",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Last StandTalentInstant10 min cooldownRequires WarriorWhen activated, this ability temporarily grants you 30% of your maximum hit points for 20 seconds.  After the effect expires, the hit points are lost."
+      }
+    },
+    {
+      "spell_id": 13750,
+      "valid": true,
+      "tw": {
+        "name": "能量刺激",
+        "icon": "spell_shadow_shadowworddominate",
+        "has_aura": true,
+        "buff_text": "能量刺激能量回復速度提高100%。 持續15​秒",
+        "description": "能量刺激天賦瞬發5​分鐘 冷卻需要 盜賊使你的能量回復速度提高100%，持續15秒。"
+      },
+      "en": {
+        "name": "Adrenaline Rush",
+        "icon": "spell_shadow_shadowworddominate",
+        "has_aura": true,
+        "buff_text": "Adrenaline RushEnergy regeneration increased by 100%. 15 seconds remaining",
+        "description": "Adrenaline RushTalentInstant5 min cooldownRequires RogueIncreases your Energy regeneration rate by 100% for 15 sec."
+      }
+    },
+    {
+      "spell_id": 13809,
+      "valid": true,
+      "tw": {
+        "name": "冰霜陷阱",
+        "icon": "spell_frost_freezingbreath",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "冰霜陷阱 60法力瞬發15​秒 冷卻需要 獵人需要等級 28 放置一個冰霜陷阱，在敵人接近時會製造一片光滑的冰面，持續30秒。所有在陷阱周圍半徑10碼範圍內的敵人的移動速度都會降低60%。陷阱可以存在1分鐘。只能在非戰鬥狀態下佈置陷阱。每次只能佈置一個陷阱。"
+      },
+      "en": {
+        "name": "Frost Trap",
+        "icon": "spell_frost_freezingbreath",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Frost Trap 60 ManaInstant15 sec cooldownRequires HunterRequires level 28 Place a frost trap that creates an ice slick around itself for 30 sec when the first enemy approaches it.  All enemies within 10 yards will be slowed by 60% while in the area of effect.  Trap will exist for 1 min.  Traps can only be placed when out of combat.  Only one trap can be active at a time."
+      }
+    },
+    {
+      "spell_id": 13877,
+      "valid": true,
+      "tw": {
+        "name": "劍刃亂舞",
+        "icon": "ability_warrior_punishingblow",
+        "has_aura": true,
+        "buff_text": "劍刃亂舞攻擊速度提高20%。武器攻擊可對附近額外的敵人造成傷害。 持續15​秒",
+        "description": "劍刃亂舞天賦25能量瞬發2​分鐘 冷卻需要 盜賊使你的攻擊速度提高20%。另外還可以對附近的一個額外的敵人造成傷害。持續15秒。"
+      },
+      "en": {
+        "name": "Blade Flurry",
+        "icon": "ability_warrior_punishingblow",
+        "has_aura": true,
+        "buff_text": "Blade FlurryAttack speed increased by 20%.  Weapon attacks strike an additional nearby opponent. 15 seconds remaining",
+        "description": "Blade FlurryTalent25 EnergyInstant2 min cooldownRequires RogueIncreases your attack speed by 20%.  In addition, attacks strike an additional nearby opponent.  Lasts 15 sec."
+      }
+    },
+    {
+      "spell_id": 14149,
+      "valid": true,
+      "tw": {
+        "name": "冷酷",
+        "icon": "ability_fiegndead",
+        "has_aura": true,
+        "buff_text": "冷酷你的下一次邪惡攻擊、背刺、伏擊或鬼魅攻擊造成致命一擊的機率提高40%。 持續20​秒",
+        "description": "冷酷 瞬發需要 盜賊 Modifies Critical Strike Chance +40： 伏擊，伏擊，伏擊，伏擊，伏擊，伏擊，刀劍斬擊，塗毒小刀，塗毒小刀，左右開弓，截肢，截肢，拔槍快手，毒襲，背刺，背刺，背刺，背刺，背刺，背刺，背刺，背刺，背刺，邪惡攻擊，邪惡攻擊，邪惡攻擊，邪惡攻擊，邪惡攻擊，邪惡攻擊，邪惡攻擊，邪惡攻擊，鬼魅攻擊"
+      },
+      "en": {
+        "name": "Remorseless",
+        "icon": "ability_fiegndead",
+        "has_aura": true,
+        "buff_text": "RemorselessCritical strike chance for your next Sinister Strike, Backstab, Ambush, or Ghostly strike increased by 40%. 20 seconds remaining",
+        "description": "Remorseless InstantRequires Rogue Modifies Critical Strike Chance +40: Ambush, Ambush, Ambush, Ambush, Ambush, Ambush, Backstab, Backstab, Backstab, Backstab, Backstab, Backstab, Backstab, Backstab, Backstab, Ghostly Strike, Main Gauche, Mutilate, Mutilate, Poisoned Knife, Poisoned Knife, Quick Draw, Saber Slash, Shiv, Sinister Strike, Sinister Strike, Sinister Strike, Sinister Strike, Sinister Strike, Sinister Strike, Sinister Strike, Sinister Strike"
+      }
+    },
+    {
+      "spell_id": 14177,
+      "valid": true,
+      "tw": {
+        "name": "冷血",
+        "icon": "spell_ice_lament",
+        "has_aura": true,
+        "buff_text": "冷血你的下一次邪惡攻擊、背刺、伏擊或剔骨造成致命一擊的機率提高100%。",
+        "description": "冷血天賦瞬發3​分鐘 冷卻需要 盜賊啟動之後，你的下一次邪惡攻擊、背刺、伏擊或剔骨造成致命一擊的機率提高100%。"
+      },
+      "en": {
+        "name": "Cold Blood",
+        "icon": "spell_ice_lament",
+        "has_aura": true,
+        "buff_text": "Cold BloodCritical strike chance of your next Sinister Strike, Backstab, Ambush, or Eviscerate increased by 100%.",
+        "description": "Cold BloodTalentInstant3 min cooldownRequires RogueWhen activated, increases the critical strike chance of your next Sinister Strike, Backstab, Ambush, or Eviscerate by 100%."
+      }
+    },
+    {
+      "spell_id": 14183,
+      "valid": true,
+      "tw": {
+        "name": "預謀",
+        "icon": "spell_shadow_possession",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "預謀天賦20 碼範圍瞬發2​分鐘 冷卻需要 盜賊需要 潛行使用此技能後，為你的當前目標增加2個連擊點數。你必須在10秒內消耗掉這些點數，否則它們就會消失。"
+      },
+      "en": {
+        "name": "Premeditation",
+        "icon": "spell_shadow_possession",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "PremeditationTalent20 yd rangeInstant2 min cooldownRequires RogueRequires StealthWhen used, adds 2 combo points to your target.  You must add to or use those combo points within 10 sec or the combo points are lost."
+      }
+    },
+    {
+      "spell_id": 14185,
+      "valid": true,
+      "tw": {
+        "name": "伺機待發",
+        "icon": "spell_shadow_antishadow",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "伺機待發天賦瞬發10​分鐘 冷卻需要 盜賊啟動之後，這項技能立刻令你的其他盜賊技能的冷卻時間結束。"
+      },
+      "en": {
+        "name": "Preparation",
+        "icon": "spell_shadow_antishadow",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "PreparationTalentInstant10 min cooldownRequires RogueWhen activated, this ability immediately finishes the cooldown on your other Rogue abilities."
+      }
+    },
+    {
+      "spell_id": 14202,
+      "valid": true,
+      "tw": {
+        "name": "狂怒",
+        "icon": "spell_shadow_unholyfrenzy",
+        "has_aura": true,
+        "buff_text": "狂怒近戰傷害提高15%。 持續12​秒",
+        "description": "狂怒 瞬發 需要等級 1"
+      },
+      "en": {
+        "name": "Enrage",
+        "icon": "spell_shadow_unholyfrenzy",
+        "has_aura": true,
+        "buff_text": "EnrageMelee damage increased by 15%. 12 seconds remaining",
+        "description": "Enrage Instant Requires level 1"
+      }
+    },
+    {
+      "spell_id": 14251,
+      "valid": true,
+      "tw": {
+        "name": "還擊",
+        "icon": "ability_warrior_challange",
+        "has_aura": true,
+        "buff_text": "還擊被繳械。 持續6​秒",
+        "description": "還擊天賦10能量近戰範圍瞬發6​秒 冷卻需要 盜賊在招架敵人的攻擊之後可以使用的技能，對目標造成150%的武器傷害，並使其被繳械，持續6秒。"
+      },
+      "en": {
+        "name": "Riposte",
+        "icon": "ability_warrior_challange",
+        "has_aura": true,
+        "buff_text": "RiposteDisarmed. 6 seconds remaining",
+        "description": "RiposteTalent10 EnergyMelee RangeInstant6 sec cooldownRequires RogueA strike that becomes active after parrying an opponent's attack.  This attack deals 150% weapon damage and disarms the target for 6 sec."
+      }
+    },
+    {
+      "spell_id": 14266,
+      "valid": true,
+      "tw": {
+        "name": "猛禽一擊",
+        "icon": "ability_meleedamage",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "猛禽一擊100法力近戰範圍下一個近戰6​秒 冷卻需要 獵人需要等級 56 需要 近戰武器強力的攻擊，使近戰攻擊所造成的傷害提高140點。"
+      },
+      "en": {
+        "name": "Raptor Strike",
+        "icon": "ability_meleedamage",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Raptor Strike100 ManaMelee RangeNext Melee6 sec cooldownRequires HunterRequires level 56 Requires Melee WeaponA strong attack that increases melee damage by 140."
+      }
+    },
+    {
+      "spell_id": 14287,
+      "valid": true,
+      "tw": {
+        "name": "秘法射擊",
+        "icon": "ability_impalingbolt",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "秘法射擊190法力8 - 35 碼範圍6​秒 冷卻需要 獵人需要等級 60 需要 遠程武器迅速射出一箭，對敵人造成183點秘法傷害。"
+      },
+      "en": {
+        "name": "Arcane Shot",
+        "icon": "ability_impalingbolt",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Arcane Shot190 Mana8 - 35 yd range6 sec cooldownRequires HunterRequires level 60 Requires Ranged WeaponAn instant shot that causes 183 Arcane damage."
+      }
+    },
+    {
+      "spell_id": 14305,
+      "valid": true,
+      "tw": {
+        "name": "獻祭陷阱",
+        "icon": "spell_fire_flameshock",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "獻祭陷阱 245法力瞬發15​秒 冷卻需要 獵人需要等級 56 設置一個火焰陷阱，灼燒第一個接近它的敵人，持續15秒，對其造成總計690點火焰傷害。陷阱自放置後最多存在1分鐘。你只能在非戰鬥狀態下設置陷阱，且每個獵人在同一時間內只能設置一個陷阱。"
+      },
+      "en": {
+        "name": "Immolation Trap",
+        "icon": "spell_fire_flameshock",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Immolation Trap 245 ManaInstant15 sec cooldownRequires HunterRequires level 56 Place a fire trap that will burn the first enemy to approach for 690 Fire damage over 15 sec.  Trap will exist for 1 min.  Traps can only be placed when out of combat.  Only one trap can be active at a time."
+      }
+    },
+    {
+      "spell_id": 14311,
+      "valid": true,
+      "tw": {
+        "name": "冰凍陷阱",
+        "icon": "spell_frost_chainsofice",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "冰凍陷阱 100法力瞬發15​秒 冷卻需要 獵人需要等級 60 在地面上放置一個陷阱，它會凍結第一個接近它的敵人，使其在最多20秒內無法行動，任何傷害都會取消冰凍效果。陷阱可存在1分鐘。只能在非戰鬥狀態中安置陷阱，每個獵人在同一時間內只能佈置一個陷阱。"
+      },
+      "en": {
+        "name": "Freezing Trap",
+        "icon": "spell_frost_chainsofice",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Freezing Trap 100 ManaInstant15 sec cooldownRequires HunterRequires level 60 Place a frost trap that freezes the first enemy that approaches, preventing all action for up to 20 sec.  Any damage caused will break the ice.  Trap will exist for 1 min.  Traps can only be placed when out of combat.  Only one trap can be active at a time."
+      }
+    },
+    {
+      "spell_id": 14325,
+      "valid": true,
+      "tw": {
+        "name": "獵人印記",
+        "icon": "ability_hunter_snipershot",
+        "has_aura": true,
+        "buff_text": "獵人印記魔法對此目標進行的所有遠程攻擊均有額外的110點遠程攻擊強度加成。 持續2​分鐘",
+        "description": "獵人印記60法力100 碼範圍瞬發需要 獵人需要等級 58 給目標加上獵人印記，使任何攻擊者的遠程武器對該目標的攻擊強度提高110點。另外，被施加了這項技能的目標總是可以被獵人看見，無論是隱形還是潛行都無法擺脫。目標的位置也會在小地圖上顯示出來，持續2分鐘。"
+      },
+      "en": {
+        "name": "Hunter's Mark",
+        "icon": "ability_hunter_snipershot",
+        "has_aura": true,
+        "buff_text": "Hunter's MarkMagicAll attackers gain 110 Ranged Attack Power against this target. 2 minutes remaining",
+        "description": "Hunter's Mark60 Mana100 yd rangeInstantRequires HunterRequires level 58 Places the Hunter's Mark on the target, increasing the Ranged Attack Power of all attackers against that target by 110.  In addition, the target of this ability can always be seen by the hunter whether it stealths or turns invisible.  The target also appears on the mini-map.  Lasts for 2 min."
+      }
+    },
+    {
+      "spell_id": 14751,
+      "valid": true,
+      "tw": {
+        "name": "心靈專注",
+        "icon": "spell_frost_windwalkon",
+        "has_aura": true,
+        "buff_text": "心靈專注魔法你的下一個法術所消耗的法力減少100%。",
+        "description": "心靈專注天賦瞬發3​分鐘 冷卻需要 牧師啟動之後，使你的下一個法術所消耗的法力減少100%，造成致命一擊的機率提高25%（如果它有可能造成這些效果的話）。"
+      },
+      "en": {
+        "name": "Inner Focus",
+        "icon": "spell_frost_windwalkon",
+        "has_aura": true,
+        "buff_text": "Inner FocusMagicThe Mana cost of your next spell is reduced by 100%.",
+        "description": "Inner FocusTalentInstant3 min cooldownRequires PriestWhen activated, reduces the Mana cost of your next spell by 100% and increases its critical effect chance by 25% if it is capable of a critical effect."
+      }
+    },
+    {
+      "spell_id": 15257,
+      "valid": true,
+      "tw": {
+        "name": "暗影之波",
+        "icon": "spell_shadow_blackplague",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "暗影之波天賦需要 牧師你的暗影系傷害性法術有20%的機會使你的目標在受到暗影系攻擊時更脆弱，受到的傷害提高3%，持續15秒。此效果最多可疊加5次。"
+      },
+      "en": {
+        "name": "Shadow Weaving",
+        "icon": "spell_shadow_blackplague",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Shadow WeavingTalentRequires PriestYour Shadow damage spells have a 20% chance to cause your target to be vulnerable to Shadow damage.  This vulnerability increases the Shadow damage dealt to your target by 3% and lasts 15 sec.  Stacks up to 5 times."
+      }
+    },
+    {
+      "spell_id": 15286,
+      "valid": true,
+      "tw": {
+        "name": "吸血鬼的擁抱",
+        "icon": "spell_shadow_unsummonbuilding",
+        "has_aura": true,
+        "buff_text": "吸血鬼的擁抱詛咒為施法牧師的隊伍成員治療相當於所造成的20%暗影法術傷害的生命力。 持續1​分鐘",
+        "description": "吸血鬼的擁抱天賦40法力30 碼範圍瞬發10​秒 冷卻需要 牧師使目標受暗影能量影響，為所有隊伍成員治療相當於你造成的20%暗影法術傷害的生命力，持續1分鐘。"
+      },
+      "en": {
+        "name": "Vampiric Embrace",
+        "icon": "spell_shadow_unsummonbuilding",
+        "has_aura": true,
+        "buff_text": "Vampiric EmbraceCurse20% of Shadow spell damage caused by casting priest heals the priest's group. 1 minute remaining",
+        "description": "Vampiric EmbraceTalent40 Mana30 yd rangeInstant10 sec cooldownRequires PriestAfflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 1 min."
+      }
+    },
+    {
+      "spell_id": 15338,
+      "valid": true,
+      "tw": {
+        "name": "精神分流",
+        "icon": "spell_shadow_requiem",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "精神分流天賦需要 牧師使你有100%的機率在殺死一個敵人並因此獲得經驗值之後精神屬性提高100%。在這段時間裡，你的法力可以在施法時仍保持50%的回復速度。持續15秒。"
+      },
+      "en": {
+        "name": "Spirit Tap",
+        "icon": "spell_shadow_requiem",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Spirit TapTalentRequires PriestGives you a 100% chance to gain a 100% bonus to your Spirit after killing a target that yields experience.  For the duration, your Mana will regenerate at a 50% rate while casting.  Lasts 15 sec."
+      }
+    },
+    {
+      "spell_id": 15366,
+      "valid": true,
+      "tw": {
+        "name": "風歌夜曲",
+        "icon": "spell_holy_mindvision",
+        "has_aura": true,
+        "buff_text": "風歌夜曲使近戰、遠程法術打出致命一擊的機率提高5%，所有屬性提高15點。 持續1​小時",
+        "description": "風歌夜曲 30 碼範圍 瞬發 需要等級 50 使近戰、遠程法術打出致命一擊的機率提高5%，所有屬性提高15點，持續1小時。"
+      },
+      "en": {
+        "name": "Songflower Serenade",
+        "icon": "spell_holy_mindvision",
+        "has_aura": true,
+        "buff_text": "Songflower SerenadeIncreases chance for a melee, ranged, or spell critical by 5% and all attributes by 15. 1 hour remaining",
+        "description": "Songflower Serenade 30 yd range Instant Requires level 50 Increases chance for a melee, ranged, or spell critical by 5% and all attributes by 15 for 1 hour."
+      }
+    },
+    {
+      "spell_id": 15473,
+      "valid": true,
+      "tw": {
+        "name": "暗影形態",
+        "icon": "spell_shadow_shadowform",
+        "has_aura": true,
+        "buff_text": "暗影形態你造成的暗影傷害提高15%。[所有暗影法術的法力消耗降低0%。]你所承受的物理傷害降低15%。你無法施放神聖法術。",
+        "description": "暗影形態天賦40% 法力 值瞬發1.5​秒 冷卻需要 牧師進入暗影形態，使你造成的暗影傷害提高15% [S03 - 微調和超控被動 - 牧師: ，所有暗影法術的法力消耗降低0%]，並使你所受到的物理傷害降低15%。然而，在此形態下你無法施放神聖法術。"
+      },
+      "en": {
+        "name": "Shadowform",
+        "icon": "spell_shadow_shadowform",
+        "has_aura": true,
+        "buff_text": "ShadowformShadow damage you deal increased by 15%.[Mana cost of all Shadow spells reduced by 0%.]  Physical damage you take reduced by 15%.  You may not cast Holy spells.",
+        "description": "ShadowformTalent40% of base manaInstant1.5 sec cooldownRequires PriestAssume a Shadowform, increasing your Shadow damage by 15% [S03 - Tuning and Overrides Passive - Priest: reducing the mana cost of all Shadow spells by 0%] and reducing Physical damage done to you by 15%.  However, you may not cast Holy spells while in this form."
+      }
+    },
+    {
+      "spell_id": 15487,
+      "valid": true,
+      "tw": {
+        "name": "沉默",
+        "icon": "spell_shadow_impphaseshift",
+        "has_aura": true,
+        "buff_text": "沉默魔法沉默。 持續5​秒",
+        "description": "沉默天賦225法力20 碼範圍瞬發45​秒 冷卻需要 牧師使目標沉默，在5秒內不能施法。"
+      },
+      "en": {
+        "name": "Silence",
+        "icon": "spell_shadow_impphaseshift",
+        "has_aura": true,
+        "buff_text": "SilenceMagicSilenced. 5 seconds remaining",
+        "description": "SilenceTalent225 Mana20 yd rangeInstant45 sec cooldownRequires PriestSilences the target, preventing them from casting spells for 5 sec."
+      }
+    },
+    {
+      "spell_id": 15600,
+      "valid": true,
+      "tw": {
+        "name": "正義之手",
+        "icon": "spell_lightning_lightningbolt01",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "正義之手物品效果需要等級 60 擊中目標後有2%的機率獲得1次額外的攻擊機會。（特效觸發機率：2%，2秒 冷卻）"
+      },
+      "en": {
+        "name": "Hand of Justice",
+        "icon": "spell_lightning_lightningbolt01",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Hand of JusticeItem EffectRequires level 60 2% chance on melee hit to gain 1 extra attack. (Proc chance: 2%, 2s cooldown)"
+      }
+    },
+    {
+      "spell_id": 16166,
+      "valid": true,
+      "tw": {
+        "name": "元素專精",
+        "icon": "spell_nature_wispheal",
+        "has_aura": true,
+        "buff_text": "元素專精魔法你的下一個火焰、冰霜或自然法術所需要的法力降低100%並一定造成致命一擊。",
+        "description": "元素專精天賦瞬發3​分鐘 冷卻需要 薩滿啟動之後，你的下一個火焰、冰霜或自然法術有100%的機率造成致命一擊，且所需的法力降低100%。"
+      },
+      "en": {
+        "name": "Elemental Mastery",
+        "icon": "spell_nature_wispheal",
+        "has_aura": true,
+        "buff_text": "Elemental MasteryMagicYour next Fire, Frost, or Nature damage spell has it's mana cost reduced by 100% and is guaranteed a critical strike.",
+        "description": "Elemental MasteryTalentInstant3 min cooldownRequires ShamanWhen activated, this spell gives your next Fire, Frost, or Nature damage spell a 100% critical strike chance and reduces the mana cost by 100%."
+      }
+    },
+    {
+      "spell_id": 16190,
+      "valid": true,
+      "tw": {
+        "name": "法力之潮圖騰",
+        "icon": "spell_frost_summonwaterelemental",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "法力之潮圖騰天賦20法力瞬發5​分鐘 冷卻需要 薩滿工具: 水之圖騰在施法者身邊召喚一個生命力為5點的法力之潮圖騰，持續12秒。它可以為半徑20碼範圍內的小隊成員每3秒恢復170點法力。"
+      },
+      "en": {
+        "name": "Mana Tide Totem",
+        "icon": "spell_frost_summonwaterelemental",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Mana Tide TotemTalent20 ManaInstant5 min cooldownRequires ShamanTools: Water TotemSummons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 170 mana every 3 seconds to group members within 20 yards."
+      }
+    },
+    {
+      "spell_id": 16237,
+      "valid": true,
+      "tw": {
+        "name": "先祖堅韌",
+        "icon": "spell_nature_undyingstrength",
+        "has_aura": true,
+        "buff_text": "先祖堅韌魔法使你因裝備而獲得的護甲值提高25%。 持續15​秒",
+        "description": "先祖堅韌 瞬發需要 薩滿"
+      },
+      "en": {
+        "name": "Ancestral Fortitude",
+        "icon": "spell_nature_undyingstrength",
+        "has_aura": true,
+        "buff_text": "Ancestral FortitudeMagicIncreases your armor value from items by 25%. 15 seconds remaining",
+        "description": "Ancestral Fortitude InstantRequires Shaman"
+      }
+    },
+    {
+      "spell_id": 16246,
+      "valid": true,
+      "tw": {
+        "name": "節能施法",
+        "icon": "spell_shadow_manaburn",
+        "has_aura": true,
+        "buff_text": "節能施法魔法你的下一個元素傷害法術所消耗的法力減少100%。 持續15​秒",
+        "description": "節能施法 100 碼範圍 瞬發需要 薩滿需要等級 10 Modifies Power Cost -100%： 冰霜震擊，冰霜震擊，冰霜震擊，冰霜震擊，地震術，地震術，地震術，地震術，地震術，地震術，地震術，火焰新星，火焰新星，火焰新星，火焰新星，火焰新星，烈焰震擊，烈焰震擊，烈焰震擊，烈焰震擊，烈焰震擊，烈焰震擊，熔岩爆發，熔岩爆發，熔岩爆裂，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電箭，閃電鏈，閃電鏈，閃電鏈，閃電鏈，閃電鏈，閃電鏈，閃電鏈，閃電鏈，降低烈焰震擊消耗"
+      },
+      "en": {
+        "name": "Clearcasting",
+        "icon": "spell_shadow_manaburn",
+        "has_aura": true,
+        "buff_text": "ClearcastingMagicYour next elemental damage spell has its mana cost reduced by 100%. 15 seconds remaining",
+        "description": "Clearcasting 100 yd range InstantRequires ShamanRequires level 10 Modifies Power Cost -100%: Chain Lightning, Chain Lightning, Chain Lightning, Chain Lightning, Chain Lightning, Chain Lightning, Chain Lightning, Chain Lightning, Earth Shock, Earth Shock, Earth Shock, Earth Shock, Earth Shock, Earth Shock, Earth Shock, Fire Nova, Fire Nova, Fire Nova, Fire Nova, Fire Nova, Flame Shock, Flame Shock, Flame Shock, Flame Shock, Flame Shock, Flame Shock, Flame Shock Cost Reduced, Frost Shock, Frost Shock, Frost Shock, Frost Shock, Lava Burst, Lava Burst, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Lightning Bolt, Molten Blast"
+      }
+    },
+    {
+      "spell_id": 16274,
+      "valid": true,
+      "tw": {
+        "name": "預知",
+        "icon": "spell_nature_mirrorimage",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "預知天賦需要 薩滿使你的閃躲機率額外提高5%。"
+      },
+      "en": {
+        "name": "Anticipation",
+        "icon": "spell_nature_mirrorimage",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "AnticipationTalentRequires ShamanIncreases your chance to dodge by an additional 5%."
+      }
+    },
+    {
+      "spell_id": 16280,
+      "valid": true,
+      "tw": {
+        "name": "亂舞",
+        "icon": "ability_ghoulfrenzy",
+        "has_aura": true,
+        "buff_text": "亂舞攻擊速度提高30%。 持續15​秒",
+        "description": "亂舞 瞬發需要 薩滿需要等級 1 （500毫秒 冷卻）"
+      },
+      "en": {
+        "name": "Flurry",
+        "icon": "ability_ghoulfrenzy",
+        "has_aura": true,
+        "buff_text": "FlurryAttack speed increased by 30%. 15 seconds remaining",
+        "description": "Flurry InstantRequires ShamanRequires level 1 (500ms cooldown)"
+      }
+    },
+    {
+      "spell_id": 16282,
+      "valid": true,
+      "tw": {
+        "name": "亂舞",
+        "icon": "ability_ghoulfrenzy",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "亂舞天賦需要 薩滿在你打出致命一擊之後，使你的下3次近戰攻擊速度提高20%。"
+      },
+      "en": {
+        "name": "Flurry",
+        "icon": "ability_ghoulfrenzy",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "FlurryTalentRequires ShamanIncreases your attack speed by 20% for your next 3 swings after dealing a critical strike."
+      }
+    },
+    {
+      "spell_id": 16322,
+      "valid": true,
+      "tw": {
+        "name": "魂能之速",
+        "icon": "inv_misc_monsterscales_17",
+        "has_aura": true,
+        "buff_text": "魂能之速魔法使目標的攻擊速度提高3%。 持續20​秒",
+        "description": "魂能之速物品效果20 碼範圍瞬發10​秒 冷卻需要等級 22 工具: 瑪艾里的容器使目標的攻擊速度提高3%，持續20秒。"
+      },
+      "en": {
+        "name": "Juju Flurry",
+        "icon": "inv_misc_monsterscales_17",
+        "has_aura": true,
+        "buff_text": "Juju FlurryMagicIncreases the target's attack speed by 3%. 20 seconds remaining",
+        "description": "Juju FlurryItem Effect20 yd rangeInstant10 sec cooldownRequires level 22 Tools: Cache of Mau'ariIncreases the target's attack speed by 3% for 20 sec."
+      }
+    },
+    {
+      "spell_id": 16609,
+      "valid": true,
+      "tw": {
+        "name": "酋長的祝福",
+        "icon": "spell_arcane_teleportorgrimmar",
+        "has_aura": true,
+        "buff_text": "酋長的祝福酋長的祝福：生命力提高300點。近戰攻擊速度提高15%。每5秒恢復10點法力。 持續1​小時",
+        "description": "酋長的祝福 無限範圍 瞬發生命力提高300點。近戰攻擊速度提高15%。每5秒恢復10點法力。"
+      },
+      "en": {
+        "name": "Warchief's Blessing",
+        "icon": "spell_arcane_teleportorgrimmar",
+        "has_aura": true,
+        "buff_text": "Warchief's BlessingIncreases hitpoints by 300. 15% haste to melee attacks. 10 mana regen every 5 seconds. 1 hour remaining",
+        "description": "Warchief's Blessing Unlimited range InstantIncreases hitpoints by 300. 15% haste to melee attacks. 10 mana regen every 5 seconds."
+      }
+    },
+    {
+      "spell_id": 16813,
+      "valid": true,
+      "tw": {
+        "name": "自然之握",
+        "icon": "spell_nature_natureswrath",
+        "has_aura": true,
+        "buff_text": "自然之握魔法在受到近戰傷害時有一定機率令攻擊者被根須糾纏。 持續45​秒",
+        "description": "自然之握天賦110法力瞬發1​分鐘 冷卻需要 德魯伊需要等級 48 啟動之後，任何擊中施法者的敵人都有35%的機率被施展糾纏根鬚（等級 5）。只能在戶外使用，可生效1次，持續45秒。（特效觸發機率：35%）"
+      },
+      "en": {
+        "name": "Nature's Grasp",
+        "icon": "spell_nature_natureswrath",
+        "has_aura": true,
+        "buff_text": "Nature's GraspMagicMelee damage you take has a chance to entangle the enemy. 45 seconds remaining",
+        "description": "Nature's GraspTalent110 ManaInstant1 min cooldownRequires DruidRequires level 48 While active, any time an enemy strikes the caster they have a 35% chance to become afflicted by Entangling Roots (Rank 5).  Only useable outdoors.  1 charge.  Lasts 45 sec. (Proc chance: 35%)"
+      }
+    },
+    {
+      "spell_id": 16870,
+      "valid": true,
+      "tw": {
+        "name": "節能施法",
+        "icon": "spell_shadow_manaburn",
+        "has_aura": true,
+        "buff_text": "節能施法魔法你的下一個治療法術、傷害法術或攻擊技能所消耗的法力、怒氣或能量減少100%。 持續15​秒",
+        "description": "節能施法 100 碼範圍 瞬發需要 德魯伊需要等級 10 Modifies Power Cost -100%： 兇猛撕咬，兇猛撕咬，兇猛撕咬，兇猛撕咬，兇猛撕咬，割碎，割碎，割裂，回春術，回春術，回春術，回春術，回春術，回春術，回春術，回春術，回春術，回春術，回春術，寧靜，寧靜，寧靜，寧靜，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，挫志咆哮，挫志咆哮，挫志咆哮，挫志咆哮，挫志咆哮，掃擊，掃擊，掃擊，掃擊，揮擊，揮擊，揮擊，揮擊，揮擊，揮擊，撕扯，撕扯，撕扯，撕扯，撕扯，撕扯，撕碎，撕碎，撕碎，撕碎，撕碎，日炎術，日炎術，日炎術，星殞術，星火術，星火術，星火術，星火術，星火術，星火術，星火術，月火術，月火術，月火術，月火術，月火術，月火術，月火術，月火術，月火術，月火術，槌擊，槌擊，槌擊，槌擊，槌擊，槌擊，槌擊，毀滅，毀滅，毀滅，毀滅，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，滋補術，爪擊，爪擊，爪擊，爪擊，爪擊，生命之花，癒合，癒合，癒合，癒合，癒合，癒合，癒合，癒合，癒合，碎顱猛擊，突襲，突襲，突襲，糾纏根鬚，糾纏根鬚，糾纏根鬚，糾纏根鬚，糾纏根鬚，糾纏根鬚，自然之握，自然之握，自然之握，自然之握，自然之握，自然之握，荊棘術，荊棘術，荊棘術，荊棘術，荊棘術，荊棘術，蟲群，蟲群，蟲群，蟲群，蟲群，迅癒，重擊，重擊，重擊，野性痊癒，野性衝鋒，颶風，颶風，颶風"
+      },
+      "en": {
+        "name": "Clearcasting",
+        "icon": "spell_shadow_manaburn",
+        "has_aura": true,
+        "buff_text": "ClearcastingMagicYour next damage or healing spell or offensive ability has its mana, rage or energy cost reduced by 100%. 15 seconds remaining",
+        "description": "Clearcasting 100 yd range InstantRequires DruidRequires level 10 Modifies Power Cost -100%: Bash, Bash, Bash, Claw, Claw, Claw, Claw, Claw, Demoralizing Roar, Demoralizing Roar, Demoralizing Roar, Demoralizing Roar, Demoralizing Roar, Entangling Roots, Entangling Roots, Entangling Roots, Entangling Roots, Entangling Roots, Entangling Roots, Feral Charge, Ferocious Bite, Ferocious Bite, Ferocious Bite, Ferocious Bite, Ferocious Bite, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Hurricane, Hurricane, Hurricane, Insect Swarm, Insect Swarm, Insect Swarm, Insect Swarm, Insect Swarm, Lacerate, Lifebloom, Mangle, Mangle, Maul, Maul, Maul, Maul, Maul, Maul, Maul, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Nature's Grasp, Nature's Grasp, Nature's Grasp, Nature's Grasp, Nature's Grasp, Nature's Grasp, Nourish, Pounce, Pounce, Pounce, Rake, Rake, Rake, Rake, Ravage, Ravage, Ravage, Ravage, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Rejuvenation, Rejuvenation, Rejuvenation, Rejuvenation, Rejuvenation, Rejuvenation, Rejuvenation, Rejuvenation, Rejuvenation, Rejuvenation, Rejuvenation, Rip, Rip, Rip, Rip, Rip, Rip, Shred, Shred, Shred, Shred, Shred, Skull Bash, Starfall, Starfire, Starfire, Starfire, Starfire, Starfire, Starfire, Starfire, Sunfire, Sunfire, Sunfire, Swiftmend, Swipe, Swipe, Swipe, Swipe, Swipe, Swipe, Thorns, Thorns, Thorns, Thorns, Thorns, Thorns, Tranquility, Tranquility, Tranquility, Tranquility, Wild Growth, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath"
+      }
+    },
+    {
+      "spell_id": 16886,
+      "valid": true,
+      "tw": {
+        "name": "自然之賜",
+        "icon": "spell_nature_naturesblessing",
+        "has_aura": true,
+        "buff_text": "自然之賜魔法你的下一個法術的施法時間減少0.5秒。 持續15​秒",
+        "description": "自然之賜 瞬發需要 德魯伊 Modifies Cast Time -500： 休眠，休眠，休眠，安撫動物，安撫動物，安撫動物，復生，復生，復生，復生，復生，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，星火術，星火術，星火術，星火術，星火術，星火術，星火術，月火術，月火術，月火術，月火術，月火術，月火術，月火術，月火術，月火術，月火術，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，滋補術，癒合，癒合，癒合，癒合，癒合，癒合，癒合，癒合，癒合，糾纏根鬚，糾纏根鬚，糾纏根鬚，糾纏根鬚，糾纏根鬚，糾纏根鬚 Modifies Global Cooldown -499： 憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒"
+      },
+      "en": {
+        "name": "Nature's Grace",
+        "icon": "spell_nature_naturesblessing",
+        "has_aura": true,
+        "buff_text": "Nature's GraceMagicThe casting time of your next spell is reduced by 0.5 sec. 15 seconds remaining",
+        "description": "Nature's Grace InstantRequires Druid Modifies Cast Time -500: Entangling Roots, Entangling Roots, Entangling Roots, Entangling Roots, Entangling Roots, Entangling Roots, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Hibernate, Hibernate, Hibernate, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Moonfire, Nourish, Rebirth, Rebirth, Rebirth, Rebirth, Rebirth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Soothe Animal, Soothe Animal, Soothe Animal, Starfire, Starfire, Starfire, Starfire, Starfire, Starfire, Starfire, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath Modifies Global Cooldown -499: Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath"
+      }
+    },
+    {
+      "spell_id": 16954,
+      "valid": true,
+      "tw": {
+        "name": "血之狂暴",
+        "icon": "ability_ghoulfrenzy",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "血之狂暴需要 德魯伊需要 獵豹形態你在獵豹形態下的所有可增加連擊點數的技能在對敵人造成致命一擊之後有100%的機率增加一個額外的連擊點數。"
+      },
+      "en": {
+        "name": "Blood Frenzy",
+        "icon": "ability_ghoulfrenzy",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Blood FrenzyRequires DruidRequires Cat FormYour critical strikes from Cat Form abilities that add combo points  have a 100% chance to add an additional combo point."
+      }
+    },
+    {
+      "spell_id": 16979,
+      "valid": true,
+      "tw": {
+        "name": "野性衝鋒",
+        "icon": "ability_hunter_pet_bear",
+        "has_aura": true,
+        "buff_text": "野性衝鋒無法行動。",
+        "description": "野性衝鋒天賦5怒氣8 - 25 碼範圍瞬發15​秒 冷卻需要 德魯伊需要 熊形態, 巨熊形態向目標衝鋒，使其停止動作，並使其在4秒內不能施放任何法術。"
+      },
+      "en": {
+        "name": "Feral Charge",
+        "icon": "ability_hunter_pet_bear",
+        "has_aura": true,
+        "buff_text": "Feral ChargeImmobilized.",
+        "description": "Feral ChargeTalent5 Rage8 - 25 yd rangeInstant cast15 sec cooldownRequires DruidRequires Bear Form, Dire Bear FormCauses you to charge an enemy, immobilizing and interrupting any spell being cast for 4 sec."
+      }
+    },
+    {
+      "spell_id": 17007,
+      "valid": true,
+      "tw": {
+        "name": "獸群領袖",
+        "icon": "spell_nature_unyeildingstamina",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "獸群領袖天賦需要 德魯伊在獵豹、熊或巨熊形態下，使半徑45碼範圍內的所有小隊成員的遠程和近戰攻擊打出致命一擊的機率提高3%。"
+      },
+      "en": {
+        "name": "Leader of the Pack",
+        "icon": "spell_nature_unyeildingstamina",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Leader of the PackTalentRequires DruidWhile in Cat, Bear or Dire Bear Form, the Leader of the Pack increases ranged and melee critical chance of all party members within 45 yards by 3%."
+      }
+    },
+    {
+      "spell_id": 17116,
+      "valid": true,
+      "tw": {
+        "name": "自然迅捷",
+        "icon": "spell_nature_ravenform",
+        "has_aura": true,
+        "buff_text": "自然迅捷魔法你的下一個自然法術會成為瞬發法術。",
+        "description": "自然迅捷天賦瞬發3​分鐘 冷卻需要 德魯伊啟動之後，你的下一個自然法術會成為瞬發法術。 Modifies Cast Time -100%： 休眠，休眠，休眠，安撫動物，安撫動物，安撫動物，復生，復生，復生，復生，復生，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，憤怒，星湧術，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，治療之觸，滋補術，癒合，癒合，癒合，癒合，癒合，癒合，癒合，癒合，癒合，糾纏根鬚，糾纏根鬚，糾纏根鬚，糾纏根鬚，糾纏根鬚，糾纏根鬚"
+      },
+      "en": {
+        "name": "Nature's Swiftness",
+        "icon": "spell_nature_ravenform",
+        "has_aura": true,
+        "buff_text": "Nature's SwiftnessMagicYour next Nature spell will be an instant cast spell.",
+        "description": "Nature's SwiftnessTalentInstant3 min cooldownRequires DruidWhen activated, your next Nature spell becomes an instant cast spell. Modifies Cast Time -100%: Entangling Roots, Entangling Roots, Entangling Roots, Entangling Roots, Entangling Roots, Entangling Roots, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Healing Touch, Hibernate, Hibernate, Hibernate, Nourish, Rebirth, Rebirth, Rebirth, Rebirth, Rebirth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Regrowth, Soothe Animal, Soothe Animal, Soothe Animal, Starsurge, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath"
+      }
+    },
+    {
+      "spell_id": 17364,
+      "valid": true,
+      "tw": {
+        "name": "風暴打擊",
+        "icon": "spell_holy_sealofmight",
+        "has_aura": true,
+        "buff_text": "風暴打擊魔法自然傷害提高20%。 持續12​秒",
+        "description": "風暴打擊天賦21% 法力 值近戰範圍瞬發20​秒 冷卻需要 薩滿讓你能額外攻擊一次。此外，使目標受到的下2次自然傷害提高20%，持續12秒。"
+      },
+      "en": {
+        "name": "Stormstrike",
+        "icon": "spell_holy_sealofmight",
+        "has_aura": true,
+        "buff_text": "StormstrikeMagicIncreases Nature damage taken by 20%. 12 seconds remaining",
+        "description": "StormstrikeTalent21% of base manaMelee RangeInstant20 sec cooldownRequires ShamanGives you an extra attack.  In addition, the next 2 sources of Nature damage dealt to the target are increased by 20%.  Lasts 12 sec."
+      }
+    },
+    {
+      "spell_id": 17538,
+      "valid": true,
+      "tw": {
+        "name": "貓鼬藥劑",
+        "icon": "inv_potion_32",
+        "has_aura": true,
+        "buff_text": "貓鼬藥劑使敏捷提高25點，致命一擊機率提高2%。 持續1​小時",
+        "description": "貓鼬藥劑物品效果瞬發 需要等級 47 使敏捷提高25點，打出致命一擊的機率提高2%，持續1小時。"
+      },
+      "en": {
+        "name": "Elixir of the Mongoose",
+        "icon": "inv_potion_32",
+        "has_aura": true,
+        "buff_text": "Elixir of the MongooseAgility increased by 25, Critical hit chance increases by 2%. 1 hour remaining",
+        "description": "Elixir of the MongooseItem EffectInstant Requires level 47 Increases Agility by 25 and chance to get a critical hit by 2% for 1 hour."
+      }
+    },
+    {
+      "spell_id": 17539,
+      "valid": true,
+      "tw": {
+        "name": "強效秘法藥劑",
+        "icon": "inv_potion_25",
+        "has_aura": true,
+        "buff_text": "強效秘法藥劑提高法術和技能造成的魔法傷害最多35。 持續1​小時",
+        "description": "強效秘法藥劑物品效果瞬發1​秒 冷卻使你的法術造成的傷害提高35點，持續1小時。"
+      },
+      "en": {
+        "name": "Greater Arcane Elixir",
+        "icon": "inv_potion_25",
+        "has_aura": true,
+        "buff_text": "Greater Arcane ElixirMagical damage dealt by spells and abilities is increased by up to 35. 1 hour remaining",
+        "description": "Greater Arcane ElixirItem EffectInstant1 sec cooldownIncreases spell damage by up to 35 for 1 hour."
+      }
+    },
+    {
+      "spell_id": 17549,
+      "valid": true,
+      "tw": {
+        "name": "秘法防護",
+        "icon": "spell_holy_prayerofhealing02",
+        "has_aura": true,
+        "buff_text": "秘法防護魔法吸收1950至3250點秘法傷害。 持續1​小時",
+        "description": "秘法防護物品效果瞬發1​秒 冷卻需要等級 35 吸收1950至3250點秘法傷害。持續1小時。"
+      },
+      "en": {
+        "name": "Arcane Protection",
+        "icon": "spell_holy_prayerofhealing02",
+        "has_aura": true,
+        "buff_text": "Arcane ProtectionMagicAbsorbs 1950 to 3250 arcane damage. 1 hour remaining",
+        "description": "Arcane ProtectionItem EffectInstant1 sec cooldownRequires level 35 Absorbs 1950 to 3250 arcane damage.  Lasts 1 hour."
+      }
+    },
+    {
+      "spell_id": 17800,
+      "valid": true,
+      "tw": {
+        "name": "暗影易傷",
+        "icon": "spell_shadow_shadowbolt",
+        "has_aura": true,
+        "buff_text": "暗影易傷魔法暗影傷害提高20%。 持續12​秒",
+        "description": "暗影易傷 100 碼範圍 瞬發需要 術士"
+      },
+      "en": {
+        "name": "Shadow Vulnerability",
+        "icon": "spell_shadow_shadowbolt",
+        "has_aura": true,
+        "buff_text": "Shadow VulnerabilityMagicShadow damage increased by 20%. 12 seconds remaining",
+        "description": "Shadow Vulnerability 100 yd range InstantRequires Warlock"
+      }
+    },
+    {
+      "spell_id": 17926,
+      "valid": true,
+      "tw": {
+        "name": "死亡纏繞",
+        "icon": "spell_shadow_deathcoil",
+        "has_aura": true,
+        "buff_text": "死亡纏繞魔法恐懼。 持續3​秒",
+        "description": "死亡纏繞 等級60565法力30 碼範圍瞬發2​分鐘 冷卻需要 術士需要等級 58 使目標因恐懼而逃跑，持續3秒，並對其造成476點暗影傷害，所有傷害都被用來治療施法者。"
+      },
+      "en": {
+        "name": "Death Coil",
+        "icon": "spell_shadow_deathcoil",
+        "has_aura": true,
+        "buff_text": "Death CoilMagicHorrified. 3 seconds remaining",
+        "description": "Death Coil Level 60565 Mana30 yd rangeInstant2 min cooldownRequires WarlockRequires level 58 Causes the enemy target to run in horror for 3 sec and causes 476 Shadow damage.  The caster gains 100% of the damage caused in health."
+      }
+    },
+    {
+      "spell_id": 17941,
+      "valid": true,
+      "tw": {
+        "name": "暗影冥思",
+        "icon": "spell_shadow_twilight",
+        "has_aura": true,
+        "buff_text": "暗影冥思魔法你的下一個暗影箭將成為瞬發法術，[或是你下一個暗影順劈斬造成的傷害提高100%]。 持續10​秒",
+        "description": "暗影冥思 瞬發需要 術士 Modifies Cast Time -100%： 暗影箭，暗影箭，暗影箭，暗影箭，暗影箭，暗影箭，暗影箭，暗影箭，暗影箭，暗影箭 Modifies Damage/Healing Done +101%： 暗影順劈斬，暗影順劈斬，暗影順劈斬，暗影順劈斬，暗影順劈斬，暗影順劈斬，暗影順劈斬，暗影順劈斬，暗影順劈斬，暗影順劈斬"
+      },
+      "en": {
+        "name": "Shadow Trance",
+        "icon": "spell_shadow_twilight",
+        "has_aura": true,
+        "buff_text": "Shadow TranceMagicYour next Shadow Bolt becomes an instant cast spell,[or your next Shadow Cleave deals 100% increased damage]. 10 seconds remaining",
+        "description": "Shadow Trance InstantRequires Warlock Modifies Cast Time -100%: Shadow Bolt, Shadow Bolt, Shadow Bolt, Shadow Bolt, Shadow Bolt, Shadow Bolt, Shadow Bolt, Shadow Bolt, Shadow Bolt, Shadow Bolt Modifies Damage/Healing Done +101%: Shadow Cleave, Shadow Cleave, Shadow Cleave, Shadow Cleave, Shadow Cleave, Shadow Cleave, Shadow Cleave, Shadow Cleave, Shadow Cleave, Shadow Cleave"
+      }
+    },
+    {
+      "spell_id": 17962,
+      "valid": true,
+      "tw": {
+        "name": "焚燒",
+        "icon": "spell_fire_fireball",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "焚燒 等級60天賦165法力30 碼範圍瞬發10​秒 冷卻需要 術士點燃一個已經受到獻祭效果影響的目標，對其造成249至316點火焰傷害，並吞噬獻祭法術的效果。"
+      },
+      "en": {
+        "name": "Conflagrate",
+        "icon": "spell_fire_fireball",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Conflagrate Level 60Talent165 Mana30 yd rangeInstant10 sec cooldownRequires WarlockIgnites a target that is already afflicted by Immolate, dealing 249 to 316 Fire damage and consuming the Immolate spell."
+      }
+    },
+    {
+      "spell_id": 18265,
+      "valid": true,
+      "tw": {
+        "name": "生命虹吸",
+        "icon": "spell_shadow_requiem",
+        "has_aura": true,
+        "buff_text": "生命虹吸魔法每3秒吸取15點生命力並將其轉移給施法者。 持續30​秒",
+        "description": "生命虹吸天賦150法力30 碼範圍瞬發需要 術士每3秒將目標的15點生命力轉移給施法者，持續30秒。"
+      },
+      "en": {
+        "name": "Siphon Life",
+        "icon": "spell_shadow_requiem",
+        "has_aura": true,
+        "buff_text": "Siphon LifeMagicDrains 15 health to the caster every 3 secs. 30 seconds remaining",
+        "description": "Siphon LifeTalent150 Mana30 yd rangeInstantRequires WarlockTransfers 15 health from the target to the caster every 3 sec.  Lasts 30 sec."
+      }
+    },
+    {
+      "spell_id": 18271,
+      "valid": true,
+      "tw": {
+        "name": "暗影專精",
+        "icon": "spell_shadow_shadetruesight",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "暗影專精天賦需要 術士使你的暗影法術所造成的傷害或吸取的生命力提高2%。"
+      },
+      "en": {
+        "name": "Shadow Mastery",
+        "icon": "spell_shadow_shadetruesight",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Shadow MasteryTalentRequires WarlockIncreases the damage dealt or life drained by your Shadow spells by 2%."
+      }
+    },
+    {
+      "spell_id": 18288,
+      "valid": true,
+      "tw": {
+        "name": "詛咒增幅",
+        "icon": "spell_shadow_contagion",
+        "has_aura": true,
+        "buff_text": "詛咒增幅魔法使你的下一個虛弱詛咒或痛苦詛咒的效果提高50%，或使你的下一個疲勞詛咒的效果提高20%。 持續30​秒",
+        "description": "詛咒增幅天賦瞬發3​分鐘 冷卻需要 術士使你的下一個虛弱詛咒或痛苦詛咒的效果提高50%，或使你的下一個疲勞詛咒的效果提高20%。持續30秒。"
+      },
+      "en": {
+        "name": "Amplify Curse",
+        "icon": "spell_shadow_contagion",
+        "has_aura": true,
+        "buff_text": "Amplify CurseMagicIncreases effect for your next Curse of Weakness or Curse of Agony by 50%, or your next Curse of Exhaustion by 20%. 30 seconds remaining",
+        "description": "Amplify CurseTalentInstant3 min cooldownRequires WarlockIncreases the effect of your next Curse of Weakness or Curse of Agony by 50%, or your next Curse of Exhaustion by 20%.  Lasts 30 sec."
+      }
+    },
+    {
+      "spell_id": 18499,
+      "valid": true,
+      "tw": {
+        "name": "狂暴之怒",
+        "icon": "spell_nature_ancestralguardian",
+        "has_aura": true,
+        "buff_text": "狂暴之怒對恐懼和癱瘓效果免疫，在受到傷害時產生額外的怒氣。 持續10​秒",
+        "description": "狂暴之怒瞬發30​秒 冷卻需要 戰士需要等級 32 需要 狂暴姿態戰士進入狂暴狀態，對恐懼和癱瘓效果免疫，在受到傷害時產生額外的怒氣，持續10秒。"
+      },
+      "en": {
+        "name": "Berserker Rage",
+        "icon": "spell_nature_ancestralguardian",
+        "has_aura": true,
+        "buff_text": "Berserker RageImmune to Fear and Incapacitate effects.  Generating extra rage when taking damage. 10 seconds remaining",
+        "description": "Berserker RageInstant30 sec cooldownRequires WarriorRequires level 32 Requires Berserker StanceThe warrior enters a berserker rage, becoming immune to Fear and Incapacitate effects and generating extra rage when taking damage.  Lasts 10 sec."
+      }
+    },
+    {
+      "spell_id": 18708,
+      "valid": true,
+      "tw": {
+        "name": "惡魔支配",
+        "icon": "spell_nature_removecurse",
+        "has_aura": true,
+        "buff_text": "惡魔支配魔法召喚小鬼、虛空行者、魅魔、夢魔和地獄獵犬的法術施法時間減少5.5秒，法力消耗減少50%。 持續15​秒",
+        "description": "惡魔支配天賦瞬發15​分鐘 冷卻需要 術士你的下一個召喚小鬼、虛空行者、魅魔、夢魔或地獄獵犬法術施法時間減少5.5秒，法力消耗減少50%。"
+      },
+      "en": {
+        "name": "Fel Domination",
+        "icon": "spell_nature_removecurse",
+        "has_aura": true,
+        "buff_text": "Fel DominationMagicImp, Voidwalker, Succubus, Incubus, and Fellhunter casting time reduced by 5.5 sec.  Mana cost reduced by 50%. 15 seconds remaining",
+        "description": "Fel DominationTalentInstant15 min cooldownRequires WarlockYour next Imp, Voidwalker, Succubus, Incubus, or Felhunter Summon spell has its casting time reduced by 5.5 sec and its Mana cost reduced by 50%."
+      }
+    },
+    {
+      "spell_id": 18881,
+      "valid": true,
+      "tw": {
+        "name": "生命虹吸",
+        "icon": "spell_shadow_requiem",
+        "has_aura": true,
+        "buff_text": "生命虹吸魔法每3秒吸取45點生命力並將其轉移給施法者。 持續30​秒",
+        "description": "生命虹吸天賦365法力30 碼範圍瞬發需要 術士需要等級 58 每3秒將目標的45點生命力轉移給施法者，持續30秒。"
+      },
+      "en": {
+        "name": "Siphon Life",
+        "icon": "spell_shadow_requiem",
+        "has_aura": true,
+        "buff_text": "Siphon LifeMagicDrains 45 health to the caster every 3 secs. 30 seconds remaining",
+        "description": "Siphon LifeTalent365 Mana30 yd rangeInstantRequires WarlockRequires level 58 Transfers 45 health from the target to the caster every 3 sec.  Lasts 30 sec."
+      }
+    },
+    {
+      "spell_id": 19028,
+      "valid": true,
+      "tw": {
+        "name": "靈魂鏈結",
+        "icon": "spell_shadow_gathershadows",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "靈魂鏈結天賦20% 法力 值100 碼範圍瞬發需要 術士啟動之後，施法者所承受的傷害有30%被他:她;的小鬼、虛空行者、魅魔、夢魔或地獄犬分擔。另外，惡魔和其主人的任何攻擊所造成的傷害都提高3%。只要惡魔保持啟動狀態，該效果會一直持續。"
+      },
+      "en": {
+        "name": "Soul Link",
+        "icon": "spell_shadow_gathershadows",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Soul LinkTalent20% of base mana100 yd rangeInstantRequires WarlockWhen active, 30% of all damage taken by the caster is taken by your Imp, Voidwalker, Succubus, Incubus, or Felhunter demon instead.  In addition, both the demon and master will inflict 3% more damage.  Lasts as long as the demon is active."
+      }
+    },
+    {
+      "spell_id": 19236,
+      "valid": true,
+      "tw": {
+        "name": "絕望禱言",
+        "icon": "spell_holy_restoration",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "絕望禱言 等級60瞬發10​分鐘 冷卻需要 牧師需要等級 18 立即為施法者治療283至346點傷害。"
+      },
+      "en": {
+        "name": "Desperate Prayer",
+        "icon": "spell_holy_restoration",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Desperate Prayer Level 60Instant10 min cooldownRequires PriestRequires level 18 Instantly heals the caster for 283 to 346."
+      }
+    },
+    {
+      "spell_id": 19263,
+      "valid": true,
+      "tw": {
+        "name": "威懾",
+        "icon": "ability_whirlwind",
+        "has_aura": true,
+        "buff_text": "威懾躲閃和招架機率提高25%。 持續10​秒",
+        "description": "威懾天賦瞬發5​分鐘 冷卻需要 獵人啟動之後，使你的躲閃和招架機率提高25%，持續10秒。"
+      },
+      "en": {
+        "name": "Deterrence",
+        "icon": "ability_whirlwind",
+        "has_aura": true,
+        "buff_text": "DeterrenceDodge and Parry chance increased by 25%. 10 seconds remaining",
+        "description": "DeterrenceTalentInstant5 min cooldownRequires HunterWhen activated, increases your Dodge and Parry chance by 25% for 10 sec."
+      }
+    },
+    {
+      "spell_id": 19306,
+      "valid": true,
+      "tw": {
+        "name": "反擊",
+        "icon": "ability_warrior_challange",
+        "has_aura": true,
+        "buff_text": "反擊無法行動。 持續5​秒",
+        "description": "反擊天賦45法力近戰範圍瞬發5​秒 冷卻需要 獵人在招架敵人的攻擊之後可以使用的技能，對敵人造成40點傷害，並使其無法行動，持續5秒。反擊無法被格擋、躲閃或招架。"
+      },
+      "en": {
+        "name": "Counterattack",
+        "icon": "ability_warrior_challange",
+        "has_aura": true,
+        "buff_text": "CounterattackImmobile. 5 seconds remaining",
+        "description": "CounterattackTalent45 ManaMelee RangeInstant5 sec cooldownRequires HunterA strike that becomes active after parrying an opponent's attack.  This attack deals 40 damage and immobilizes the target for 5 sec.  Counterattack cannot be blocked, dodged, or parried."
+      }
+    },
+    {
+      "spell_id": 19503,
+      "valid": true,
+      "tw": {
+        "name": "驅散射擊",
+        "icon": "ability_golemstormbolt",
+        "has_aura": true,
+        "buff_text": "驅散射擊困惑。 持續4​秒",
+        "description": "驅散射擊天賦8% 法力 值15 碼範圍30​秒 冷卻需要 獵人需要 遠程武器短程射擊，對目標造成50%的武器傷害，並使其暈眩4秒。任何傷害都會打斷該效果。使用時會結束你的攻擊。"
+      },
+      "en": {
+        "name": "Scatter Shot",
+        "icon": "ability_golemstormbolt",
+        "has_aura": true,
+        "buff_text": "Scatter ShotDisoriented. 4 seconds remaining",
+        "description": "Scatter ShotTalent8% of base mana15 yd range30 sec cooldownRequires HunterRequires Ranged WeaponA short-range shot that deals 50% weapon damage and disorients the target for 4 sec.  Any damage caused will remove the effect.  Turns off your attack when used."
+      }
+    },
+    {
+      "spell_id": 19556,
+      "valid": true,
+      "tw": {
+        "name": "強化雄鷹守護",
+        "icon": "spell_nature_ravenform",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "強化雄鷹守護天賦需要 獵人在你的雄鷹守護作用期間，所有普通的遠程攻擊會有5%的機率使你的遠程攻擊速度提高30%，持續12秒。"
+      },
+      "en": {
+        "name": "Improved Aspect of the Hawk",
+        "icon": "spell_nature_ravenform",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Improved Aspect of the HawkTalentRequires HunterWhile Aspect of the Hawk is active, all normal ranged attacks have a 5% chance of increasing ranged attack speed by 30% for 12 sec."
+      }
+    },
+    {
+      "spell_id": 19574,
+      "valid": true,
+      "tw": {
+        "name": "狂野怒火",
+        "icon": "ability_druid_ferociousbite",
+        "has_aura": true,
+        "buff_text": "狂野怒火被激怒。 持續18​秒",
+        "description": "狂野怒火天賦12% 法力 值100 碼範圍瞬發2​分鐘 冷卻需要 獵人使你的寵物進入憤怒狀態，對目標造成的傷害提高50%，持續18秒。在這種狀態下，寵物不會有任何憐憫、自責或恐懼，也無法停止下來，除非被殺死。"
+      },
+      "en": {
+        "name": "Bestial Wrath",
+        "icon": "ability_druid_ferociousbite",
+        "has_aura": true,
+        "buff_text": "Bestial WrathEnraged. 18 seconds remaining",
+        "description": "Bestial WrathTalent12% of base mana100 yd rangeInstant2 min cooldownRequires HunterSend your pet into a rage causing 50% additional damage for 18 sec.  While enraged, the beast does not feel pity or remorse or fear and it cannot be stopped unless killed."
+      }
+    },
+    {
+      "spell_id": 19577,
+      "valid": true,
+      "tw": {
+        "name": "脅迫",
+        "icon": "ability_devour",
+        "has_aura": true,
+        "buff_text": "脅迫受威脅。 持續15​秒",
+        "description": "脅迫天賦8% 法力 值100 碼範圍瞬發1​分鐘 冷卻需要 獵人命令你的寵物在下次擊中敵人時進行脅迫，造成大量的威脅值，並使目標昏迷3秒。"
+      },
+      "en": {
+        "name": "Intimidation",
+        "icon": "ability_devour",
+        "has_aura": true,
+        "buff_text": "IntimidationIntimidating. 15 seconds remaining",
+        "description": "IntimidationTalent8% of base mana100 yd rangeInstant1 min cooldownRequires HunterCommand your pet to intimidate the target on the next successful melee attack, causing a high amount of threat and stunning the target for 3 sec."
+      }
+    },
+    {
+      "spell_id": 19625,
+      "valid": true,
+      "tw": {
+        "name": "狂亂",
+        "icon": "inv_misc_monsterclaw_03",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "狂亂天賦需要 獵人使你的寵物有100%的機率在對敵人造成致命一擊後獲得攻擊速度提高30%的效果，持續8秒。"
+      },
+      "en": {
+        "name": "Frenzy",
+        "icon": "inv_misc_monsterclaw_03",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "FrenzyTalentRequires HunterGives your pet a 100% chance to gain a 30% attack speed increase for 8 sec after dealing a critical strike."
+      }
+    },
+    {
+      "spell_id": 19801,
+      "valid": true,
+      "tw": {
+        "name": "寧神射擊",
+        "icon": "spell_nature_drowsy",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "寧神射擊270法力8 - 35 碼範圍20​秒 冷卻需要 獵人需要等級 60 需要 遠程武器嘗試從一個敵方生物身上移除1個瘋狂效果。"
+      },
+      "en": {
+        "name": "Tranquilizing Shot",
+        "icon": "spell_nature_drowsy",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Tranquilizing Shot270 Mana8 - 35 yd range20 sec cooldownRequires HunterRequires level 60 Requires Ranged WeaponAttempts to remove 1 Frenzy effect from an enemy creature."
+      }
+    },
+    {
+      "spell_id": 19888,
+      "valid": true,
+      "tw": {
+        "name": "冰霜抗性光環",
+        "icon": "spell_frost_wizardmark",
+        "has_aura": true,
+        "buff_text": "冰霜抗性光環冰霜抗性提高30點。",
+        "description": "冰霜抗性光環 瞬發需要 聖騎士需要等級 32 使附近半徑30碼範圍內的所有隊友的冰霜抗性提高30點。每個聖騎士在同一時間內只能開啟一種光環，且同類光環的效果無法疊加。"
+      },
+      "en": {
+        "name": "Frost Resistance Aura",
+        "icon": "spell_frost_wizardmark",
+        "has_aura": true,
+        "buff_text": "Frost Resistance AuraIncreases Frost resistance by 30.",
+        "description": "Frost Resistance Aura InstantRequires PaladinRequires level 32 Gives 30 additional Frost resistance to all party members within 30 yards.  Players may only have one Aura on them per Paladin at any one time."
+      }
+    },
+    {
+      "spell_id": 20004,
+      "valid": true,
+      "tw": {
+        "name": "生命偷取",
+        "icon": "classic_temp",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "生命偷取 近戰範圍 瞬發"
+      },
+      "en": {
+        "name": "Life Steal",
+        "icon": "classic_temp",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Life Steal Melee Range Instant"
+      }
+    },
+    {
+      "spell_id": 20007,
+      "valid": true,
+      "tw": {
+        "name": "神聖力量",
+        "icon": "spell_holy_blessingofstrength",
+        "has_aura": true,
+        "buff_text": "神聖力量魔法力量提高100點。 持續15​秒",
+        "description": "神聖力量 40 碼範圍 瞬發 需要等級 63 為自己回復75至125點生命力，並使力量提高100點，持續15秒。"
+      },
+      "en": {
+        "name": "Holy Strength",
+        "icon": "spell_holy_blessingofstrength",
+        "has_aura": true,
+        "buff_text": "Holy StrengthMagicStrength Increased by 100. 15 seconds remaining",
+        "description": "Holy Strength 40 yd range Instant Requires level 63 Heal self for 75 to 125 and Increases Strength by 100 for 15 sec."
+      }
+    },
+    {
+      "spell_id": 20059,
+      "valid": true,
+      "tw": {
+        "name": "復仇",
+        "icon": "ability_racial_avatar",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "復仇天賦需要 聖騎士使你武器攻擊、法術或技能在對敵人造成致命一擊之後有15%的物理和神聖傷害加成，持續8秒。 [S03 - 微調和超控被動 - 聖騎士: 同時在正義之怒未啟動時，使你產生的所有物理與神聖威脅ˊ值降低30%。]"
+      },
+      "en": {
+        "name": "Vengeance",
+        "icon": "ability_racial_avatar",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "VengeanceTalentRequires PaladinGives you a 15% bonus to Physical and Holy damage you deal for 8 sec after dealing a critical strike from a weapon swing, spell, or ability. [S03 - Tuning and Overrides Passive - Paladin: Also Reduces all Physical and Holy threat you generate by 30% while Righteous Fury is not active]"
+      }
+    },
+    {
+      "spell_id": 20066,
+      "valid": true,
+      "tw": {
+        "name": "懺悔",
+        "icon": "spell_holy_prayerofhealing",
+        "has_aura": true,
+        "buff_text": "懺悔魔法癱瘓。 持續6​秒",
+        "description": "懺悔天賦60法力20 碼範圍瞬發1​分鐘 冷卻需要 聖騎士使目標進入冥想狀態，令其癱瘓最多持續6秒。任何傷害都會喚醒目標。只對人型生物有效。"
+      },
+      "en": {
+        "name": "Repentance",
+        "icon": "spell_holy_prayerofhealing",
+        "has_aura": true,
+        "buff_text": "RepentanceMagicIncapacitated. 6 seconds remaining",
+        "description": "RepentanceTalent60 Mana20 yd rangeInstant1 min cooldownRequires PaladinPuts the enemy target in a state of meditation, incapacitating them for up to 6 sec.  Any damage caused will awaken the target.  Only works against Humanoids."
+      }
+    },
+    {
+      "spell_id": 20137,
+      "valid": true,
+      "tw": {
+        "name": "盾牌壁壘",
+        "icon": "ability_defend",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "盾牌壁壘天賦需要 聖騎士使你在遭受致命一擊之後使用盾牌格擋攻擊的機率提高30%。持續10秒或格擋5次攻擊。"
+      },
+      "en": {
+        "name": "Redoubt",
+        "icon": "ability_defend",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "RedoubtTalentRequires PaladinIncreases your chance to block attacks with your shield by 30% after being the victim of a critical strike.  Lasts 10 sec or 5 blocks."
+      }
+    },
+    {
+      "spell_id": 20164,
+      "valid": true,
+      "tw": {
+        "name": "公正聖印",
+        "icon": "spell_holy_sealofwrath",
+        "has_aura": true,
+        "buff_text": "公正聖印魔法近戰攻擊有一定機率令目標昏迷2秒。 持續30​秒",
+        "description": "公正聖印 13% 法力 值 瞬發需要 聖騎士需要等級 22 公正之魂充滿聖騎士的體內，持續30秒，使其每次近戰攻擊都有一定機率令目標昏迷2秒。聖騎士在同一時間內只能啟動一種聖印。 釋放這種聖印的能量將對目標造成審判效果，持續10秒。被審判的目標無法逃跑。每個聖騎士在同一時間內只能給目標施加一種審判效果，同類型的審判不能重疊。"
+      },
+      "en": {
+        "name": "Seal of Justice",
+        "icon": "spell_holy_sealofwrath",
+        "has_aura": true,
+        "buff_text": "Seal of JusticeMagicMelee attacks have a chance to stun for 2 sec. 30 seconds remaining",
+        "description": "Seal of Justice 13% of base mana InstantRequires PaladinRequires level 22 Fills the Paladin with the spirit of justice for 30 sec, giving each melee attack a chance to stun for 2 sec.  Only one Seal can be active on the Paladin at any one time. Unleashing this Seal's energy will judge an enemy for 10 sec, preventing them from fleeing.  Your melee strikes will refresh the spell's duration.  Only one Judgement per Paladin can be active at any one time."
+      }
+    },
+    {
+      "spell_id": 20165,
+      "valid": true,
+      "tw": {
+        "name": "光明聖印",
+        "icon": "spell_holy_healingaura",
+        "has_aura": true,
+        "buff_text": "光明聖印魔法近戰攻擊有一定機率為你回復39點生命力。 持續30​秒",
+        "description": "光明聖印 110法力 瞬發需要 聖騎士需要等級 30 神聖之光充滿聖騎士的體內，持續30秒，使其每次近戰攻擊都有一定機率回復39點生命力。聖騎士在同一時間內只能啟動一種聖印。 釋放這種聖印的能量將對目標造成審判效果，持續10秒。使用近戰武器擊中被審判的目標就有一定機率令攻擊者回復25點生命力。每個聖騎士在同一時間內只能給目標施加一種審判效果，同類型的審判不能重疊。"
+      },
+      "en": {
+        "name": "Seal of Light",
+        "icon": "spell_holy_healingaura",
+        "has_aura": true,
+        "buff_text": "Seal of LightMagicMelee attacks have a chance to heal you for 39. 30 seconds remaining",
+        "description": "Seal of Light 110 Mana InstantRequires PaladinRequires level 30 Fills the Paladin with divine light for 30 sec, giving each melee attack a chance to heal the Paladin for 39.  Only one Seal can be active on the Paladin at any one time. Unleashing this Seal's energy will judge an enemy for 10 sec, granting melee attacks made against the judged enemy a chance of healing the attacker for 25.  Your melee strikes will refresh the spell's duration.  Only one Judgement per Paladin can be active at any one time."
+      }
+    },
+    {
+      "spell_id": 20166,
+      "valid": true,
+      "tw": {
+        "name": "智慧聖印",
+        "icon": "spell_holy_righteousnessaura",
+        "has_aura": true,
+        "buff_text": "智慧聖印魔法近戰攻擊有一定機率回復50點法力。 持續30​秒",
+        "description": "智慧聖印 135法力 瞬發需要 聖騎士需要等級 38 神聖的智慧充滿聖騎士的體內，持續30秒，令其每次使用近戰武器擊中敵人時都有一定機率恢復50點法力。聖騎士在同一時間內只能啟動一種聖印。 釋放這種聖印的能量將對目標造成審判效果，持續10秒。如果被審判的目標受到了武器或法術攻擊，攻擊者就有一定機率恢復33點法力。每個聖騎士在同一時間內只能給目標施加一種審判效果，同類型的審判不能重疊。"
+      },
+      "en": {
+        "name": "Seal of Wisdom",
+        "icon": "spell_holy_righteousnessaura",
+        "has_aura": true,
+        "buff_text": "Seal of WisdomMagicMelee attacks have a chance to restore 50 mana. 30 seconds remaining",
+        "description": "Seal of Wisdom 135 Mana InstantRequires PaladinRequires level 38 Fills the Paladin with divine wisdom for 30 sec, giving each melee attack a chance to restore 50 of the Paladin's mana.  Only one Seal can be active on the Paladin at any one time. Unleashing this Seal's energy will judge an enemy for 10 sec, granting attacks and spells used against the judged enemy a chance to restore 33 mana to the attacker.  Your melee strikes will refresh the spell's duration.  Only one Judgement per Paladin can be active at any one time."
+      }
+    },
+    {
+      "spell_id": 20182,
+      "valid": true,
+      "tw": {
+        "name": "清算",
+        "icon": "spell_holy_blessingofstrength",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "清算天賦需要 聖騎士使你在遭受致命一擊之後有100%的機率獲得一次額外的攻擊機會。"
+      },
+      "en": {
+        "name": "Reckoning",
+        "icon": "spell_holy_blessingofstrength",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "ReckoningTalentRequires PaladinGives you a 100% chance to gain an extra attack after being the victim of a critical strike."
+      }
+    },
+    {
+      "spell_id": 20216,
+      "valid": true,
+      "tw": {
+        "name": "神恩術",
+        "icon": "spell_holy_heal",
+        "has_aura": true,
+        "buff_text": "神恩術魔法你的下一個聖光閃現，聖光術或神聖震擊的治療法術造成極效治療的機率提高100%。",
+        "description": "神恩術天賦4% 法力 值瞬發2​分鐘 冷卻需要 聖騎士啟動之後，使你的下一個聖光閃現，聖光術或神聖震擊的治療法術有100%的機率造成極效治療。"
+      },
+      "en": {
+        "name": "Divine Favor",
+        "icon": "spell_holy_heal",
+        "has_aura": true,
+        "buff_text": "Divine FavorMagicCritical effect chance of next Flash of Light, Holy Light, or Holy Shock spell increased by 100%.",
+        "description": "Divine FavorTalent4% of base manaInstant2 min cooldownRequires PaladinWhen activated, gives your next Flash of Light, Holy Light, or Holy Shock spell a 100% critical effect chance."
+      }
+    },
+    {
+      "spell_id": 20230,
+      "valid": true,
+      "tw": {
+        "name": "反擊風暴",
+        "icon": "ability_warrior_challange",
+        "has_aura": true,
+        "buff_text": "反擊風暴反擊所有近戰傷害。 持續15​秒",
+        "description": "反擊風暴瞬發30​分鐘 冷卻需要 戰士需要等級 20 需要 戰鬥姿態在任何敵人的近戰攻擊命中你之後可以立即對其進行反擊，持續15秒。從你背後發動的近戰攻擊無法被反擊。最多可反擊30次攻擊。"
+      },
+      "en": {
+        "name": "Retaliation",
+        "icon": "ability_warrior_challange",
+        "has_aura": true,
+        "buff_text": "RetaliationCounterattacking all melee attacks. 15 seconds remaining",
+        "description": "RetaliationInstant30 min cooldownRequires WarriorRequires level 20 Requires Battle StanceInstantly counterattack any enemy that strikes you in melee for 15 sec.  Melee attacks made from behind cannot be counterattacked.  A maximum of 30 attacks will cause retaliation."
+      }
+    },
+    {
+      "spell_id": 20271,
+      "valid": true,
+      "tw": {
+        "name": "審判",
+        "icon": "spell_holy_righteousfury",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "審判6% 法力 值10 碼範圍瞬發10​秒 冷卻需要 聖騎士需要等級 4 將聖印法術的能量釋放到敵人身上，請參閱每種聖印的審判效果說明。"
+      },
+      "en": {
+        "name": "Judgement",
+        "icon": "spell_holy_righteousfury",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Judgement6% of base mana10 yd rangeInstant10 sec cooldownRequires PaladinRequires level 4 Unleashes the energy of a Seal spell upon an enemy.  Refer to individual Seals for Judgement effect."
+      }
+    },
+    {
+      "spell_id": 20375,
+      "valid": true,
+      "tw": {
+        "name": "命令聖印",
+        "icon": "ability_warrior_innerrage",
+        "has_aura": true,
+        "buff_text": "命令聖印魔法近戰攻擊有一定機率造成額外的神聖傷害。 持續30​秒",
+        "description": "命令聖印 等級60天賦65法力 瞬發需要 聖騎士使聖騎士在攻擊時有一定機率對目標造成與武器傷害70%的等量神聖傷害。聖騎士在同一時間內只能啟動一種聖印。持續30秒。 釋放這種聖印的能量將對目標造成審判效果，對其立刻造成68至73點神聖傷害，若目標昏迷或癱瘓則造成137至146點神聖傷害。（1秒 冷卻）"
+      },
+      "en": {
+        "name": "Seal of Command",
+        "icon": "ability_warrior_innerrage",
+        "has_aura": true,
+        "buff_text": "Seal of CommandMagicMelee attacks have a chance to deal additional Holy damage. 30 seconds remaining",
+        "description": "Seal of Command Level 60Talent65 Mana InstantRequires PaladinGives the Paladin a chance to deal additional Holy damage equal to 70% of normal weapon damage.  Only one Seal can be active on the Paladin at any one time.  Lasts 30 sec. Unleashing this Seal's energy will judge an enemy, instantly causing 68 to 73 Holy damage, 137 to 146 if the target is stunned or incapacitated. (1s cooldown)"
+      }
+    },
+    {
+      "spell_id": 20559,
+      "valid": true,
+      "tw": {
+        "name": "懲戒痛擊",
+        "icon": "ability_warrior_punishingblow",
+        "has_aura": true,
+        "buff_text": "懲戒痛擊被嘲諷。 持續6​秒",
+        "description": "懲戒痛擊10怒氣近戰範圍瞬發2​分鐘 冷卻需要 戰士需要等級 46 需要 近戰武器 需要 戰鬥姿態對目標造成71點額外傷害和中量的威脅，並迫使它在6秒內一直攻擊你。"
+      },
+      "en": {
+        "name": "Mocking Blow",
+        "icon": "ability_warrior_punishingblow",
+        "has_aura": true,
+        "buff_text": "Mocking BlowTaunted. 6 seconds remaining",
+        "description": "Mocking Blow10 RageMelee RangeInstant cast2 min cooldownRequires WarriorRequires level 46 Requires Melee Weapon Requires Battle StanceA mocking attack that causes 71 damage, a moderate amount of threat and forces the target to focus attacks on you for 6 sec."
+      }
+    },
+    {
+      "spell_id": 20662,
+      "valid": true,
+      "tw": {
+        "name": "斬殺",
+        "icon": "inv_sword_48",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "斬殺15怒氣近戰範圍瞬發需要 戰士需要等級 56 需要 近戰武器 需要 戰鬥姿態, 狂暴姿態嘗試殺死一個受傷的敵人，對其造成600點基礎傷害，並將每一個額外的怒氣點數轉化為15點額外傷害。只對生命力少於20%的敵人有效。"
+      },
+      "en": {
+        "name": "Execute",
+        "icon": "inv_sword_48",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Execute15 RageMelee RangeInstant castRequires WarriorRequires level 56 Requires Melee Weapon Requires Battle Stance, Berserker StanceAttempt to finish off a wounded foe, causing 600 damage and converting each extra point of rage into 15 additional damage.  Only usable on enemies that have 20% or less health."
+      }
+    },
+    {
+      "spell_id": 20900,
+      "valid": true,
+      "tw": {
+        "name": "瞄準射擊",
+        "icon": "inv_spear_07",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "瞄準射擊天賦115法力8 - 35 碼範圍3​秒 施法時間6​秒 冷卻需要 獵人需要等級 28 需要 遠程武器瞄準目標射擊，使遠程傷害提高125點。"
+      },
+      "en": {
+        "name": "Aimed Shot",
+        "icon": "inv_spear_07",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Aimed ShotTalent115 Mana8 - 35 yd range3 sec cast6 sec cooldownRequires HunterRequires level 28 Requires Ranged WeaponAn aimed shot that increases ranged damage by 125."
+      }
+    },
+    {
+      "spell_id": 20904,
+      "valid": true,
+      "tw": {
+        "name": "瞄準射擊",
+        "icon": "inv_spear_07",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "瞄準射擊天賦310法力8 - 35 碼範圍3​秒 施法時間6​秒 冷卻需要 獵人需要等級 60 需要 遠程武器瞄準目標射擊，使遠程傷害提高600點。"
+      },
+      "en": {
+        "name": "Aimed Shot",
+        "icon": "inv_spear_07",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Aimed ShotTalent310 Mana8 - 35 yd range3 sec cast6 sec cooldownRequires HunterRequires level 60 Requires Ranged WeaponAn aimed shot that increases ranged damage by 600."
+      }
+    },
+    {
+      "spell_id": 20906,
+      "valid": true,
+      "tw": {
+        "name": "強擊光環",
+        "icon": "ability_trueshot",
+        "has_aura": true,
+        "buff_text": "強擊光環[遠程]攻擊強度提高100[且施法者的遠程攻擊強度額外提高200點]。 持續30​分鐘",
+        "description": "強擊光環天賦525法力 瞬發需要 獵人需要等級 60 使45碼範圍內隊伍成員的 [S03 - 微調和超控被動 - 獵人: 遠程]攻擊強度提高100[，且獵人的遠程攻擊強度額外提高200點]。持續30分鐘。"
+      },
+      "en": {
+        "name": "Trueshot Aura",
+        "icon": "ability_trueshot",
+        "has_aura": true,
+        "buff_text": "Trueshot Aura[Ranged]Attack Power increased by 100[and caster's Ranged Attack Power increased by an additional 200]. 30 minutes remaining",
+        "description": "Trueshot AuraTalent525 Mana InstantRequires HunterRequires level 60 Increases the [S03 - Tuning and Overrides Passive - Hunter: ranged]attack power of party members within 45 yards by 100 [S03 - Tuning and Overrides Passive - Hunter: and the Hunter's ranged attack power by an additional 200].  Lasts 30 min."
+      }
+    },
+    {
+      "spell_id": 20925,
+      "valid": true,
+      "tw": {
+        "name": "神聖之盾",
+        "icon": "classic_spell_holy_blessingofprotection",
+        "has_aura": true,
+        "buff_text": "神聖之盾魔法格擋機率提高30%。成功格擋會對攻擊者造成65點神聖傷害。神聖之盾造成的傷害會額外產生20%的威脅值。[最多可使用4次。] 持續10​秒",
+        "description": "神聖之盾 等級60天賦150法力瞬發10​秒 冷卻需要 聖騎士使你的格擋機率提高30%，持續10秒。在此期間每次成功格擋都會對攻擊者造成65點神聖傷害。神聖之盾造成的傷害會額外產生20%的威脅值。每次成功格擋會消耗一次使用次數，最多可使用4次。 [S03 - 微調和超控被動 - 所有職業: 啟動神聖之盾時，超過(60 * 5)點的每點防禦技能也會賦予你4點攻擊強度。持續15秒。]"
+      },
+      "en": {
+        "name": "Holy Shield",
+        "icon": "classic_spell_holy_blessingofprotection",
+        "has_aura": true,
+        "buff_text": "Holy ShieldMagicBlock chance increased by 30%.  65 Holy damage dealt to attacker when blocked.  Damage caused by Holy Shield causes 20% additional threat.[4 charges.] 10 seconds remaining",
+        "description": "Holy Shield Level 60Talent150 ManaInstant10 sec cooldownRequires PaladinIncreases chance to block by 30% for 10 sec, and deals 65 Holy damage for each attack blocked while active.  Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges. [S03 - Tuning and Overrides Passive - All Classes: Activating Holy Shield also grants you 2 Spell Power for each point of your defense skill beyond (60 * 5). Lasts 15 sec]"
+      }
+    },
+    {
+      "spell_id": 22812,
+      "valid": true,
+      "tw": {
+        "name": "樹皮術",
+        "icon": "spell_nature_stoneclawtotem",
+        "has_aura": true,
+        "buff_text": "樹皮術魔法受到物理攻擊時所承受的傷害降低20%，受到傷害也不會令施法被干擾，但是非瞬發法術的施法時間延長1秒，近戰攻擊間隔時間提高25%。 持續15​秒",
+        "description": "樹皮術 15% 法力 值瞬發1​分鐘 冷卻需要 德魯伊需要等級 44 德魯伊的皮膚變得如樹皮一樣堅硬，受到物理攻擊時所承受的傷害降低20%，受到傷害也不會令施法被干擾，但是非瞬發法術的施法時間延長1秒，近戰攻擊間隔時間提高25%，持續15秒。"
+      },
+      "en": {
+        "name": "Barkskin",
+        "icon": "spell_nature_stoneclawtotem",
+        "has_aura": true,
+        "buff_text": "BarkskinMagicPhysical damage taken is reduced by 20%.  While protected, damaging attacks will not cause spellcasting delays but non-instant spells take 1 sec longer to cast and melee combat is slowed by 25%. 15 seconds remaining",
+        "description": "Barkskin 15% of base manaInstant1 min cooldownRequires DruidRequires level 44 The druid's skin becomes as tough as bark.  Physical damage taken is reduced by 20%.  While protected, damaging attacks will not cause spellcasting delays but non-instant spells take 1 sec longer to cast and melee combat is slowed by 25%.  Lasts 15 sec."
+      }
+    },
+    {
+      "spell_id": 22817,
+      "valid": true,
+      "tw": {
+        "name": "芬古斯的狂暴",
+        "icon": "spell_nature_undyingstrength",
+        "has_aura": true,
+        "buff_text": "芬古斯的狂暴攻擊強度提高200點。 持續2​小時",
+        "description": "芬古斯的狂暴 30 碼範圍 瞬發 需要等級 50 攻擊強度提高200點。"
+      },
+      "en": {
+        "name": "Fengus' Ferocity",
+        "icon": "spell_nature_undyingstrength",
+        "has_aura": true,
+        "buff_text": "Fengus' FerocityAttack power increased by 200. 2 hours remaining",
+        "description": "Fengus' Ferocity 30 yd range Instant Requires level 50 Attack power increased by 200."
+      }
+    },
+    {
+      "spell_id": 22818,
+      "valid": true,
+      "tw": {
+        "name": "摩爾達的勇氣",
+        "icon": "spell_nature_massteleport",
+        "has_aura": true,
+        "buff_text": "摩爾達的勇氣耐力總值提高15%。 持續2​小時",
+        "description": "摩爾達的勇氣 30 碼範圍 瞬發 需要等級 50 耐力總值提高15%。"
+      },
+      "en": {
+        "name": "Mol'dar's Moxie",
+        "icon": "spell_nature_massteleport",
+        "has_aura": true,
+        "buff_text": "Mol'dar's MoxieOverall Stamina increased by 15%. 2 hours remaining",
+        "description": "Mol'dar's Moxie 30 yd range Instant Requires level 50 Overall Stamina increased by 15%."
+      }
+    },
+    {
+      "spell_id": 22820,
+      "valid": true,
+      "tw": {
+        "name": "斯里基克的機智",
+        "icon": "spell_holy_lesserheal02",
+        "has_aura": true,
+        "buff_text": "斯里基克的機智使用法術打出致命一擊的機率提高3%。 持續2​小時",
+        "description": "斯里基克的機智 30 碼範圍 瞬發 需要等級 50 使用法術打出致命一擊的機率提高3%。"
+      },
+      "en": {
+        "name": "Slip'kik's Savvy",
+        "icon": "spell_holy_lesserheal02",
+        "has_aura": true,
+        "buff_text": "Slip'kik's SavvyChance for a critical hit with a spell increased by 3%. 2 hours remaining",
+        "description": "Slip'kik's Savvy 30 yd range Instant Requires level 50 Chance for a critical hit with a spell increased by 3%."
+      }
+    },
+    {
+      "spell_id": 22888,
+      "valid": true,
+      "tw": {
+        "name": "屠龍者的咆哮",
+        "icon": "inv_misc_head_dragon_01",
+        "has_aura": true,
+        "buff_text": "屠龍者的咆哮使法術的致命一擊機率提高10%，近戰攻擊的致命一擊機率提高5%，攻擊強度提高140點。持續120分鐘。 持續2​小時",
+        "description": "屠龍者的咆哮 無限範圍 瞬發使法術的致命一擊機率提高10%，近戰和遠程攻擊的致命一擊機率提高5%，攻擊強度提高140點。持續120分鐘。"
+      },
+      "en": {
+        "name": "Rallying Cry of the Dragonslayer",
+        "icon": "inv_misc_head_dragon_01",
+        "has_aura": true,
+        "buff_text": "Rallying Cry of the DragonslayerIncreases critical chance of spells by 10%, melee and ranged by 5% and grants 140 attack power. 120 minute duration. 2 hours remaining",
+        "description": "Rallying Cry of the Dragonslayer Unlimited range InstantIncreases critical chance of spells by 10%, melee and ranged by 5% and grants 140 attack power. 120 minute duration."
+      }
+    },
+    {
+      "spell_id": 22959,
+      "valid": true,
+      "tw": {
+        "name": "火焰易傷",
+        "icon": "spell_fire_soulburn",
+        "has_aura": true,
+        "buff_text": "火焰易傷魔法受到火焰攻擊時承受的傷害提高3%。 持續30​秒",
+        "description": "火焰易傷 100 碼範圍 瞬發需要 法師"
+      },
+      "en": {
+        "name": "Fire Vulnerability",
+        "icon": "spell_fire_soulburn",
+        "has_aura": true,
+        "buff_text": "Fire VulnerabilityMagicIncreases Fire damage taken by 3%. 30 seconds remaining",
+        "description": "Fire Vulnerability 100 yd range InstantRequires Mage"
+      }
+    },
+    {
+      "spell_id": 23723,
+      "valid": true,
+      "tw": {
+        "name": "思維敏捷",
+        "icon": "spell_nature_wispheal",
+        "has_aura": true,
+        "buff_text": "思維敏捷施法速度提高33%。 持續20​秒",
+        "description": "思維敏捷物品效果瞬發需要 法師使法師的施法速度提高33%，持續20秒。"
+      },
+      "en": {
+        "name": "Mind Quickening",
+        "icon": "spell_nature_wispheal",
+        "has_aura": true,
+        "buff_text": "Mind QuickeningCasting speed increased by 33%. 20 seconds remaining",
+        "description": "Mind QuickeningItem EffectInstantRequires MageQuickens the mind, increasing the Mage's casting speed by 33% for 20 sec."
+      }
+    },
+    {
+      "spell_id": 23920,
+      "valid": true,
+      "tw": {
+        "name": "法術反射",
+        "icon": "ability_warrior_shieldreflection",
+        "has_aura": true,
+        "buff_text": "法術反射反射下一個對你施放的法術。 持續5​秒",
+        "description": "法術反射 15怒氣瞬發10​秒 冷卻需要 戰士需要等級 64 需要 戰鬥姿態, 防禦姿態舉起盾牌，反射下一個施放在你身上的法術，持續5秒。"
+      },
+      "en": {
+        "name": "Spell Reflection",
+        "icon": "ability_warrior_shieldreflection",
+        "has_aura": true,
+        "buff_text": "Spell ReflectionReflects the next spell cast on you. 5 seconds remaining",
+        "description": "Spell Reflection 15 RageInstant cast10 sec cooldownRequires WarriorRequires level 64 Requires Battle Stance, Defensive StanceRaise your shield, reflecting the next spell cast on you.  Lasts 5 sec."
+      }
+    },
+    {
+      "spell_id": 24133,
+      "valid": true,
+      "tw": {
+        "name": "蠍尾獅釘刺",
+        "icon": "inv_spear_02",
+        "has_aura": true,
+        "buff_text": "蠍尾獅釘刺中毒沉睡。 持續12​秒",
+        "description": "蠍尾獅釘刺天賦205法力8 - 35 碼範圍瞬發2​分鐘 冷卻需要 獵人需要等級 60 需要 遠程武器釘刺目標，使其沉睡12秒。任何傷害都會取消沉睡效果。當目標醒來時，釘刺會在12秒內對其造成600點自然傷害。只能在非戰鬥狀態下使用。每個獵人在同一時間內只能對一個目標使用一種釘刺，且同類釘刺無法疊加。"
+      },
+      "en": {
+        "name": "Wyvern Sting",
+        "icon": "inv_spear_02",
+        "has_aura": true,
+        "buff_text": "Wyvern StingPoisonAsleep. 12 seconds remaining",
+        "description": "Wyvern StingTalent205 Mana8 - 35 yd rangeInstant2 min cooldownRequires HunterRequires level 60 Requires Ranged WeaponA stinging shot that puts the target to sleep for 12 sec.  Any damage will cancel the effect.  When the target wakes up, the Sting causes 600 Nature damage over 12 sec.  Only usable out of combat.  Only one Sting per Hunter can be active on the target at a time."
+      }
+    },
+    {
+      "spell_id": 24363,
+      "valid": true,
+      "tw": {
+        "name": "法力回復",
+        "icon": "inv_potion_45",
+        "has_aura": true,
+        "buff_text": "法力回復每5秒恢復12點法力。 持續1​小時",
+        "description": "法力回復物品效果瞬發1​分鐘 冷卻需要等級 45 每5秒恢復12點法力，持續1小時。"
+      },
+      "en": {
+        "name": "Mana Regeneration",
+        "icon": "inv_potion_45",
+        "has_aura": true,
+        "buff_text": "Mana RegenerationRegenerate 12 mana per 5 sec. 1 hour remaining",
+        "description": "Mana RegenerationItem EffectInstant1 min cooldownRequires level 45 Regenerate 12 mana per 5 sec for 1 hour."
+      }
+    },
+    {
+      "spell_id": 24425,
+      "valid": true,
+      "tw": {
+        "name": "贊達拉之魂",
+        "icon": "ability_creature_poison_05",
+        "has_aura": true,
+        "buff_text": "贊達拉之魂移動速度提高10%，所有屬性提高15%，持續2小時。 持續2​小時",
+        "description": "贊達拉之魂 無限範圍 瞬發移動速度提高10%，所有屬性提高15%，持續2小時。"
+      },
+      "en": {
+        "name": "Spirit of Zandalar",
+        "icon": "ability_creature_poison_05",
+        "has_aura": true,
+        "buff_text": "Spirit of ZandalarIncreases movement speed by 10% and all stats by 15% for 2 hours. 2 hours remaining",
+        "description": "Spirit of Zandalar Unlimited range InstantIncreases movement speed by 10% and all stats by 15% for 2 hours."
+      }
+    },
+    {
+      "spell_id": 24427,
+      "valid": true,
+      "tw": {
+        "name": "鑽石水瓶",
+        "icon": "inv_drink_01",
+        "has_aura": true,
+        "buff_text": "鑽石水瓶魔法每5秒恢復9點生命力，並使你的力量提高75點。 持續1​分鐘",
+        "description": "鑽石水瓶 瞬發每5秒恢復9點生命力，並使你的力量提高75點。效果持續1分鐘。"
+      },
+      "en": {
+        "name": "Diamond Flask",
+        "icon": "inv_drink_01",
+        "has_aura": true,
+        "buff_text": "Diamond FlaskMagicRestores 9 health every 5 sec and Strength increased by 75. 1 minute remaining",
+        "description": "Diamond Flask InstantRestores 9 health every 5 sec and increases your Strength by 75.  Lasts 1 min."
+      }
+    },
+    {
+      "spell_id": 24658,
+      "valid": true,
+      "tw": {
+        "name": "能量無常",
+        "icon": "classic_temp",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "能量無常物品效果瞬發使你的法術傷害效果提高最多204點，法術治療效果提高最多408點，持續20秒。你每施放一次法術，此增益的效果將降低17點法術傷害和34點治療效果。"
+      },
+      "en": {
+        "name": "Unstable Power",
+        "icon": "classic_temp",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Unstable PowerItem EffectInstantIncreases your spell damage by up to 204 and your healing by up to 408 for 20 sec. Every time you cast a spell, the bonus is reduced by 17 spell damage and 34 healing."
+      }
+    },
+    {
+      "spell_id": 24977,
+      "valid": true,
+      "tw": {
+        "name": "蟲群",
+        "icon": "spell_nature_insectswarm",
+        "has_aura": true,
+        "buff_text": "蟲群魔法攻擊命中率降低2%，每2秒54點自然傷害。 持續12​秒",
+        "description": "蟲群天賦160法力30 碼範圍瞬發需要 德魯伊需要等級 60 敵人被飛蟲圍繞，攻擊命中率降低2%，在12秒內受到總計324點自然傷害。"
+      },
+      "en": {
+        "name": "Insect Swarm",
+        "icon": "spell_nature_insectswarm",
+        "has_aura": true,
+        "buff_text": "Insect SwarmMagicChance to hit decreased by 2% and 54 Nature damage every 2 sec. 12 seconds remaining",
+        "description": "Insect SwarmTalent160 Mana30 yd rangeInstantRequires DruidRequires level 60 The enemy target is swarmed by insects, decreasing their chance to hit by 2% and causing 324 Nature damage over 12 sec."
+      }
+    },
+    {
+      "spell_id": 25289,
+      "valid": true,
+      "tw": {
+        "name": "戰鬥怒吼",
+        "icon": "ability_warrior_battleshout",
+        "has_aura": true,
+        "buff_text": "戰鬥怒吼近戰攻擊強度提高232點。 持續2​分鐘",
+        "description": "戰鬥怒吼 等級6010怒氣 瞬發需要 戰士需要等級 60 戰士發出怒吼，使半徑20碼範圍內的所有小隊成員的近戰攻擊強度提高232，持續2分鐘。"
+      },
+      "en": {
+        "name": "Battle Shout",
+        "icon": "ability_warrior_battleshout",
+        "has_aura": true,
+        "buff_text": "Battle ShoutIncreases your melee attack power by 232. 2 minutes remaining",
+        "description": "Battle Shout Level 6010 Rage Instant castRequires WarriorRequires level 60 The warrior shouts, increasing the melee attack power of all party members within 20 yards by 232.  Lasts 2 min."
+      }
+    },
+    {
+      "spell_id": 25290,
+      "valid": true,
+      "tw": {
+        "name": "智慧祝福",
+        "icon": "spell_holy_sealofwisdom",
+        "has_aura": true,
+        "buff_text": "智慧祝福魔法每5秒恢復33點法力。 持續5​分鐘",
+        "description": "智慧祝福125法力30 碼範圍瞬發需要 聖騎士需要等級 60 為友方目標施加祝福，每5秒恢復33點法力，持續5分鐘。每個聖騎士在同一時間內只能給目標施加一種祝福，同類型的祝福不能重疊。"
+      },
+      "en": {
+        "name": "Blessing of Wisdom",
+        "icon": "spell_holy_sealofwisdom",
+        "has_aura": true,
+        "buff_text": "Blessing of WisdomMagicRestores 33 mana every 5 seconds. 5 minutes remaining",
+        "description": "Blessing of Wisdom125 Mana30 yd rangeInstantRequires PaladinRequires level 60 Places a Blessing on the friendly target, restoring 33 mana every 5 seconds for 5 min.  Players may only have one Blessing on them per Paladin at any one time."
+      }
+    },
+    {
+      "spell_id": 25297,
+      "valid": true,
+      "tw": {
+        "name": "治療之觸",
+        "icon": "spell_nature_healingtouch",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "治療之觸 等級60800法力40 碼範圍3.5​秒 施法時間需要 德魯伊需要等級 60 為友方目標回復2267至2677點生命力。"
+      },
+      "en": {
+        "name": "Healing Touch",
+        "icon": "spell_nature_healingtouch",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Healing Touch Level 60800 Mana40 yd range3.5 sec castRequires DruidRequires level 60 Heals a friendly target for 2267 to 2677."
+      }
+    },
+    {
+      "spell_id": 25299,
+      "valid": true,
+      "tw": {
+        "name": "回春術",
+        "icon": "spell_nature_rejuvenation",
+        "has_aura": true,
+        "buff_text": "回春術魔法每3秒治療222點傷害。 持續12​秒",
+        "description": "回春術360法力40 碼範圍瞬發需要 德魯伊需要等級 60 在12秒內為目標回復888點生命力。"
+      },
+      "en": {
+        "name": "Rejuvenation",
+        "icon": "spell_nature_rejuvenation",
+        "has_aura": true,
+        "buff_text": "RejuvenationMagicHeals 222 damage every 3 seconds. 12 seconds remaining",
+        "description": "Rejuvenation360 Mana40 yd rangeInstantRequires DruidRequires level 60 Heals the target for 888 over 12 sec."
+      }
+    },
+    {
+      "spell_id": 25311,
+      "valid": true,
+      "tw": {
+        "name": "腐蝕術",
+        "icon": "spell_shadow_abominationexplosion",
+        "has_aura": true,
+        "buff_text": "腐蝕術魔法每3秒137點暗影傷害。 持續18​秒",
+        "description": "腐蝕術340法力30 碼範圍2​秒 施法時間需要 術士需要等級 60 腐蝕目標，在18秒內造成累計822點傷害。"
+      },
+      "en": {
+        "name": "Corruption",
+        "icon": "spell_shadow_abominationexplosion",
+        "has_aura": true,
+        "buff_text": "CorruptionMagic137 Shadow damage every 3 seconds. 18 seconds remaining",
+        "description": "Corruption340 Mana30 yd range2 sec castRequires WarlockRequires level 60 Corrupts the target, causing 822 Shadow damage over 18 sec."
+      }
+    },
+    {
+      "spell_id": 25315,
+      "valid": true,
+      "tw": {
+        "name": "恢復",
+        "icon": "spell_holy_renew",
+        "has_aura": true,
+        "buff_text": "恢復魔法每3秒治療194點傷害。 持續15​秒",
+        "description": "恢復410法力40 碼範圍瞬發需要 牧師需要等級 60 在15秒內為目標回復970點生命力。"
+      },
+      "en": {
+        "name": "Renew",
+        "icon": "spell_holy_renew",
+        "has_aura": true,
+        "buff_text": "RenewMagicHealing 194 damage every 3 seconds. 15 seconds remaining",
+        "description": "Renew410 Mana40 yd rangeInstantRequires PriestRequires level 60 Heals the target of 970 damage over 15 sec."
+      }
+    },
+    {
+      "spell_id": 25357,
+      "valid": true,
+      "tw": {
+        "name": "治療波",
+        "icon": "spell_nature_magicimmunity",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "治療波 等級60620法力40 碼範圍3​秒 施法時間需要 薩滿需要等級 60 為友方目標回復1620至1850點生命力。"
+      },
+      "en": {
+        "name": "Healing Wave",
+        "icon": "spell_nature_magicimmunity",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Healing Wave Level 60620 Mana40 yd range3 sec castRequires ShamanRequires level 60 Heals a friendly target for 1620 to 1850."
+      }
+    },
+    {
+      "spell_id": 25771,
+      "valid": true,
+      "tw": {
+        "name": "自律",
+        "icon": "spell_holy_removecurse",
+        "has_aura": true,
+        "buff_text": "自律無法被聖盾術、聖佑術或保護祝福效果所保護。 持續1​分鐘",
+        "description": "自律 無限範圍 瞬發需要 聖騎士"
+      },
+      "en": {
+        "name": "Forbearance",
+        "icon": "spell_holy_removecurse",
+        "has_aura": true,
+        "buff_text": "ForbearanceCannot be made invulnerable by Divine Shield, Divine Protection or Blessing of Protection. 1 minute remaining",
+        "description": "Forbearance Unlimited range InstantRequires Paladin"
+      }
+    },
+    {
+      "spell_id": 25891,
+      "valid": true,
+      "tw": {
+        "name": "大地之擊",
+        "icon": "spell_nature_abolishmagic",
+        "has_aura": true,
+        "buff_text": "大地之擊近戰和遠程攻擊強度提高280點。 持續20​秒",
+        "description": "大地之擊物品效果瞬發使你的近戰和遠程攻擊強度提高280點，持續20秒。"
+      },
+      "en": {
+        "name": "Earthstrike",
+        "icon": "spell_nature_abolishmagic",
+        "has_aura": true,
+        "buff_text": "EarthstrikeIncreases melee and ranged attack power by 280. 20 seconds remaining",
+        "description": "EarthstrikeItem EffectInstantIncreases your melee and ranged attack power by 280.  Effect lasts for 20 sec."
+      }
+    },
+    {
+      "spell_id": 25898,
+      "valid": true,
+      "tw": {
+        "name": "強效王者祝福",
+        "icon": "spell_magic_greaterblessingofkings",
+        "has_aura": true,
+        "buff_text": "強效王者祝福魔法所有屬性提高10%。 持續15​分鐘",
+        "description": "強效王者祝福150法力40 碼範圍瞬發需要 聖騎士需要等級 60 施法材料: 王者印記使團隊或小隊中所有與目標職業相同的玩家都獲得強效王者祝福的效果，使其所有屬性提高10%，持續15分鐘。每個聖騎士在同一時間內只能給目標施加一種祝福，同類型的祝福不能重疊。"
+      },
+      "en": {
+        "name": "Greater Blessing of Kings",
+        "icon": "spell_magic_greaterblessingofkings",
+        "has_aura": true,
+        "buff_text": "Greater Blessing of KingsMagicIncreases stats by 10%. 15 minutes remaining",
+        "description": "Greater Blessing of Kings150 Mana40 yd rangeInstantRequires PaladinRequires level 60 Reagents: Symbol of KingsGives all members of the raid or group that share the same class with the target the Greater Blessing of Kings, increasing total stats by 10% for 15 min.  Players may only have one Blessing on them per Paladin at any one time."
+      }
+    },
+    {
+      "spell_id": 25908,
+      "valid": true,
+      "tw": {
+        "name": "寧靜之風圖騰",
+        "icon": "spell_nature_brilliance",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "寧靜之風圖騰 8% 法力 值 瞬發需要 薩滿需要等級 50 工具: 空氣圖騰在施法者身邊召喚一個生命力為5點的寧靜之風圖騰。這個圖騰可以使周圍半徑20碼範圍內的所有小隊成員的威脅值降低20%。圖騰持續2分鐘。"
+      },
+      "en": {
+        "name": "Tranquil Air Totem",
+        "icon": "spell_nature_brilliance",
+        "has_aura": false,
+        "buff_text": "",
+        "description": "Tranquil Air Totem 8% of base mana InstantRequires ShamanRequires level 50 Tools: Air TotemSummons a Tranquil Air Totem with 5 health at the feet of the caster.  The totem reduces the threat caused by all party members within 20 yards by 20%.  Lasts 2 min."
+      }
+    },
+    {
+      "spell_id": 27619,
+      "valid": true,
+      "tw": {
+        "name": "寒冰屏障",
+        "icon": "spell_frost_frost",
+        "has_aura": true,
+        "buff_text": "寒冰屏障對所有攻擊和法術免疫。無法攻擊、移動或施法。 持續10​秒",
+        "description": "寒冰屏障 15法力瞬發5​分鐘 冷卻需要 法師需要等級 4 你被一道寒冰屏障所籠罩，在10秒內不會受到任何物理和法術傷害，但是在這期間你也無法攻擊、移動或施法。"
+      },
+      "en": {
+        "name": "Ice Block",
+        "icon": "spell_frost_frost",
+        "has_aura": true,
+        "buff_text": "Ice BlockImmune to all attacks and spells.  Cannot attack, move or use spells. 10 seconds remaining",
+        "description": "Ice Block 15 ManaInstant5 min cooldownRequires MageRequires level 4 You become encased in a block of ice, protecting you from all physical attacks and spells for 10 sec, but during that time you cannot attack, move or cast spells."
+      }
+    },
+    {
+      "spell_id": 27841,
+      "valid": true,
+      "tw": {
+        "name": "神聖之靈",
+        "icon": "spell_holy_divinespirit",
+        "has_aura": true,
+        "buff_text": "神聖之靈魔法提高精神40點。 持續30​分鐘",
+        "description": "神聖之靈天賦970法力30 碼範圍瞬發需要 牧師需要等級 60 在目標身上注入神聖力量，提高他的精神40點，持續30分鐘。"
+      },
+      "en": {
+        "name": "Divine Spirit",
+        "icon": "spell_holy_divinespirit",
+        "has_aura": true,
+        "buff_text": "Divine SpiritMagicIncreases Spirit by 40. 30 minutes remaining",
+        "description": "Divine SpiritTalent970 Mana30 yd rangeInstantRequires PriestRequires level 60 Holy power infuses the target, increasing their Spirit by 40 for 30 min."
+      }
+    },
+    {
+      "spell_id": 28866,
+      "valid": true,
+      "tw": {
+        "name": "蜘蛛之吻",
+        "icon": "inv_trinket_naxxramas04",
+        "has_aura": true,
+        "buff_text": "蜘蛛之吻魔法提高攻擊速度。 持續15​秒",
+        "description": "蜘蛛之吻物品效果瞬發 需要等級 45 提高攻擊速度20%，持續15秒。"
+      },
+      "en": {
+        "name": "Kiss of the Spider",
+        "icon": "inv_trinket_naxxramas04",
+        "has_aura": true,
+        "buff_text": "Kiss of the SpiderMagicIncreased attack speed. 15 seconds remaining",
+        "description": "Kiss of the SpiderItem EffectInstant Requires level 45 Increases your attack speed by 20% for 15 sec."
+      }
+    },
+    {
+      "spell_id": 29166,
+      "valid": true,
+      "tw": {
+        "name": "啟動",
+        "icon": "spell_nature_lightning",
+        "has_aura": true,
+        "buff_text": "啟動魔法法力恢復點數提高400%並使目標在施法中可獲得100%的法力恢復點數。 持續20​秒",
+        "description": "啟動5% 法力 值30 碼範圍瞬發6​分鐘 冷卻需要 德魯伊需要等級 40 使目標的法力恢復點數提高400%並使目標在施法中可獲得100%的法力恢復點數，持續20秒。"
+      },
+      "en": {
+        "name": "Innervate",
+        "icon": "spell_nature_lightning",
+        "has_aura": true,
+        "buff_text": "InnervateMagicMana regeneration increased by 400%.  100% Mana regeneration may continue while casting. 20 seconds remaining",
+        "description": "Innervate5% of base mana30 yd rangeInstant6 min cooldownRequires DruidRequires level 40 Increases the target's Mana regeneration by 400% and allows 100% of the target's Mana regeneration to continue while casting.  Lasts 20 sec."
+      }
+    }
+  ]
+}

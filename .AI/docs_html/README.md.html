@@ -520,7 +520,7 @@
 <a href="https://addons.miliui.com/wow/28"><img alt="MiliUI" src="https://img.shields.io/badge/MiliUI%20奇樂-EventAlertMod-00897b" /></a>
 <a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="GitHub" src="https://img.shields.io/badge/source-GitHub-181717" /></a>
 <a href="https://ziyuefan.github.io/EventAlertModRemake/"><img alt="Docs" src="https://img.shields.io/badge/docs-GitHub%20Pages-blueviolet" /></a>
-<a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img alt="Release" src="https://img.shields.io/badge/release-Alpha%209.1-orange" /></a>
+<a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img alt="Release" src="https://img.shields.io/badge/release-Alpha%209.2-orange" /></a>
 <a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Retail" src="https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue" /></a>
 <a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Interface" src="https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen" /></a></p>
 <blockquote>
@@ -868,6 +868,44 @@
 <h2 id="beautified-changelogtxt">📜 版本更新歷史 (Beautified CHANGELOG.TXT)</h2>
 <details open="open">
 <summary><b>🔥 Retail 12.1.7 &amp; Forever 1.60.1 重構與 Alpha 系列更新紀錄 (點擊展開/收合)</b></summary>
+<h3 id="retail-1217-forever-1601-alpha-92-20261228">🌟 [Retail 12.1.7 &amp; Forever 1.60.1 Alpha 9.2] - 2026.12.28</h3>
+<ul>
+<li><strong>主題連動右鍵選單系統 (<code>ContextMenu</code> &amp; <code>ContextMenuBuilders</code>) [雙版本共通]</strong>：<ul>
+<li>建立完全同步 11 套主題色之右鍵選單，覆蓋 8 大介面元件（監控清單列、小地圖快捷選單、角色屬性列、職業資源列、群組管理列、主設定分類鈕、全量法術庫樹節點與移動錨點 Shift+右鍵）；全程戰鬥安全停用並具 5 閘門物品名稱補載。</li>
+</ul>
+</li>
+<li><strong>獨立聯動焦點監控模組 (<code>SynergyFocusService</code> &amp; <code>SynergyFocusPanel</code>) [雙版本共通]</strong>：<ul>
+<li>支援 9 大來源（自身／目標光環、技能 CD、物品 CD、武器附魔、圖騰、職業資源、角色屬性、姿態、目標血量）、每組 0~4 項自由增刪與 4 種視覺模式（角落／側邊／外環／燈號細條），主選單與 <code>/eam synergy [move|test]</code> 可獨立操作並支援清單右鍵一鍵加入。</li>
+</ul>
+</li>
+<li><strong>隊友定額光環追蹤模組 (<code>GroupCapAuraService</code> &amp; <code>GroupCapAuraPanel</code>) [雙版本共通]</strong>：<ul>
+<li>追蹤全隊僅限 1~4 個的關鍵友善光環（如生命之花、癒合禱言、信標、大地之盾），內建雙版本職業預設、缺額即時高亮提醒、15 秒預覽與 <code>/eam groupaura [move|test]</code>。</li>
+</ul>
+</li>
+<li><strong>斬殺與反斬殺三軌提醒模組 (<code>ExecuteAlertService</code>) [雙版本共通]</strong>：<ul>
+<li>於 Tab 5（視覺與警示）新增門檻設定與 <code>/eam execute [move|test]</code>，透過原生 Step Curve 安全偵測目標高低血量區間，支援獨立圖示、全螢幕閃爍與聯動焦點來源。</li>
+</ul>
+</li>
+<li><strong>雙軌姿態服務 (<code>StanceService</code>) 與自身光環單位範圍 (<code>unitScope</code>)</strong>：<ul>
+<li>解決 Forever 1.60.1 部分姿態無光環限制；自身光環新增「僅玩家／僅寵物／僅玩家及寵物（預設）」三段範圍篩選並貫穿雙後端與 Profile 分享。</li>
+</ul>
+</li>
+<li><strong>無效法術清理工具、Ctrl+Alt 跨職業加入與原生 CVar 整合</strong>：<ul>
+<li>清單新增「清理無效」按鈕批次移除空白說明或失效 ID；Ctrl+Alt 彈窗新增「加入跨職業增減益清單」且新加入光環預設取消「僅顯示玩家施放」；整合原生 <code>/console tooltipShowAuraCasterNames 1</code>（戰鬥遞延安全切換）。</li>
+</ul>
+</li>
+<li><strong>雙版本全量法術庫更新與全螢幕展示截圖攝影棚 (<code>ShowcaseStudio</code>)</strong>：<ul>
+<li>Retail 12.1.7 納入惡魔獵人噬滅者 (1480) 並排除無效專精 1229376，Forever 改由 <code>ForeverCatalog</code> 提供專屬樹狀目錄與預設監控；新增一鍵全螢幕展示截圖攝影棚（<code>/eam showcase</code>，9 大場景、8px 洋紅裁切框、1.30s 防覆蓋連拍與座標 JSON）。</li>
+</ul>
+</li>
+<li><strong>缺陷修復與穩定性加固</strong>：<ul>
+<li>徹底修復 Profile 匯出／匯入全管線（翻新 <code>ProfileCodecPanel</code> 深色捲動框／滾輪／清空鈕／底部對齊，修補 <code>ProfileCodec</code> 空字串與髒欄位清洗、<code>SavedVariables</code> <code>EAM.UI.Renderer</code> 路由與資源取代保留 <code>schema</code>/數值 <code>specs</code>、<code>Util.compressString</code> 參數相容）；</li>
+<li>修復 <code>Options.lua</code> <code>openConditionsFrame</code> 偶發 nil 呼叫錯誤；</li>
+<li>修復 Showcase 攝影棚退出後按鈕失效需 <code>/reload</code> 與 <code>S8</code> 分頁重複問題（UI/HUD 快照分離、兩階段父優先還原、停用遮罩滑鼠、同步右鍵選單列層級與 <code>TotemService</code>/<code>StanceService</code> 預覽清理）。</li>
+</ul>
+</li>
+<li><strong>5 語系完整同步</strong>：繁中、簡中、英文、韓文、俄文同步新增逾 200 組詞條。</li>
+</ul>
 <h3 id="retail-1217-forever-1601-alpha-91-20261225">🌟 [Retail 12.1.7 &amp; Forever 1.60.1 Alpha 9.1] - 2026.12.25</h3>
 <ul>
 <li><strong>正式服 12.1.7 (Interface <code>120107</code>) 支援與跨版本相容更新 [雙版本共通]</strong>：<ul>
@@ -1568,7 +1606,7 @@
 <h1 id="eventalertmod-retail-1217-forever-1601-zhtw-zhcn-eam">EventAlertMod Retail 12.1.7 &amp; Forever 1.60.1 (zhTW: 永恆 / zhCN: 無限) (EAM)</h1>
 <p><a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="GitHub" src="https://img.shields.io/badge/source-GitHub-181717" /></a>
 <a href="https://ziyuefan.github.io/EventAlertModRemake/"><img alt="Docs" src="https://img.shields.io/badge/docs-GitHub%20Pages-blueviolet" /></a>
-<a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img alt="Release" src="https://img.shields.io/badge/release-Alpha%209.1-orange" /></a>
+<a href="https://github.com/ziyuefan/EventAlertModRemake/releases"><img alt="Release" src="https://img.shields.io/badge/release-Alpha%209.2-orange" /></a>
 <a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Retail" src="https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue" /></a>
 <a href="https://github.com/ziyuefan/EventAlertModRemake"><img alt="Interface" src="https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen" /></a></p>
 <blockquote>
@@ -1898,6 +1936,44 @@
 <h2 id="version-history-changelogtxt">📜 Version History (CHANGELOG.TXT)</h2>
 <details open="open">
 <summary><b>🔥 Retail 12.1.7 &amp; Forever 1.60.1 (zhTW: 永恆 / zhCN: 無限) Redux &amp; Alpha Series Highlights (Click to Expand/Collapse)</b></summary>
+<h3 id="retail-1217-forever-1601-alpha-92-20261228">🌟 [Retail 12.1.7 &amp; Forever 1.60.1 Alpha 9.2] - 2026.12.28</h3>
+<ul>
+<li><strong>Themed Right-Click Context Menus (<code>ContextMenu</code> &amp; <code>ContextMenuBuilders</code>) [Shared]</strong>:<ul>
+<li>Custom menus synced to all 11 UI themes across 8 targets (alert rows, minimap quick menu, stats/resources, group manager, main categories, spell catalog tree nodes, and Shift+Right-Click on movers), fully combat-safe with 5-gate cancelable item-name hydration.</li>
+</ul>
+</li>
+<li><strong>Dedicated Synergy Focus Module (<code>SynergyFocusService</code> &amp; <code>SynergyFocusPanel</code>) [Shared]</strong>:<ul>
+<li>Pairs up to 9 sources (auras, spell/item CDs, weapon enchants, totems, resources, stats, stances, target health) with 0–4 editable linked entries across 4 visual modes (Corner Badge, Side Wing, Outer Ring, Indicator Bar), <code>/eam synergy [move|test]</code>, and right-click enrollment.</li>
+</ul>
+</li>
+<li><strong>Group Cap Aura Tracker (<code>GroupCapAuraService</code> &amp; <code>GroupCapAuraPanel</code>) [Shared]</strong>:<ul>
+<li>Tracks key friendly HoTs/shields capped at 1–4 targets (Lifebloom, Prayer of Mending, Beacon, Earth Shield) with dual-flavor presets, missing-target highlights, 15s preview, and <code>/eam groupaura [move|test]</code>.</li>
+</ul>
+</li>
+<li><strong>Execute &amp; Reverse Execute Three-Track Alerts (<code>ExecuteAlertService</code>) [Shared]</strong>:<ul>
+<li>Secret-safe native Step Curve threshold detection on Tab 5 and <code>/eam execute [move|test]</code> with standalone icons, fullscreen flash warnings, and Synergy Focus linking.</li>
+</ul>
+</li>
+<li><strong>Dual-Track Stance Service (<code>StanceService</code>) &amp; Player Aura <code>unitScope</code></strong>:<ul>
+<li>Works around Forever 1.60.1 stances without auras; adds 3-way Player Aura scope filtering (Player Only / Pet Only / Player &amp; Pet [default]) across both backends and Profile sharing.</li>
+</ul>
+</li>
+<li><strong>Invalid Alert Cleanup, Ctrl+Alt Cross-Class Add &amp; Native Caster Name CVar</strong>:<ul>
+<li>Two-stage "Cleanup Invalid" scanner removes obsolete or empty-description entries; Ctrl+Alt adds a cross-class aura route and newly added auras default "Player Only" to unchecked; integrates <code>/console tooltipShowAuraCasterNames 1</code> with safe combat deferral.</li>
+</ul>
+</li>
+<li><strong>Dual-Flavor Spell Catalog Overhaul &amp; Showcase Studio (<code>ShowcaseStudio</code>)</strong>:<ul>
+<li>Retail 12.1.7 includes DH Devourer (1480) and drops invalid starter spec 1229376; Forever uses <code>ForeverCatalog</code> for its tree catalog and default alerts. Added one-click fullscreen Showcase Studio (<code>/eam showcase</code>, 9 scenes, +8px magenta crop guides, 1.30s batch capture, manifest JSON).</li>
+</ul>
+</li>
+<li><strong>Bug Fixes &amp; Stability</strong>:<ul>
+<li>Repaired the entire Profile export/import pipeline (overhauled <code>ProfileCodecPanel</code> dark scrollbox/wheel/clear/button alignment, fixed <code>ProfileCodec</code> empty-string &amp; dirty-field sanitization, <code>SavedVariables</code> <code>EAM.UI.Renderer</code> routing &amp; resource replace schema/numeric spec keys, and <code>Util.compressString</code> optional args);</li>
+<li>Fixed intermittent nil call in <code>Options.lua</code> <code>openConditionsFrame</code>;</li>
+<li>Fixed post-exit unclickable buttons and duplicate <code>S8</code> tab in Showcase Studio (UI/HUD snapshot split, two-phase parent-first restore, disabling backdrop mouse, syncing <code>ContextMenu</code> row levels, cleaning <code>TotemService</code>/<code>StanceService</code> previews, and fixing <code>currentProfileTab</code>).</li>
+</ul>
+</li>
+<li><strong>5-Locale Synchronization</strong>: Synchronized 200+ new strings across <code>enUS</code>, <code>zhTW</code>, <code>zhCN</code>, <code>koKR</code>, and <code>ruRU</code>.</li>
+</ul>
 <h3 id="retail-1217-forever-1601-alpha-91-20261225">🌟 [Retail 12.1.7 &amp; Forever 1.60.1 Alpha 9.1] - 2026.12.25</h3>
 <ul>
 <li><strong>Retail 12.1.7 (Interface <code>120107</code>) Compatibility Support [Shared]</strong>:<ul>

@@ -319,13 +319,23 @@ function Get-ChangelogSemanticVersion {
 if ([string]::IsNullOrWhiteSpace($PackageLabel)) {
     $semVer = Get-ChangelogSemanticVersion
     if ($semVer) {
-        $label = "EventAlertMod_" + $semVer
+        $label = "EventAlertMod_MN_Forever_" + $semVer
     } else {
         $cleanVer = $version -replace '(_[0-9]{8})$', ''
-        $label = $cleanVer
+        if ($cleanVer -match '(?i)_Forever') {
+            $label = $cleanVer
+        } elseif ($cleanVer -match '^EventAlertMod_MN(?:_|$)') {
+            $label = $cleanVer -replace '^EventAlertMod_MN', 'EventAlertMod_MN_Forever'
+        } else {
+            $label = "EventAlertMod_MN_Forever_" + ($cleanVer -replace '^EventAlertMod_', '')
+        }
     }
 } else {
-    $label = "EventAlertMod_" + $PackageLabel
+    if ($PackageLabel -match '^(?i)PTR' -or $PackageLabel -match '(?i)(?:^|_)Forever(?:_|$)') {
+        $label = "EventAlertMod_" + $PackageLabel
+    } else {
+        $label = "EventAlertMod_MN_Forever_" + $PackageLabel
+    }
 }
 
 if ($label -notmatch '^[A-Za-z0-9_.-]+$') {

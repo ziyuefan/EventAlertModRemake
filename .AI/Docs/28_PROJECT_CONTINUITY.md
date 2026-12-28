@@ -5,9 +5,18 @@
 
 本文件是上下文壓縮、代理交接或長時間中斷後的第一個人類可讀續接點。機器可讀的當前狀態以 `Data/ProjectContinuity.json` 為準；詳細試錯時間線保留在 `Docs/15_DEVELOPMENT_ISSUE_LOG.md`；真人實機案例定義保留在 `Data/LiveValidationMatrix.json`。三者不得互相複製整段內容。
 
-目前快照版本：2026-12-25.01 (Retail 12.1.7 `120107` & Forever 1.60.1 `16001` Alpha 9.1 正式雙平台封裝與發布收斂：補齊自身減益預渲染原生群組 `EAM_GROUP_PLAYER_DEBUFF_AUTO`、單筆光環極性切換、Forever 獵人遠程屬性與 CurseForge 官方雙分支版本 ID 對齊，離線門禁 31/31 Deep Suites、80/80 Lua Syntax、113/113 Flow、508/508 Contracts 全部綠燈，AI 治理維持 `AI_GOVERNANCE_DIRECTIVE.xml` v1.6)。
+目前快照版本：2026-12-28.01 (Retail 12.1.7 `120107` & Forever 1.60.1 `16001` Alpha 9.2 正式雙平台發布：主題連動右鍵選單、聯動焦點、隊友定額光環、斬殺／反斬殺、雙軌姿態、`unitScope`、無效清理、`Ctrl+Alt` 跨職業、`tooltipShowAuraCasterNames` CVar、雙版本法術庫、Showcase Studio 與 ProfileCodec 全管線修復；離線門禁 37/37 Deep Suites、90/90 Lua Syntax、125/125 Flow、538/538 Contracts 全部綠燈)。
 
-## 2026-12-25 多進度儲存點：Retail 12.1.7 (`120107`) & Forever 1.60.1 (`16001`) Alpha 9.1 正式雙平台發布（現行儲存點）
+## 2026-12-28 多進度儲存點：Retail 12.1.7 (`120107`) & Forever 1.60.1 (`16001`) Alpha 9.2 正式雙平台發布（現行儲存點）
+
+- **Alpha 9.2 功能里程碑**：
+  - 實裝主題連動右鍵選單系統（`ContextMenu` / `ContextMenuBuilders`）、獨立聯動焦點監控模組（`SynergyFocusService` / `SynergyFocusPanel`）、隊友定額光環追蹤（`GroupCapAuraService` / `GroupCapAuraPanel`）、斬殺與反斬殺三軌提醒（`ExecuteAlertService`）、雙軌姿態偵測（`StanceService`）、自身光環 `unitScope`、兩階段無效法術清理（`InvalidAlertCleanup`）、`Ctrl+Alt` 跨職業快速加入、原生 `tooltipShowAuraCasterNames` CVar（戰鬥遞延安全切換）、雙版本法術庫更新（Retail DH 噬滅者 `1480`、Forever `ForeverCatalog`）與全螢幕展示截圖攝影棚（`ShowcaseStudio`）。
+- **關鍵修復與素材更新**：
+  - 完整修復 Profile 匯出／匯入管線並翻新 `ProfileCodecPanel`；修復 `Options.lua` `openConditionsFrame` 偶發 nil 錯誤；修復 `ShowcaseStudio` 退出後按鈕失效需 `/reload` 與 `S8` 分頁重複。
+  - 完成 Forever `1.60.1` **34 張多平台說明圖包**（`ShowcasePack_20261228`，零洋紅溢色）與 CurseForge Authors `attachments/2520/...` CDN 映射更新，同步產出 `CURSEFORGE-DESCRIPTION.md`、`addons_miliui_eventalertmod.html`、`BAHAMUT-README.bbcode.txt` 與 `.AI/docs_html/`。
+  - 離線門禁：**37/37** Deep Suites、**90/90** Lua Syntax、**125/125** Flow、**538/538** Validation Contracts 全數通過；完成 `alpha-9.2` GitHub Pre-Release 與 CurseForge Alpha 9.2 上傳。
+
+## 2026-12-25 多進度儲存點：Retail 12.1.7 (`120107`) & Forever 1.60.1 (`16001`) Alpha 9.1 正式雙平台發布（前一儲存點）
 
 - **自身減益預渲染原生群組 (`EAM_GROUP_PLAYER_DEBUFF_AUTO`) 與單筆光環極性切換 (`2026-12-18` 實作，`2026-12-25` 納入 Alpha 9.1 發布)**：
   - 經本機 WoW CASC（Build `71423`）實證暴雪 `CustomAuraContainer` 對玩家自身減益禁止 `includeSpellIDs` 點名過濾；改採脫戰 `CreateFrameBatch()` 預渲染 8~10 顆原生減益槽位（零 `includeSpellIDs`），提供 5 種循環模式（`ALL` / `TYPED_DISPEL` / `PLAYER_DISPELLABLE` / `BOSS_OR_PRIORITY` / `OFF`）、獨立換行（`selfDebuffNewLine`, `layoutIndex = 50`）、固定槽位防劫持守衛、單筆條件極性切換（`auraFilter`: `Default` / `HELPFUL` / `HARMFUL`）、`/eam add <unit> <spellID> [buff|debuff]`、5 語系 +15 詞條與 `ProfileCodec` 支援。

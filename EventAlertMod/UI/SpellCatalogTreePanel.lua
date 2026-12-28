@@ -118,11 +118,11 @@ local function addSpellToTargetModule(sv, sid)
     local mod = Panel.targetModule or "spellCooldowns"
     if mod == "playerAuras" then
         if sv.addAuraAlert then
-            sv.addAuraAlert("player", sid, { enabled = true, fromPlayer = true, catalogScope = "SELF" })
+            sv.addAuraAlert("player", sid, { enabled = true, fromPlayer = false, catalogScope = "SELF" })
         end
     elseif mod == "targetAuras" then
         if sv.addAuraAlert then
-            sv.addAuraAlert("target", sid, { enabled = true, fromPlayer = true, catalogScope = "SELF" })
+            sv.addAuraAlert("target", sid, { enabled = true, fromPlayer = false, catalogScope = "SELF" })
         end
     elseif mod == "specialAuras" then
         if sv.addAuraAlert then
@@ -356,11 +356,35 @@ local function createPanel()
     return frame
 end
 
+local function onCatalogRowClick(self, button)
+    local node = self.eamCatalogNode
+    if not node then return end
+    local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+    if button == "RightButton" then
+        if node.kind == "spec" and builders and builders.openCatalogSpecMenu then
+            builders.openCatalogSpecMenu(self, node.specId, node.spellList)
+        elseif node.kind == "spell" and builders and builders.openCatalogSpellMenu then
+            builders.openCatalogSpellMenu(self, node.sid)
+        end
+        return
+    end
+    if node.kind == "spec" then
+        local nodeKey = "spec_" .. tostring(node.specId)
+        Panel.allExpanded = false
+        Panel.expandedNodes[nodeKey] = not node.isExpanded
+        Panel.refresh()
+    end
+end
+
 local function getOrCreateTreeRow(rowIndex, treeParent)
     local row = Panel.treeRows[rowIndex]
     if not row then
         row = CreateFrame("Button", nil, treeParent, "BackdropTemplate")
         row:SetSize(580, 26)
+        if row.RegisterForClicks then
+            row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+        end
+        row:SetScript("OnClick", onCatalogRowClick)
         if Theme and Theme.applyContainerBackground then
             Theme.applyContainerBackground(row, "row")
         end
@@ -386,14 +410,66 @@ local function getOrCreateTreeRow(rowIndex, treeParent)
     return row
 end
 
+local function getCatalogGroupsForPlayer()
+    local _, classToken, playerClassId = UnitClass("player")
+    if EAM.isForever and EAM.Data and EAM.Data.ForeverCatalog and type(EAM.Data.ForeverCatalog.GetCatalogTree) == "function" then
+        local foreverTree = EAM.Data.ForeverCatalog.GetCatalogTree(classToken)
+        if type(foreverTree) == "table" and #foreverTree > 0 then
+            local groups = {}
+            for i = 1, #foreverTree do
+                local g = foreverTree[i]
+                if type(g) == "table" and type(g.spells) == "table" then
+                    groups[#groups + 1] = {
+                        key = g.id or ("forever_" .. i),
+                        title = g.name or tostring(g.id or i),
+                        spells = g.spells,
+                    }
+                end
+            end
+            return groups
+        end
+    end
+
+    local sh = getSpellHeuristics()
+    local specs = sh and sh.SPEC_PRESETS and sh.SPEC_PRESETS[playerClassId or 1] or {}
+    local orderedSpecIDs = {}
+    for specId in pairs(specs) do
+        orderedSpecIDs[#orderedSpecIDs + 1] = specId
+    end
+    table.sort(orderedSpecIDs)
+
+    local groups = {}
+    for i = 1, #orderedSpecIDs do
+        local specId = orderedSpecIDs[i]
+        local title = nil
+        if _G.GetSpecializationInfoByID then
+            local ok, _, sName = pcall(_G.GetSpecializationInfoByID, specId)
+            if ok and type(sName) == "string" and sName ~= "" then
+                title = sName
+            end
+        end
+        if not title and sh and sh.SPEC_NAMES and sh.SPEC_NAMES[specId] then
+            title = sh.SPEC_NAMES[specId]
+        end
+        title = title or ("專精 " .. tostring(specId))
+        groups[#groups + 1] = {
+            key = specId,
+            title = title,
+            spells = specs[specId],
+        }
+    end
+    return groups
+end
+
 -- 刷新勾選樹
 function Panel.refresh()
     if not Panel.frame or not Panel.frame:IsShown() then
         return
     end
 
-    local sh = getSpellHeuristics()
-    if not sh or not sh.SPEC_PRESETS then
+    local sh = getSpellHeuristics() or {}
+    local catalogGroups = getCatalogGroupsForPlayer()
+    if #catalogGroups == 0 then
         return
     end
 
@@ -415,7 +491,7 @@ function Panel.refresh()
         end
     elseif mod == "specialAuras" and alerts.playerAuras then
         for sId, alert in pairs(alerts.playerAuras) do
-            if alert and (alert.enabled ~= false and alert.enable ~= false) and (alert.catalogScope == "CROSS_CLASS" or alert.fromPlayer == false) then
+            if alert and (alert.enabled ~= false and alert.enable ~= false) and (alert.catalogScope == "CROSS_CLASS") then
                 local numId = extractSpellID(sId, alert)
                 if numId then activeSpells[numId] = true end
             end
@@ -450,16 +526,15 @@ function Panel.refresh()
         row:Hide()
     end
 
-    local _, _, playerClassId = UnitClass("player")
-    playerClassId = playerClassId or 1
-
-    local specs = sh.SPEC_PRESETS[playerClassId] or {}
     local yOffset = 0
     local rowIndex = 1
 
-    for specId, spellList in pairs(specs) do
-        local nodeKey = "spec_" .. specId
-        local isExpanded = Panel.allExpanded or Panel.expandedNodes[nodeKey] or true
+    for gIdx = 1, #catalogGroups do
+        local group = catalogGroups[gIdx]
+        local specId = group.key
+        local spellList = group.spells
+        local nodeKey = "spec_" .. tostring(specId)
+        local isExpanded = Panel.allExpanded or (Panel.expandedNodes[nodeKey] ~= false)
 
         -- Spec 父節點
         local row = getOrCreateTreeRow(rowIndex, treeParent)
@@ -474,7 +549,7 @@ function Panel.refresh()
         row:SetScript("OnLeave", nil)
 
         local arrow = isExpanded and "▼ " or "▶ "
-        row.text:SetText(string.format("%s專精 %s (共 %d 個推薦法術)", arrow, tostring(specId), #spellList))
+        row.text:SetText(string.format("%s%s (共 %d 個推薦法術)", arrow, tostring(group.title), #spellList))
 
         -- 檢查該專精下的法術是否全選
         local allChecked = true
@@ -497,10 +572,12 @@ function Panel.refresh()
             Panel.refresh()
         end)
 
-        row:SetScript("OnClick", function()
-            Panel.expandedNodes[nodeKey] = not isExpanded
-            Panel.refresh()
-        end)
+        row.eamCatalogNode = {
+            kind = "spec",
+            specId = specId,
+            spellList = spellList,
+            isExpanded = isExpanded,
+        }
 
         row:Show()
         yOffset = yOffset + 30
@@ -566,6 +643,10 @@ function Panel.refresh()
                         end
                         Panel.refresh()
                     end)
+                    sRow.eamCatalogNode = {
+                        kind = "spell",
+                        sid = sid,
+                    }
 
                     sRow:Show()
                     yOffset = yOffset + 26
@@ -576,6 +657,65 @@ function Panel.refresh()
     end
 
     treeParent:SetHeight(math.max(yOffset, 10))
+end
+
+function Panel.setSpecExpanded(specId, expanded)
+    local nodeKey = "spec_" .. tostring(specId)
+    Panel.allExpanded = false
+    Panel.expandedNodes[nodeKey] = (expanded == true)
+    Panel.refresh()
+end
+
+function Panel.setAllExpanded(expanded)
+    Panel.allExpanded = (expanded == true)
+    local groups = getCatalogGroupsForPlayer()
+    for i = 1, #groups do
+        Panel.expandedNodes["spec_" .. tostring(groups[i].key)] = (expanded == true)
+    end
+    Panel.refresh()
+end
+
+function Panel.setSpecSpellsChecked(spellList, checked)
+    local sv = getSavedVariables()
+    if not sv or type(spellList) ~= "table" then return end
+    for _, sid in ipairs(spellList) do
+        if checked then
+            addSpellToTargetModule(sv, sid)
+        else
+            removeSpellFromTargetModule(sv, sid)
+        end
+    end
+    Panel.refresh()
+end
+
+function Panel.addSpellToModule(moduleKey, sid)
+    local sv = getSavedVariables()
+    if not sv or not sid then return end
+    local prev = Panel.targetModule
+    Panel.targetModule = moduleKey
+    addSpellToTargetModule(sv, sid)
+    Panel.targetModule = prev
+    Panel.refresh()
+end
+
+function Panel.removeSpellFromCurrentModule(sid)
+    local sv = getSavedVariables()
+    if not sv or not sid then return end
+    removeSpellFromTargetModule(sv, sid)
+    Panel.refresh()
+end
+
+function Panel.setSearchTextAndSelect(text)
+    local eb = Panel.controls and Panel.controls.searchBox
+    if eb and type(text) == "string" then
+        eb:SetText(text)
+        if EAM.Util and EAM.Util.prepareEditBoxManualCopy then
+            EAM.Util.prepareEditBoxManualCopy(eb)
+        elseif eb.SetFocus and eb.HighlightText then
+            pcall(eb.SetFocus, eb)
+            pcall(eb.HighlightText, eb)
+        end
+    end
 end
 
 function Panel.open()

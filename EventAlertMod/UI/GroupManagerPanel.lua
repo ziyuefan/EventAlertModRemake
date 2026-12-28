@@ -322,6 +322,97 @@ local function createPanel()
     return frame
 end
 
+local function onGroupRowClick(self, button)
+    local g = self.eamGroupData
+    if not g then return end
+    if button == "RightButton" then
+        local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+        if builders and builders.openGroupRowMenu then
+            builders.openGroupRowMenu(self, g)
+        end
+        return
+    end
+    Panel.selectedGroupId = g.id
+    Panel.refresh()
+end
+
+local function onGroupRowEnter(self)
+    local g = self.eamGroupData
+    if not g then return end
+    local displayName = g.nameKey and EAM.L and EAM.L[g.nameKey] or g.name
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:AddLine(displayName or g.id, 1, 0.82, 0)
+    if g.isSystem then
+        GameTooltip:AddLine(localized("EAM_GROUP_TIP_SYSTEM", "系統預設戰術群組"), 0.7, 0.7, 0.7)
+    else
+        GameTooltip:AddLine(localized("EAM_GROUP_TIP_CUSTOM", "玩家自訂標籤群組"), 0.7, 0.7, 0.7)
+    end
+    if g.inCombatOnly then
+        GameTooltip:AddLine(localized("EAM_GROUP_TIP_COMBAT", "狀態: 僅戰鬥中顯示"), 0.9, 0.6, 0.2)
+    end
+    GameTooltip:Show()
+end
+
+local function onGroupRowLeave()
+    GameTooltip:Hide()
+end
+
+local function onGroupRowCheckboxClick(self)
+    local row = self:GetParent()
+    local g = row and row.eamGroupData
+    local gs = getGroupService()
+    if g and gs then
+        gs.setGroupEnabled(g.id, self:GetChecked())
+        Panel.refresh()
+    end
+end
+
+local function onSpellRowClick(self, button)
+    local item = self.eamSpellItem
+    if not item or button ~= "RightButton" then return end
+    local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+    if builders and builders.openGroupSpellRowMenu then
+        builders.openGroupSpellRowMenu(self, item)
+    end
+end
+
+local function onSpellRowEnter(self)
+    local item = self.eamSpellItem
+    if not item then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    if item.isItem and item.spellId then
+        if GameTooltip.SetItemByID then
+            GameTooltip:SetItemByID(item.spellId)
+        else
+            GameTooltip:SetHyperlink("item:" .. tostring(item.spellId))
+        end
+    elseif item.spellId then
+        local numericSpellId = tonumber(item.spellId)
+        if numericSpellId and GameTooltip.SetSpellByID then
+            GameTooltip:SetSpellByID(numericSpellId)
+        end
+    end
+    GameTooltip:Show()
+end
+
+local function onSpellRowLeave()
+    GameTooltip:Hide()
+end
+
+local function onSpellRowCheckboxClick(self)
+    local row = self:GetParent()
+    local item = row and row.eamSpellItem
+    local gs = getGroupService()
+    local sv = getSavedVariables()
+    if item and gs and Panel.selectedGroupId then
+        gs.toggleSpellGroup(item.alert, Panel.selectedGroupId)
+        if sv and sv.markRevisionChanged then
+            sv.markRevisionChanged()
+        end
+        Panel.refresh()
+    end
+end
+
 -- 刷新整個面板內容
 function Panel.refresh()
     if not Panel.frame or not Panel.frame:IsShown() then
@@ -349,6 +440,12 @@ function Panel.refresh()
         if not row then
             row = CreateFrame("Button", nil, leftParent, "BackdropTemplate")
             row:SetSize(175, 30)
+            if row.RegisterForClicks then
+                row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+            end
+            row:SetScript("OnClick", onGroupRowClick)
+            row:SetScript("OnEnter", onGroupRowEnter)
+            row:SetScript("OnLeave", onGroupRowLeave)
             if Theme and Theme.applyContainerBackground then
                 Theme.applyContainerBackground(row, "row")
             end
@@ -368,11 +465,13 @@ function Panel.refresh()
             local cb = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate")
             cb:SetSize(20, 20)
             cb:SetPoint("RIGHT", row, "RIGHT", -2, 0)
+            cb:SetScript("OnClick", onGroupRowCheckboxClick)
             row.cb = cb
 
             Panel.groupRows[idx] = row
         end
 
+        row.eamGroupData = g
         row:ClearAllPoints()
         row:SetPoint("TOPLEFT", leftParent, "TOPLEFT", 0, -yOffset)
         row.icon:SetTexture(g.icon or 134400)
@@ -380,32 +479,6 @@ function Panel.refresh()
         row.text:SetText(displayName or g.id)
 
         row.cb:SetChecked(g.enabled ~= false)
-        row.cb:SetScript("OnClick", function(self)
-            gs.setGroupEnabled(g.id, self:GetChecked())
-            Panel.refresh()
-        end)
-
-        row:SetScript("OnEnter", function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-            GameTooltip:AddLine(displayName or g.id, 1, 0.82, 0)
-            if g.isSystem then
-                GameTooltip:AddLine(localized("EAM_GROUP_TIP_SYSTEM", "系統預設戰術群組"), 0.7, 0.7, 0.7)
-            else
-                GameTooltip:AddLine(localized("EAM_GROUP_TIP_CUSTOM", "玩家自訂標籤群組"), 0.7, 0.7, 0.7)
-            end
-            if g.inCombatOnly then
-                GameTooltip:AddLine(localized("EAM_GROUP_TIP_COMBAT", "狀態: 僅戰鬥中顯示"), 0.9, 0.6, 0.2)
-            end
-            GameTooltip:Show()
-        end)
-        row:SetScript("OnLeave", function()
-            GameTooltip:Hide()
-        end)
-
-        row:SetScript("OnClick", function()
-            Panel.selectedGroupId = g.id
-            Panel.refresh()
-        end)
 
         if g.id == Panel.selectedGroupId then
             row:SetBackdropBorderColor(1, 0.82, 0, 1)
@@ -453,6 +526,12 @@ function Panel.refresh()
             if not sRow then
                 sRow = CreateFrame("Button", nil, rightParent, "BackdropTemplate")
                 sRow:SetSize(325, 26)
+                if sRow.RegisterForClicks then
+                    sRow:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+                end
+                sRow:SetScript("OnClick", onSpellRowClick)
+                sRow:SetScript("OnEnter", onSpellRowEnter)
+                sRow:SetScript("OnLeave", onSpellRowLeave)
                 if Theme and Theme.applyContainerBackground then
                     Theme.applyContainerBackground(sRow, "row")
                 end
@@ -472,36 +551,17 @@ function Panel.refresh()
                 local sCb = CreateFrame("CheckButton", nil, sRow, "UICheckButtonTemplate")
                 sCb:SetSize(18, 18)
                 sCb:SetPoint("RIGHT", sRow, "RIGHT", -2, 0)
+                sCb:SetScript("OnClick", onSpellRowCheckboxClick)
                 sRow.cb = sCb
 
                 Panel.spellRows[sIdx] = sRow
             end
 
+            sRow.eamSpellItem = item
             sRow:ClearAllPoints()
             sRow:SetPoint("TOPLEFT", rightParent, "TOPLEFT", 0, -sYOffset)
             sRow.icon:SetTexture(item.icon)
             sRow.text:SetText(string.format("[%s] %s (ID: %s)", tostring(item.kindLabel or item.kind), tostring(item.name), tostring(item.spellId)))
-
-            -- 懸停法術/物品 Tooltip 提示
-            sRow:SetScript("OnEnter", function(self)
-                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-                if item.isItem and item.spellId then
-                    if GameTooltip.SetItemByID then
-                        GameTooltip:SetItemByID(item.spellId)
-                    else
-                        GameTooltip:SetHyperlink("item:" .. tostring(item.spellId))
-                    end
-                elseif item.spellId then
-                    local numericSpellId = tonumber(item.spellId)
-                    if numericSpellId and GameTooltip.SetSpellByID then
-                        GameTooltip:SetSpellByID(numericSpellId)
-                    end
-                end
-                GameTooltip:Show()
-            end)
-            sRow:SetScript("OnLeave", function()
-                GameTooltip:Hide()
-            end)
 
             -- 判斷該法術是否已被勾選入此群組
             local isMember = false
@@ -515,13 +575,6 @@ function Panel.refresh()
             end
 
             sRow.cb:SetChecked(isMember)
-            sRow.cb:SetScript("OnClick", function(self)
-                gs.toggleSpellGroup(item.alert, Panel.selectedGroupId)
-                if sv and sv.markRevisionChanged then
-                    sv.markRevisionChanged()
-                end
-                Panel.refresh()
-            end)
 
             sRow:Show()
             sYOffset = sYOffset + 28

@@ -2743,6 +2743,23 @@ local function getOrCreateStatItemFrame(statKey)
             _G.GameTooltip:Hide()
         end
     end)
+    item:SetScript("OnMouseUp", function(self, button)
+        if button ~= "RightButton" then return end
+        local isShift = (_G.IsShiftKeyDown and _G.IsShiftKeyDown()) == true
+        if not isShift or inCombat() then return end
+        if type(self.IsShown) == "function" and not self:IsShown() then return end
+        if type(self.GetAlpha) == "function" then
+            local ok, a = pcall(self.GetAlpha, self)
+            if ok and type(a) == "number" and a <= 0 then return end
+        end
+        local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+        if not builders then return end
+        if PlayerStatService.isMoving and builders.openMoverMenu then
+            builders.openMoverMenu(self, "stat", self.statKey)
+        elseif not PlayerStatService.isMoving and builders.openHudIconMenu then
+            builders.openHudIconMenu(self, "stat", self.statKey)
+        end
+    end)
 
     statItemFrames[statKey] = item
     return item
@@ -3231,6 +3248,9 @@ function PlayerStatService.setActiveAnchors(enable, targetKey)
             end
             parentFrame.moverHUD:Show()
 
+            parentFrame:SetScript("OnDragStart", nil)
+            parentFrame:SetScript("OnDragStop", nil)
+            parentFrame:SetScript("OnMouseUp", nil)
             parentFrame:SetScript("OnDragStart", parentFrame.StartMoving)
             parentFrame:SetScript("OnDragStop", function(self)
                 self:StopMovingOrSizing()
@@ -3246,6 +3266,11 @@ function PlayerStatService.setActiveAnchors(enable, targetKey)
             end)
             parentFrame:SetScript("OnMouseUp", function(self, button)
                 if button == "RightButton" and PlayerStatService.isMoving then
+                    local isShift = (_G.IsShiftKeyDown and _G.IsShiftKeyDown()) == true
+                    if isShift and EAM.UI.ContextMenuBuilders and EAM.UI.ContextMenuBuilders.openMoverMenu then
+                        EAM.UI.ContextMenuBuilders.openMoverMenu(self, "stat", "playerStat")
+                        return
+                    end
                     PlayerStatService.setActiveAnchors(false)
                     print("|cff00ff96EAM|r " .. ((EAM.L and EAM.L.EAM_MOVE_MODE_OFF) or "已關閉移動模式。"))
                 end
@@ -3295,12 +3320,17 @@ function PlayerStatService.setActiveAnchors(enable, targetKey)
             parentFrame:SetMovable(false)
             parentFrame:EnableMouse(false)
             parentFrame:SetFrameStrata("MEDIUM")
+            parentFrame:SetScript("OnDragStart", nil)
+            parentFrame:SetScript("OnDragStop", nil)
+            parentFrame:SetScript("OnMouseUp", nil)
             if parentFrame.moverHUD then parentFrame.moverHUD:Hide() end
         end
         for _, item in pairs(statItemFrames) do
             item:SetMovable(false)
             item:EnableMouse(true)
             item:SetFrameStrata("MEDIUM")
+            item:SetScript("OnDragStart", nil)
+            item:SetScript("OnDragStop", nil)
             if item.dragHint then item.dragHint:Hide() end
         end
         PlayerStatService.update()

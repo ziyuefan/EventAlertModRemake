@@ -23,6 +23,40 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_
 JSON_PATH = os.path.join(PROJECT_ROOT, ".AI", "Data", "wow_spells_and_auras.json")
 OUTPUT_LUA_PATH = os.path.join(PROJECT_ROOT, "EventAlertMod", "Data", "SpellHeuristics.lua")
 
+EXCLUDED_UTILITY_IDS = {1229376}  # Single-Button Assistant
+
+VALID_CLASS_SPECS = {
+    1: {71, 72, 73},
+    2: {65, 66, 70},
+    3: {253, 254, 255},
+    4: {259, 260, 261},
+    5: {256, 257, 258},
+    6: {250, 251, 252},
+    7: {262, 263, 264},
+    8: {62, 63, 64},
+    9: {265, 266, 267},
+    10: {268, 269, 270},
+    11: {102, 103, 104, 105},
+    12: {577, 581, 1480},
+    13: {1467, 1468, 1473},
+}
+
+SPEC_NAMES = {
+    71: "武器 (Arms)", 72: "狂怒 (Fury)", 73: "防護 (Protection)",
+    65: "神聖 (Holy)", 66: "防護 (Protection)", 70: "懲戒 (Retribution)",
+    253: "野獸控制 (Beast Mastery)", 254: "射擊 (Marksmanship)", 255: "生存 (Survival)",
+    259: "刺殺 (Assassination)", 260: "狂徒 (Outlaw)", 261: "敏銳 (Subtlety)",
+    256: "戒律 (Discipline)", 257: "神聖 (Holy)", 258: "暗影 (Shadow)",
+    250: "鮮血 (Blood)", 251: "冰霜 (Frost)", 252: "邪惡 (Unholy)",
+    262: "元素 (Elemental)", 263: "增強 (Enhancement)", 264: "恢復 (Restoration)",
+    62: "秘法 (Arcane)", 63: "火焰 (Fire)", 64: "冰霜 (Frost)",
+    265: "痛苦 (Affliction)", 266: "惡魔學識 (Demonology)", 267: "毀滅 (Destruction)",
+    268: "酒仙 (Brewmaster)", 269: "踏風 (Windwalker)", 270: "織霧 (Mistweaver)",
+    102: "平衡 (Balance)", 103: "野性 (Feral)", 104: "守護者 (Guardian)", 105: "恢復 (Restoration)",
+    577: "浩劫 (Havoc)", 581: "復仇 (Vengeance)", 1480: "噬滅 (Devourer)",
+    1467: "湮滅 (Devastation)", 1468: "護存 (Preservation)", 1473: "增輝 (Augmentation)",
+}
+
 # Tactical keywords for classification
 BURST_KEYWORDS = [
     r"魯莽", r"天神下凡", r"冰霜之柱", r"燃燒", r"狂暴", r"嗜血", r"超凡之盟", r"符文武器", r"升騰",
@@ -183,6 +217,8 @@ def main():
 
     for sp in spells:
         s_id = sp['spell_id']
+        if s_id in EXCLUDED_UTILITY_IDS:
+            continue
         c_id = sp.get('class_id')
         name = sp.get('name_zh') or sp.get('name') or f"Spell {s_id}"
         meta = extract_meta(sp)
@@ -205,17 +241,17 @@ def main():
                 'name': name
             }
 
-        # Index into spec presets
-        if c_id:
+        # Index into spec presets (strictly validated against class -> spec mapping)
+        valid_specs = VALID_CLASS_SPECS.get(c_id)
+        if c_id and valid_specs:
             if c_id not in spec_presets:
                 spec_presets[c_id] = {}
             for spec_info in sp.get('specs', []):
                 spec_id = spec_info.get('spec_id')
-                if spec_id:
+                if spec_id and spec_id in valid_specs:
                     if spec_id not in spec_presets[c_id]:
                         spec_presets[c_id][spec_id] = []
-                    # Add if tactical or aura or talent
-                    if meta['tactical_tags'] or sp.get('has_aura') or 'spec_ability' in sp.get('categories', []):
+                    if meta['tactical_tags'] or sp.get('has_aura') or 'spec_ability' in sp.get('categories', []) or 'spec_talent' in sp.get('categories', []) or 'hero_talent' in sp.get('categories', []):
                         if s_id not in spec_presets[c_id][spec_id]:
                             spec_presets[c_id][spec_id].append(s_id)
 
@@ -227,7 +263,7 @@ def main():
                 if s_id not in hero_presets[ht]:
                     hero_presets[ht].append(s_id)
 
-    # Trim spec presets to high-value top 15 spells per spec
+    # Trim spec presets to high-value top 24 spells per spec
     trimmed_spec_presets = {}
     for cid, specs in spec_presets.items():
         trimmed_spec_presets[cid] = {}
@@ -244,7 +280,7 @@ def main():
                 if m.get('maxStacks'): score += 20
                 return -score
             sorted_spells = sorted(s_list, key=sort_key)
-            trimmed_spec_presets[cid][sid] = sorted_spells[:16]
+            trimmed_spec_presets[cid][sid] = sorted_spells[:24]
 
     print(f"Generated presets for {len(trimmed_spec_presets)} classes, {len(ground_effects)} ground effects, {len(spell_metadata)} metadata entries.")
 
@@ -280,7 +316,13 @@ def main():
 
     lua_lines.append("    },")
     lua_lines.append("")
-    lua_lines.append("    -- 3. 全職業專精核心推薦預設 (Curated Presets per Spec)")
+    lua_lines.append("    -- 3. 專精顯示名稱對照 (40 Specs incl. DH Devourer 1480)")
+    lua_lines.append("    SPEC_NAMES = {")
+    for spec_id, spec_label in sorted(SPEC_NAMES.items()):
+        lua_lines.append(f'        [{spec_id}] = "{clean_lua_string(spec_label)}",')
+    lua_lines.append("    },")
+    lua_lines.append("")
+    lua_lines.append("    -- 4. 全職業專精核心推薦預設 (Curated Presets per Spec)")
     lua_lines.append("    SPEC_PRESETS = {")
 
     for cid, specs in sorted(trimmed_spec_presets.items()):

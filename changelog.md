@@ -7,6 +7,27 @@
 
 ## 📅 版本紀錄 (Version History)
 
+### [Retail 12.1.7 & Forever 1.60.1 Alpha 9.2] - 2026.12.28
+- **【✨ 新增功能】(Features)**：
+  - **主題連動右鍵選單系統 (`UI/ContextMenu.lua` & `UI/ContextMenuBuilders.lua`)**：覆蓋 8 大核心介面元件、同步 11 套主題配色、戰鬥中安全停用與 5 閘門 `ContinueWithCancelOnItemLoad` 物品名稱補載。
+  - **獨立聯動焦點監控模組 (`SynergyFocusService` & `SynergyFocusPanel`)**：涵蓋 9 大來源（含資源、屬性、姿態、目標血量）、0~4 項自由增刪 CRUD、4 種視覺模式、`/eam synergy [move|test]` 與清單右鍵一鍵加入。
+  - **隊友定額光環追蹤模組 (`GroupCapAuraService` & `GroupCapAuraPanel`)**：追蹤 1~4 定額關鍵友善光環（生命之花、癒合禱言、信標、大地之盾）、雙版本職業預設、缺額提醒與 `/eam groupaura [move|test]`。
+  - **斬殺與反斬殺三軌提醒模組 (`ExecuteAlertService`)**：原生 Step Curve 偵測高低血量區間，支援獨立圖示、全螢幕閃爍、`/eam execute [move|test]` 與聯動來源。
+  - **雙軌姿態偵測服務 (`StanceService`) 與自身光環 `unitScope`**：解決 Forever 1.60.1 部分姿態無光環限制；自身光環支援「僅玩家／僅寵物／僅玩家及寵物（預設）」三段範圍篩選。
+  - **兩階段無效法術清理工具 (`InvalidAlertCleanup`)、`Ctrl+Alt` 跨職業加入與原生 CVar 整合**：清單新增「清理無效」批次清除空白說明或失效 ID；新加入光環全管道預設取消「僅顯示玩家施放」；整合 `/console tooltipShowAuraCasterNames 1`（戰鬥遞延安全切換）。
+  - **雙版本全量法術庫更新與全螢幕展示截圖攝影棚 (`ShowcaseStudio`)**：Retail 12.1.7 納入 DH 噬滅者 (`1480`) 並排除 `1229376`，Forever 1.60.1 改由 `ForeverCatalog` 獨立供應目錄與預設監控；新增 9 場景零重疊展示攝影棚、+8px 洋紅裁切框、1.30s 防覆蓋自動連拍與座標 JSON 匯出。
+- **【🐛 缺陷修復與相容強化】(Bug Fixes & Compatibility)**：
+  - **Profile 匯出／匯入全管線修復與面板翻新**：重構 `ProfileCodecPanel`（深色捲動框、高度、點擊聚焦、滾輪、佔位提示字、清空鈕與 `BOTTOMLEFT` 對齊），修復 `ProfileCodec` 空字串／髒欄位清洗、`SavedVariables` `EAM.UI.Renderer` 路由、裝備槽 `slotID` 與資源取代保留 `schema`/數值 `specs`，及 `Util.compressString` 省略參數呼叫。
+  - **修復 `Options.lua` `openConditionsFrame` 偶發 nil 呼叫錯誤**。
+  - **修復 `ShowcaseStudio` 退出後按鈕失效需 `/reload` 與 `S8` 分頁重複**：拆分 UI/HUD 快照、兩階段父優先還原、停用 `backdropFrame` 滑鼠、調整關閉順序先還原再關閉 `ContextMenu`/HUD、`ContextMenu.renderPanel` 列層級同步、`TotemService`/`StanceService` 預覽清理、`sessionGen` 世代防護及 `currentProfileTab` 更新。
+- **【🌐 在地化支援】(Localization)**：
+  - 5 語系（`zhTW`、`zhCN`、`enUS`、`koKR`、`ruRU`）100% 同步新增逾 200 組上述功能與介面詞條。
+- **【🤖 工程品質與治理更新】(Engineering & AI Governance)**：
+  - 更新打包檔名規範為包含 `_MN_Forever_` 雙通道標記（`Deploy/Build-Package.ps1`、`Deploy/Publish-GitHubRelease.ps1`）。
+  - 新增 Wowhead Forever 法術採集工具（`.AI/Tools/fetch_wowhead_forever_spells.py`、`.AI/Data/wow_forever_spells.json`）與 Retail 提取優化。
+  - 擴充並全數通過四大離線驗證門禁：`test_native_apis.py` **37/37**（94 Lua 檔，peak=124 locals）、`CheckLuaSyntax.ps1 -AddonOnly` **90/90**、`Run-FlowValidation.ps1 -Suite all` **125/125**、`Test-ValidationContracts.ps1` **538/538**。
+  - 完成 Forever `1.60.1` **34 張多平台說明圖包**（`ShowcasePack_20261228`，PNG + HQ JPG，`all_zero_bleed=True`）與 CurseForge Authors 新上傳 **34 張 `attachments/2520/...` CDN 映射更新**（`Deploy/CURSEFORGE-DESCRIPTION.md` 維持 `Alpha 9.1` 發布邊界，待正式打包 9.2 時一併切換）。
+
 ### [Retail 12.1.7 & Forever 1.60.1 Alpha 9.1] - 2026.12.25
 - **【✨ 新增功能】(Features)**：
   - **正式服 12.1.7 (TOC `120107`) 相容與雙引擎強化**：完成 Warcraft Wiki（`12.1.7` / `1.60.1`）、`Gethe/wow-ui-source`（Build `71263`）與 `Ketho/BlizzardInterfaceResources`（Build `71087`）三方 API Diff 稽核；更新 TOC（`120007, 120100, 120105, 120107, 16001`）、`Constants.lua`（`TARGET_INTERFACE = 120107`、`INTERFACE_120107 = 120107`）與 `DebugCenterPanel.lua` 動態版本回報，並於 `WeaponEnchantService.lua` 加入 `enchantIconID > 0` 安全守衛，完整保留 Forever `16001` 支援。

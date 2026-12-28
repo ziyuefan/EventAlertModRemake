@@ -411,6 +411,10 @@ local function getPalette(selection)
     return palettes[selection] or palettes.eam
 end
 
+function Theme.getPalette(selection)
+    return getPalette(selection or Theme.selection)
+end
+
 local function setColor(target, methodName, value)
     if target and type(target[methodName]) == "function" and value then
         target[methodName](target, value[1], value[2], value[3], value[4])
@@ -483,11 +487,13 @@ local function applyGradient(frame, role, gradientSpec)
         bg:SetPoint("TOPLEFT", frame, "TOPLEFT", insets, -insets)
         bg:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -insets, insets)
     end
-    if bg.SetDrawLayer then
-        pcall(bg.SetDrawLayer, bg, "BACKGROUND", 1)
+    local okDL, fnDL = pcall(function() return bg.SetDrawLayer end)
+    if okDL and type(fnDL) == "function" then
+        pcall(fnDL, bg, "BACKGROUND", 1)
     end
-    if bg.SetTexture then
-        bg:SetTexture("Interface\\Buttons\\WHITE8X8")
+    local okTex, fnTex = pcall(function() return bg.SetTexture end)
+    if okTex and type(fnTex) == "function" then
+        pcall(fnTex, bg, "Interface\\Buttons\\WHITE8X8")
     end
 
     local top = gradientSpec.top or { 0.00, 0.12, 0.85, 0.98 }
@@ -502,10 +508,14 @@ local function applyGradient(frame, role, gradientSpec)
         cMax = { r = top[1], g = top[2], b = top[3], a = top[4], GetRGBA = function() return top[1], top[2], top[3], top[4] end }
     end
 
-    if bg.SetGradient then
-        pcall(bg.SetGradient, bg, "VERTICAL", cMin, cMax)
-    elseif bg.SetGradientAlpha then
-        pcall(bg.SetGradientAlpha, bg, "VERTICAL", bottom[1], bottom[2], bottom[3], bottom[4], top[1], top[2], top[3], top[4])
+    local okGrad, fnGrad = pcall(function() return bg.SetGradient end)
+    if okGrad and type(fnGrad) == "function" then
+        pcall(fnGrad, bg, "VERTICAL", cMin, cMax)
+    else
+        local okGA, fnGA = pcall(function() return bg.SetGradientAlpha end)
+        if okGA and type(fnGA) == "function" then
+            pcall(fnGA, bg, "VERTICAL", bottom[1], bottom[2], bottom[3], bottom[4], top[1], top[2], top[3], top[4])
+        end
     end
     if bg.Show then bg:Show() end
 end
@@ -766,6 +776,10 @@ function Theme.applyAll()
         if button then
             Theme.applyButton(button)
         end
+    end
+    local contextMenu = EAM.UI and EAM.UI.ContextMenu
+    if contextMenu and type(contextMenu.applyTheme) == "function" then
+        pcall(contextMenu.applyTheme)
     end
     return true
 end

@@ -320,7 +320,7 @@ Retail 12.x 可能將光環、冷卻、作用、時間、單位或字串資料�
 - 當使用者輸入「壓縮開發版」時，直接執行 `pwsh -NoProfile -File .\Deploy\Build-Package.ps1 -PackageLabel DEV`。
 - 當使用者需要「發布至 CurseForge」時，執行 `pwsh -NoProfile -File .\Deploy\Upload-CurseForge.ps1`。
 - 當使用者需要「模擬發布」時，執行 `pwsh -NoProfile -File .\Deploy\Upload-CurseForge.ps1 -DryRun`。
-- 封裝檔名必須符合 `EventAlertMod_MN_yyyyMMdd_HHmmss.zip`。
+- 封裝檔名必須包含雙通道標記 `_MN_Forever_`：本機標準包為 `EventAlertMod_MN_Forever_<semVer>_yyyyMMdd_HHmmss.zip`（開發版為 `EventAlertMod_MN_Forever_DEV_yyyyMMdd_HHmmss.zip`），GitHub Release 附件為 `EventAlertMod_MN_Forever_yyyyMMdd_HHmmss-<Tag>_AGY.zip`（僅 PTR 專用隔離包例外維持 `EventAlertMod_PTR*` 以嚴格區隔正式服與永恆服）。
 - 壓縮後返回 zip 路徑、Lua 語法檢查結果、排除資料夾檢查結果。
 - 相關規則請參閱 `.AI/Docs/14_PACKAGING_GUIDE.md`。
 - **原始碼包（SRC）規範**：自 2026-09-04 起，GitHub Release 發布時 GitHub 會自動為該 Tag 打包完整的 Source code (zip / tar.gz)；本機不再打包或生成專案 SRC 原始碼版本，上傳 GitHub Release 亦不再上傳 SRC 額外附件，徹底避免產物重複。

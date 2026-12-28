@@ -1175,11 +1175,31 @@ local function createPanel()
             capabilityText = capabilityLabel,
             resourceKey = nil,
         }
-        button:SetScript("OnClick", function()
-            if row.resourceKey then
-                selectResource(row.resourceKey)
-            end
-        end)
+        button.eamResourceRow = row
+        if EAM.UI.ContextMenu and EAM.UI.ContextMenu.bindRightClick then
+            EAM.UI.ContextMenu.bindRightClick(button, {
+                isButton = true,
+                onLeftClick = function(self)
+                    local r = self.eamResourceRow
+                    if r and r.resourceKey then
+                        selectResource(r.resourceKey)
+                    end
+                end,
+                onRightClick = function(self)
+                    local r = self.eamResourceRow
+                    local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+                    if r and r.resourceKey and builders and builders.openResourceRowMenu then
+                        builders.openResourceRowMenu(self, r.resourceKey)
+                    end
+                end,
+            })
+        else
+            button:SetScript("OnClick", function()
+                if row.resourceKey then
+                    selectResource(row.resourceKey)
+                end
+            end)
+        end
         Panel.rows[index] = row
     end
 

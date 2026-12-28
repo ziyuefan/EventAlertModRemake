@@ -90,6 +90,10 @@ local function printHelp()
     printLine(EAM.L.EAM_SLASH_HELP_METRICS or "/eam metrics (或 /eam hotpaths) [reset/save/export] - 檢視高頻路徑呼叫統計與即時頻率")
     printLine(EAM.L.EAM_SLASH_HELP_ENCHANT or "/eam enchant (或 /eam weapon / we) - 開啟或關閉武器臨時附魔位置移動模式")
     printLine(EAM.L.EAM_SLASH_HELP_TOTEM or "/eam totem (或 /eam totems [move/test]) - 開啟圖騰狀態監控獨立設定／移動錨點／測試預覽")
+    printLine(EAM.L.EAM_SLASH_HELP_SYNERGY or "/eam synergy (或 /eam focus [move/test]) - 開啟聯動焦點監控獨立設定／移動錨點／15 秒預覽")
+    printLine(EAM.L.EAM_SLASH_HELP_EXECUTE or "/eam execute [move/test] - 切換斬殺／反斬殺獨立警示錨點或 10 秒預覽")
+    printLine(EAM.L.EAM_SLASH_HELP_GROUP_CAP or "/eam groupaura (或 /eam cap [move/test]) - 開啟隊友定額光環追蹤設定／移動錨點／15 秒預覽")
+    printLine(EAM.L.EAM_SLASH_HELP_SHOWCASE or "/eam showcase [0-7/shoot/close] - 開啟全螢幕展示截圖攝影棚（含洋紅 AI 裁切框與一鍵連拍）")
     printLine(EAM.L.EAM_SLASH_HELP_LANG or "/eam lang <auto/zhTW/zhCN/enUS/koKR/ruRU> - 即時切換外掛介面語系")
 end
 
@@ -684,6 +688,81 @@ local function handleSlash(input)
             TS.setActiveAnchors(not TS.isMoving)
         else
             printLine("EAM: TotemService 模組尚未載入。")
+        end
+    elseif command == "synergy" or command == "focus" or command == "synergyfocus" then
+        local subCmd = commandIterator()
+        subCmd = subCmd and string.lower(subCmd)
+        local SFS = EAM.Services and EAM.Services.SynergyFocusService
+        local SFP = EAM.UI and EAM.UI.SynergyFocusPanel
+        if subCmd == "move" or subCmd == "anchor" then
+            if SFS and SFS.setActiveAnchors then
+                SFS.setActiveAnchors(not SFS.isMoving)
+            else
+                printLine("EAM: SynergyFocusService 模組尚未載入。")
+            end
+        elseif subCmd == "test" or subCmd == "preview" then
+            if SFS and SFS.triggerTestPreview then
+                SFS.triggerTestPreview(15)
+            else
+                printLine("EAM: SynergyFocusService 模組尚未載入。")
+            end
+        elseif SFP and SFP.toggle then
+            SFP.toggle()
+        else
+            printLine("EAM: SynergyFocusPanel 模組尚未載入。")
+        end
+    elseif command == "execute" or command == "exec" then
+        local subCmd = commandIterator()
+        subCmd = subCmd and string.lower(subCmd)
+        local EAS = EAM.Services and EAM.Services.ExecuteAlertService
+        if subCmd == "move" or subCmd == "anchor" then
+            if EAS and EAS.setActiveAnchors then
+                EAS.setActiveAnchors(not EAS.isMoving)
+            end
+        elseif subCmd == "test" or subCmd == "preview" then
+            if EAS and EAS.triggerTestPreview then
+                EAS.triggerTestPreview(10)
+            end
+        else
+            if EAS and EAS.evaluateTargetHealth then
+                EAS.evaluateTargetHealth()
+            end
+            printLine(EAM.L.EAM_SLASH_HELP_EXECUTE or "/eam execute [move/test] - 切換斬殺／反斬殺錨點或測試預覽")
+        end
+    elseif command == "groupaura" or command == "cap" or command == "groupcap" then
+        local subCmd = commandIterator()
+        subCmd = subCmd and string.lower(subCmd)
+        local GCS = EAM.Services and EAM.Services.GroupCapAuraService
+        local GCP = EAM.UI and EAM.UI.GroupCapAuraPanel
+        if subCmd == "move" or subCmd == "anchor" then
+            if GCS and GCS.setActiveAnchors then
+                GCS.setActiveAnchors(not GCS.isMoving)
+            end
+        elseif subCmd == "test" or subCmd == "preview" then
+            if GCS and GCS.triggerTestPreview then
+                GCS.triggerTestPreview(15)
+            end
+        else
+            if GCP and GCP.toggle then
+                GCP.toggle()
+            else
+                printLine("EAM: GroupCapAuraPanel 模組尚未載入。")
+            end
+        end
+    elseif command == "showcase" or command == "shot" or command == "capture" then
+        local subCmd = commandIterator()
+        subCmd = subCmd and string.lower(subCmd)
+        local studio = EAM.UI and EAM.UI.ShowcaseStudio
+        if not studio then
+            printLine("ShowcaseStudio 尚未載入。")
+        elseif subCmd == "close" or subCmd == "off" or subCmd == "exit" then
+            studio.close("slash")
+        elseif subCmd == "shoot" or subCmd == "auto" or subCmd == "batch" then
+            studio.captureAllScenes()
+        elseif subCmd and subCmd ~= "" then
+            studio.open(subCmd)
+        else
+            studio.open("core")
         end
     elseif command == "lang" or command == "language" or command == "locale" then
         local iterator = nextToken(input)

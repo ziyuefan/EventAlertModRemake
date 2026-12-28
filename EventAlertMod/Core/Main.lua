@@ -84,6 +84,10 @@ function Main.initialize()
     initializeModule(EAM.Services.AuraContainerService, "AuraContainerService")
     initializeModule(EAM.Services.PlayerStatService, "PlayerStatService")
     initializeModule(EAM.Services.WeaponEnchantService, "WeaponEnchantService")
+    initializeModule(EAM.Services.StanceService, "StanceService")
+    initializeModule(EAM.Services.ExecuteAlertService, "ExecuteAlertService")
+    initializeModule(EAM.Services.GroupCapAuraService, "GroupCapAuraService")
+    initializeModule(EAM.Services.SynergyFocusService, "SynergyFocusService")
 
     -- 啟動初始刷新，採用 pcall 故障隔離，防範單一服務崩潰卡死全盤
     if EAM.Services.AuraService then
@@ -108,6 +112,18 @@ function Main.initialize()
     end
     if EAM.Services.PlayerStatService then
         pcall(EAM.Services.PlayerStatService.update)
+    end
+    if EAM.Services.StanceService and EAM.Services.StanceService.updateCompensationHUD then
+        pcall(EAM.Services.StanceService.updateCompensationHUD, "PLAYER_LOGIN")
+    end
+    if EAM.Services.ExecuteAlertService and EAM.Services.ExecuteAlertService.evaluateTargetHealth then
+        pcall(EAM.Services.ExecuteAlertService.evaluateTargetHealth, "PLAYER_LOGIN")
+    end
+    if EAM.Services.GroupCapAuraService and EAM.Services.GroupCapAuraService.updateHUD then
+        pcall(EAM.Services.GroupCapAuraService.updateHUD, "PLAYER_LOGIN")
+    end
+    if EAM.Services.SynergyFocusService and EAM.Services.SynergyFocusService.updateHUD then
+        pcall(EAM.Services.SynergyFocusService.updateHUD, "PLAYER_LOGIN")
     end
 end
 

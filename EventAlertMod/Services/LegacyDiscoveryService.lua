@@ -90,11 +90,15 @@ local function collectCandidates()
     end
 
     local classToken = saved and saved.getActiveClassToken and saved.getActiveClassToken()
-    local classData = classToken and EAM.Data and EAM.Data.SpellArray and EAM.Data.SpellArray[classToken]
-    if type(classData) == "table" then
-        collectStaticList(candidateIDs, candidateSet, classData.general)
-        for specIndex = 1, 4 do
-            collectStaticList(candidateIDs, candidateSet, classData[specIndex])
+    if EAM.isForever and classToken and EAM.Data and EAM.Data.ForeverCatalog and type(EAM.Data.ForeverCatalog.GetDefaultAlerts) == "function" then
+        collectStaticList(candidateIDs, candidateSet, EAM.Data.ForeverCatalog.GetDefaultAlerts(classToken))
+    else
+        local classData = classToken and EAM.Data and EAM.Data.SpellArray and EAM.Data.SpellArray[classToken]
+        if type(classData) == "table" then
+            collectStaticList(candidateIDs, candidateSet, classData.general)
+            for specIndex = 1, 4 do
+                collectStaticList(candidateIDs, candidateSet, classData[specIndex])
+            end
         end
     end
 

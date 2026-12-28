@@ -3,12 +3,11 @@ EventAlertMod Retail Rewrite
 Module: Data/SpellArray
 檔案: Data\SpellArray.lua
 
-實戰校對版本: 12.0.7 (Midnight-era)
+實戰校對版本: 12.1.7 (Midnight)
 優化內容:
-- 精確校對 DoT/HoT 的 30% Pandemic 時間（例如狂狂 2.4s, 黑箭 5.4s, 曙光 2.4s）。
-- 新增資源防溢出高亮屬性 (maxStacksAlert / minStacksAlert)。
-- 新增移動狀態引導屬性 (grayOnMove = true) 與移動防護 Buff (moveBuffs)。
-- 新增爆發期降噪屏蔽屬性 (burstFilterActive) 與高亮對齊。
+- 全量 13 職業 40 專精（含惡魔獵人第 3 專精：噬滅 Devourer, SpecID 1480）均經 Wowhead Live 12.1.7 逐筆驗證。
+- 全面清除舊版錯置與占位 ID（如火法 117828、冰法 195457、DNT 測試法術與無效 404 Hero ID）。
+- 保留 DoT/HoT Pandemic、層數高亮與爆發期冷卻／光環實戰結構。
 ]]
 
 local _, EAM = ...
@@ -18,442 +17,443 @@ EAM.Data.SpellArray = {
         specs = {
             [1] = "秘法 (Arcane)",
             [2] = "火焰 (Fire)",
-            [3] = "冰霜 (Frost)"
+            [3] = "冰霜 (Frost)",
         },
         [1] = { -- Arcane
-            { id = 12051, type = "spellCooldown", grayOnMove = true, moveBuffs = { 108839 } }, -- 喚醒 (移動且無浮冰時置灰)
-            { id = 195740, type = "aura", unit = "player", glowOnApply = true }, -- 大法師之觸 (核心爆發觸發)
-            { id = 382445, type = "aura", unit = "player", maxStacksAlert = 2 }, -- 虛空精準 (最大2層，防溢出)
-            { id = 444619, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 日怒：能量重擔
-            { id = 5143, type = "spellCooldown", grayOnMove = true, moveBuffs = { 108839 } } -- 秘法衝擊 (常規讀條)
+            { id = 12051, type = "spellCooldown", grayOnMove = true }, -- 喚醒
+            { id = 205025, type = "aura", unit = "player", glowOnApply = true }, -- 氣定神閒
+            { id = 235450, type = "aura", unit = "player" }, -- 稜彩屏障
+            { id = 5143, type = "spellCooldown", grayOnMove = true }, -- 秘法飛彈
+            { id = 30451, type = "spellCooldown", grayOnMove = true }, -- 秘法衝擊
         },
         [2] = { -- Fire
-            { id = 190319, type = "spellCooldown" }, -- 燃燒 (核心爆發)
-            { id = 48108, type = "aura", unit = "player", glowOnApply = true }, -- 臨界熾熱
-            { id = 48107, type = "aura", unit = "player", glowOnApply = true }, -- 炎爆術! (大晴天)
-            -- 活動炸彈：在燃燒(190319)期間屏蔽 Pandemic Glow 提示，降噪優化
-            { id = 117828, type = "aura", unit = "target", pandemicTime = 3.6, burstFilterActive = 190319 }, 
-            { id = 444619, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 日怒：能量重擔
-            { id = 444625, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 霜火：霜火賦能 (瞬發插隊)
-            { id = 133, type = "spellCooldown", grayOnMove = true, moveBuffs = { 108839 } }, -- 火球術
-            { id = 2120, type = "spellCooldown", grayOnMove = true, moveBuffs = { 108839 } } -- 烈焰風暴
+            { id = 190319, type = "spellCooldown" }, -- 燃灼
+            { id = 48108, type = "aura", unit = "player", glowOnApply = true }, -- 焦炎之痕！
+            { id = 48107, type = "aura", unit = "player", glowOnApply = true }, -- 升溫
+            { id = 195283, type = "aura", unit = "player" }, -- 焦炎之痕
+            { id = 235313, type = "aura", unit = "player" }, -- 熾炎屏障
+            { id = 133, type = "spellCooldown", grayOnMove = true }, -- 火球術
+            { id = 2120, type = "spellCooldown", grayOnMove = true }, -- 烈焰風暴
         },
         [3] = { -- Frost
-            { id = 12472, type = "spellCooldown" }, -- 冰冷血脈
-            { id = 44544, type = "aura", unit = "player", maxStacksAlert = 2 }, -- 寒冰指 (2層高亮)
-            { id = 195457, type = "aura", unit = "player", glowOnApply = true }, -- 腦凍結
-            { id = 444621, type = "aura", unit = "player", maxStacksAlert = 8 }, -- [Hero] 裂空者：法術碎屑 (8層大爆炸)
-            { id = 444625, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 霜火：霜火賦能
-            { id = 116, type = "spellCooldown", grayOnMove = true, moveBuffs = { 108839 } }, -- 寒冰箭
-            { id = 228597, type = "spellCooldown", grayOnMove = true, moveBuffs = { 108839 } } -- 冰川長槍
+            { id = 12472, type = "spellCooldown" }, -- 冰寒脈動
+            { id = 44544, type = "aura", unit = "player", maxStacksAlert = 2 }, -- 冰霜之指
+            { id = 11426, type = "aura", unit = "player" }, -- 寒冰護體
+            { id = 205021, type = "aura", unit = "player" }, -- 冰霜射線
+            { id = 116, type = "spellCooldown", grayOnMove = true }, -- 寒冰箭
         },
         general = {
             { id = 80353, type = "aura", unit = "player" }, -- 時間扭曲
             { id = 45438, type = "spellCooldown" }, -- 寒冰屏障
-            { id = 235450, type = "aura", unit = "player" } -- 稜光護盾
-        }
+            { id = 235450, type = "aura", unit = "player" }, -- 稜彩屏障
+        },
     },
     WARRIOR = {
         specs = {
             [1] = "武器 (Arms)",
             [2] = "狂怒 (Fury)",
-            [3] = "防護 (Protection)"
+            [3] = "防護 (Protection)",
         },
         [1] = { -- Arms
-            { id = 26070, type = "aura", unit = "player", pandemicTime = 3.6 }, -- 橫掃攻擊
-            { id = 262161, type = "spellCooldown" }, -- 戰術大師
-            { id = 1719, type = "spellCooldown" }, -- 魯莽
-            { id = 435345, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 屠宰者：屠手打擊
-            { id = 434947, type = "aura", unit = "player", maxStacksAlert = 10, minStacksAlert = 3 } -- [Hero] 巨像：巨像之力 (10層發光)
+            { id = 260708, type = "aura", unit = "player", pandemicTime = 3.6 }, -- 橫掃攻擊
+            { id = 772, type = "aura", unit = "target", pandemicTime = 4.5 }, -- 撕裂
+            { id = 7384, type = "aura", unit = "player" }, -- 壓制
+            { id = 118038, type = "aura", unit = "player" }, -- 劍下亡魂
+            { id = 227847, type = "spellCooldown" }, -- 劍刃風暴
+            { id = 262161, type = "spellCooldown" }, -- 破戰制霸
         },
         [2] = { -- Fury
-            { id = 184362, type = "aura", unit = "player", pandemicTime = 1.2 }, -- 激怒 (Pandemic 1.2s 刷新)
-            { id = 184364, type = "aura", unit = "player" }, -- 狂暴怒火
-            { id = 435345, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 屠宰者：屠手打擊
-            { id = 433784, type = "aura", unit = "player" } -- [Hero] 山脈之王：閃電打擊
+            { id = 1719, type = "spellCooldown" }, -- 魯莽
+            { id = 184362, type = "aura", unit = "player", pandemicTime = 1.2 }, -- 狂怒
+            { id = 184364, type = "aura", unit = "player" }, -- 狂怒恢復
+            { id = 227847, type = "spellCooldown" }, -- 劍刃風暴
+            { id = 386196, type = "aura", unit = "player" }, -- 狂暴姿態
         },
         [3] = { -- Protection
             { id = 871, type = "spellCooldown" }, -- 盾牆
             { id = 12975, type = "spellCooldown" }, -- 破釜沉舟
-            { id = 132404, type = "aura", unit = "player", pandemicTime = 1.8 }, -- 盾牌格擋 (Pandemic 1.8s)
-            { id = 190456, type = "aura", unit = "player", showValue = true }, -- 無視苦痛 (顯示數值)
-            { id = 434947, type = "aura", unit = "player", maxStacksAlert = 10, minStacksAlert = 3 }, -- [Hero] 巨像：巨像之力
-            { id = 433784, type = "aura", unit = "player" } -- [Hero] 山脈之王：閃電打擊
+            { id = 132404, type = "aura", unit = "player", pandemicTime = 1.8 }, -- 盾牌格擋
+            { id = 190456, type = "aura", unit = "player", showValue = true }, -- 無視苦痛
+            { id = 1160, type = "aura", unit = "target" }, -- 挫志怒吼
+            { id = 228920, type = "spellCooldown" }, -- 劫毀旋刃
         },
         general = {
-            { id = 107574, type = "spellCooldown" }, -- 天神下凡
-            { id = 97462, type = "spellCooldown" } -- 團隊集結吶喊
-        }
+            { id = 107574, type = "spellCooldown" }, -- 巨像化身
+            { id = 97462, type = "spellCooldown" }, -- 振奮咆哮
+        },
     },
     PALADIN = {
         specs = {
             [1] = "神聖 (Holy)",
             [2] = "防護 (Protection)",
-            [3] = "懲戒 (Retribution)"
+            [3] = "懲戒 (Retribution)",
         },
         [1] = { -- Holy
-            { id = 31821, type = "spellCooldown" }, -- 光環精通
-            { id = 200025, type = "aura", unit = "player", pandemicTime = 2.4 }, -- 美德道標 (Pandemic 2.4s)
+            { id = 31821, type = "spellCooldown" }, -- 精通光環
+            { id = 200025, type = "aura", unit = "player", pandemicTime = 2.4 }, -- 美德信標
+            { id = 53563, type = "aura", unit = "player" }, -- 聖光信標
+            { id = 156322, type = "aura", unit = "player" }, -- [Hero] 太陽先驅：永恆之火
             { id = 498, type = "spellCooldown" }, -- 聖佑術
-            { id = 432459, type = "aura", unit = "player" }, -- [Hero] 光鑄者：神聖壁壘
-            { id = 427447, type = "aura", unit = "target", pandemicTime = 2.4 }, -- [Hero] 烈日先驅：曙光 (Pandemic 2.4s)
-            { id = 823, type = "spellCooldown", grayOnMove = true }, -- 聖光術 (移動讀條置灰)
-            { id = 19750, type = "spellCooldown", grayOnMove = true } -- 聖光閃現
+            { id = 19750, type = "spellCooldown", grayOnMove = true }, -- 聖光閃現
         },
         [2] = { -- Protection
-            { id = 132403, type = "aura", unit = "player", pandemicTime = 1.35 }, -- 正義盾擊 (Pandemic 1.35s)
-            { id = 31850, type = "spellCooldown" }, -- 熾熱防禦者
-            { id = 86659, type = "spellCooldown" }, -- 古代列王守護者
-            { id = 223817, type = "aura", unit = "player", glowOnApply = true }, -- 神聖意志
-            { id = 432470, type = "aura", unit = "player" }, -- [Hero] 光鑄者：神聖武器
-            { id = 431398, type = "aura", unit = "player", glowOnApply = true } -- [Hero] 聖殿騎士：聖天之錘
+            { id = 132403, type = "aura", unit = "player", pandemicTime = 1.35 }, -- 公正之盾
+            { id = 31850, type = "spellCooldown" }, -- 忠誠防衛者
+            { id = 86659, type = "spellCooldown" }, -- 遠古諸王守護者
+            { id = 31935, type = "aura", unit = "target" }, -- 復仇之盾
+            { id = 389539, type = "aura", unit = "player" }, -- 哨兵
+            { id = 432459, type = "spellCooldown" }, -- [Hero] 光鑄者：神聖堅盾
         },
         [3] = { -- Retribution
-            { id = 31884, type = "spellCooldown" }, -- 復仇之怒 (翅膀)
-            { id = 223819, type = "aura", unit = "player", pandemicTime = 4.5 }, -- 狂熱
-            { id = 343721, type = "spellCooldown" }, -- 最終審判
-            { id = 431398, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 聖殿騎士：聖天之錘
-            { id = 427447, type = "aura", unit = "target", pandemicTime = 2.4 } -- [Hero] 烈日先驅：曙光
+            { id = 31884, type = "spellCooldown" }, -- 復仇之怒
+            { id = 343527, type = "aura", unit = "target" }, -- 死刑宣判
+            { id = 343721, type = "aura", unit = "target" }, -- 最終清算
+            { id = 156322, type = "aura", unit = "player" }, -- [Hero] 太陽先驅：永恆之火
+            { id = 223819, type = "aura", unit = "player", glowOnApply = true }, -- 神聖意圖
+            { id = 403876, type = "spellCooldown" }, -- 聖佑術
         },
         general = {
             { id = 642, type = "spellCooldown" }, -- 聖盾術
-            { id = 1022, type = "spellCooldown" } -- 保護祝福
-        }
+            { id = 1022, type = "spellCooldown" }, -- 保護祝福
+        },
     },
     HUNTER = {
         specs = {
             [1] = "野獸控制 (Beast Mastery)",
             [2] = "射擊 (Marksmanship)",
-            [3] = "生存 (Survival)"
+            [3] = "生存 (Survival)",
         },
         [1] = { -- Beast Mastery
-            { id = 193530, type = "spellCooldown" }, -- 野性守護
-            { id = 268877, type = "aura", unit = "pet", pandemicTime = 2.4, maxStacksAlert = 3 }, -- 寵物狂亂 (Pandemic 2.4s, 3層發光)
-            { id = 118455, type = "aura", unit = "pet", pandemicTime = 1.8 }, -- 野獸順劈斬 (Pandemic 1.8s)
-            { id = 430703, type = "aura", unit = "target", maxStacksAlert = 10 }, -- [Hero] 哨兵：哨兵印記
-            { id = 431057, type = "aura", unit = "player", glowOnApply = true } -- [Hero] 荒野領袖：惡性狩獵
+            { id = 19574, type = "spellCooldown" }, -- 狂野怒火
+            { id = 217200, type = "aura", unit = "target" }, -- 鋒銳射擊
+            { id = 193530, type = "aura", unit = "player" }, -- 野性守護
+            { id = 268877, type = "aura", unit = "player", pandemicTime = 1.8 }, -- 獸劈斬
         },
         [2] = { -- Marksmanship
-            { id = 288613, type = "spellCooldown" }, -- 百發百中
-            { id = 257622, type = "aura", unit = "player", pandemicTime = 1.8 }, -- 技巧射擊
-            { id = 430703, type = "aura", unit = "target", maxStacksAlert = 10 }, -- [Hero] 哨兵：哨兵印記
-            { id = 430703, type = "aura", unit = "player", pandemicTime = 5.4 }, -- [Hero] 黑暗遊俠：黑箭 (DoT Pandemic 5.4s)
-            { id = 19434, type = "spellCooldown", grayOnMove = true } -- 瞄準射擊 (移動置灰，除非瞬發)
+            { id = 288613, type = "spellCooldown" }, -- 強擊
+            { id = 257622, type = "aura", unit = "player", glowOnApply = true }, -- 花式射擊
+            { id = 257044, type = "spellCooldown" }, -- 急速射擊
+            { id = 260243, type = "spellCooldown" }, -- 箭雨
+            { id = 19434, type = "spellCooldown", grayOnMove = true }, -- 瞄準射擊
         },
         [3] = { -- Survival
-            { id = 266779, type = "spellCooldown" }, -- 協同進攻
-            { id = 269747, type = "aura", unit = "target", pandemicTime = 2.4 }, -- 狂野炸彈撕裂
-            { id = 431057, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 荒野領袖：惡性狩獵
-            { id = 430703, type = "aura", unit = "player", pandemicTime = 5.4 } -- [Hero] 黑暗遊俠：黑箭
+            { id = 186289, type = "aura", unit = "player" }, -- 神鷹守護
+            { id = 266779, type = "aura", unit = "player" }, -- 聯手襲擊
+            { id = 269747, type = "aura", unit = "target" }, -- 野火炸彈
+            { id = 190925, type = "spellCooldown" }, -- 魚叉
         },
         general = {
-            { id = 186265, type = "spellCooldown" }, -- 龜殼守護
+            { id = 186265, type = "spellCooldown" }, -- 巨龜守護
             { id = 5384, type = "spellCooldown" }, -- 假死
-            { id = 264667, type = "spellCooldown" }, -- 原始暴怒 (寵物嗜血)
-            { id = 53271, type = "spellCooldown" } -- 主人的召喚 (寵物解控)
-        }
+            { id = 264667, type = "spellCooldown" }, -- 野性之怒
+            { id = 53271, type = "spellCooldown" }, -- 主人的呼喚
+        },
     },
     ROGUE = {
         specs = {
             [1] = "刺殺 (Assassination)",
-            [2] = "暴徒 (Outlaw)",
-            [3] = "敏銳 (Subtlety)"
+            [2] = "狂徒 (Outlaw)",
+            [3] = "敏銳 (Subtlety)",
         },
         [1] = { -- Assassination
-            { id = 79140, type = "spellCooldown" }, -- 仇殺/死亡印記
-            { id = 1943, type = "aura", unit = "target", pandemicTime = 7.2 }, -- 割裂 (Pandemic 7.2s)
-            { id = 703, type = "aura", unit = "target", pandemicTime = 5.4 }, -- 絞喉 (Pandemic 5.4s)
-            { id = 425313, type = "aura", unit = "target", glowOnApply = true }, -- [Hero] 死亡獵手：死亡標記
-            { id = 428059, type = "aura", unit = "player" } -- [Hero] 天命之縛：命運硬幣
+            { id = 360194, type = "aura", unit = "target" }, -- 死亡印記
+            { id = 1943, type = "aura", unit = "target", pandemicTime = 7.2 }, -- 割裂
+            { id = 703, type = "aura", unit = "target", pandemicTime = 5.4 }, -- 絞喉
+            { id = 385627, type = "aura", unit = "target" }, -- 王禍
+            { id = 32645, type = "aura", unit = "player" }, -- 毒化
         },
         [2] = { -- Outlaw
             { id = 13750, type = "spellCooldown" }, -- 能量刺激
-            { id = 193356, type = "aura", unit = "player", pandemicTime = 9.0 }, -- 命運骨牌
-            { id = 428059, type = "aura", unit = "player" }, -- [Hero] 天命之縛：命運硬幣
-            { id = 429311, type = "aura", unit = "player", pandemicTime = 3.6 } -- [Hero] 欺詐者：完美無瑕
+            { id = 13877, type = "aura", unit = "player" }, -- 劍刃亂舞
+            { id = 193356, type = "aura", unit = "player" }, -- 舷砲齊射
+            { id = 315341, type = "aura", unit = "target" }, -- 正中眉心
+            { id = 51690, type = "spellCooldown" }, -- 狂舞殘殺
         },
         [3] = { -- Subtlety
-            { id = 185313, type = "spellCooldown" }, -- 陰影之舞
-            { id = 315496, type = "aura", unit = "player", pandemicTime = 10.8 }, -- 切割
-            { id = 425313, type = "aura", unit = "target", glowOnApply = true }, -- [Hero] 死亡獵手：死亡標記
-            { id = 429311, type = "aura", unit = "player", pandemicTime = 3.6 } -- [Hero] 欺詐者：完美無瑕
+            { id = 185313, type = "spellCooldown" }, -- 暗影之舞
+            { id = 121471, type = "aura", unit = "player" }, -- 暗影之刃
+            { id = 315496, type = "aura", unit = "player" }, -- 切割
         },
         general = {
             { id = 5277, type = "spellCooldown" }, -- 閃避
-            { id = 31224, type = "spellCooldown" } -- 闇影披風
-        }
+            { id = 31224, type = "spellCooldown" }, -- 暗影披風
+        },
     },
     PRIEST = {
         specs = {
             [1] = "戒律 (Discipline)",
             [2] = "神聖 (Holy)",
-            [3] = "暗影 (Shadow)"
+            [3] = "暗影 (Shadow)",
         },
         [1] = { -- Discipline
-            { id = 33206, type = "spellCooldown" }, -- 痛苦壓制
-            { id = 62618, type = "spellCooldown" }, -- 真言術: 障
-            { id = 81782, type = "aura", unit = "player", pandemicTime = 4.5 }, -- 救贖 (Atonement)
-            { id = 426817, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 神諭者：預知
-            { id = 426871, type = "aura", unit = "player" }, -- [Hero] 虛空編織者：虛空裂隙
-            { id = 47540, type = "spellCooldown", grayOnMove = true }, -- 懲擊/苦修 (移動讀條置灰)
-            { id = 194118, type = "spellCooldown", grayOnMove = true } -- 真言術: 耀
+            { id = 33206, type = "spellCooldown" }, -- 痛苦鎮壓
+            { id = 62618, type = "spellCooldown" }, -- 真言術：壁
+            { id = 421453, type = "spellCooldown" }, -- 終極懺罪
+            { id = 472433, type = "aura", unit = "player" }, -- 佈道
+            { id = 47540, type = "spellCooldown", grayOnMove = true }, -- 懺悟
         },
         [2] = { -- Holy
-            { id = 47788, type = "spellCooldown" }, -- 守護之魂
-            { id = 139, type = "aura", unit = "player", pandemicTime = 4.5 }, -- 恢復
-            { id = 64843, type = "spellCooldown" }, -- 神聖讚美詩
-            { id = 426817, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 神諭者：預知
-            { id = 120517, type = "spellCooldown", glowOnApply = true }, -- [Hero] 執政官：神聖光暈
+            { id = 47788, type = "spellCooldown" }, -- 守護聖靈
+            { id = 64843, type = "spellCooldown" }, -- 神聖禮頌
+            { id = 200183, type = "aura", unit = "player" }, -- 神化
+            { id = 139, type = "aura", unit = "player" }, -- 恢復
+            { id = 120517, type = "spellCooldown" }, -- [Hero] 執政官：輝環
             { id = 2060, type = "spellCooldown", grayOnMove = true }, -- 治療術
-            { id = 596, type = "spellCooldown", grayOnMove = true } -- 治療禱言
+            { id = 596, type = "spellCooldown", grayOnMove = true }, -- 治療禱言
         },
         [3] = { -- Shadow
-            { id = 228260, type = "aura", unit = "player" }, -- 虛空形態
-            { id = 34914, type = "aura", unit = "target", pandemicTime = 6.3 }, -- 吸血鬼之觸
-            { id = 589, type = "aura", unit = "target", pandemicTime = 5.4 }, -- 暗影之言：痛
-            { id = 426871, type = "aura", unit = "player" }, -- [Hero] 虛空編織者：虛空裂隙
-            { id = 120517, type = "spellCooldown", glowOnApply = true }, -- [Hero] 執政官：神聖光暈
+            { id = 228260, type = "spellCooldown" }, -- 虛無形態
+            { id = 34914, type = "aura", unit = "target", pandemicTime = 6.3 }, -- 吸血之觸
+            { id = 589, type = "aura", unit = "target", pandemicTime = 4.8 }, -- 暗言術：痛
+            { id = 263165, type = "spellCooldown" }, -- [Hero] 虛織者：虛無洪流
+            { id = 335467, type = "aura", unit = "target" }, -- 暗言術：瘋
+            { id = 47585, type = "spellCooldown" }, -- 影散
             { id = 8092, type = "spellCooldown", grayOnMove = true }, -- 心靈震爆
-            { id = 15407, type = "spellCooldown", grayOnMove = true } -- 精神鞭笞
         },
         general = {
-            { id = 17, type = "aura", unit = "player" }, -- 真言術: 盾
-            { id = 15286, type = "spellCooldown" } -- 吸血鬼的擁抱
-        }
+            { id = 17, type = "aura", unit = "player" }, -- 真言術：盾
+            { id = 15286, type = "spellCooldown" }, -- 吸血鬼的擁抱
+        },
     },
     DEATHKNIGHT = {
         specs = {
             [1] = "鮮血 (Blood)",
             [2] = "冰霜 (Frost)",
-            [3] = "邪惡 (Unholy)"
+            [3] = "邪惡 (Unholy)",
         },
         [1] = { -- Blood
-            { id = 55233, type = "spellCooldown" }, -- 吸血鬼之血
-            { id = 49028, type = "spellCooldown" }, -- 符文分流
-            { id = 195181, type = "aura", unit = "player", pandemicTime = 9.0, minStacksAlert = 3 }, -- 骸骨之盾 (低於3層警告)
-            { id = 439843, type = "aura", unit = "target", glowOnApply = true }, -- [Hero] 死亡使者：死神印記
-            { id = 435349, type = "aura", unit = "player", pandemicTime = 3.6 } -- [Hero] 薩萊茵：薩萊茵之賜
+            { id = 55233, type = "spellCooldown" }, -- 血族之裔
+            { id = 49028, type = "spellCooldown" }, -- 符文武器幻舞
+            { id = 195181, type = "aura", unit = "player", minStacksAlert = 3 }, -- 骸骨之盾
+            { id = 439843, type = "spellCooldown" }, -- [Hero] 死亡使者：奪魂印記
+            { id = 1263569, type = "aura", unit = "player" }, -- 憎惡體外肢
         },
         [2] = { -- Frost
-            { id = 47568, type = "spellCooldown" }, -- 符文武器增效
-            { id = 196770, type = "aura", unit = "player", pandemicTime = 2.4 }, -- 冷酷嚴冬
+            { id = 47568, type = "spellCooldown" }, -- 強力符文武器
             { id = 51271, type = "spellCooldown" }, -- 冰霜之柱
-            { id = 439843, type = "aura", unit = "target", glowOnApply = true }, -- [Hero] 死亡使者：死神印記
-            { id = 428815, type = "aura", unit = "player" } -- [Hero] 天啟騎士：天啟之護 (召喚增益)
+            { id = 196770, type = "aura", unit = "player" }, -- 冷酷凜冬
+            { id = 439843, type = "spellCooldown" }, -- [Hero] 死亡使者：奪魂印記
+            { id = 1249658, type = "aura", unit = "player" }, -- 辛德拉苟莎之息
         },
         [3] = { -- Unholy
-            { id = 63560, type = "aura", unit = "player", pandemicTime = 4.5 }, -- 黑暗突變
-            { id = 191587, type = "aura", unit = "target", pandemicTime = 8.1 }, -- 惡性瘟疫
-            { id = 435349, type = "aura", unit = "player", pandemicTime = 3.6 }, -- [Hero] 薩萊茵：薩萊茵之賜
-            { id = 428815, type = "aura", unit = "player" } -- [Hero] 天啟騎士：天啟之護
+            { id = 1233448, type = "aura", unit = "player" }, -- 黑暗變身
+            { id = 42650, type = "spellCooldown" }, -- 亡靈大軍
+            { id = 191587, type = "aura", unit = "target" }, -- 惡性瘟疫
+            { id = 46584, type = "spellCooldown" }, -- 死者復生
         },
         general = {
-            { id = 48792, type = "spellCooldown" }, -- 冰封之韌
+            { id = 48792, type = "spellCooldown" }, -- 冰錮堅韌
             { id = 48707, type = "spellCooldown" }, -- 反魔法護罩
-            { id = 47481, type = "spellCooldown" } -- 啃食 (食屍鬼昏迷)
-        }
+        },
     },
     SHAMAN = {
         specs = {
             [1] = "元素 (Elemental)",
             [2] = "增強 (Enhancement)",
-            [3] = "恢復 (Restoration)"
+            [3] = "恢復 (Restoration)",
         },
         [1] = { -- Elemental
             { id = 191634, type = "spellCooldown" }, -- 風暴守護者
-            { id = 188389, type = "aura", unit = "target", pandemicTime = 5.4 }, -- 烈焰震擊
+            { id = 188389, type = "aura", unit = "target" }, -- 烈焰震擊
             { id = 114050, type = "spellCooldown" }, -- 卓越術
-            { id = 452201, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 風暴使者：狂風暴雨
-            { id = 426815, type = "aura", unit = "player" }, -- [Hero] 先知：先祖召喚
-            { id = 188196, type = "spellCooldown", grayOnMove = true, moveBuffs = { 79206 } }, -- 閃電箭 (移動且無靈行者置灰)
-            { id = 51505, type = "spellCooldown", grayOnMove = true, moveBuffs = { 79206 } } -- 熔岩爆裂 (移動置灰)
+            { id = 443454, type = "spellCooldown" }, -- [Hero] 先知：先祖迅捷
+            { id = 188196, type = "spellCooldown", grayOnMove = true, moveBuffs = { 79206 } }, -- 閃電箭
+            { id = 51505, type = "spellCooldown", grayOnMove = true, moveBuffs = { 79206 } }, -- 熔岩爆發
         },
         [2] = { -- Enhancement
-            { id = 114051, type = "spellCooldown" }, -- 卓越術 (近戰)
-            { id = 344179, type = "aura", unit = "player", maxStacksAlert = 10 }, -- 漩渦武器 (10層警告防溢出)
-            { id = 201898, type = "aura", unit = "player" }, -- 野性之魂
-            { id = 452201, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 風暴使者：狂風暴雨
-            { id = 426851, type = "aura", unit = "player" } -- [Hero] 圖騰大師：澎湃圖騰
+            { id = 114051, type = "spellCooldown" }, -- 卓越術
+            { id = 344179, type = "aura", unit = "player", maxStacksAlert = 10 }, -- 氣漩武器
+            { id = 384352, type = "aura", unit = "player" }, -- 末日之風
+            { id = 197214, type = "spellCooldown" }, -- 裂地浩劫
         },
         [3] = { -- Restoration
             { id = 98008, type = "spellCooldown" }, -- 靈魂連結圖騰
-            { id = 974, type = "aura", unit = "player", minStacksAlert = 2 }, -- 大地之盾 (小於2層警告)
-            { id = 61295, type = "aura", unit = "player", pandemicTime = 5.4 }, -- 激流
-            { id = 426815, type = "aura", unit = "player" }, -- [Hero] 先知：先祖召喚
-            { id = 426851, type = "aura", unit = "player" } -- [Hero] 圖騰大師：澎湃圖騰
+            { id = 974, type = "aura", unit = "player", minStacksAlert = 2 }, -- 大地之盾
+            { id = 61295, type = "aura", unit = "player" }, -- 激流
+            { id = 114052, type = "spellCooldown" }, -- 卓越術
+            { id = 443454, type = "spellCooldown" }, -- [Hero] 先知：先祖迅捷
+            { id = 73920, type = "aura", unit = "player" }, -- 治癒之雨
         },
         general = {
             { id = 108271, type = "spellCooldown" }, -- 星界轉移
-            { id = 79206, type = "spellCooldown" } -- 靈行者之賜
-        }
+            { id = 79206, type = "spellCooldown" }, -- 靈行者之賜
+        },
     },
     MONK = {
         specs = {
-            [1] = "釀酒 (Brewmaster)",
+            [1] = "酒仙 (Brewmaster)",
             [2] = "織霧 (Mistweaver)",
-            [3] = "御風 (Windwalker)"
+            [3] = "踏風 (Windwalker)",
         },
         [1] = { -- Brewmaster
-            { id = 124275, type = "stagger", colorGrading = true }, -- 醉拳 (三色判定)
-            { id = 322507, type = "aura", unit = "player", showValue = true }, -- 天神酒 (吸收量化)
-            { id = 325093, type = "aura", unit = "player", maxStacksAlert = 10 }, -- 淬鍊靈藥 (10層高亮)
-            { id = 428815, type = "aura", unit = "player", maxStacksAlert = 10 }, -- [Hero] 影蹤派：疾風亂舞 (滿能高亮)
-            { id = 428821, type = "aura", unit = "player" } -- [Hero] 和諧大師：真氣融合
+            { id = 124275, type = "aura", unit = "player" }, -- 醉仙小緩勁
+            { id = 322507, type = "aura", unit = "player", showValue = true }, -- 天尊絕釀
+            { id = 132578, type = "spellCooldown" }, -- 召喚玄牛怒兆
+            { id = 121253, type = "aura", unit = "target" }, -- 酒罈破
+            { id = 325153, type = "spellCooldown" }, -- 爆炸酒桶
         },
         [2] = { -- Mistweaver
-            { id = 116849, type = "spellCooldown" }, -- 作繭自縛
-            { id = 119611, type = "aura", unit = "player", pandemicTime = 6.0 }, -- 復甦之霧
-            { id = 115310, type = "spellCooldown" }, -- 五氣朝元
-            { id = 428821, type = "aura", unit = "player" }, -- [Hero] 和諧大師：真氣融合
-            { id = 428831, type = "aura", unit = "player", glowOnApply = true } -- [Hero] 天神指引者：天神引導
+            { id = 116849, type = "spellCooldown" }, -- 氣繭護體
+            { id = 119611, type = "aura", unit = "player" }, -- 回生迷霧
+            { id = 115310, type = "spellCooldown" }, -- 五氣歸元
+            { id = 443028, type = "spellCooldown" }, -- [Hero] 天尊引導者：天尊導體
+            { id = 116680, type = "aura", unit = "player" }, -- 聚雷茶
         },
         [3] = { -- Windwalker
-            { id = 123904, type = "spellCooldown" }, -- 白虎下凡
-            { id = 325201, type = "aura", unit = "player", glowOnApply = true }, -- 赤精之舞
-            { id = 137639, type = "spellCooldown" }, -- 風狂砂 (分身)
-            { id = 428815, type = "aura", unit = "player", maxStacksAlert = 10 }, -- [Hero] 影蹤派：疾風亂舞
-            { id = 428831, type = "aura", unit = "player", glowOnApply = true } -- [Hero] 天神指引者：天神引導
+            { id = 123904, type = "spellCooldown" }, -- 召喚白虎雪怒
+            { id = 137639, type = "spellCooldown" }, -- 風、火、大地
+            { id = 122470, type = "spellCooldown" }, -- 乾坤挪移
+            { id = 392983, type = "spellCooldown" }, -- 馭風打擊
+            { id = 1249625, type = "aura", unit = "player" }, -- 登峰造極
         },
         general = {
-            { id = 122278, type = "spellCooldown" }, -- 害人害己
-            { id = 122783, type = "spellCooldown" } -- 卸勁訣
-        }
+            { id = 122278, type = "spellCooldown" }, -- 卸勁訣
+            { id = 122783, type = "spellCooldown" }, -- 祛魔訣
+        },
     },
     DRUID = {
         specs = {
             [1] = "平衡 (Balance)",
-            [2] = "野性戰鬥 (Feral)",
+            [2] = "野性 (Feral)",
             [3] = "守護者 (Guardian)",
-            [4] = "恢復 (Restoration)"
+            [4] = "恢復 (Restoration)",
         },
         [1] = { -- Balance
-            { id = 102560, type = "spellCooldown" }, -- 化身: 艾露恩之眷
-            { id = 8921, type = "aura", unit = "target", pandemicTime = 6.6 }, -- 月火術 (Pandemic 6.6s)
-            { id = 93402, type = "aura", unit = "target", pandemicTime = 5.4 }, -- 陽火術 (Pandemic 5.4s)
-            { id = 202246, type = "spellCooldown", glowOnApply = true }, -- [Hero] 艾露恩之選：艾之怒
-            { id = 426817, type = "aura", unit = "player" }, -- [Hero] 叢林守護者：夢境
-            { id = 5176, type = "spellCooldown", grayOnMove = true }, -- 憤怒 (移動讀條置灰)
-            { id = 2912, type = "spellCooldown", grayOnMove = true } -- 星火術
+            { id = 102560, type = "spellCooldown" }, -- 化身：伊露恩天選者
+            { id = 194223, type = "spellCooldown" }, -- 星穹連線
+            { id = 8921, type = "aura", unit = "target", pandemicTime = 6.6 }, -- 月火術
+            { id = 93402, type = "aura", unit = "target", pandemicTime = 5.4 }, -- 日炎術
+            { id = 202770, type = "spellCooldown" }, -- 伊露恩之怒
+            { id = 5176, type = "spellCooldown", grayOnMove = true }, -- 憤怒
         },
         [2] = { -- Feral
             { id = 106951, type = "spellCooldown" }, -- 狂暴
-            { id = 1079, type = "aura", unit = "target", pandemicTime = 7.2 }, -- 割裂 (Pandemic 7.2s)
-            { id = 1822, type = "aura", unit = "target", pandemicTime = 4.5 }, -- 斜掠 (Pandemic 4.5s)
-            { id = 5217, type = "spellCooldown" }, -- 猛虎之怒
-            { id = 426821, type = "aura", unit = "target", pandemicTime = 3.6 } -- [Hero] 荒野追獵者：荒野荊棘 (Pandemic 3.6s)
+            { id = 1079, type = "aura", unit = "target", pandemicTime = 7.2 }, -- 撕扯
+            { id = 1822, type = "aura", unit = "target", pandemicTime = 4.5 }, -- 掃擊
+            { id = 5217, type = "aura", unit = "player" }, -- 猛虎之怒
+            { id = 102543, type = "spellCooldown" }, -- 化身：亞夏曼的化身
         },
         [3] = { -- Guardian
-            { id = 102558, type = "spellCooldown" }, -- 化身: 烏索克之守護
-            { id = 192081, type = "aura", unit = "player", pandemicTime = 1.8 }, -- 鐵鬃 (Pandemic 1.8s)
+            { id = 102558, type = "spellCooldown" }, -- 化身：厄索克守護者
+            { id = 192081, type = "aura", unit = "player", pandemicTime = 1.8 }, -- 鋼鐵毛皮
             { id = 22812, type = "spellCooldown" }, -- 樹皮術
-            { id = 426831, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 利爪德魯伊：猛掠
-            { id = 202246, type = "spellCooldown", glowOnApply = true } -- [Hero] 艾露恩之選：艾之怒
+            { id = 61336, type = "spellCooldown" }, -- 求生本能
+            { id = 155835, type = "aura", unit = "player" }, -- 針刺毛皮
         },
         [4] = { -- Restoration
-            { id = 33891, type = "spellCooldown" }, -- 生命之樹
-            { id = 774, type = "aura", unit = "player", pandemicTime = 4.5 }, -- 回春術 (Pandemic 4.5s)
-            { id = 33763, type = "aura", unit = "player", pandemicTime = 4.5 }, -- 生命綻放 (Pandemic 4.5s)
+            { id = 33891, type = "spellCooldown" }, -- 化身：生命之樹
+            { id = 774, type = "aura", unit = "player", pandemicTime = 4.5 }, -- 回春術
+            { id = 33763, type = "aura", unit = "player", pandemicTime = 4.5 }, -- 生命之花
             { id = 740, type = "spellCooldown" }, -- 寧靜
-            { id = 426817, type = "aura", unit = "player" }, -- [Hero] 叢林守護者：夢境
-            { id = 426821, type = "aura", unit = "target", pandemicTime = 3.6 } -- [Hero] 荒野追獵者：荒野荊棘
+            { id = 102342, type = "spellCooldown" }, -- 鐵樹皮術
+            { id = 197721, type = "spellCooldown" }, -- 繁茂
         },
         general = {
-            { id = 102401, type = "spellCooldown" }, -- 野性衝鋒
-            { id = 29166, type = "spellCooldown" } -- 啟動
-        }
+            { id = 102401, type = "spellCooldown" }, -- 狂野衝鋒
+            { id = 29166, type = "spellCooldown" }, -- 啟動
+            { id = 391528, type = "spellCooldown" }, -- 召集魂靈
+        },
     },
     WARLOCK = {
         specs = {
             [1] = "痛苦 (Affliction)",
             [2] = "惡魔學識 (Demonology)",
-            [3] = "毀滅 (Destruction)"
+            [3] = "毀滅 (Destruction)",
         },
         [1] = { -- Affliction
-            { id = 205180, type = "spellCooldown" }, -- 召喚黑眼
-            { id = 980, type = "aura", unit = "target", pandemicTime = 5.4 }, -- 痛楚 (Pandemic 5.4s)
-            { id = 172, type = "aura", unit = "target", pandemicTime = 4.2 }, -- 腐蝕術 (Pandemic 4.2s)
-            { id = 316099, type = "aura", unit = "target", pandemicTime = 6.3 }, -- 痛苦無常 (Pandemic 6.3s)
-            { id = 198590, type = "aura", unit = "player" }, -- 靈魂腐爛
-            { id = 427815, type = "aura", unit = "player" }, -- [Hero] 靈魂收割者：共同命運
-            { id = 427821, type = "aura", unit = "target", pandemicTime = 4.2 }, -- [Hero] 地獄召喚者：枯萎術 (Pandemic 4.2s)
-            { id = 319697, type = "spellCooldown", grayOnMove = true } -- 災難狂歡 (移動讀條置灰)
+            { id = 205180, type = "spellCooldown" }, -- 召喚暗凝
+            { id = 980, type = "aura", unit = "target", pandemicTime = 5.4 }, -- 痛苦
+            { id = 172, type = "aura", unit = "target", pandemicTime = 4.2 }, -- 腐蝕術
+            { id = 1259790, type = "aura", unit = "target", pandemicTime = 4.5 }, -- 痛苦動盪
+            { id = 48181, type = "aura", unit = "target" }, -- 蝕魂術
+            { id = 442726, type = "spellCooldown" }, -- [Hero] 喚魔者：惡意
+            { id = 198590, type = "aura", unit = "player" }, -- 吸取靈魂
         },
         [2] = { -- Demonology
             { id = 265187, type = "spellCooldown" }, -- 召喚惡魔暴君
-            { id = 264173, type = "aura", unit = "player", maxStacksAlert = 4 }, -- 惡魔核心 (4層高亮)
-            { id = 427815, type = "aura", unit = "player" }, -- [Hero] 靈魂收割者：共同命運
-            { id = 427831, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 喚魔者：惡魔儀式
-            { id = 686, type = "spellCooldown", grayOnMove = true }, -- 暗影箭 (移動讀條置灰)
-            { id = 105174, type = "spellCooldown", grayOnMove = true } -- 古爾丹之手
+            { id = 264173, type = "aura", unit = "player", maxStacksAlert = 4 }, -- 魔能之核
+            { id = 686, type = "spellCooldown", grayOnMove = true }, -- 暗影箭
+            { id = 105174, type = "spellCooldown", grayOnMove = true }, -- 古爾丹之手
         },
         [3] = { -- Destruction
-            { id = 1122, type = "spellCooldown" }, -- 召喚地獄火
+            { id = 1122, type = "spellCooldown" }, -- 召喚煉獄火
             { id = 117828, type = "aura", unit = "player", pandemicTime = 1.5 }, -- 爆燃
-            { id = 427821, type = "aura", unit = "target", pandemicTime = 4.2 }, -- [Hero] 地獄召喚者：枯萎術 (Pandemic 4.2s)
-            { id = 427831, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 喚魔者：惡魔儀式
-            { id = 29722, type = "spellCooldown", grayOnMove = true }, -- 燒盡 (移動讀條置灰)
-            { id = 116858, type = "spellCooldown", grayOnMove = true } -- 混難之箭
+            { id = 80240, type = "aura", unit = "target" }, -- 浩劫
+            { id = 442726, type = "spellCooldown" }, -- [Hero] 喚魔者：惡意
+            { id = 29722, type = "spellCooldown", grayOnMove = true }, -- 燒盡
+            { id = 116858, type = "spellCooldown", grayOnMove = true }, -- 混沌箭
         },
         general = {
-            { id = 104773, type = "spellCooldown" }, -- 不滅決心
+            { id = 104773, type = "spellCooldown" }, -- 心志堅定
             { id = 20707, type = "spellCooldown" }, -- 靈魂石
-            { id = 89808, type = "spellCooldown", unit = "pet" }, -- 燒灼驅魔 (小鬼驅散)
-            { id = 19647, type = "spellCooldown", unit = "pet" } -- 法術封鎖 (惡魔斷法)
-        }
+            { id = 89808, type = "spellCooldown", unit = "pet" }, -- 焦化魔法
+            { id = 19647, type = "spellCooldown", unit = "pet" }, -- 法術封鎖
+        },
     },
     DEMONHUNTER = {
         specs = {
-            [1] = "災虐 (Havoc)",
-            [2] = "復仇 (Vengeance)"
+            [1] = "浩劫 (Havoc)",
+            [2] = "復仇 (Vengeance)",
+            [3] = "噬滅 (Devourer)",
         },
         [1] = { -- Havoc
-            { id = 191427, type = "spellCooldown" }, -- 惡魔變形
-            { id = 206476, type = "aura", unit = "player", pandemicTime = 1.5 }, -- 勢不可擋 (Pandemic 1.5s)
-            { id = 425815, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 奧達奇掠奪者：戰技
-            { id = 425821, type = "aura", unit = "player" } -- [Hero] 魔痕化身：魔痕
+            { id = 191427, type = "spellCooldown" }, -- 惡魔化身
+            { id = 188499, type = "spellCooldown" }, -- 劍刃之舞
+            { id = 179057, type = "aura", unit = "target" }, -- 混沌新星
+            { id = 206476, type = "aura", unit = "player", pandemicTime = 1.5 }, -- 能量全開
         },
         [2] = { -- Vengeance
-            { id = 187827, type = "spellCooldown" }, -- 惡魔變形 (坦克)
-            { id = 203720, type = "aura", unit = "player", pandemicTime = 1.8 }, -- 惡魔尖刺 (Pandemic 1.8s)
-            { id = 247456, type = "aura", unit = "target", minStacksAlert = 5 }, -- 脆弱 (高於5層發光)
-            { id = 425815, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 奧達奇掠奪者：戰技
-            { id = 425821, type = "aura", unit = "player" } -- [Hero] 魔痕化身：魔痕
+            { id = 187827, type = "spellCooldown" }, -- 惡魔化身
+            { id = 203720, type = "spellCooldown" }, -- 惡魔尖刺
+            { id = 204596, type = "aura", unit = "target" }, -- 火焰符印
+            { id = 207407, type = "spellCooldown" }, -- 靈魂屠夫
+            { id = 247456, type = "aura", unit = "target", minStacksAlert = 5 }, -- 脆弱
+        },
+        [3] = { -- Devourer (SpecID 1480, Retail 12.1.7)
+            { id = 1217605, type = "spellCooldown" }, -- 虛無惡魔化身 (Void Metamorphosis)
+            { id = 473728, type = "spellCooldown" }, -- 虛無射線 (Void Ray)
+            { id = 1221167, type = "spellCooldown" }, -- 崩陷之星 (Collapsing Star)
+            { id = 1226019, type = "spellCooldown" }, -- 收割 (Reap)
+            { id = 1234195, type = "aura", unit = "target" }, -- 虛無新星 (Void Nova)
+            { id = 1241937, type = "aura", unit = "player" }, -- 靈魂獻祭 (Soul Immolation)
+            { id = 1245412, type = "spellCooldown" }, -- 虛無之刃 (Voidblade)
+            { id = 1234796, type = "spellCooldown" }, -- 轉移 (Shift)
         },
         general = {
-            { id = 198589, type = "spellCooldown" }, -- 疾影
-            { id = 196718, type = "spellCooldown" } -- 黑暗
-        }
+            { id = 198589, type = "spellCooldown" }, -- 殘影
+            { id = 196718, type = "spellCooldown" }, -- 黑暗
+        },
     },
     EVOKER = {
         specs = {
-            [1] = "破滅 (Devastation)",
-            [2] = "恩補 (Preservation)",
-            [3] = "增補 (Augmentation)"
+            [1] = "湮滅 (Devastation)",
+            [2] = "護存 (Preservation)",
+            [3] = "增輝 (Augmentation)",
         },
         [1] = { -- Devastation
-            { id = 375087, type = "spellCooldown" }, -- 龍怒
-            { id = 357208, type = "aura", unit = "target", pandemicTime = 4.8 }, -- 火焰之息
-            { id = 426815, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 鱗長：群體裂解
-            { id = 426821, type = "aura", unit = "player" }, -- [Hero] 時空守衛：時空加速
-            { id = 356995, type = "spellCooldown", grayOnMove = true, moveBuffs = { 358267 } }, -- 裂解 (移動且無懸空時置灰)
-            { id = 361461, type = "spellCooldown", grayOnMove = true, moveBuffs = { 358267 } } -- 活化烈焰
+            { id = 375087, type = "spellCooldown" }, -- 龍之怒
+            { id = 357208, type = "spellCooldown" }, -- 火焰之息
+            { id = 356995, type = "spellCooldown", grayOnMove = true, moveBuffs = { 358267 } }, -- 崩解
         },
         [2] = { -- Preservation
-            { id = 370960, type = "spellCooldown" }, -- 翡翠交融
-            { id = 366155, type = "aura", unit = "player", pandemicTime = 3.6 }, -- 黃金沙漏 (Reversion)
-            { id = 363534, type = "spellCooldown" }, -- 回響
-            { id = 426821, type = "aura", unit = "player" }, -- [Hero] 時空守衛：時空加速
-            { id = 426831, type = "aura", unit = "player", glowOnApply = true } -- [Hero] 烈焰塑形者：吞噬
+            { id = 370960, type = "spellCooldown" }, -- 翡翠共融
+            { id = 366155, type = "aura", unit = "player", pandemicTime = 3.6 }, -- 逆轉
+            { id = 363534, type = "spellCooldown" }, -- 時光倒轉
+            { id = 359816, type = "aura", unit = "player" }, -- 夢境飛翔
+            { id = 364343, type = "aura", unit = "player" }, -- 回音
+            { id = 370537, type = "aura", unit = "player" }, -- 靜滯
         },
         [3] = { -- Augmentation
-            { id = 395152, type = "aura", unit = "player", pandemicTime = 1.5 }, -- 黑曜力量 (Pandemic 1.5s 刷新)
-            { id = 403631, type = "spellCooldown" }, -- 烈焰吐息護體
-            { id = 426815, type = "aura", unit = "player", glowOnApply = true }, -- [Hero] 鱗長：群體裂解
-            { id = 426831, type = "aura", unit = "player", glowOnApply = true } -- [Hero] 烈焰塑形者：吞噬
+            { id = 395152, type = "aura", unit = "player", pandemicTime = 1.5 }, -- 黯黑力量
+            { id = 403631, type = "spellCooldown" }, -- 亙古吐息
+            { id = 360827, type = "aura", unit = "player" }, -- 極熾鱗片
+            { id = 361021, type = "aura", unit = "player" }, -- 感知力量
+            { id = 404977, type = "spellCooldown" }, -- 時間跳躍
+            { id = 412710, type = "aura", unit = "player" }, -- 永恆不朽
         },
         general = {
             { id = 363916, type = "spellCooldown" }, -- 黑曜鱗片
-            { id = 357170, type = "spellCooldown" } -- 營救
-        }
-    }
+            { id = 357170, type = "spellCooldown" }, -- 時間擴張
+        },
+    },
 }

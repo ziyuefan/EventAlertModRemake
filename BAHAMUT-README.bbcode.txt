@@ -1,6 +1,6 @@
 [div align=center][size=6][b][color=#f8b700]EventAlertMod Retail 12.1.7 & Forever 1.60.1 (EAM)[/color][/b][/size][/div]
 
-[div align=center][url=https://www.curseforge.com/wow/addons/eventalertmod][bgcolor=#f16436][color=#ffffff][b]  CurseForge: EventAlertMod  [/b][/color][/bgcolor][/url]  [url=https://addons.miliui.com/wow/28][bgcolor=#00897b][color=#ffffff][b]  MiliUI 奇樂: EventAlertMod  [/b][/color][/bgcolor][/url]  [url=https://github.com/ziyuefan/EventAlertModRemake][bgcolor=#24292f][color=#ffffff][b]  source: GitHub  [/b][/color][/bgcolor][/url]  [url=https://ziyuefan.github.io/EventAlertModRemake/][bgcolor=#6f42c1][color=#ffffff][b]  docs: GitHub Pages  [/b][/color][/bgcolor][/url]  [url=https://github.com/ziyuefan/EventAlertModRemake/releases][bgcolor=#d97706][color=#ffffff][b]  release: Alpha 9.1  [/b][/color][/bgcolor][/url]  [url=https://github.com/ziyuefan/EventAlertModRemake][bgcolor=#0969da][color=#ffffff][b]  WoW: Retail 12.1.7 | Forever 1.60.1  [/b][/color][/bgcolor][/url]  [url=https://github.com/ziyuefan/EventAlertModRemake][bgcolor=#1a7f37][color=#ffffff][b]  Interface: 120007 | 120100 | 120105 | 120107 | 16001  [/b][/color][/bgcolor][/url][/div]
+[div align=center][url=https://www.curseforge.com/wow/addons/eventalertmod][bgcolor=#f16436][color=#ffffff][b]  CurseForge: EventAlertMod  [/b][/color][/bgcolor][/url]  [url=https://addons.miliui.com/wow/28][bgcolor=#00897b][color=#ffffff][b]  MiliUI 奇樂: EventAlertMod  [/b][/color][/bgcolor][/url]  [url=https://github.com/ziyuefan/EventAlertModRemake][bgcolor=#24292f][color=#ffffff][b]  source: GitHub  [/b][/color][/bgcolor][/url]  [url=https://ziyuefan.github.io/EventAlertModRemake/][bgcolor=#6f42c1][color=#ffffff][b]  docs: GitHub Pages  [/b][/color][/bgcolor][/url]  [url=https://github.com/ziyuefan/EventAlertModRemake/releases][bgcolor=#d97706][color=#ffffff][b]  release: Alpha 9.2  [/b][/color][/bgcolor][/url]  [url=https://github.com/ziyuefan/EventAlertModRemake][bgcolor=#0969da][color=#ffffff][b]  WoW: Retail 12.1.7 | Forever 1.60.1  [/b][/color][/bgcolor][/url]  [url=https://github.com/ziyuefan/EventAlertModRemake][bgcolor=#1a7f37][color=#ffffff][b]  Interface: 120007 | 120100 | 120105 | 120107 | 16001  [/b][/color][/bgcolor][/url][/div]
 
 [quote]
 🚀 [b]專為《魔獸世界：正式服 (Retail 12.1.7 / 12.1.5 / 12.1 / 12.0+)》與《永恆 / 無限 (Forever 1.60.1)》打造的超輕量、零污染、純事件驅動法術監控與戰鬥告警插件！[/b]
@@ -116,6 +116,27 @@ EAM 提供豐富完整的斜線命令，主入口為 [color=#d97706][b]/eam[/b][
 
 [size=4][b][color=#f8b700]🔥 Retail 12.1.7 & Forever 1.60.1 重構與 Alpha 系列更新紀錄 (點擊展開/收合)[/color][/b][/size]
 [quote]
+[size=4][b][color=#0969da]🌟 [Retail 12.1.7 & Forever 1.60.1 Alpha 9.2] - 2026.12.28[/color][/b][/size]
+• [b]主題連動右鍵選單系統 ([color=#d97706][b]ContextMenu[/b][/color] & [color=#d97706][b]ContextMenuBuilders[/b][/color]) [雙版本共通][/b]：
+　• 建立完全同步 11 套主題色之右鍵選單，覆蓋 8 大介面元件（監控清單列、小地圖快捷選單、角色屬性列、職業資源列、群組管理列、主設定分類鈕、全量法術庫樹節點與移動錨點 Shift+右鍵）；全程戰鬥安全停用並具 5 閘門物品名稱補載。
+• [b]獨立聯動焦點監控模組 ([color=#d97706][b]SynergyFocusService[/b][/color] & [color=#d97706][b]SynergyFocusPanel[/b][/color]) [雙版本共通][/b]：
+　• 支援 9 大來源（自身／目標光環、技能 CD、物品 CD、武器附魔、圖騰、職業資源、角色屬性、姿態、目標血量）、每組 0~4 項自由增刪與 4 種視覺模式（角落／側邊／外環／燈號細條），主選單與 [color=#d97706][b]/eam synergy [move|test][/b][/color] 可獨立操作並支援清單右鍵一鍵加入。
+• [b]隊友定額光環追蹤模組 ([color=#d97706][b]GroupCapAuraService[/b][/color] & [color=#d97706][b]GroupCapAuraPanel[/b][/color]) [雙版本共通][/b]：
+　• 追蹤全隊僅限 1~4 個的關鍵友善光環（如生命之花、癒合禱言、信標、大地之盾），內建雙版本職業預設、缺額即時高亮提醒、15 秒預覽與 [color=#d97706][b]/eam groupaura [move|test][/b][/color]。
+• [b]斬殺與反斬殺三軌提醒模組 ([color=#d97706][b]ExecuteAlertService[/b][/color]) [雙版本共通][/b]：
+　• 於 Tab 5（視覺與警示）新增門檻設定與 [color=#d97706][b]/eam execute [move|test][/b][/color]，透過原生 Step Curve 安全偵測目標高低血量區間，支援獨立圖示、全螢幕閃爍與聯動焦點來源。
+• [b]雙軌姿態服務 ([color=#d97706][b]StanceService[/b][/color]) 與自身光環單位範圍 ([color=#d97706][b]unitScope[/b][/color])[/b]：
+　• 解決 Forever 1.60.1 部分姿態無光環限制；自身光環新增「僅玩家／僅寵物／僅玩家及寵物（預設）」三段範圍篩選並貫穿雙後端與 Profile 分享。
+• [b]無效法術清理工具、Ctrl+Alt 跨職業加入與原生 CVar 整合[/b]：
+　• 清單新增「清理無效」按鈕批次移除空白說明或失效 ID；Ctrl+Alt 彈窗新增「加入跨職業增減益清單」且新加入光環預設取消「僅顯示玩家施放」；整合原生 [color=#d97706][b]/console tooltipShowAuraCasterNames 1[/b][/color]（戰鬥遞延安全切換）。
+• [b]雙版本全量法術庫更新與全螢幕展示截圖攝影棚 ([color=#d97706][b]ShowcaseStudio[/b][/color])[/b]：
+　• Retail 12.1.7 納入惡魔獵人噬滅者 (1480) 並排除無效專精 1229376，Forever 改由 [color=#d97706][b]ForeverCatalog[/b][/color] 提供專屬樹狀目錄與預設監控；新增一鍵全螢幕展示截圖攝影棚（[color=#d97706][b]/eam showcase[/b][/color]，9 大場景、8px 洋紅裁切框、1.30s 防覆蓋連拍與座標 JSON）。
+• [b]缺陷修復與穩定性加固[/b]：
+　• 徹底修復 Profile 匯出／匯入全管線（翻新 [color=#d97706][b]ProfileCodecPanel[/b][/color] 深色捲動框／滾輪／清空鈕／底部對齊，修補 [color=#d97706][b]ProfileCodec[/b][/color] 空字串與髒欄位清洗、[color=#d97706][b]SavedVariables[/b][/color] [color=#d97706][b]EAM.UI.Renderer[/b][/color] 路由與資源取代保留 [color=#d97706][b]schema[/b][/color]/數值 [color=#d97706][b]specs[/b][/color]、[color=#d97706][b]Util.compressString[/b][/color] 參數相容）；
+　• 修復 [color=#d97706][b]Options.lua[/b][/color] [color=#d97706][b]openConditionsFrame[/b][/color] 偶發 nil 呼叫錯誤；
+　• 修復 Showcase 攝影棚退出後按鈕失效需 [color=#d97706][b]/reload[/b][/color] 與 [color=#d97706][b]S8[/b][/color] 分頁重複問題（UI/HUD 快照分離、兩階段父優先還原、停用遮罩滑鼠、同步右鍵選單列層級與 [color=#d97706][b]TotemService[/b][/color]/[color=#d97706][b]StanceService[/b][/color] 預覽清理）。
+• [b]5 語系完整同步[/b]：繁中、簡中、英文、韓文、俄文同步新增逾 200 組詞條。
+
 [size=4][b][color=#0969da]🌟 [Retail 12.1.7 & Forever 1.60.1 Alpha 9.1] - 2026.12.25[/color][/b][/size]
 • [b]正式服 12.1.7 (Interface [color=#d97706][b]120107[/b][/color]) 支援與跨版本相容更新 [雙版本共通][/b]：
 　• 補齊正式服 12.1.7（[color=#d97706][b]120107[/b][/color]，向下相容 [color=#d97706][b]120105[/b][/color] / [color=#d97706][b]120100[/b][/color] / [color=#d97706][b]120007[/b][/color]）TOC 介面支援並完整保留 Forever 1.60.1 ([color=#d97706][b]16001[/b][/color]) 雙引擎功能；強化共用武器附魔原生採樣之安全數值守衛，即時狀態面板改為動態讀取實際客戶端版號。

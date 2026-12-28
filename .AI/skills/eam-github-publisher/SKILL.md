@@ -18,7 +18,7 @@ pwsh -NoProfile -File .\Deploy\Publish-GitHubRelease.ps1 -Tag "alpha-8.5" -Title
 pwsh -NoProfile -File .\Deploy\Publish-GitHubRelease.ps1 -Tag "alpha-8.5" -Title "EventAlertMod Retail 12.1.0 Alpha 8.5" -DryRun
 
 # 3. 使用 gh CLI 手動發布 (搭配美化 Release Notes)
-gh release create "alpha-8.5" "Dist\EventAlertMod_MN_20260912-alpha-8.5_AGY.zip" "Dist\EventAlertMod_MN_20260912-alpha-8.5_AGY.zip.sha256" --title "EventAlertMod Retail 12.1.0 Alpha 8.5" --notes-file "Dist\GITHUB_RELEASE_NOTES_alpha-8.5.md" --prerelease
+gh release create "alpha-9.2" "Dist\EventAlertMod_MN_Forever_20261225_130500-alpha-9.2_AGY.zip" "Dist\EventAlertMod_MN_Forever_20261225_130500-alpha-9.2_AGY.zip.sha256" --title "EventAlertMod Retail 12.1.7 & Forever 1.60.1 Alpha 9.2" --notes-file "Dist\GITHUB_RELEASE_NOTES_alpha-9.2.md" --prerelease
 ```
 
 ## 2. 核心規範與防護邊界
@@ -32,7 +32,7 @@ gh release create "alpha-8.5" "Dist\EventAlertMod_MN_20260912-alpha-8.5_AGY.zip"
   - 嚴格遵守專案邊界：GitHub Release 由 GitHub 自動打包 Source 原始碼 (`Source code (zip)` 與 `Source code (tar.gz)`)。
   - 本機與 Release 附件**絕不重複打包或上傳 SRC 源碼包**，節省頻寬與儲存空間。
 - **發布產物清單**：
-  - 僅掛載遊戲 AddOn 插件安裝包（`EventAlertMod_MN_*.zip`）與對應之 SHA-256 校驗文字檔（`.sha256`）。
+  - 僅掛載遊戲 AddOn 插件安裝包（`EventAlertMod_MN_Forever_*.zip`）與對應之 SHA-256 校驗文字檔（`.sha256`）。
 - **離線門禁 Fail-Closed**：
   - 發布前必須先通過 `CheckLuaSyntax.ps1`、`Run-FlowValidation.ps1 -Suite all` 與 `Test-ValidationContracts.ps1`。任一失敗立即終止發布。
 - **Release Notes 零 AI 治理標準**：

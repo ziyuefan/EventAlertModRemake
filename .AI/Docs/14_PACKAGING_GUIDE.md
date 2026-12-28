@@ -66,15 +66,26 @@ MN
 ```text
 ## Version: EventAlertMod_MN_20260504
 ```
-## 備用檔名
+## 備用檔名（雙通道標記規範，2026-12-25 起生效）
 
-zip檔名必須符合：
+正式與開發插件包 ZIP 檔名一律同時標記 `MN_Forever`，避免僅見 `MN` 誤判為只支援正式服 Midnight 單通道：
 ```text
-EventAlertMod_資料片簡稱_打包年月日_打包時分秒.zip
+# 本機標準發布包（Deploy/Build-Package.ps1）
+EventAlertMod_MN_Forever_<semVer>_yyyyMMdd_HHmmss.zip
+
+# 本機開發版（Deploy/Build-Package.ps1 -PackageLabel DEV）
+EventAlertMod_MN_Forever_DEV_yyyyMMdd_HHmmss.zip
+
+# GitHub Release 附件包（Deploy/Publish-GitHubRelease.ps1）
+EventAlertMod_MN_Forever_yyyyMMdd_HHmmss-<Tag>_AGY.zip
+
+# PTR 專用隔離包例外（-PackageLabel PTR1220，不附加 _Forever_）
+EventAlertMod_PTR1220_yyyyMMdd_HHmmss.zip
 ```
 範例：
 ```text
-EventAlertMod_MN_20260504_205216.zip
+EventAlertMod_MN_Forever_alpha_9.2_20261225_130500.zip
+EventAlertMod_MN_Forever_20261225_130500-alpha-9.2_AGY.zip
 ```
 ## 插件包內容契約
 

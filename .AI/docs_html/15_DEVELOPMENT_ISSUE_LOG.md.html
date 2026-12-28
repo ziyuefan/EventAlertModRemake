@@ -515,6 +515,30 @@
 
     <div id="doc-content-zh" class="lang-content active">
         <a href="index.html" class="back-btn">← 返回說明文件首頁 (Index)</a>
+<h3 id="2026-12-28-eam-20261228-alpha-92-releasealpha-92-34-cdn-githubcurseforge">2026-12-28 EAM-20261228-ALPHA-9.2-RELEASE：Alpha 9.2 全平台文檔同步、34 張 CDN 圖床更新與 GitHub／CurseForge 雙平台發布</h3>
+<ul>
+<li>狀態：完成 <code>Alpha 9.2</code> 版號同步、雙語 <code>changelog</code>/<code>README</code>/<code>changelog.md</code>、奇樂純 HTML5 (<code>Build-MiliUIDoc.py</code>)、巴哈 BBCode (<code>Build-BahamutBBCode.py</code>)、CurseForge Description（30 張不重複 <code>attachments/2520/...</code> CDN 網址）、<code>.AI/docs_html/</code> 離線文件站與 <code>ProjectContinuity</code> 連續性快照。</li>
+<li>驗證與產物：四大離線門禁全數綠燈（Deep Suites 37/37、Lua Syntax 90/90、Flow 125/125、Validation Contracts 538/538）；以 <code>Deploy/Build-Package.ps1 -PackageLabel alpha-9.2</code> 封裝 <code>_MN_Forever_</code> 雙通道插件包並完成 GitHub <code>alpha-9.2</code> Pre-Release 與 CurseForge Alpha 9.2 上傳（鐵律 R1：未自動部署至本機 WoW 目錄）。</li>
+<li>已知待手動操作：CurseForge 專案首頁 Description 貼上更新、奇樂 MiliUI (<code>https://addons.miliui.com/wow/28</code>) 手動上傳 ZIP 與 HTML、巴哈姆特（選用）貼上更新。</li>
+</ul>
+<h3 id="2026-12-25-eam-20261225-themed-context-menu-full-impl-18-4">2026-12-25 EAM-20261225-THEMED-CONTEXT-MENU-FULL-IMPL：主題色右鍵選單系統（全進度候選 1~8）＋ 4 項前置隱患防禦實裝</h3>
+<ul>
+<li>狀態：已完成全進度程式碼實作、5 語系 88 詞條同步、Suite 32 與離線 Flow 案例（待少年欸決定部署至 <code>_retail_</code> <code>12.1.7</code> 與 <code>_forever_</code> <code>1.60.1</code> 實機簽收，嚴禁自動部署）。</li>
+<li>少年欸拍板決策：<ol>
+<li>小地圖按鈕採 <strong>方案 A</strong>（裸右鍵開啟快捷選單，內含除錯中心與 <code>PromptExport</code>，保留 <code>Shift+右鍵</code> 與中鍵重置視窗位置，不動幾何程式碼）。</li>
+<li>選單外觀採 <strong>依照 EAM 11 套主題色</strong>（不依賴暴雪固定暗色 <code>MenuUtil</code>，自建 <code>UI/ContextMenu.lua</code> 接軌 <code>UI/Theme.lua</code> <code>role="menu"</code>，切主題即時熱換膚）。</li>
+<li><strong>全進度一次完成</strong>（Phase 1 候選 1~7 ＋ Phase 2 候選 8 非原生 HUD 與 5 大 Mover <code>Shift+右鍵</code>）。</li>
+<li><strong>4 項隱患防禦同步實作</strong>：<code>PromptExport</code> 戰鬥鎖、<code>ModuleController.ModuleOptions</code> 補齊 <code>weaponEnchant</code>、<code>SpellCatalogTreePanel</code> <code>L461</code> 收合 bug 與 <code>sRow</code> 復用靜態分派、<code>TotemService</code>/<code>WeaponEnchantService</code>/<code>PlayerStatService</code> 移動模式退出補齊 <code>SetScript(..., nil)</code>、<code>Options.ensureCreated()</code> 防 <code>openConditionsFrame</code> 靜默 return、<code>Renderer.suppressAlerts()</code> 同步關閉選單、<code>Options.lua</code> <code>itemFrame</code> 與 <code>GroupManagerPanel.lua</code> 復用列改靜態具名分派器。</li>
+</ol>
+</li>
+<li>核心變更：<ul>
+<li>新增 <code>EventAlertMod/UI/ContextMenu.lua</code>（<code>EAM_ContextMenuRoot</code>/<code>Sub</code>/<code>Backdrop</code>、批次 Hide/Show、四象限防溢出、超長滾輪捲動、ESC 安全關閉不碰 <code>UISpecialFrames</code>、<code>PLAYER_REGEN_DISABLED</code> 精準關閉自身選單、5 道閘門 <code>ContinueWithCancelOnItemLoad</code>、<code>bindRightClick</code>）。</li>
+<li>新增 <code>EventAlertMod/UI/ContextMenuBuilders.lua</code>（8 大候選建構器、5 路移動錨點／座標重置派發器、角色屬性外觀樣式剪貼簿）。</li>
+<li>強化 <code>UI/Theme.lua</code>（匯出 <code>Theme.getPalette</code> 並於 <code>applyAll</code> 熱同步 <code>ContextMenu.applyTheme</code>）。</li>
+<li>更新 <code>EventAlertMod.toc</code>（於 <code>UI\Theme.lua</code> 後載入，維持 <code>120007, 120100, 120105, 120107, 16001</code>）、5 語系、<code>FlowValidationHarness.lua</code>、<code>FlowTestRunner.lua</code>（<code>ui.context_menu.themed_lifecycle_and_guards</code>）、<code>test_native_apis.py</code>（Suite 32）與 <code>Test-ValidationContracts.ps1</code>。</li>
+</ul>
+</li>
+</ul>
 <h3 id="2026-12-24-eam-20261224-retail-1220-71601-intelpatch-1220-build-71601-enumsecretcapability-6-api">2026-12-24 EAM-20261224-RETAIL-1220-71601-INTEL：Patch 12.2.0 Build 71601 (<code>Enum.SecretCapability</code> 6 能力位元重整) 定期 API 變更巡檢與增量校正（維持暫停開發與正式服隔離鎖定）</h3>
 <ul>
 <li>狀態：已完成 Wiki ＋ <code>Gethe/wow-ui-source@12.2.0</code>（<code>f12160a6</code> Build <code>71509</code> → <code>f3b5d359</code> <code>71543</code> → <code>c774b447</code> <code>71569</code> → <code>a8c7d2407d7189ef471eba5a8b6057f14c15d174</code> Build <code>71601</code>, <code>2026-12-22T20:16:29Z</code>）C++ 生成契約複審與全 <code>EventAlertMod/</code> 84 支現役 Lua 交叉比對。因暴雪尚未開放 PTR 12.2.0 上線，依規範維持「暫停 12.2.0 代碼開發」，零修改任何生產 <code>.lua</code>/<code>.toc</code>/<code>Deploy/*.ps1</code>，<code>main</code> 持續純淨服務 Retail <code>12.1.7</code> (<code>120107</code>) ＋ Forever <code>1.60.1（繁中：永恆 / 簡中：無限，16001）</code>。</li>

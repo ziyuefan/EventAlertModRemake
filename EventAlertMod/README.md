@@ -4,7 +4,7 @@
 [![MiliUI](https://img.shields.io/badge/MiliUI%20奇樂-EventAlertMod-00897b)](https://addons.miliui.com/wow/28)
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717)](https://github.com/ziyuefan/EventAlertModRemake)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blueviolet)](https://ziyuefan.github.io/EventAlertModRemake/)
-[![Release](https://img.shields.io/badge/release-Alpha%209.1-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
+[![Release](https://img.shields.io/badge/release-Alpha%209.2-orange)](https://github.com/ziyuefan/EventAlertModRemake/releases)
 [![Retail](https://img.shields.io/badge/WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue)](https://github.com/ziyuefan/EventAlertModRemake)
 [![Interface](https://img.shields.io/badge/Interface-120007%20%7C%20120100%20%7C%20120105%20%7C%20120107%20%7C%2016001-brightgreen)](https://github.com/ziyuefan/EventAlertModRemake)
 
@@ -167,6 +167,27 @@ EAM 提供豐富完整的斜線命令，主入口為 `/eam` 或 `/eventalertmod`
 
 <details open markdown="1">
 <summary><b>🔥 Retail 12.1.7 & Forever 1.60.1 重構與 Alpha 系列更新紀錄 (點擊展開/收合)</b></summary>
+
+### 🌟 [Retail 12.1.7 & Forever 1.60.1 Alpha 9.2] - 2026.12.28
+- **主題連動右鍵選單系統 (`ContextMenu` & `ContextMenuBuilders`) [雙版本共通]**：
+  - 建立完全同步 11 套主題色之右鍵選單，覆蓋 8 大介面元件（監控清單列、小地圖快捷選單、角色屬性列、職業資源列、群組管理列、主設定分類鈕、全量法術庫樹節點與移動錨點 Shift+右鍵）；全程戰鬥安全停用並具 5 閘門物品名稱補載。
+- **獨立聯動焦點監控模組 (`SynergyFocusService` & `SynergyFocusPanel`) [雙版本共通]**：
+  - 支援 9 大來源（自身／目標光環、技能 CD、物品 CD、武器附魔、圖騰、職業資源、角色屬性、姿態、目標血量）、每組 0~4 項自由增刪與 4 種視覺模式（角落／側邊／外環／燈號細條），主選單與 `/eam synergy [move|test]` 可獨立操作並支援清單右鍵一鍵加入。
+- **隊友定額光環追蹤模組 (`GroupCapAuraService` & `GroupCapAuraPanel`) [雙版本共通]**：
+  - 追蹤全隊僅限 1~4 個的關鍵友善光環（如生命之花、癒合禱言、信標、大地之盾），內建雙版本職業預設、缺額即時高亮提醒、15 秒預覽與 `/eam groupaura [move|test]`。
+- **斬殺與反斬殺三軌提醒模組 (`ExecuteAlertService`) [雙版本共通]**：
+  - 於 Tab 5（視覺與警示）新增門檻設定與 `/eam execute [move|test]`，透過原生 Step Curve 安全偵測目標高低血量區間，支援獨立圖示、全螢幕閃爍與聯動焦點來源。
+- **雙軌姿態服務 (`StanceService`) 與自身光環單位範圍 (`unitScope`)**：
+  - 解決 Forever 1.60.1 部分姿態無光環限制；自身光環新增「僅玩家／僅寵物／僅玩家及寵物（預設）」三段範圍篩選並貫穿雙後端與 Profile 分享。
+- **無效法術清理工具、Ctrl+Alt 跨職業加入與原生 CVar 整合**：
+  - 清單新增「清理無效」按鈕批次移除空白說明或失效 ID；Ctrl+Alt 彈窗新增「加入跨職業增減益清單」且新加入光環預設取消「僅顯示玩家施放」；整合原生 `/console tooltipShowAuraCasterNames 1`（戰鬥遞延安全切換）。
+- **雙版本全量法術庫更新與全螢幕展示截圖攝影棚 (`ShowcaseStudio`)**：
+  - Retail 12.1.7 納入惡魔獵人噬滅者 (1480) 並排除無效專精 1229376，Forever 改由 `ForeverCatalog` 提供專屬樹狀目錄與預設監控；新增一鍵全螢幕展示截圖攝影棚（`/eam showcase`，9 大場景、8px 洋紅裁切框、1.30s 防覆蓋連拍與座標 JSON）。
+- **缺陷修復與穩定性加固**：
+  - 徹底修復 Profile 匯出／匯入全管線（翻新 `ProfileCodecPanel` 深色捲動框／滾輪／清空鈕／底部對齊，修補 `ProfileCodec` 空字串與髒欄位清洗、`SavedVariables` `EAM.UI.Renderer` 路由與資源取代保留 `schema`/數值 `specs`、`Util.compressString` 參數相容）；
+  - 修復 `Options.lua` `openConditionsFrame` 偶發 nil 呼叫錯誤；
+  - 修復 Showcase 攝影棚退出後按鈕失效需 `/reload` 與 `S8` 分頁重複問題（UI/HUD 快照分離、兩階段父優先還原、停用遮罩滑鼠、同步右鍵選單列層級與 `TotemService`/`StanceService` 預覽清理）。
+- **5 語系完整同步**：繁中、簡中、英文、韓文、俄文同步新增逾 200 組詞條。
 
 ### 🌟 [Retail 12.1.7 & Forever 1.60.1 Alpha 9.1] - 2026.12.25
 - **正式服 12.1.7 (Interface `120107`) 支援與跨版本相容更新 [雙版本共通]**：

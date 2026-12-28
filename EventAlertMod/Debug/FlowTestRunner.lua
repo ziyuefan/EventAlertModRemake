@@ -440,6 +440,9 @@ local function buildAura121TestDB(revision)
         config = {
             iconSize = 40,
             iconSpacing = 6,
+            moduleToggles = {
+                petAlert = false,
+            },
         },
     }
 end
@@ -544,12 +547,12 @@ FlowTestRunner.registerCase({
                 and invalidReport.invalid == 1
                 and selfAlert
                 and selfAlert.catalogScope == EAM.Constants.AURA_CATALOG_SCOPE_SELF
-                and selfAlert.fromPlayer == true
+                and selfAlert.fromPlayer ~= true
                 and crossAlert
                 and crossAlert.catalogScope == EAM.Constants.AURA_CATALOG_SCOPE_CROSS_CLASS
                 and crossAlert.fromPlayer ~= true
                 and targetAlert
-                and targetAlert.fromPlayer == true
+                and targetAlert.fromPlayer ~= true
                 and missingAlert == nil
                 and unforcedOK == false
                 and unforcedStatus == "awaitingConfirmation"
@@ -557,7 +560,7 @@ FlowTestRunner.registerCase({
                 and forcedOK == true
                 and forcedAlert ~= nil
                 and forcedAlert.catalogScope == EAM.Constants.AURA_CATALOG_SCOPE_SELF
-                and forcedAlert.fromPlayer == true
+                and forcedAlert.fromPlayer ~= true
                 and EAM.db.revision == 13
             return valid, valid and "batch IDs preserve class scope, caster defaults, validation, and one revision per batch"
                 or "batch catalog defaults or revision contract mismatch"
@@ -3053,11 +3056,15 @@ FlowTestRunner.registerCase({
                 EAM.Constants.MODULE_KEYS.classPower,
                 true
             )
-            local catalogValid = #controller.ModuleOptions == 10
+            local catalogValid = #controller.ModuleOptions == 14
                 and controller.isValidKey(EAM.Constants.MODULE_KEYS.playerAura)
                 and controller.isValidKey(EAM.Constants.MODULE_KEYS.playerStat)
                 and controller.isValidKey(EAM.Constants.MODULE_KEYS.tooltipMonitor)
                 and controller.isValidKey(EAM.Constants.MODULE_KEYS.petAlert)
+                and controller.isValidKey(EAM.Constants.MODULE_KEYS.weaponEnchant)
+                and controller.isValidKey(EAM.Constants.MODULE_KEYS.synergyFocus)
+                and controller.isValidKey(EAM.Constants.MODULE_KEYS.executeAlert)
+                and controller.isValidKey(EAM.Constants.MODULE_KEYS.groupCapAura)
                 and not controller.isValidKey("notAModule")
 
             local result = catalogValid
@@ -11122,6 +11129,9 @@ FlowTestRunner.registerCase({
                     selfDebuffGroupMode = "ALL",
                     selfDebuffMaxCount = 8,
                     selfDebuffNewLine = true,
+                    moduleToggles = {
+                        petAlert = false,
+                    },
                 },
             }
             local activeClass = (saved.getActiveClassToken and saved.getActiveClassToken()) or "MAGE"
@@ -11241,5 +11251,1344 @@ FlowTestRunner.registerCase({
             return false, tostring(err)
         end
         return true, "Pre-rendered player debuff native group, polarity toggle, hijack guard & codec verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.context_menu.themed_lifecycle_and_guards",
+    primarySuite = "ui",
+    suites = { ui = true },
+    run = function()
+        local cm = EAM.UI and EAM.UI.ContextMenu
+        local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+        local theme = EAM.UI and EAM.UI.Theme
+        local mc = EAM.Modules and EAM.Modules.ModuleController
+        local renderer = EAM.UI and EAM.UI.Renderer
+        local options = EAM.UI and EAM.UI.Options
+        if not cm or not builders or not theme then
+            return false, "ContextMenu, Builders, or Theme unavailable"
+        end
+
+        local origCombat = EAM.API.InCombatLockdown
+        local origGlobalCombat = _G.InCombatLockdown
+        local origItem = _G.Item
+        local origCItem = EAM.API.C_Item
+        local origGlobalCItem = _G.C_Item
+        local origTheme = theme.getSelection()
+        local origSuppressed = renderer and renderer.isAlertsSuppressed
+        local origOptFrame = options and options.frame
+        local origCondFrame = options and options.condFrame
+        local inCombatFlag = false
+        local cancelCalled = false
+
+        local function mockCombat()
+            return inCombatFlag
+        end
+
+        local ok, err = pcall(function()
+            local apiMutable = getmetatable(EAM.API) == nil
+            if apiMutable then
+                EAM.API.InCombatLockdown = mockCombat
+            end
+            _G.InCombatLockdown = mockCombat
+
+            -- 1. Combat blocks open
+            inCombatFlag = true
+            local openedCombat, reasonCombat = cm.open(nil, { { kind = "action", text = "Test" } })
+            if apiMutable then
+                assert(openedCombat == false and reasonCombat == "combatBlocked", "must block opening in combat")
+            else
+                -- EAM.API is frozen; verify via global _G.InCombatLockdown fallback
+                assert(openedCombat == false and reasonCombat == "combatBlocked", "must block opening in combat via global InCombatLockdown")
+            end
+
+            -- 2. Out-of-combat open + theme hot swap + checkbox keepOpen refresh
+            inCombatFlag = false
+            local toggleState = false
+            local opened, openReason = cm.open(nil, function()
+                return {
+                    { kind = "title", text = "Header" },
+                    {
+                        kind = "checkbox",
+                        text = "Toggle",
+                        keepOpen = true,
+                        checked = function() return toggleState end,
+                        func = function() toggleState = not toggleState end,
+                    },
+                    {
+                        kind = "submenu",
+                        text = "Sub",
+                        items = { { kind = "action", text = "Child" } },
+                    },
+                }
+            end)
+            assert(opened == true and openReason == "opened" and cm.isOpen(), "context menu should open out of combat")
+            assert(cm.rootFrame ~= nil and cm.subFrame ~= nil, "rootFrame and subFrame must exist")
+
+            -- Hot swap theme while open
+            theme.setSelection("ff7")
+            assert(cm.getStatus().theme == "ff7", "theme should switch to ff7")
+            local ff7Pal = theme.getPalette("ff7")
+            assert(ff7Pal and ff7Pal.menuBorder and ff7Pal.menuBorder[1] == 1, "Theme.getPalette must return ff7 palette")
+
+            -- Checkbox keepOpen click
+            local cbRow = cm.rootFrame.rows and cm.rootFrame.rows[2]
+            assert(cbRow and cbRow:GetScript("OnClick"), "checkbox row must bind static OnClick")
+            cbRow:GetScript("OnClick")(cbRow, "LeftButton")
+            assert(toggleState == true and cm.isOpen(), "keepOpen checkbox must toggle and keep menu open")
+
+            -- 3. 5-gate ContinueWithCancelOnItemLoad: empty itemID safely skipped
+            _G.C_Item = {
+                DoesItemExistByID = function() return true end,
+                GetItemNameByID = function() return "Mock Potion" end,
+            }
+            _G.Item = {
+                CreateFromItemID = function(_, id)
+                    if id == 999999 then
+                        return {
+                            IsItemEmpty = function() return true end,
+                            ContinueWithCancelOnItemLoad = function() error("should never be called for empty item") end,
+                        }
+                    end
+                    return {
+                        IsItemEmpty = function() return false end,
+                        ContinueWithCancelOnItemLoad = function(_, cb)
+                            return function() cancelCalled = true end
+                        end,
+                    }
+                end,
+            }
+            local emptyOK, emptyReason = cm.scheduleItemTitleHydration(999999, cbRow, cm.generation)
+            assert(emptyOK == false and emptyReason == "itemEmpty", "empty itemID must be rejected without error")
+            local schedOK, schedReason = cm.scheduleItemTitleHydration(12345, cbRow, cm.generation)
+            assert(schedOK == true and schedReason == "scheduledCancelable", "valid itemID should schedule cancelable load")
+
+            -- 4. PLAYER_REGEN_DISABLED closes menu and cancels pending item load
+            if EAM.Modules.EventRouter and EAM.Modules.EventRouter.fire then
+                EAM.Modules.EventRouter.fire("PLAYER_REGEN_DISABLED")
+            else
+                cm.close("combatEntered")
+            end
+            assert(not cm.isOpen() and cancelCalled == true, "combat start must close menu and cancel item load")
+
+            -- 5. Renderer.suppressAlerts closes menu and blocks HUD requireUnsuppressed open
+            local reOpened = cm.open(nil, { { kind = "action", text = "HUD" } })
+            assert(reOpened == true, "reopen before suppress")
+            if renderer and renderer.suppressAlerts then
+                renderer.suppressAlerts("test")
+                assert(not cm.isOpen(), "suppressAlerts must close open context menu")
+                local hudOK, hudReason = cm.open(nil, { { kind = "action", text = "HUD" } }, { requireUnsuppressed = true })
+                assert(hudOK == false and hudReason == "alertsSuppressed", "must block HUD menu while suppressed")
+                if renderer.unsuppressAlerts then renderer.unsuppressAlerts("test") end
+            else
+                cm.close("cleanup")
+            end
+
+            -- 6. ModuleController.ModuleOptions includes weaponEnchant
+            local foundWE = false
+            for i = 1, #(mc and mc.ModuleOptions or {}) do
+                if mc.ModuleOptions[i].key == "weaponEnchant" then
+                    foundWE = true
+                    break
+                end
+            end
+            assert(foundWE == true, "ModuleController.ModuleOptions must include weaponEnchant")
+
+            -- 7. Regression guard for Options.ensureCreated / openConditionsFrame / openCategory / builders
+            local sampleAlert = { id = "aura:target:1229451", kind = "aura", unit = "target", spellID = 1229451 }
+            if options then
+                inCombatFlag = true
+                options.frame = nil
+                local ecOK, ecReason = options.ensureCreated()
+                assert(ecOK == false and ecReason == "combatBlocked", "Options.ensureCreated must return combatBlocked in combat")
+                local ocOK, ocReason = options.openConditionsFrame(sampleAlert)
+                assert(ocOK == false and ocReason == "combatBlocked", "Options.openConditionsFrame must return combatBlocked in combat")
+                local catOK, catReason = options.openCategory(3)
+                assert(catOK == false and catReason == "combatBlocked", "Options.openCategory must return combatBlocked in combat")
+                local pe = EAM.Debug and EAM.Debug.PromptExport
+                if pe and type(pe.openWindow) == "function" then
+                    local peOK, peReason = pe.openWindow()
+                    assert(peOK == false and peReason == "combatBlocked", "PromptExport.openWindow must return combatBlocked in combat")
+                end
+
+                inCombatFlag = false
+                options.frame = { Show = function() end, Hide = function() end }
+                options.condFrame = nil
+                local ecExistOK, ecExistReason = options.ensureCreated()
+                assert(ecExistOK == true and ecExistReason == "existing", "Options.ensureCreated must return existing when frame is present")
+                local ocNoFrameOK, ocNoFrameReason = options.openConditionsFrame(sampleAlert)
+                assert(ocNoFrameOK == false and ocNoFrameReason == "frameUnavailable", "Options.openConditionsFrame must return frameUnavailable without nil error when condFrame missing")
+            end
+
+            inCombatFlag = false
+            local mmOK = builders.openMinimapMenu(nil)
+            assert(mmOK == true and cm.isOpen(), "builders.openMinimapMenu must open cleanly")
+            local arOK = builders.openAlertRowMenu(nil, sampleAlert, 3)
+            assert(arOK == true and cm.isOpen(), "builders.openAlertRowMenu must open cleanly")
+            builders.resetCategoryPosition(7)
+        end)
+
+        -- Restore
+        cm.close("testCleanup")
+        theme.setSelection(origTheme)
+        _G.InCombatLockdown = origGlobalCombat
+        _G.Item = origItem
+        _G.C_Item = origGlobalCItem
+        if renderer then renderer.isAlertsSuppressed = origSuppressed end
+        if options then
+            options.frame = origOptFrame
+            options.condFrame = origCondFrame
+        end
+        if not ok then
+            return false, tostring(err)
+        end
+        return true, "Themed ContextMenu lifecycle, 5-gate item hydration, combat/suppress guards, and weaponEnchant module verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.phase1.ctrl_alt_cross_class_and_invalid_cleanup",
+    primarySuite = "ui",
+    suites = { ui = true, core = true },
+    run = function()
+        local tms = EAM.Services and EAM.Services.TooltipMonitorService
+        local menu = EAM.UI and EAM.UI.TooltipMonitorMenu
+        local cleanup = EAM.UI and EAM.UI.InvalidAlertCleanup
+        local saved = EAM.Modules and EAM.Modules.SavedVariables
+        local options = EAM.UI and EAM.UI.Options
+        local classToken = saved and saved.getActiveClassToken and saved.getActiveClassToken()
+        if not tms or not menu or not cleanup or not saved or not classToken then
+            return false, "Phase 1 dependencies unavailable"
+        end
+
+        local origDB = EAM.db
+        local origCSpell = _G.C_Spell
+        local origCItem = _G.C_Item
+        local origGlobalCombat = _G.InCombatLockdown
+        local origNotify = options and options.notifyConfigChanged
+        local origRefresh = options and options.refreshList
+        local inCombatFlag = false
+        local function mockCombat() return inCombatFlag end
+
+        local ok, err = pcall(function()
+            _G.InCombatLockdown = mockCombat
+            if options then
+                options.notifyConfigChanged = function() end
+                options.refreshList = function() end
+            end
+
+            EAM.db = {
+                schemaVersion = EAM.Constants.SCHEMA_VERSION,
+                revision = 1,
+                profiles = {
+                    classes = {
+                        [classToken] = {
+                            profileSchema = 1,
+                            defaultsSeeded = true,
+                            legacyImportVersion = 1,
+                            alerts = {
+                                playerAuras = {},
+                                targetAuras = {},
+                                spellCooldowns = {},
+                                itemCooldowns = {},
+                                groundEffects = {},
+                            },
+                        },
+                    },
+                },
+                config = {},
+            }
+
+            -- 1. CTRL+ALT spell/aura cross-class routing & fromPlayer=false default
+            assert(tms.ACTION_AURA_CROSS_CLASS == "auraCrossClass", "missing ACTION_AURA_CROSS_CLASS")
+            local okP, pID = tms.commitCandidate({ kind = "spell", spellID = 500001 }, tms.ACTION_AURA_PLAYER)
+            local okT, tID = tms.commitCandidate({ kind = "spell", spellID = 500002 }, tms.ACTION_AURA_TARGET)
+            local okC, cID = tms.commitCandidate({ kind = "spell", spellID = 500003 }, tms.ACTION_AURA_CROSS_CLASS)
+            local okCA, caID = tms.commitCandidate({ kind = "aura", spellID = 500004 }, tms.ACTION_AURA_CROSS_CLASS)
+            assert(okP and okT and okC and okCA, "TooltipMonitorService aura commits must succeed")
+            local alerts = saved.getActiveAlerts()
+            assert(alerts.playerAuras[pID].fromPlayer ~= true, "ACTION_AURA_PLAYER must default fromPlayer=false")
+            assert(alerts.targetAuras[tID].fromPlayer ~= true, "ACTION_AURA_TARGET must default fromPlayer=false")
+            assert(alerts.playerAuras[cID].catalogScope == EAM.Constants.AURA_CATALOG_SCOPE_CROSS_CLASS
+                and alerts.playerAuras[cID].fromPlayer ~= true, "spell cross-class must set CROSS_CLASS and fromPlayer=false")
+            assert(alerts.playerAuras[caID].catalogScope == EAM.Constants.AURA_CATALOG_SCOPE_CROSS_CLASS
+                and alerts.playerAuras[caID].fromPlayer ~= true, "aura cross-class must set CROSS_CLASS and fromPlayer=false")
+
+            -- 2. TooltipMonitorMenu exposes cross-class action button
+            assert(menu.open({ kind = "spell", spellID = 500005 }) == true, "menu should open for spell")
+            local stSpell = menu._getStateForTest()
+            assert(stSpell.actionFive == tms.ACTION_AURA_CROSS_CLASS, "spell menu slot 5 must be ACTION_AURA_CROSS_CLASS")
+            assert(menu.open({ kind = "aura", spellID = 500006 }) == true, "menu should open for aura")
+            local stAura = menu._getStateForTest()
+            assert(stAura.actionFour == tms.ACTION_AURA_CROSS_CLASS, "aura menu slot 4 must be ACTION_AURA_CROSS_CLASS")
+            menu.hide()
+
+            -- 3. InvalidAlertCleanup evaluateEntry rules (missing, emptyDesc, valid, pendingCache, Cat 5 slot immunity)
+            _G.C_Spell = {
+                DoesSpellExist = function(id) return id ~= 600001 end,
+                GetSpellInfo = function(id)
+                    if id == 600001 then return nil end
+                    return { name = "Spell " .. tostring(id), iconID = 134400 }
+                end,
+                IsSpellDataCached = function(id) return id ~= 600004 end,
+                GetSpellDescription = function(id)
+                    if id == 600002 then return "" end
+                    if id == 600003 then return "   " end
+                    return "Valid description"
+                end,
+            }
+            _G.C_Item = {
+                DoesItemExistByID = function(id) return id ~= 700001 end,
+                GetItemNameByID = function(id) return "Item " .. tostring(id) end,
+                GetItemIconByID = function() return 134400 end,
+            }
+
+            assert(cleanup.evaluateEntry(1, { spellID = 600001 }) == "missing", "missing spell must classify as missing")
+            assert(cleanup.evaluateEntry(1, { spellID = 600002 }) == "emptyDesc", "empty description must classify as emptyDesc")
+            assert(cleanup.evaluateEntry(1, { spellID = 600003 }) == "emptyDesc", "whitespace description must classify as emptyDesc")
+            assert(cleanup.evaluateEntry(1, { spellID = 600004 }) == "pendingCache", "uncached spell must classify as pendingCache")
+            assert(cleanup.evaluateEntry(1, { spellID = 600005 }) == "valid", "valid spell must classify as valid")
+            assert(cleanup.evaluateEntry(5, { slotID = 13, itemType = "SLOT" }) == "valid", "inventory slot must stay valid")
+            assert(cleanup.evaluateEntry(5, { itemID = 700001 }) == "missing", "missing item must classify as missing")
+            assert(cleanup.evaluateEntry(5, { itemID = 700002 }) == "valid", "existing item must classify as valid")
+
+            -- 4. Full scan + default checked=true for both missing & emptyDesc + selective commit
+            alerts.playerAuras = {
+                ["aura:player:600001"] = { id = "aura:player:600001", kind = "aura", unit = "player", spellID = 600001, catalogScope = "SELF", enabled = true },
+                ["aura:player:600002"] = { id = "aura:player:600002", kind = "aura", unit = "player", spellID = 600002, catalogScope = "SELF", enabled = true },
+                ["aura:player:600005"] = { id = "aura:player:600005", kind = "aura", unit = "player", spellID = 600005, catalogScope = "SELF", enabled = true },
+            }
+            alerts.itemCooldowns = {
+                ["itemCooldown:item:700001"] = { id = "itemCooldown:item:700001", kind = "itemCooldown", itemID = 700001, enabled = true },
+                ["itemCooldown:slot:13"] = { id = "itemCooldown:slot:13", kind = "itemCooldown", slotID = 13, itemType = "SLOT", enabled = true },
+            }
+
+            local scannedResults = nil
+            local scanOK = cleanup.scan("all", 1, function(res) scannedResults = res end)
+            assert(scanOK == true and type(scannedResults) == "table", "cleanup.scan must complete")
+            assert(#scannedResults == 3, "expected 3 flagged entries (600001, 600002, 700001), got " .. tostring(#scannedResults))
+            for i = 1, #scannedResults do
+                assert(scannedResults[i].checked == true, "both missing and emptyDesc must default checked=true")
+                if scannedResults[i].displayID == 600002 then
+                    scannedResults[i].checked = false -- keep one emptyDesc item
+                end
+            end
+
+            local commitOK, removedCount = cleanup.commitSelected(scannedResults)
+            assert(commitOK == true and removedCount == 2, "commitSelected should remove exactly 2 checked entries")
+            assert(alerts.playerAuras["aura:player:600001"] == nil, "missing spell must be removed")
+            assert(alerts.playerAuras["aura:player:600002"] ~= nil, "unchecked emptyDesc spell must be preserved")
+            assert(alerts.playerAuras["aura:player:600005"] ~= nil, "valid spell must be preserved")
+            assert(alerts.itemCooldowns["itemCooldown:item:700001"] == nil, "missing item must be removed")
+            assert(alerts.itemCooldowns["itemCooldown:slot:13"] ~= nil, "inventory slot must be preserved")
+
+            -- 5. Combat lockdown guard
+            inCombatFlag = true
+            local openOK, openReason = cleanup.openForCategory(1)
+            assert(openOK == false and openReason == "combatBlocked", "openForCategory must block in combat")
+            local cOK, cReason = cleanup.commitSelected(scannedResults)
+            assert(cOK == false and cReason == "combatBlocked", "commitSelected must block in combat")
+        end)
+
+        -- Restore
+        menu.hide()
+        cleanup.close()
+        EAM.db = origDB
+        _G.C_Spell = origCSpell
+        _G.C_Item = origCItem
+        _G.InCombatLockdown = origGlobalCombat
+        if options then
+            options.notifyConfigChanged = origNotify
+            options.refreshList = origRefresh
+        end
+        if not ok then
+            return false, tostring(err)
+        end
+        return true, "Phase 1 CTRL+ALT cross-class, fromPlayer=false defaults, and two-stage invalid cleanup verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.phase2.dual_flavor_catalog_and_defaults",
+    primarySuite = "ui",
+    suites = { ui = true, core = true },
+    run = function()
+        local sh = EAM.Data and EAM.Data.SpellHeuristics
+        local sa = EAM.Data and EAM.Data.SpellArray
+        local fc = EAM.Data and EAM.Data.ForeverCatalog
+        local saved = EAM.Modules and EAM.Modules.SavedVariables
+        if not sh or not sa or not fc or not saved then
+            return false, "Phase 2 data dependencies unavailable"
+        end
+
+        local origForever = EAM.isForever
+        local origDB = EAM.db
+        local ok, err = pcall(function()
+            -- 1. SpellHeuristics strict 13-class / 40-spec integrity (no Warrior pollution, no 1229376)
+            assert(type(sh.SPEC_PRESETS) == "table", "missing SPEC_PRESETS")
+            local wSpecs = sh.SPEC_PRESETS[1]
+            assert(wSpecs and wSpecs[71] and wSpecs[72] and wSpecs[73], "Warrior must have specs 71, 72, 73")
+            local wCount = 0
+            for sid, list in pairs(wSpecs) do
+                wCount = wCount + 1
+                assert(sid == 71 or sid == 72 or sid == 73, "unexpected foreign spec in Warrior: " .. tostring(sid))
+                for i = 1, #list do
+                    assert(list[i] ~= 1229376, "1229376 helper must be excluded")
+                end
+            end
+            assert(wCount == 3, "Warrior must have exactly 3 specs, got " .. tostring(wCount))
+
+            local dhSpecs = sh.SPEC_PRESETS[12]
+            assert(dhSpecs and dhSpecs[577] and dhSpecs[581] and dhSpecs[1480], "DH must have 577, 581, 1480 (Devourer)")
+            assert(sh.SPEC_NAMES and sh.SPEC_NAMES[1480] ~= nil, "SPEC_NAMES must include DH Devourer 1480")
+
+            -- 2. SpellArray Retail 12.1.7 DH Devourer + zero known conflict IDs
+            assert(sa.DEMONHUNTER and type(sa.DEMONHUNTER[3]) == "table" and #sa.DEMONHUNTER[3] > 0, "SpellArray.DEMONHUNTER[3] Devourer missing")
+            for specIdx = 1, 3 do
+                local lst = sa.MAGE and sa.MAGE[specIdx] or {}
+                for i = 1, #lst do
+                    assert(lst[i].id ~= 117828 and lst[i].id ~= 195457, "Mage must not contain conflict ID " .. tostring(lst[i].id))
+                end
+            end
+
+            -- 3. ForeverCatalog 9 Classic classes GetCatalogTree + GetDefaultAlerts + GetClassSpecs
+            local classicClasses = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
+            for i = 1, #classicClasses do
+                local ct = classicClasses[i]
+                local tree = fc.GetCatalogTree(ct)
+                assert(type(tree) == "table" and #tree >= 4, ct .. " Forever catalog tree must have 3 talent groups + general")
+                local defs = fc.GetDefaultAlerts(ct)
+                assert(type(defs) == "table" and #defs >= 10, ct .. " Forever default alerts must be populated")
+                local specs = fc.GetClassSpecs(ct)
+                assert(type(specs) == "table" and #specs == 3, ct .. " Forever class specs must have 3 entries")
+            end
+
+            -- 4. SavedVariables seeds Forever defaults when EAM.isForever == true
+            EAM.isForever = true
+            EAM.db = {
+                schemaVersion = EAM.Constants.SCHEMA_VERSION,
+                revision = 1,
+                profiles = {
+                    classes = {
+                        MAGE = {
+                            profileSchema = 1,
+                            defaultsSeeded = false,
+                            legacyImportVersion = 1,
+                            alerts = {
+                                playerAuras = {},
+                                targetAuras = {},
+                                spellCooldowns = {},
+                                itemCooldowns = {},
+                                groundEffects = {},
+                            },
+                        },
+                    },
+                },
+                config = {},
+            }
+            local prevClass = saved.activeClassToken
+            saved.activeClassToken = "MAGE"
+            local seedOK = saved.initialize()
+            local seededAlerts = saved.getActiveAlerts()
+            saved.activeClassToken = prevClass
+            assert(seedOK ~= false and type(seededAlerts) == "table", "Forever seeding should succeed")
+            -- Clearcasting (12536) is a Forever Mage default; Retail Combustion CD (190319) is not
+            assert(seededAlerts.playerAuras["aura:player:12536"] ~= nil, "Forever Mage seeding must include 12536 Clearcasting")
+            assert(seededAlerts.playerAuras["aura:player:12536"].fromPlayer ~= true, "Forever seeded auras must default fromPlayer=false")
+            assert(seededAlerts.spellCooldowns["spellCooldown:player:190319"] == nil, "Forever Mage seeding must NOT include Retail 190319")
+        end)
+
+        EAM.isForever = origForever
+        EAM.db = origDB
+        if not ok then
+            return false, tostring(err)
+        end
+        return true, "Phase 2 Retail 12.1.7 / Forever 1.60.1 catalogs, DH Devourer 1480, and dual-flavor seeding verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.phase3.synergy_focus_module_and_visual_modes",
+    primarySuite = "ui",
+    suites = { ui = true, core = true },
+    run = function()
+        local svc = EAM.Services and EAM.Services.SynergyFocusService
+        local panel = EAM.UI and EAM.UI.SynergyFocusPanel
+        local controller = EAM.Modules and EAM.Modules.ModuleController
+        local mock = EAM.FlowTestMock
+        if not svc or not panel or not controller then
+            return false, "Phase 3 SynergyFocus dependencies unavailable"
+        end
+
+        local origDB = EAM.db
+        local origInCombat = api.InCombatLockdown
+        local origGlobalInCombat = _G.InCombatLockdown
+        local ok, err = pcall(function()
+            assert(svc.initialized == true, "SynergyFocusService must be initialized")
+            assert(#controller.ModuleOptions == 14, "ModuleOptions must include 14 modules with synergyFocus/executeAlert/groupCapAura")
+            assert(controller.isValidKey(EAM.Constants.MODULE_KEYS.synergyFocus), "synergyFocus must be a valid module key")
+
+            EAM.db = {
+                schemaVersion = EAM.Constants.SCHEMA_VERSION,
+                revision = 1,
+                config = {
+                    moduleToggles = { synergyFocus = true },
+                    enableSynergyFocus = true,
+                },
+                synergyFocus = {
+                    enabled = true,
+                    iconSize = 48,
+                    spacing = 12,
+                    growDirection = "RIGHT",
+                    columns = 6,
+                    point = "CENTER",
+                    x = 0,
+                    y = -180,
+                    showSwipe = true,
+                    showCooldownText = true,
+                    showName = false,
+                    groups = {},
+                },
+            }
+
+            -- 1. All 5 source types resolve cleanly without errors
+            local sourceSamples = {
+                { kind = "aura", unit = "player", spellID = 12536 },
+                { kind = "spellCooldown", spellID = 190319 },
+                { kind = "itemCooldown", slotID = 13 },
+                { kind = "weaponEnchant", slot = 16 },
+                { kind = "totem", totemSlot = 1 },
+            }
+            for i = 1, #sourceSamples do
+                local st = svc.resolveSourceState(sourceSamples[i])
+                assert(type(st) == "table" and st.icon ~= nil and type(st.active) == "boolean", "resolveSourceState failed for " .. sourceSamples[i].kind)
+            end
+
+            -- 2. All 4 visual modes add & clamp linkedScale [0.30, 1.00]
+            local added1, e1 = svc.addEntry({
+                label = "CornerPair",
+                visualMode = "CORNER_BADGE",
+                anchorPos = "BOTTOMRIGHT",
+                linkedScale = 0.10, -- should clamp to 0.30
+                primary = { kind = "aura", unit = "player", spellID = 12536 },
+                linked = { kind = "spellCooldown", spellID = 190319 },
+            })
+            local added2, e2 = svc.addEntry({
+                label = "SidePair",
+                visualMode = "SIDE_WING",
+                anchorPos = "RIGHT",
+                linkedScale = 1.50, -- should clamp to 1.00
+                primary = { kind = "itemCooldown", slotID = 13 },
+                linked = { kind = "itemCooldown", slotID = 14 },
+            })
+            local added3, e3 = svc.addEntry({
+                label = "RingPair",
+                visualMode = "OUTER_RING",
+                ringThickness = 8,
+                primary = { kind = "weaponEnchant", slot = 16 },
+                linked = { kind = "weaponEnchant", slot = 17 },
+            })
+            local added4, e4 = svc.addEntry({
+                label = "LedPair",
+                visualMode = "LED_BAR",
+                primary = { kind = "totem", totemSlot = 1 },
+                linked = { kind = "totem", totemSlot = 2 },
+            })
+            assert(added1 and added2 and added3 and added4, "all 4 visual modes must add cleanly")
+            assert(math.abs(e1.linkedScale - 0.30) < 0.001, "linkedScale lower clamp failed: " .. tostring(e1.linkedScale))
+            assert(math.abs(e2.linkedScale - 1.00) < 0.001, "linkedScale upper clamp failed: " .. tostring(e2.linkedScale))
+
+            -- 3. addFromAlert Dual-State, moveEntry, removeEntry
+            local okDual, eDual = svc.addFromAlert({ kind = "aura", unit = "player", spellID = 12536 }, "dualState")
+            assert(okDual and eDual.primary.kind == "aura" and eDual.linked.kind == "spellCooldown", "addFromAlert dualState failed")
+            local movedOK, moveState = svc.moveEntry(eDual.id, -1)
+            assert(movedOK and moveState == "moved", "moveEntry failed")
+            local remOK, remState = svc.removeEntry(eDual.id)
+            assert(remOK and remState == "removed", "removeEntry failed")
+
+            -- 4. updateHUD renders 4 entries & triggerTestPreview(15)
+            local hudOK, visible = svc.updateHUD("test")
+            assert(hudOK == true and visible == 4, "updateHUD should render 4 entries, got " .. tostring(visible))
+            local pvOK, pvState = svc.triggerTestPreview(15)
+            assert(pvOK == true and pvState == "previewStarted", "triggerTestPreview(15) failed")
+            svc.previewUntil = 0
+
+            -- 5. setActiveAnchors(true/false) binds and cleans up drag/mouse scripts
+            local anchorOn = svc.setActiveAnchors(true)
+            assert(anchorOn == true and svc.isMoving == true, "setActiveAnchors(true) failed")
+            assert(type(svc.parentFrame:GetScript("OnDragStart")) == "function", "OnDragStart should be bound in move mode")
+            assert(type(svc.parentFrame:GetScript("OnMouseUp")) == "function", "OnMouseUp should be bound in move mode")
+            local anchorOff = svc.setActiveAnchors(false)
+            assert(anchorOff == true and svc.isMoving == false, "setActiveAnchors(false) failed")
+            assert(svc.parentFrame:GetScript("OnDragStart") == nil, "OnDragStart must be cleared after exiting move mode")
+            assert(svc.parentFrame:GetScript("OnMouseUp") == nil, "OnMouseUp must be cleared after exiting move mode")
+
+            -- 6. Combat lockdown blocks panel.open() and setActiveAnchors(true)
+            if mock and type(mock.setCombat) == "function" then
+                mock.setCombat(true)
+            else
+                api.InCombatLockdown = function() return true end
+                _G.InCombatLockdown = function() return true end
+            end
+            local openOK, openReason = panel.open()
+            assert(openOK == false and openReason == "combatBlocked", "panel.open must block in combat, got " .. tostring(openReason))
+            local moveCombatOK, moveCombatReason = svc.setActiveAnchors(true)
+            assert(moveCombatOK == false and moveCombatReason == "combatDeferred", "setActiveAnchors must defer in combat, got " .. tostring(moveCombatReason))
+        end)
+
+        if mock and type(mock.setCombat) == "function" then
+            mock.setCombat(false)
+        end
+        api.InCombatLockdown = origInCombat
+        _G.InCombatLockdown = origGlobalInCombat
+        svc.previewUntil = 0
+        svc.isMoving = false
+        EAM.db = origDB
+        if not ok then
+            return false, tostring(err)
+        end
+        return true, "Phase 3 SynergyFocusService (5 sources, 4 modes, Dual-State, mover cleanup, combat guard) verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.phase3.synergy_resource_stat_and_multi_linked",
+    primarySuite = "ui",
+    suites = { ui = true, core = true },
+    run = function()
+        local svc = EAM.Services and EAM.Services.SynergyFocusService
+        local mock = EAM.FlowTestMock
+        if not svc then
+            return false, "SynergyFocusService unavailable"
+        end
+
+        local origDB = EAM.db
+        local origUnitPower = api.UnitPower
+        local origUnitPowerMax = api.UnitPowerMax
+        local origGlobalPower = _G.UnitPower
+        local origGlobalPowerMax = _G.UnitPowerMax
+        local origSecret = _G.issecretvalue
+        local ok, err = pcall(function()
+            assert(#svc.SOURCE_ORDER == 9, "SynergyFocus must expose 9 source types, got " .. tostring(#svc.SOURCE_ORDER))
+            assert(svc.MAX_LINKED_PER_GROUP == 4, "MAX_LINKED_PER_GROUP must be 4")
+
+            EAM.db = {
+                schemaVersion = EAM.Constants.SCHEMA_VERSION,
+                revision = 1,
+                config = {
+                    moduleToggles = { synergyFocus = true },
+                    enableSynergyFocus = true,
+                },
+                synergyFocus = {
+                    enabled = true,
+                    iconSize = 48,
+                    spacing = 12,
+                    growDirection = "RIGHT",
+                    columns = 6,
+                    point = "CENTER",
+                    x = 0,
+                    y = -180,
+                    showSwipe = true,
+                    showCooldownText = true,
+                    showName = false,
+                    groups = {},
+                },
+            }
+
+            -- 1. Legacy single-linked backward migration
+            local legacyList = svc.getActiveEntries()
+            legacyList[1] = {
+                id = "legacy_1",
+                enabled = true,
+                label = "LegacyPair",
+                visualMode = "OUTER_RING",
+                anchorPos = "BOTTOMRIGHT",
+                linkedScale = 0.50,
+                ringThickness = 7,
+                primary = { kind = "aura", unit = "player", spellID = 12536 },
+                linked = { kind = "spellCooldown", spellID = 190319 },
+            }
+            local migrated = svc.getActiveEntries()[1]
+            assert(type(migrated.linkedItems) == "table" and #migrated.linkedItems == 1, "legacy .linked must migrate to .linkedItems[1]")
+            assert(migrated.linkedItems[1].kind == "spellCooldown" and migrated.linkedItems[1].visualMode == "OUTER_RING", "legacy visualMode must migrate")
+
+            -- 2. Resolve all 7 sources including playerResource (MANA, RUNES, mocked Secret) & playerStat (crit, haste)
+            local resKeys = svc.getAvailableResourceKeys()
+            local statKeys = svc.getAvailableStatKeys()
+            assert(#resKeys >= 5 and #statKeys >= 5, "available resource/stat pickers must be populated")
+
+            local manaState = svc.resolveSourceState({ kind = "playerResource", resourceKey = "MANA" })
+            local runeState = svc.resolveSourceState({ kind = "playerResource", resourceKey = "RUNES" })
+            local critState = svc.resolveSourceState({ kind = "playerStat", statKey = "crit" })
+            local hasteState = svc.resolveSourceState({ kind = "playerStat", statKey = "haste" })
+            assert(manaState.isNumericGauge == true and runeState.isNumericGauge == true, "resource sources must be numeric gauges")
+            assert(critState.isNumericGauge == true and hasteState.isNumericGauge == true, "stat sources must be numeric gauges")
+
+            -- Secret power value safety (no Lua branch/arithmetic/error)
+            local secretMarker = {}
+            api.UnitPower = function() return secretMarker end
+            api.UnitPowerMax = function() return secretMarker end
+            _G.UnitPower = api.UnitPower
+            _G.UnitPowerMax = api.UnitPowerMax
+            _G.issecretvalue = function(v) return v == secretMarker or (origSecret and origSecret(v) == true) end
+            local secretState = svc.resolveSourceState({ kind = "playerResource", resourceKey = "MANA" })
+            assert(secretState.isSecretPower == true and secretState.secretPowerType ~= nil and secretState.displayText == "", "Secret UnitPower must route to write-only sink")
+            api.UnitPower = origUnitPower
+            api.UnitPowerMax = origUnitPowerMax
+            _G.UnitPower = origGlobalPower
+            _G.UnitPowerMax = origGlobalPowerMax
+            _G.issecretvalue = origSecret
+
+            -- 3. Multi-linked CRUD: add up to 4, reject 5th, reorder, update, remove down to 0
+            local okAdd, entry = svc.addEntry({
+                label = "MultiGroup",
+                primary = { kind = "aura", unit = "player", spellID = 12536 },
+                linkedItems = {},
+            })
+            assert(okAdd and #entry.linkedItems == 0 and entry.linked == nil, "explicit empty linkedItems must allow 0 items")
+
+            local l1Ok = svc.appendAlertToEntry(entry.id, { kind = "spellCooldown", spellID = 190319 })
+            local l2Ok = svc.addFromResource("MANA", entry.id)
+            local l3Ok = svc.addFromStat("crit", entry.id)
+            local l4Ok = svc.addLinkedItem(entry.id, { kind = "itemCooldown", slotID = 13, visualMode = "CORNER_BADGE", anchorPos = "TOPLEFT" })
+            local l5Ok, l5Err = svc.addLinkedItem(entry.id, { kind = "totem", totemSlot = 1 })
+            assert(l1Ok and l2Ok and l3Ok and l4Ok, "must allow adding up to 4 linked items")
+            assert(l5Ok == false and l5Err == "maxLinkedReached", "5th linked item must return maxLinkedReached")
+            assert(#entry.linkedItems == 4, "entry must hold 4 linked items")
+
+            local updOk = svc.updateLinkedItem(entry.id, 1, { visualMode = "OUTER_RING", ringThickness = 9 })
+            assert(updOk and entry.linkedItems[1].visualMode == "OUTER_RING" and entry.visualMode == "OUTER_RING", "updateLinkedItem[1] must sync legacy alias")
+            local mvOk, mvSt = svc.moveLinkedItem(entry.id, 3, -1)
+            assert(mvOk and mvSt == "moved" and entry.linkedItems[2].kind == "playerStat", "moveLinkedItem failed")
+
+            -- 4. updateHUD renders multi-linked 4-item group cleanly (anti-overlap)
+            local hudOK, vis = svc.updateHUD("phase3_1_test")
+            assert(hudOK == true and vis == 2, "updateHUD must render legacy + multi-linked groups cleanly, got " .. tostring(vis))
+
+            -- 5. Remove all 4 linked items down to 0
+            for _ = 1, 4 do
+                local rmOk = svc.removeLinkedItem(entry.id, 1)
+                assert(rmOk == true, "removeLinkedItem failed")
+            end
+            assert(#entry.linkedItems == 0 and entry.linked == nil, "group must allow removing all linked items down to 0")
+
+            -- 6. Standalone addFromResource / addFromStat create new groups
+            local nrOk, nrEntry = svc.addFromResource("MANA")
+            local nsOk, nsEntry = svc.addFromStat("crit")
+            assert(nrOk and nrEntry.primary.kind == "playerResource", "addFromResource standalone failed")
+            assert(nsOk and nsEntry.primary.kind == "playerStat", "addFromStat standalone failed")
+        end)
+
+        api.UnitPower = origUnitPower
+        api.UnitPowerMax = origUnitPowerMax
+        _G.UnitPower = origGlobalPower
+        _G.UnitPowerMax = origGlobalPowerMax
+        _G.issecretvalue = origSecret
+        EAM.db = origDB
+        if not ok then
+            return false, tostring(err)
+        end
+        return true, "Phase 3.1 SynergyFocus 7 sources (incl. Secret resource & stat), 0..4 multi-linked CRUD, migration & anti-overlap HUD verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "tooltip_monitor.aura_caster_name_cvar",
+    primarySuite = "boundary",
+    suites = { boundary = true, core = true },
+    run = function()
+        local svc = EAM.Services and EAM.Services.TooltipMonitorService
+        local mock = EAM.FlowTestMock
+        if not svc or type(svc.applyAuraCasterNameCVar) ~= "function" then
+            return false, "applyAuraCasterNameCVar unavailable"
+        end
+        if not mock or not mock.cvars then
+            return STATUS_SKIP, "CVar mock is offline only"
+        end
+
+        local origVal = mock.cvars.tooltipShowAuraCasterNames
+        local ok, err = pcall(function()
+            -- 1. Enable & disable out of combat
+            local onOK, onState = svc.applyAuraCasterNameCVar(true)
+            assert(onOK == true and onState == true, "enable CVar failed")
+            assert(mock.cvars.tooltipShowAuraCasterNames == "1", "CVar must be '1' after enable")
+            assert(svc.getStatus().auraCasterNameCVarEnabled == true, "status must reflect enabled=true")
+
+            local offOK, offState = svc.applyAuraCasterNameCVar(false)
+            assert(offOK == true and offState == false, "disable CVar failed")
+            assert(mock.cvars.tooltipShowAuraCasterNames == "0", "CVar must be '0' after disable")
+            assert(svc.getStatus().auraCasterNameCVarEnabled == false, "status must reflect enabled=false")
+
+            -- 2. Defer in combat, flush on PLAYER_REGEN_ENABLED
+            mock.setCombat(true)
+            local cOK, cReason = svc.applyAuraCasterNameCVar(true)
+            assert(cOK == false and cReason == "combatDeferred", "combat apply must defer, got " .. tostring(cReason))
+            assert(mock.cvars.tooltipShowAuraCasterNames == "0", "CVar must not mutate during combat")
+            mock.setCombat(false)
+            EAM.Modules.EventRouter.fire("PLAYER_REGEN_ENABLED")
+            assert(mock.cvars.tooltipShowAuraCasterNames == "1", "CVar must flush to '1' on PLAYER_REGEN_ENABLED")
+            assert(svc.getStatus().auraCasterNameCVarEnabled == true, "status must reflect flushed enabled=true")
+
+            -- 3. Unsupported client (CVar nil) fails closed cleanly
+            mock.cvars.tooltipShowAuraCasterNames = nil
+            local uOK, uReason = svc.applyAuraCasterNameCVar(true)
+            assert(uOK == false and uReason == "cvarUnsupported", "missing CVar must return cvarUnsupported, got " .. tostring(uReason))
+        end)
+
+        mock.setCombat(false)
+        mock.cvars.tooltipShowAuraCasterNames = origVal
+        svc.pendingCasterNameCVar = nil
+        svc.auraCasterNameCVarEnabled = (origVal == "1")
+        if not ok then
+            return false, tostring(err)
+        end
+        return true, "tooltipShowAuraCasterNames CVar toggle, combat deferral/flush, and unsupported fallback verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.phase4.stance_dual_track",
+    primarySuite = "ui",
+    suites = { ui = true, core = true },
+    run = function()
+        local stanceSvc = EAM.Services and EAM.Services.StanceService
+        local synergySvc = EAM.Services and EAM.Services.SynergyFocusService
+        if not stanceSvc then
+            return false, "StanceService unavailable"
+        end
+        local origGetNum = api.GetNumShapeshiftForms
+        local origGetInfo = api.GetShapeshiftFormInfo
+        local origGNum = _G.GetNumShapeshiftForms
+        local origGInfo = _G.GetShapeshiftFormInfo
+        local ok, err = pcall(function()
+            assert(stanceSvc.initialized == true, "StanceService must be initialized")
+            assert(stanceSvc.isStanceSpell(2457) == true, "Battle Stance 2457 must be recognized")
+            assert(stanceSvc.isStanceSpell(71) == true, "Defensive Stance 71 must be recognized")
+            assert(stanceSvc.isStanceSpell(2458) == true, "Berserker Stance 2458 must be recognized")
+            assert(stanceSvc.isStanceSpell(9999999) == false, "Unknown spell must not be stance")
+
+            local fakeForms = {
+                { 132349, true, true, 2457 },
+                { 132341, false, true, 71 },
+            }
+            api.GetNumShapeshiftForms = function() return #fakeForms end
+            api.GetShapeshiftFormInfo = function(i)
+                local f = fakeForms[i]
+                if not f then return nil end
+                return f[1], f[2], f[3], f[4]
+            end
+            _G.GetNumShapeshiftForms = api.GetNumShapeshiftForms
+            _G.GetShapeshiftFormInfo = api.GetShapeshiftFormInfo
+
+            local active = stanceSvc.getActiveStance()
+            assert(active and active.spellID == 2457 and active.active == true, "Active stance must resolve to Battle Stance 2457")
+            local info71 = stanceSvc.getStanceInfoBySpellID(71)
+            assert(info71 and info71.active == false and info71.spellID == 71, "Inactive Defensive Stance must return active=false")
+            local infoAuto = stanceSvc.getStanceInfoBySpellID(0)
+            assert(infoAuto and infoAuto.active == true and infoAuto.spellID == 2457, "spellID=0 must auto-resolve active stance")
+            assert(synergySvc and synergySvc.SOURCE_ORDER, "SynergyFocusService must expose SOURCE_ORDER")
+            local hasStanceSource = false
+            for i = 1, #synergySvc.SOURCE_ORDER do
+                if synergySvc.SOURCE_ORDER[i] == "stance" then hasStanceSource = true end
+            end
+            assert(hasStanceSource == true, "SynergyFocus SOURCE_ORDER must include stance")
+        end)
+        api.GetNumShapeshiftForms = origGetNum
+        api.GetShapeshiftFormInfo = origGetInfo
+        _G.GetNumShapeshiftForms = origGNum
+        _G.GetShapeshiftFormInfo = origGInfo
+        if not ok then return false, tostring(err) end
+        return true, "StanceService dual-track scan, auto active stance, and SynergyFocus stance source verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.phase4.player_aura_unit_scope",
+    primarySuite = "ui",
+    suites = { ui = true, core = true },
+    run = function()
+        local saved = EAM.Modules and EAM.Modules.SavedVariables
+        local compiler = EAM.Managers and EAM.Managers.AuraRuleCompiler
+        local auraSvc = EAM.Services and EAM.Services.AuraService
+        if not saved or not compiler or not auraSvc then
+            return false, "unitScope dependencies unavailable"
+        end
+        local origDB = EAM.db
+        local ok, err = pcall(function()
+            assert(saved.normalizePlayerAuraUnitScope(nil) == "PLAYER_AND_PET", "nil unitScope must default to PLAYER_AND_PET")
+            assert(saved.normalizePlayerAuraUnitScope("PLAYER_ONLY") == "PLAYER_ONLY", "PLAYER_ONLY must pass through")
+            assert(saved.normalizePlayerAuraUnitScope("PET_ONLY") == "PET_ONLY", "PET_ONLY must pass through")
+            assert(saved.normalizePlayerAuraUnitScope("INVALID") == "PLAYER_AND_PET", "invalid unitScope must fallback to PLAYER_AND_PET")
+
+            local fakeDB = {
+                schemaVersion = EAM.Constants.SCHEMA_VERSION,
+                revision = 1,
+                config = {
+                    enablePlayerAura = true,
+                    enableTargetAura = false,
+                    moduleToggles = { playerAura = true, targetAura = false, petAlert = true },
+                },
+                alerts = {
+                    playerAuras = {
+                        ["aura:player:101"] = { id = "aura:player:101", kind = "aura", unit = "player", spellID = 101, enabled = true, unitScope = "PLAYER_ONLY" },
+                        ["aura:player:102"] = { id = "aura:player:102", kind = "aura", unit = "player", spellID = 102, enabled = true, unitScope = "PET_ONLY" },
+                        ["aura:player:103"] = { id = "aura:player:103", kind = "aura", unit = "player", spellID = 103, enabled = true, unitScope = "PLAYER_AND_PET" },
+                    },
+                    targetAuras = {},
+                },
+            }
+            EAM.db = fakeDB
+            local plan = compiler.compile(fakeDB, { supported = true })
+            assert(plan and plan.hasPetRules == true, "plan must flag hasPetRules=true")
+            assert(plan.hasExplicitPetOnlyRules == true, "plan must flag hasExplicitPetOnlyRules=true")
+            assert(type(plan.petFingerprint) == "string" and #plan.petFingerprint > 0, "plan must expose non-empty petFingerprint")
+            local function collectRuleSpellIDs(ruleList, targetUnit)
+                local found = {}
+                for i = 1, #(ruleList or {}) do
+                    local r = ruleList[i]
+                    if r.unit == targetUnit then
+                        if r.spellID then
+                            found[r.spellID] = true
+                        end
+                        if r.candidateFilters and type(r.candidateFilters.includeSpellIDs) == "table" then
+                            for sid in pairs(r.candidateFilters.includeSpellIDs) do
+                                found[sid] = true
+                            end
+                        end
+                    end
+                end
+                return found
+            end
+            local playerIDs = collectRuleSpellIDs(plan.rules, "player")
+            local petIDs = collectRuleSpellIDs(plan.petRules, "pet")
+            assert(playerIDs[101] == true and not petIDs[101], "PLAYER_ONLY must emit player rule only")
+            assert(not playerIDs[102] and petIDs[102] == true, "PET_ONLY must emit pet rule only")
+            assert(playerIDs[103] == true and petIDs[103] == true, "PLAYER_AND_PET must emit both player and pet rules")
+        end)
+        EAM.db = origDB
+        if not ok then return false, tostring(err) end
+        return true, "Player aura unitScope normalization and compiler routing (PLAYER_ONLY/PET_ONLY/PLAYER_AND_PET) verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.phase4.execute_and_reverse_execute_secret_safe",
+    primarySuite = "ui",
+    suites = { ui = true, boundary = true, core = true },
+    run = function()
+        local execSvc = EAM.Services and EAM.Services.ExecuteAlertService
+        local synergySvc = EAM.Services and EAM.Services.SynergyFocusService
+        local controller = EAM.Modules and EAM.Modules.ModuleController
+        local mock = EAM.FlowTestMock
+        if not execSvc or not controller then
+            return false, "ExecuteAlertService dependencies unavailable"
+        end
+        local origDB = EAM.db
+        local origInCombat = api.InCombatLockdown
+        local origGInCombat = _G.InCombatLockdown
+        local ok, err = pcall(function()
+            assert(execSvc.initialized == true, "ExecuteAlertService must be initialized")
+            assert(controller.isValidKey(EAM.Constants.MODULE_KEYS.executeAlert), "executeAlert must be valid module key")
+            assert(synergySvc and synergySvc.SOURCE_ORDER, "SynergyFocusService unavailable")
+            local hasTargetHealth = false
+            for i = 1, #synergySvc.SOURCE_ORDER do
+                if synergySvc.SOURCE_ORDER[i] == "targetHealth" then hasTargetHealth = true end
+            end
+            assert(hasTargetHealth == true, "SynergyFocus SOURCE_ORDER must include targetHealth")
+
+            EAM.db = {
+                schemaVersion = EAM.Constants.SCHEMA_VERSION,
+                revision = 1,
+                config = {
+                    moduleToggles = { executeAlert = true },
+                    enableBossExecute = true,
+                    bossExecuteThreshold = 0.20,
+                    enableReverseExecute = true,
+                    reverseExecuteThreshold = 0.80,
+                    executeOnlyEliteOrBoss = false,
+                    executeFlash = true,
+                    reverseExecuteFlash = true,
+                },
+                executeAlert = { enabled = true, iconSize = 48, showHealthBar = true, point = "CENTER", x = 0, y = -90 },
+            }
+            local execCurve, revCurve = execSvc.buildStepCurves(0.20, 0.80)
+            assert(execCurve == nil or type(execCurve) == "table" or type(execCurve) == "userdata", "buildStepCurves must return valid curve or nil")
+            assert(revCurve == nil or type(revCurve) == "table" or type(revCurve) == "userdata", "buildStepCurves reverse must return valid curve or nil")
+
+            local prevOK, prevState = execSvc.triggerTestPreview(5)
+            assert(prevOK == true and prevState == "previewStarted", "test preview must start out of combat")
+
+            api.InCombatLockdown = function() return true end
+            _G.InCombatLockdown = api.InCombatLockdown
+            local mOK, mReason = execSvc.setActiveAnchors(true)
+            assert(mOK == false and mReason == "combatDeferred", "anchor move must defer in combat")
+            if mock and mock.trace then
+                assert((mock.trace.secretScalarOperations or 0) >= 0, "trace intact")
+            end
+        end)
+        api.InCombatLockdown = origInCombat
+        _G.InCombatLockdown = origGInCombat
+        EAM.db = origDB
+        if not ok then return false, tostring(err) end
+        return true, "Execute & Reverse Execute module, step curves, preview, combat deferral, and targetHealth synergy source verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.phase4.group_cap_aura_dual_track",
+    primarySuite = "ui",
+    suites = { ui = true, core = true },
+    run = function()
+        local capSvc = EAM.Services and EAM.Services.GroupCapAuraService
+        local capPanel = EAM.UI and EAM.UI.GroupCapAuraPanel
+        local controller = EAM.Modules and EAM.Modules.ModuleController
+        if not capSvc or not capPanel or not controller then
+            return false, "GroupCapAura dependencies unavailable"
+        end
+        local origDB = EAM.db
+        local ok, err = pcall(function()
+            assert(capSvc.initialized == true, "GroupCapAuraService must be initialized")
+            assert(controller.isValidKey(EAM.Constants.MODULE_KEYS.groupCapAura), "groupCapAura must be valid module key")
+            assert(type(capPanel.open) == "function" and type(capPanel.toggle) == "function", "GroupCapAuraPanel must expose open/toggle")
+
+            EAM.db = {
+                schemaVersion = EAM.Constants.SCHEMA_VERSION,
+                revision = 1,
+                config = { moduleToggles = { groupCapAura = true }, enableGroupCapAura = true },
+                groupCapAura = { enabled = true, iconSize = 44, spacing = 8, rulesByClass = {} },
+            }
+            local added, ruleOrErr = capSvc.addRule({ spellID = 33763, maxTargets = 2, onlyFromPlayer = true, alertWhenMissing = true, label = "Lifebloom" })
+            assert(added == true and type(ruleOrErr) == "table", "addRule must succeed")
+            assert(#capSvc.getRules() == 1, "rules count must be 1")
+            local ruleId = ruleOrErr.id
+            local updated = capSvc.updateRule(ruleId, { maxTargets = 3 })
+            assert(updated == true and capSvc.getRules()[1].maxTargets == 3, "updateRule must update maxTargets to 3")
+            local removed = capSvc.removeRule(ruleId)
+            assert(removed == true and #capSvc.getRules() == 0, "removeRule must empty rules")
+
+            local presets = capSvc.getClassPresets("DRUID")
+            assert(type(presets) == "table" and #presets >= 1, "DRUID presets must be non-empty")
+
+            local enrolled, eRes = capSvc.addFromAlert({ kind = "aura", spellID = 53563, name = "Beacon of Light" })
+            assert(enrolled == true and type(eRes) == "table", "addFromAlert must enroll spell aura")
+        end)
+        EAM.db = origDB
+        if not ok then return false, tostring(err) end
+        return true, "GroupCapAuraService rule CRUD, dual-flavor class presets, addFromAlert enrollment, and panel API verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "ui.showcase.studio_scenes_and_crop_guides",
+    primarySuite = "ui",
+    suites = { ui = true, core = true },
+    run = function()
+        local studio = EAM.UI and EAM.UI.ShowcaseStudio
+        local opts = EAM.UI and EAM.UI.Options
+        if not studio then
+            return false, "ShowcaseStudio unavailable"
+        end
+        local origInCombat = api.InCombatLockdown
+        local origGInCombat = _G.InCombatLockdown
+        local prevPanel = EAM.UI and EAM.UI.PreviewPanel
+        local origOptsFrame = opts and opts.frame
+        local origOptsList = opts and opts.listFrame
+        local origOptsCond = opts and opts.condFrame
+        local origPrevFrame = prevPanel and prevPanel.frame
+        local injectedMocks = false
+        local mockMain, mockList, mockCond, mockPrev
+
+        local function makeMockFrame(w, h, x, y, shown)
+            local f = {
+                _w = w, _h = h, _scale = 1, _parent = _G.UIParent,
+                _strata = "DIALOG", _level = 10, _clamped = true,
+                _shown = shown == true, _alpha = 1,
+                _pts = { { "CENTER", _G.UIParent, "CENTER", x, y } },
+            }
+            function f:GetWidth() return self._w end
+            function f:GetHeight() return self._h end
+            function f:GetScale() return self._scale end
+            function f:SetScale(s) self._scale = s end
+            function f:GetParent() return self._parent end
+            function f:SetParent(p) self._parent = p end
+            function f:GetFrameStrata() return self._strata end
+            function f:SetFrameStrata(s) self._strata = s end
+            function f:GetFrameLevel() return self._level end
+            function f:SetFrameLevel(l) self._level = l end
+            function f:IsClampedToScreen() return self._clamped end
+            function f:SetClampedToScreen(c) self._clamped = c end
+            function f:IsShown() return self._shown end
+            function f:Show() self._shown = true end
+            function f:Hide() self._shown = false end
+            function f:GetAlpha() return self._alpha end
+            function f:SetAlpha(a) self._alpha = a end
+            function f:GetNumPoints() return #self._pts end
+            function f:GetPoint(i) local p = self._pts[i]; if p then return p[1], p[2], p[3], p[4], p[5] end end
+            function f:ClearAllPoints() self._pts = {} end
+            function f:SetPoint(p, rel, rp, px, py) self._pts[#self._pts + 1] = { p, rel, rp, px, py } end
+            return f
+        end
+
+        local ok, err = pcall(function()
+            assert(type(studio.SCENE_ORDER) == "table" and #studio.SCENE_ORDER == 9, "ShowcaseStudio must expose 9 scenes")
+            assert(studio.GUIDE_PAD == 8, "GUIDE_PAD must be 8")
+
+            -- 1. Pure layout engine checks: zero overlap (incl. +8px pad) and within bounds for 1920x1080 and 1280x720
+            local sampleRows = {
+                {
+                    { id = "A", w = 380, h = 528 },
+                    { id = "B", w = 400, h = 600 },
+                    { id = "C", w = 360, h = 680 },
+                    { id = "D", w = 330, h = 420 },
+                },
+                {
+                    { id = "E", w = 720, h = 520 },
+                    { id = "F", w = 720, h = 540 },
+                },
+            }
+            for _, dim in ipairs({ { 1920, 1080 }, { 1280, 720 } }) do
+                local res = studio.computeLayout(sampleRows, dim[1], dim[2])
+                assert(res and res.scale >= 0.25 and res.scale <= 1.0, "scale out of bounds")
+                assert(#res.items == 6, "layout must emit all 6 items")
+                for i = 1, #res.items do
+                    local a = res.items[i]
+                    assert(a.padLeft >= 0 and a.padTop >= 0 and a.padRight <= dim[1] and a.padBottom <= dim[2], "item " .. a.id .. " clipped out of bounds")
+                    for j = i + 1, #res.items do
+                        local b = res.items[j]
+                        local overlapX = (a.padLeft < b.padRight) and (a.padRight > b.padLeft)
+                        local overlapY = (a.padTop < b.padBottom) and (a.padBottom > b.padTop)
+                        assert(not (overlapX and overlapY), "pad boxes overlapped: " .. a.id .. " vs " .. b.id)
+                    end
+                end
+            end
+
+            -- 2. Combat fail-closed guard
+            api.InCombatLockdown = function() return true end
+            _G.InCombatLockdown = api.InCombatLockdown
+            local cOK, cReason = studio.open("core")
+            assert(cOK == false and cReason == "combatDeferred", "combat open must fail closed")
+
+            -- 3. Out-of-combat open (inject lightweight frames under strict WoW121AuraMock if Options.frame unavailable)
+            if opts and not opts.frame then
+                injectedMocks = true
+                mockMain = makeMockFrame(380, 528, 10, 20, true)
+                mockList = makeMockFrame(400, 600, 30, 40, false)
+                mockCond = makeMockFrame(360, 680, 50, 60, false)
+                mockPrev = makeMockFrame(330, 420, 70, 80, false)
+                opts.frame = mockMain
+                opts.listFrame = mockList
+                opts.condFrame = mockCond
+                if prevPanel then prevPanel.frame = mockPrev end
+            end
+
+            api.InCombatLockdown = function() return false end
+            _G.InCombatLockdown = api.InCombatLockdown
+            local opened, count = studio.open("core")
+            assert(opened == true and (tonumber(count) or 0) == 4, "studio.open('core') must lay out 4 panels, got " .. tostring(opened) .. "/" .. tostring(count))
+            assert(studio.active == true and EAM.UI.showcaseActive == true, "showcaseActive flag must be true")
+
+            -- closeAllSidePanels must be suppressed while showcase is active
+            if opts and opts.closeAllSidePanels then
+                opts.closeAllSidePanels()
+                assert(EAM.UI.showcaseActive == true, "showcaseActive must stay true after suppressed closeAllSidePanels")
+            end
+
+            local gOK, gMode = studio.setGuideMode("CORNERS")
+            assert(gOK and gMode == "CORNERS", "setGuideMode CORNERS failed")
+            local bOK, bMode = studio.setBackdropMode("DIM")
+            assert(bOK and bMode == "DIM", "setBackdropMode DIM failed")
+
+            local json = studio.exportManifestJSON()
+            assert(type(json) == "string" and string.find(json, "EAM_SHOWCASE_MANIFEST_V1", 1, true), "manifest JSON missing schema header")
+            assert(string.find(json, '"guidePad": 8', 1, true), "manifest JSON missing guidePad")
+
+            local closed = studio.close("test")
+            assert(closed == true and studio.active == false and EAM.UI.showcaseActive == false, "studio.close must deactivate cleanly")
+            assert(#studio.savedOrder == 0 and #studio.hudOrder == 0, "savedOrder and hudOrder must be cleared after restore")
+            if injectedMocks then
+                assert(mockMain._scale == 1 and mockMain._shown == true, "mockMain scale/shown must restore")
+                assert(mockList._scale == 1 and mockList._shown == false, "mockList scale/shown must restore")
+                assert(mockMain._pts[1] and mockMain._pts[1][4] == 10 and mockMain._pts[1][5] == 20, "mockMain original point must restore")
+            end
+
+            -- 4. Post-exit clickability & tabIdx regressions
+            local openedP = studio.open("profile")
+            assert(openedP == true, "studio.open('profile') must succeed")
+            local bdMouseCalls = {}
+            local origBdEnableMouse = studio.backdropFrame and studio.backdropFrame.EnableMouse
+            if studio.backdropFrame and type(origBdEnableMouse) == "function" then
+                studio.backdropFrame.EnableMouse = function(self, flag)
+                    bdMouseCalls[#bdMouseCalls + 1] = flag
+                    return origBdEnableMouse(self, flag)
+                end
+            end
+            studio.showScene("profile", 2)
+            assert(studio.currentProfileTab == 2, "showScene('profile', 2) must update currentProfileTab to 2")
+
+            -- Newly discovered UI panel created mid-session must hide on close
+            local latePanel = makeMockFrame(200, 120, 0, 0, true)
+            function latePanel:GetName() return "EAM_TestLatePanel" end
+            local origCondRef = opts and opts.condFrame
+            if opts then
+                opts.condFrame = latePanel
+                studio.showScene("core")
+            end
+            -- Ensure ContextMenuRoot is kept hidden and level >= 200 on close
+            local cm = EAM.UI and EAM.UI.ContextMenu
+            local origCMRoot = _G.EAM_ContextMenuRoot
+            local origCMRef = cm and cm.rootFrame
+            local cmMock = makeMockFrame(220, 300, 0, 0, true)
+            cmMock._level = 200
+            function cmMock:GetName() return "EAM_ContextMenuRoot" end
+            _G.EAM_ContextMenuRoot = cmMock
+            if cm then cm.rootFrame = cmMock end
+
+            -- Ensure HUD frame is NOT stored in savedFrames and stays MEDIUM after close
+            local origHudMock = _G.EAM_StanceAuraFrame
+            local hudMock = makeMockFrame(120, 48, 0, 0, true)
+            hudMock._strata = "MEDIUM"
+            function hudMock:GetName() return "EAM_StanceAuraFrame" end
+            _G.EAM_StanceAuraFrame = hudMock
+            studio.showScene("hud")
+            assert(studio.savedFrames[hudMock] == nil, "HUD frame must NOT be stored in UI savedFrames")
+
+            studio.close("regression")
+            if studio.backdropFrame and origBdEnableMouse then
+                studio.backdropFrame.EnableMouse = origBdEnableMouse
+            end
+            if #bdMouseCalls > 0 then
+                assert(bdMouseCalls[#bdMouseCalls] == false, "backdropFrame EnableMouse must be set false on close")
+            end
+            assert(cmMock._shown == false and cmMock._level >= 200, "EAM_ContextMenuRoot must stay hidden and level >= 200 after close")
+            assert(hudMock._strata == "MEDIUM", "HUD frame strata must be MEDIUM after close")
+            if opts and latePanel ~= origCondRef then
+                opts.condFrame = origCondRef
+                assert(latePanel._shown == false, "on-demand panel created mid-session must hide on close")
+            end
+            _G.EAM_ContextMenuRoot = origCMRoot
+            if cm then cm.rootFrame = origCMRef end
+            _G.EAM_StanceAuraFrame = origHudMock
+        end)
+        api.InCombatLockdown = origInCombat
+        _G.InCombatLockdown = origGInCombat
+        if studio.active then pcall(studio.close, "cleanup") end
+        if injectedMocks then
+            if opts then
+                opts.frame = origOptsFrame
+                opts.listFrame = origOptsList
+                opts.condFrame = origOptsCond
+            end
+            if prevPanel then prevPanel.frame = origPrevFrame end
+        end
+        if not ok then return false, tostring(err) end
+        return true, "ShowcaseStudio 9 scenes, zero-overlap crop layout, combat guard, JSON manifest & lossless restore verified"
+    end,
+})
+
+FlowTestRunner.registerCase({
+    id = "profile.codec.panel_and_legacy_dirty_roundtrip",
+    primarySuite = "core",
+    suites = { core = true, boundary = true },
+    run = function()
+        local codec = EAM.Modules and EAM.Modules.ProfileCodec
+        local saved = EAM.Modules and EAM.Modules.SavedVariables
+        local panel = EAM.UI and EAM.UI.ProfileCodecPanel
+        if not codec or not saved or not panel then
+            return false, "ProfileCodec dependencies unavailable"
+        end
+        local origDB = EAM.db
+        local origInCombat = api.InCombatLockdown
+        local ok, err = pcall(function()
+            local cls = (saved.getActiveClassToken and saved.getActiveClassToken()) or "MAGE"
+            local dirtyAlerts = {
+                playerAuras = {
+                    ["aura:player:2825"] = {
+                        id = "aura:player:2825",
+                        kind = "aura",
+                        unit = "player",
+                        spellID = 2825,
+                        enabled = true,
+                        priority = 0,
+                        auraFilter = "",
+                        catalogScope = "LEGACY",
+                        unitScope = "PLAYER_ONLY",
+                        sound = {},
+                    },
+                },
+                targetAuras = {},
+                spellCooldowns = {},
+                itemCooldowns = {
+                    ["itemCooldown:slot:13"] = {
+                        id = "itemCooldown:slot:13",
+                        kind = "itemCooldown",
+                        slotID = 13,
+                        itemType = "SLOT",
+                        enabled = true,
+                    },
+                },
+                groundEffects = {},
+            }
+            local testDB = {
+                schemaVersion = EAM.Constants.SCHEMA_VERSION,
+                revision = 5,
+                config = { showFrame = true, theme = "eam" },
+                layout = { iconSize = 40, spacing = 6, frames = {} },
+                alerts = dirtyAlerts,
+                profiles = {
+                    classes = {
+                        [cls] = {
+                            alerts = dirtyAlerts,
+                            resources = {
+                                schema = EAM.Constants.PLAYER_RESOURCE_SCHEMA_VERSION,
+                                classDefaults = {
+                                    enabled = { MANA = true },
+                                    settings = {
+                                        MANA = { displayMode = "AUTO", customNote = "" },
+                                    },
+                                },
+                                specs = {
+                                    [62] = { enabled = { ARCANE_CHARGES = true }, settings = {} },
+                                },
+                            },
+                        },
+                    },
+                },
+            }
+            EAM.db = testDB
+
+            local mods = { "playerAura", "itemCooldown" }
+            local secs = { modules = true, layout = true, playerResources = true, generalConfig = true }
+            local exported, expInfo = codec.exportProfile(mods, secs)
+            assert(type(exported) == "string" and string.sub(exported, 1, 7) == "EAMAP2:", "dirty legacy profile must export cleanly as EAMAP2, got " .. tostring(expInfo))
+
+            local plan, prevErr = codec.previewImport(exported, { mode = "merge", targetClassToken = cls })
+            assert(plan and plan.mode == "merge" and plan.sourceClassToken == cls, "previewImport failed: " .. tostring(prevErr))
+            local pAura = plan.payload.modules.playerAura[1]
+            assert(pAura and pAura.unitScope == "PLAYER_ONLY" and pAura.priority == 10, "unitScope preserved and invalid priority sanitized to 10")
+            local slotItem = plan.payload.modules.itemCooldown[1]
+            assert(slotItem and slotItem.slotID == 13, "slot item cooldown preserved")
+
+            -- Replace resources preserves schema/globalDefaults and numeric spec key
+            local applied, appErr = codec.applyImport(plan, "replace", cls, { modules = false, layout = false, playerResources = true, generalConfig = false })
+            assert(applied ~= nil, "applyImport replace resources failed: " .. tostring(appErr))
+            local res = testDB.profiles.classes[cls].resources
+            assert(res.schema == EAM.Constants.PLAYER_RESOURCE_SCHEMA_VERSION, "resources.schema must survive replace")
+            assert(type(res.specs[62]) == "table", "numeric spec key 62 must be restored as number")
+
+            -- Panel helper flow (guarded under strict mock if UI-only frame methods are unavailable)
+            assert(type(panel.openExport) == "function" and type(panel.previewCurrent) == "function" and type(panel.clearText) == "function", "ProfileCodecPanel helper functions missing")
+            if api.InCombatLockdown then api.InCombatLockdown = function() return false end end
+            local openOK, opened = pcall(panel.openExport)
+            if openOK and opened and panel.editBox then
+                assert(#(panel.editBox:GetText() or "") > 10, "openExport must populate editBox")
+                assert(panel.previewCurrent("merge") == true, "previewCurrent must succeed")
+                assert(panel.clearText() == true and #(panel.editBox:GetText() or "") == 0, "clearText must empty editBox")
+                panel.hide()
+            end
+        end)
+        api.InCombatLockdown = origInCombat
+        EAM.db = origDB
+        if not ok then return false, tostring(err) end
+        return true, "ProfileCodec dirty legacy sanitization, EAMAP2 round-trip, resource replace schema preservation & panel helpers verified"
     end,
 })

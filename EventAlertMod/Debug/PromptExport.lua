@@ -737,6 +737,11 @@ end
 
 -- Lazy-initialize除錯視窗 UI
 local function createDebugFrame()
+    if (EAM.API and EAM.API.InCombatLockdown and EAM.API.InCombatLockdown() == true)
+        or (_G.InCombatLockdown and _G.InCombatLockdown() == true)
+    then
+        return nil, "combatBlocked"
+    end
     if PromptExport.frame then
         return PromptExport.frame
     end
@@ -864,8 +869,14 @@ end
 
 -- 開啟除錯診斷與匯出視窗
 function PromptExport.openWindow(customText)
+    if (EAM.API and EAM.API.InCombatLockdown and EAM.API.InCombatLockdown() == true)
+        or (_G.InCombatLockdown and _G.InCombatLockdown() == true)
+    then
+        print("|cff00ff96EAM|r " .. ((EAM.L and EAM.L.EAM_CTX_COMBAT_BLOCKED) or "戰鬥中無法開啟此視窗。"))
+        return false, "combatBlocked"
+    end
     local f = createDebugFrame()
-    if not f then return end
+    if not f then return false, "frameUnavailable" end
 
     if not customText and f:IsShown() then
         f:Hide()
@@ -880,4 +891,5 @@ function PromptExport.openWindow(customText)
             PromptExport.statusText:SetText("")
         end
     end
+    return true, "opened"
 end

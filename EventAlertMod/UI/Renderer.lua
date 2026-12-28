@@ -926,6 +926,10 @@ end
 
 function Renderer.suppressAlerts(reason)
     Renderer.isAlertsSuppressed = true
+    local cm = EAM.UI and EAM.UI.ContextMenu
+    if cm and type(cm.close) == "function" then
+        cm.close("alertsSuppressed")
+    end
     for fName, fState in pairs(Renderer.frames) do
         if fState and fState.icons then
             for _, icon in pairs(fState.icons) do
@@ -941,11 +945,19 @@ function Renderer.suppressAlerts(reason)
     end
     local nativeService = EAM.Services and EAM.Services.AuraContainerService
     if nativeService and nativeService.current then
-        if nativeService.current.player and nativeService.current.player.SetAlpha then
-            pcall(nativeService.current.player.SetAlpha, nativeService.current.player, 0)
+        local p = nativeService.current.player
+        if p then
+            local okP, setAlphaP = pcall(function() return p.SetAlpha end)
+            if okP and type(setAlphaP) == "function" then
+                pcall(setAlphaP, p, 0)
+            end
         end
-        if nativeService.current.target and nativeService.current.target.SetAlpha then
-            pcall(nativeService.current.target.SetAlpha, nativeService.current.target, 0)
+        local t = nativeService.current.target
+        if t then
+            local okT, setAlphaT = pcall(function() return t.SetAlpha end)
+            if okT and type(setAlphaT) == "function" then
+                pcall(setAlphaT, t, 0)
+            end
         end
     end
     if Renderer.escCloseFrame and Renderer.escCloseFrame.Hide then
@@ -972,11 +984,19 @@ function Renderer.unsuppressAlerts(reason)
     end
     local nativeService = EAM.Services and EAM.Services.AuraContainerService
     if nativeService and nativeService.current then
-        if nativeService.current.player and nativeService.current.player.SetAlpha then
-            pcall(nativeService.current.player.SetAlpha, nativeService.current.player, 1)
+        local p = nativeService.current.player
+        if p then
+            local okP, setAlphaP = pcall(function() return p.SetAlpha end)
+            if okP and type(setAlphaP) == "function" then
+                pcall(setAlphaP, p, 1)
+            end
         end
-        if nativeService.current.target and nativeService.current.target.SetAlpha then
-            pcall(nativeService.current.target.SetAlpha, nativeService.current.target, 1)
+        local t = nativeService.current.target
+        if t then
+            local okT, setAlphaT = pcall(function() return t.SetAlpha end)
+            if okT and type(setAlphaT) == "function" then
+                pcall(setAlphaT, t, 1)
+            end
         end
     end
     Renderer.checkEscFrameState()
@@ -2252,6 +2272,11 @@ local function getOrCreateMoverFrame(parent, fName, fLabel)
     end)
     mover:SetScript("OnMouseUp", function(self, button)
         if button == "RightButton" and Renderer.isMoving then
+            local isShift = (api.IsShiftKeyDown and api.IsShiftKeyDown()) or (_G.IsShiftKeyDown and _G.IsShiftKeyDown())
+            if isShift and EAM.UI.ContextMenuBuilders and EAM.UI.ContextMenuBuilders.openMoverMenu then
+                EAM.UI.ContextMenuBuilders.openMoverMenu(self, "renderer", rawget(parent, "frameName") or fName)
+                return
+            end
             Renderer.setActiveAnchors(nil)
             print("|cff00ff96EAM|r " .. (EAM.L.EAM_MOVE_MODE_OFF or "已關閉「多框架移動模式」並成功套用新排版。"))
         end
@@ -2405,6 +2430,12 @@ local function getOrCreatePreviewIcon(parent, index)
     end)
     icon:SetScript("OnMouseUp", function(self, button)
         if button == "RightButton" and Renderer.isMoving then
+            local isShift = (api.IsShiftKeyDown and api.IsShiftKeyDown()) or (_G.IsShiftKeyDown and _G.IsShiftKeyDown())
+            local p = self:GetParent()
+            if isShift and EAM.UI.ContextMenuBuilders and EAM.UI.ContextMenuBuilders.openMoverMenu then
+                EAM.UI.ContextMenuBuilders.openMoverMenu(self, "renderer", p and rawget(p, "frameName"))
+                return
+            end
             Renderer.setActiveAnchors(nil)
             print("|cff00ff96EAM|r " .. (EAM.L.EAM_MOVE_MODE_OFF or "已關閉「多框架移動模式」並成功套用新排版。"))
         end

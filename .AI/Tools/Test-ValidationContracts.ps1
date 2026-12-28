@@ -1241,7 +1241,7 @@ Assert-Contract (
     $optionsSource.Contains('return EAM.Constants.AURA_CATALOG_SCOPE_SELF') -and
     [regex]::IsMatch(
         $optionsSource,
-        '(?s)options\.catalogScope = scope\s*options\.fromPlayer = scope == EAM\.Constants\.AURA_CATALOG_SCOPE_SELF\s*.*?saved\.addAuraAlert\("player", id, options\)'
+        '(?s)options\.catalogScope = scope\s*options\.fromPlayer = false\s*.*?saved\.addAuraAlert\("player", id, options\)'
     ) -and
     [regex]::IsMatch(
         $optionsSource,
@@ -1249,9 +1249,9 @@ Assert-Contract (
     ) -and
     [regex]::IsMatch(
         $optionsSource,
-        '(?s)options\.catalogScope = resolveAuraCatalogScope\(id\)\s*options\.fromPlayer = true\s*.*?saved\.addAuraAlert\("target", id, options\)'
+        '(?s)options\.catalogScope = resolveAuraCatalogScope\(id\)\s*options\.fromPlayer = false\s*.*?saved\.addAuraAlert\("target", id, options\)'
     )
-) "Aura category defaults use fromPlayer=true for self/target and false for cross-class"
+) "Aura category defaults use fromPlayer=false for self, target, and cross-class"
 Assert-Contract (
     $optionsSource.Contains('local function isExistingSpell(spellID)') -and
     [regex]::IsMatch(
@@ -1973,6 +1973,15 @@ $packageScriptText.Contains('EventAlertMod/Media/SVG') -or
 $packageScriptText.Contains('Media\SVG\eam-svg-probe.svg') -or
 (Test-Path -LiteralPath $paths.SVGAsset)
 ) "Package source includes SVG probe asset"
+Assert-Contract (
+    $packageScriptText.Contains('"EventAlertMod_MN_Forever_"') -and
+    $packageScriptText.Contains('$PackageLabel -match ''^(?i)PTR''')
+) "Package archive filename includes MN_Forever dual-flavor marker while keeping PTR packages isolated"
+$publishGhScriptPath = Join-Path $projectRoot "Deploy\Publish-GitHubRelease.ps1"
+$publishGhScriptText = [System.IO.File]::ReadAllText($publishGhScriptPath)
+Assert-Contract (
+    $publishGhScriptText.Contains('EventAlertMod_MN_Forever_${releaseTimestamp}')
+) "GitHub Release archive filename includes MN_Forever dual-flavor marker"
 
 $sourcePackageScriptPath = Join-Path $projectRoot "Deploy\Build-SourcePackage.ps1"
 $sourcePackageScriptText = [System.IO.File]::ReadAllText($sourcePackageScriptPath)
@@ -2080,6 +2089,206 @@ $tocContent = [System.IO.File]::ReadAllText($tocFile, [System.Text.Encoding]::UT
 Assert-Contract ($tocContent -match '##\s*Interface:\s*.*120105') "TOC Interface includes 120105"
 Assert-Contract ($tocContent -match '##\s*Interface:\s*.*120107') "TOC Interface includes 120107"
 Assert-Contract ($tocContent -match '##\s*Interface:\s*.*16001') "TOC Interface includes 16001"
+Assert-Contract (
+    $tocContent.Contains('UI\ContextMenu.lua') -and
+    $tocContent.Contains('UI\ContextMenuBuilders.lua') -and
+    $tocContent.IndexOf('UI\Theme.lua') -lt $tocContent.IndexOf('UI\ContextMenu.lua') -and
+    $tocContent.IndexOf('UI\ContextMenu.lua') -lt $tocContent.IndexOf('UI\ContextMenuBuilders.lua')
+) "TOC loads ContextMenu and ContextMenuBuilders after Theme"
+$harnessContent = [System.IO.File]::ReadAllText((Join-Path $projectRoot ".AI\Tests\FlowValidationHarness.lua"), [System.Text.Encoding]::UTF8)
+Assert-Contract (
+    $harnessContent.Contains('EventAlertMod/UI/ContextMenu.lua') -and
+    $harnessContent.Contains('EventAlertMod/UI/ContextMenuBuilders.lua')
+) "FlowValidationHarness loads ContextMenu and ContextMenuBuilders"
+$ctxLocaleMissing = @()
+foreach ($locName in "enUS", "zhTW", "zhCN", "koKR", "ruRU") {
+    $locTxt = [System.IO.File]::ReadAllText((Join-Path $root "Locale\$locName.lua"), [System.Text.Encoding]::UTF8)
+    foreach ($reqKey in "EAM_MODULE_WEAPON_ENCHANT", "EAM_CTX_COMBAT_BLOCKED", "EAM_CTX_THEME", "EAM_CTX_MODULES", "EAM_CTX_PROMPT_EXPORT") {
+        if (-not $locTxt.Contains("L.$reqKey")) {
+            $ctxLocaleMissing += "${locName}:${reqKey}"
+        }
+    }
+}
+Assert-Contract ($ctxLocaleMissing.Count -eq 0) "Five locales include ContextMenu and weaponEnchant module keys" ($ctxLocaleMissing -join ", ")
+
+Assert-Contract (
+    $tocContent.Contains('UI\InvalidAlertCleanup.lua') -and
+    $tocContent.IndexOf('UI\InvalidAlertCleanup.lua') -lt $tocContent.IndexOf('UI\Options.lua')
+) "TOC loads InvalidAlertCleanup before Options"
+Assert-Contract (
+    $harnessContent.Contains('EventAlertMod/UI/InvalidAlertCleanup.lua') -and
+    $harnessContent.IndexOf('EventAlertMod/UI/InvalidAlertCleanup.lua') -lt $harnessContent.IndexOf('EventAlertMod/UI/Options.lua')
+) "FlowValidationHarness loads InvalidAlertCleanup before Options"
+$p1LocaleMissing = @()
+foreach ($locName in "enUS", "zhTW", "zhCN", "koKR", "ruRU") {
+    $locTxt = [System.IO.File]::ReadAllText((Join-Path $root "Locale\$locName.lua"), [System.Text.Encoding]::UTF8)
+    foreach ($reqKey in "EAM_POPUP_ADD_AURA_CROSS", "EAM_OPT_CLEANUP_INVALID", "EAM_CLEANUP_TITLE", "EAM_CLEANUP_STATUS_MISSING", "EAM_CLEANUP_STATUS_EMPTY_DESC", "EAM_CTX_CLEANUP_CATEGORY") {
+        if (-not $locTxt.Contains("L.$reqKey")) {
+            $p1LocaleMissing += "${locName}:${reqKey}"
+        }
+    }
+}
+Assert-Contract ($p1LocaleMissing.Count -eq 0) "Five locales include Phase 1 CTRL+ALT cross-class and InvalidAlertCleanup keys" ($p1LocaleMissing -join ", ")
+
+$shContent = [System.IO.File]::ReadAllText((Join-Path $root "Data\SpellHeuristics.lua"), [System.Text.Encoding]::UTF8)
+Assert-Contract (
+    -not $shContent.Contains('1229376') -and
+    -not $shContent.Contains('[1446]') -and
+    -not $shContent.Contains('[1451]') -and
+    $shContent.Contains('[1480]')
+) "SpellHeuristics excludes 1229376/starter specs and includes DH Devourer 1480"
+$fcContent = [System.IO.File]::ReadAllText((Join-Path $root "Data\Forever\ForeverCatalog.lua"), [System.Text.Encoding]::UTF8)
+Assert-Contract (
+    $fcContent.Contains('function ForeverCatalog.GetCatalogTree(') -and
+    $fcContent.Contains('function ForeverCatalog.GetClassSpecs(')
+) "ForeverCatalog exports GetCatalogTree and GetClassSpecs"
+$svContent = [System.IO.File]::ReadAllText((Join-Path $root "Core\SavedVariables.lua"), [System.Text.Encoding]::UTF8)
+Assert-Contract (
+    $svContent.Contains('EAM.Data.ForeverCatalog.GetDefaultAlerts')
+) "SavedVariables routes Forever default seeding to ForeverCatalog.GetDefaultAlerts"
+
+Assert-Contract (
+    $tocContent.Contains('Services\SynergyFocusService.lua') -and
+    $tocContent.Contains('UI\SynergyFocusPanel.lua') -and
+    $tocContent.IndexOf('Services\SynergyFocusService.lua') -lt $tocContent.IndexOf('UI\SynergyFocusPanel.lua') -and
+    $tocContent.IndexOf('UI\SynergyFocusPanel.lua') -lt $tocContent.IndexOf('UI\Options.lua')
+) "TOC loads SynergyFocusService and SynergyFocusPanel before Options"
+Assert-Contract (
+    $harnessContent.Contains('EventAlertMod/Services/SynergyFocusService.lua') -and
+    $harnessContent.Contains('EventAlertMod/UI/SynergyFocusPanel.lua')
+) "FlowValidationHarness loads SynergyFocusService and SynergyFocusPanel"
+$p3LocaleMissing = @()
+foreach ($locName in "enUS", "zhTW", "zhCN", "koKR", "ruRU") {
+    $locTxt = [System.IO.File]::ReadAllText((Join-Path $root "Locale\$locName.lua"), [System.Text.Encoding]::UTF8)
+    foreach ($reqKey in "EAM_MODULE_SYNERGY_FOCUS", "EAM_OPT_CAT_SYNERGY", "EAM_SYNERGY_MODE_CORNER", "EAM_SYNERGY_MODE_SIDE", "EAM_SYNERGY_MODE_RING", "EAM_SYNERGY_MODE_LED", "EAM_CTX_ADD_SYNERGY", "EAM_SYNERGY_SRC_RESOURCE", "EAM_SYNERGY_SRC_STAT", "EAM_SYNERGY_ADD_LINKED", "EAM_SYNERGY_DEL_LINKED", "EAM_CTX_ADD_SYNERGY_APPEND") {
+        if (-not $locTxt.Contains("L.$reqKey")) {
+            $p3LocaleMissing += "${locName}:${reqKey}"
+        }
+    }
+}
+Assert-Contract ($p3LocaleMissing.Count -eq 0) "Five locales include Phase 3 SynergyFocus keys" ($p3LocaleMissing -join ", ")
+$sfsContent = [System.IO.File]::ReadAllText((Join-Path $root "Services\SynergyFocusService.lua"), [System.Text.Encoding]::UTF8)
+Assert-Contract (
+    $sfsContent.Contains('function Service.addLinkedItem') -and
+    $sfsContent.Contains('function Service.removeLinkedItem') -and
+    $sfsContent.Contains('function Service.addFromResource') -and
+    $sfsContent.Contains('function Service.addFromStat')
+) "SynergyFocusService exports multi-linked CRUD and resource/stat enrollment helpers"
+$tmsContent = [System.IO.File]::ReadAllText((Join-Path $root "Services\TooltipMonitorService.lua"), [System.Text.Encoding]::UTF8)
+Assert-Contract (
+    $tmsContent.Contains('function Service.applyAuraCasterNameCVar') -and
+    $tmsContent.Contains('tooltipShowAuraCasterNames') -and
+    $tmsContent.Contains('combatDeferred')
+) "TooltipMonitorService integrates tooltipShowAuraCasterNames with combat deferral"
+$casterCvarLocMissing = @()
+foreach ($locName in "enUS", "zhTW", "zhCN", "koKR", "ruRU") {
+    $locTxt = [System.IO.File]::ReadAllText((Join-Path $root "Locale\$locName.lua"), [System.Text.Encoding]::UTF8)
+    foreach ($reqKey in "EAM_OPT_TOOLTIP_CASTER_NAME", "EAM_OPT_TOOLTIP_CASTER_NAME_TIP") {
+        if (-not $locTxt.Contains("L.$reqKey")) {
+            $casterCvarLocMissing += "${locName}:${reqKey}"
+        }
+    }
+}
+Assert-Contract ($casterCvarLocMissing.Count -eq 0) "Five locales include tooltipShowAuraCasterNames keys" ($casterCvarLocMissing -join ", ")
+
+Assert-Contract (
+    $tocContent.Contains('Services\StanceService.lua') -and
+    $tocContent.Contains('Services\ExecuteAlertService.lua') -and
+    $tocContent.Contains('Services\GroupCapAuraService.lua') -and
+    $tocContent.Contains('UI\GroupCapAuraPanel.lua') -and
+    $tocContent.IndexOf('Services\GroupCapAuraService.lua') -lt $tocContent.IndexOf('UI\GroupCapAuraPanel.lua') -and
+    $tocContent.IndexOf('UI\GroupCapAuraPanel.lua') -lt $tocContent.IndexOf('UI\Options.lua')
+) "TOC loads Phase 4 services and GroupCapAuraPanel before Options"
+Assert-Contract (
+    $harnessContent.Contains('EventAlertMod/Services/StanceService.lua') -and
+    $harnessContent.Contains('EventAlertMod/Services/ExecuteAlertService.lua') -and
+    $harnessContent.Contains('EventAlertMod/Services/GroupCapAuraService.lua') -and
+    $harnessContent.Contains('EventAlertMod/UI/GroupCapAuraPanel.lua')
+) "FlowValidationHarness loads Phase 4 services and GroupCapAuraPanel"
+Assert-Contract (
+    $constantsLua.Contains('AURA_UNIT_SCOPES') -and
+    $constantsLua.Contains('AURA_UNIT_SCOPE_DEFAULT = "PLAYER_AND_PET"') -and
+    $constantsLua.Contains('executeAlert = "executeAlert"') -and
+    $constantsLua.Contains('groupCapAura = "groupCapAura"')
+) "Constants defines Phase 4 AURA_UNIT_SCOPES and module keys"
+$p4LocaleMissing = @()
+foreach ($locName in "enUS", "zhTW", "zhCN", "koKR", "ruRU") {
+    $locTxt = [System.IO.File]::ReadAllText((Join-Path $root "Locale\$locName.lua"), [System.Text.Encoding]::UTF8)
+    foreach ($reqKey in "EAM_MODULE_EXECUTE_ALERT", "EAM_MODULE_GROUP_CAP_AURA", "EAM_UNIT_SCOPE_LABEL", "EAM_UNIT_SCOPE_PLAYER", "EAM_UNIT_SCOPE_PET", "EAM_UNIT_SCOPE_BOTH", "EAM_OPT_ENABLE_REVERSE_EXECUTE", "EAM_OPT_SLIDER_REVERSE_EXECUTE", "EAM_GROUP_CAP_PANEL_TITLE", "EAM_SYNERGY_SRC_STANCE", "EAM_SYNERGY_SRC_TARGET_HEALTH") {
+        if (-not $locTxt.Contains("L.$reqKey")) {
+            $p4LocaleMissing += "${locName}:${reqKey}"
+        }
+    }
+}
+Assert-Contract ($p4LocaleMissing.Count -eq 0) "Five locales include Phase 4 keys" ($p4LocaleMissing -join ", ")
+
+Assert-Contract (
+    $tocContent.Contains('UI\ShowcaseStudio.lua') -and
+    $tocContent.IndexOf('UI\Options.lua') -lt $tocContent.IndexOf('UI\ShowcaseStudio.lua') -and
+    $tocContent.IndexOf('UI\ShowcaseStudio.lua') -lt $tocContent.IndexOf('UI\Slash.lua')
+) "TOC loads ShowcaseStudio between Options and Slash"
+Assert-Contract (
+    $harnessContent.Contains('EventAlertMod/UI/ShowcaseStudio.lua')
+) "FlowValidationHarness loads ShowcaseStudio"
+$ssContent = [System.IO.File]::ReadAllText((Join-Path $root "UI\ShowcaseStudio.lua"), [System.Text.Encoding]::UTF8)
+Assert-Contract (
+    -not $ssContent.Contains('EditBox:Copy') -and
+    -not $ssContent.Contains(':Copy(') -and
+    $ssContent.Contains('Theme.registerFrame') -and
+    $ssContent.Contains('Theme.registerButton') -and
+    $optionsSource.Contains('EAM.UI.showcaseActive')
+) "ShowcaseStudio avoids EditBox:Copy, registers Theme widgets, and guards Options closeAllSidePanels"
+$ssLocaleMissing = @()
+foreach ($locName in "enUS", "zhTW", "zhCN", "koKR", "ruRU") {
+    $locTxt = [System.IO.File]::ReadAllText((Join-Path $root "Locale\$locName.lua"), [System.Text.Encoding]::UTF8)
+    foreach ($reqKey in "EAM_SHOWCASE_BTN", "EAM_SHOWCASE_MENU_ENTRY", "EAM_SHOWCASE_SHOT_BTN", "EAM_SHOWCASE_BATCH_BTN", "EAM_SHOWCASE_JSON_BTN", "EAM_SHOWCASE_EXIT_BTN", "EAM_SLASH_HELP_SHOWCASE") {
+        if (-not $locTxt.Contains("L.$reqKey")) {
+            $ssLocaleMissing += "${locName}:${reqKey}"
+        }
+    }
+}
+Assert-Contract ($ssLocaleMissing.Count -eq 0) "Five locales include ShowcaseStudio keys" ($ssLocaleMissing -join ", ")
+
+Assert-Contract (
+    $profilePanelSource.Contains('scrollBG') -and
+    $profilePanelSource.Contains('OnMouseWheel') -and
+    $profilePanelSource.Contains('OnMouseDown') -and
+    -not $profilePanelSource.Contains('"LEFT", frame, "BOTTOMLEFT"')
+) "ProfileCodecPanel exposes visible dark scroll container, mousewheel, click-to-focus, and aligned BOTTOMLEFT buttons"
+Assert-Contract (
+    -not $savedVariablesSource.Contains('EAM.Managers.Renderer') -and
+    $savedVariablesSource.Contains('EAM.UI and EAM.UI.Renderer')
+) "SavedVariables applyProfileImport routes layout refresh to EAM.UI.Renderer"
+$pfLocaleMissing = @()
+foreach ($locName in "enUS", "zhTW", "zhCN", "koKR", "ruRU") {
+    $locTxt = [System.IO.File]::ReadAllText((Join-Path $root "Locale\$locName.lua"), [System.Text.Encoding]::UTF8)
+    foreach ($reqKey in "EAM_PROFILE_CODEC_STATUS_PREVIEW", "EAM_PROFILE_CODEC_STATUS_READY", "EAM_PROFILE_CODEC_PLACEHOLDER", "EAM_PROFILE_BTN_CLEAR", "EAM_SHOWCASE_SCENE_PROFILE") {
+        if (-not $locTxt.Contains("L.$reqKey")) {
+            $pfLocaleMissing += "${locName}:${reqKey}"
+        }
+    }
+}
+Assert-Contract ($pfLocaleMissing.Count -eq 0) "Five locales include ProfileCodec fix and S8 scene keys" ($pfLocaleMissing -join ", ")
+
+$ssCloseIdx = $ssContent.IndexOf('function Studio.close(')
+$ssCloseBody = if ($ssCloseIdx -ge 0) { $ssContent.Substring($ssCloseIdx) } else { "" }
+$cmContent37 = [System.IO.File]::ReadAllText((Join-Path $root "UI\ContextMenu.lua"), [System.Text.Encoding]::UTF8)
+Assert-Contract (
+    $ssCloseBody.IndexOf('restoreAllFrames()') -ge 0 -and
+    $ssCloseBody.IndexOf('restoreAllFrames()') -lt $ssCloseBody.IndexOf('disableAllHudModes()') -and
+    $ssCloseBody.IndexOf('restoreAllFrames()') -lt $ssCloseBody.IndexOf('cm.close') -and
+    $ssContent.Contains('existedBeforeStudio') -and
+    $ssContent.Contains('hudSnapshots') -and
+    $ssContent.Contains('sessionGen') -and
+    $ssContent.Contains('currentProfileTab') -and
+    $ssCloseBody.Contains('safeCall(Studio.backdropFrame, "EnableMouse", false)') -and
+    $ssContent.Contains('ts.previewMode = false') -and
+    $ssContent.Contains('EAM_StanceAuraFrame')
+) "ShowcaseStudio close restores UI panels before HUD/ContextMenu cleanup, disables backdrop mouse, and guards sessionGen/tabIdx"
+Assert-Contract (
+    $cmContent37.Contains('safeCall(row, "SetFrameLevel", baseLevel + 1)') -and
+    $cmContent37.Contains('safeCall(ContextMenu.rootFrame, "SetFrameLevel", 200)')
+) "ContextMenu enforces canonical strata/level on open and syncs row frame level above panel"
 
 $wowheadCandidateScript = Join-Path $PSScriptRoot "Test-WowheadCandidateData.ps1"
 $wowheadCandidateExists = Test-Path -LiteralPath $wowheadCandidateScript -PathType Leaf

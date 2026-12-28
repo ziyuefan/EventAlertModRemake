@@ -1,6 +1,6 @@
 {
   "source": "https://www.wowhead.com/spells/live-only:on",
-  "generated_at": "2026-08-27T15:10:05Z",
+  "generated_at": "2026-12-25T15:45:04Z",
   "locales": [
     "en",
     "tw",
@@ -11,77 +11,77 @@
   "class_urls_traversed": [
     {
       "class_id": 1,
-      "url": "https://www.wowhead.com/tw/class=1/戰士",
+      "url": "https://www.wowhead.com/tw/class=1",
       "valid": true
     },
     {
       "class_id": 2,
-      "url": "https://www.wowhead.com/tw/class=2/聖騎士",
+      "url": "https://www.wowhead.com/tw/class=2",
       "valid": true
     },
     {
       "class_id": 3,
-      "url": "https://www.wowhead.com/tw/class=3/獵人",
+      "url": "https://www.wowhead.com/tw/class=3",
       "valid": true
     },
     {
       "class_id": 4,
-      "url": "https://www.wowhead.com/tw/class=4/盜賊",
+      "url": "https://www.wowhead.com/tw/class=4",
       "valid": true
     },
     {
       "class_id": 5,
-      "url": "https://www.wowhead.com/tw/class=5/牧師",
+      "url": "https://www.wowhead.com/tw/class=5",
       "valid": true
     },
     {
       "class_id": 6,
-      "url": "https://www.wowhead.com/tw/class=6/死亡騎士",
+      "url": "https://www.wowhead.com/tw/class=6",
       "valid": true
     },
     {
       "class_id": 7,
-      "url": "https://www.wowhead.com/tw/class=7/薩滿",
+      "url": "https://www.wowhead.com/tw/class=7",
       "valid": true
     },
     {
       "class_id": 8,
-      "url": "https://www.wowhead.com/tw/class=8/法師",
+      "url": "https://www.wowhead.com/tw/class=8",
       "valid": true
     },
     {
       "class_id": 9,
-      "url": "https://www.wowhead.com/tw/class=9/術士",
+      "url": "https://www.wowhead.com/tw/class=9",
       "valid": true
     },
     {
       "class_id": 10,
-      "url": "https://www.wowhead.com/tw/class=10/武僧",
+      "url": "https://www.wowhead.com/tw/class=10",
       "valid": true
     },
     {
       "class_id": 11,
-      "url": "https://www.wowhead.com/tw/class=11/德魯伊",
+      "url": "https://www.wowhead.com/tw/class=11",
       "valid": true
     },
     {
       "class_id": 12,
-      "url": "https://www.wowhead.com/tw/class=12/惡魔獵人",
+      "url": "https://www.wowhead.com/tw/class=12",
       "valid": true
     },
     {
       "class_id": 13,
-      "url": "https://www.wowhead.com/tw/class=13/喚能師",
+      "url": "https://www.wowhead.com/tw/class=13",
       "valid": true
     },
     {
       "class_id": 14,
-      "url": "https://www.wowhead.com/guides/classes",
+      "url": "https://www.wowhead.com/tw/class=14",
       "valid": true
     }
   ],
   "total_spells": 4463,
-  "total_auras": 466,
+  "total_auras": 467,
   "classes": [
     {
       "id": 1,
@@ -6858,20 +6858,7 @@
       "categories": [
         "spec_ability"
       ],
-      "specs": [
-        {
-          "spec_id": 1446,
-          "names": {
-            "en": "Spec 1446",
-            "tw": "Spec 1446",
-            "cn": "Spec 1446",
-            "kr": "Spec 1446",
-            "ru": "Spec 1446"
-          },
-          "name_zh": "專精 1446",
-          "name_en": "Spec 1446"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],
@@ -15222,531 +15209,6 @@
         "cn": "Рык берсеркаТанки – PvP-талант 1 рядаТребуется: ВоинТребуется 45-й ур.\n\"Крик берсерка\" также сокращает время действия следующего эффекта контроля, примененного в течение 5 сек. к участникам группы в радиусе 12 м, на 50%.",
         "kr": "Urro BerserkerEspecializações de tanque – [Row 1 PvP Talent]Requer GuerreiroRequer nível 45\nO Brado do Berserker também reduz em 50% a duração do próximo efeito de controle coletivo sobre os membros do grupo em um raio de 12 m por 5 s.",
         "ru": "Grito rabiosoEspecializaciones de tanque – Talento JcJ de la fila 1Requiere GuerreroRequiere nivel 45\nGrito rabioso también reduce un 50% la duración del próximo efecto de control de masas que reciben los miembros del grupo en un radio de 12 m en los próximos 5 s."
-      }
-    },
-    {
-      "spell_id": 1229376,
-      "name": "單鍵技能輔助",
-      "name_zh": "單鍵技能輔助",
-      "name_en": "Single-Button Assistant",
-      "names": {
-        "en": "Single-Button Assistant",
-        "tw": "單鍵技能輔助",
-        "cn": "Однокнопочный помощник",
-        "kr": "Assistente de Rotação",
-        "ru": "Ayudante de botón único"
-      },
-      "icon": "ui_spellbook_onebutton",
-      "class_id": 1,
-      "class_names": {
-        "en": "Warrior",
-        "tw": "戰士",
-        "cn": "战士",
-        "kr": "전사",
-        "ru": "Воин"
-      },
-      "class_name": "戰士",
-      "class_name_en": "Warrior",
-      "categories": [
-        "spec_ability"
-      ],
-      "specs": [
-        {
-          "spec_id": 62,
-          "names": {
-            "en": "Arcane",
-            "tw": "奧術",
-            "cn": "奥术",
-            "kr": "비전",
-            "ru": "Тайная магия"
-          },
-          "name_zh": "奧術",
-          "name_en": "Arcane"
-        },
-        {
-          "spec_id": 63,
-          "names": {
-            "en": "Fire",
-            "tw": "火焰",
-            "cn": "火焰",
-            "kr": "화염",
-            "ru": "Огонь"
-          },
-          "name_zh": "火焰",
-          "name_en": "Fire"
-        },
-        {
-          "spec_id": 64,
-          "names": {
-            "en": "Frost",
-            "tw": "冰霜",
-            "cn": "冰霜",
-            "kr": "냉기",
-            "ru": "Лед"
-          },
-          "name_zh": "冰霜",
-          "name_en": "Frost"
-        },
-        {
-          "spec_id": 65,
-          "names": {
-            "en": "Holy",
-            "tw": "神聖",
-            "cn": "神圣",
-            "kr": "신성",
-            "ru": "Свет"
-          },
-          "name_zh": "神聖",
-          "name_en": "Holy"
-        },
-        {
-          "spec_id": 66,
-          "names": {
-            "en": "Protection",
-            "tw": "防護",
-            "cn": "防护",
-            "kr": "보호",
-            "ru": "Защита"
-          },
-          "name_zh": "防護",
-          "name_en": "Protection"
-        },
-        {
-          "spec_id": 70,
-          "names": {
-            "en": "Retribution",
-            "tw": "懲戒",
-            "cn": "惩戒",
-            "kr": "징벌",
-            "ru": "Воздаяние"
-          },
-          "name_zh": "懲戒",
-          "name_en": "Retribution"
-        },
-        {
-          "spec_id": 71,
-          "names": {
-            "en": "Arms",
-            "tw": "武器",
-            "cn": "武器",
-            "kr": "무기",
-            "ru": "Оружие"
-          },
-          "name_zh": "武器",
-          "name_en": "Arms"
-        },
-        {
-          "spec_id": 72,
-          "names": {
-            "en": "Fury",
-            "tw": "狂怒",
-            "cn": "狂怒",
-            "kr": "분노",
-            "ru": "Неистовство"
-          },
-          "name_zh": "狂怒",
-          "name_en": "Fury"
-        },
-        {
-          "spec_id": 73,
-          "names": {
-            "en": "Protection",
-            "tw": "防護",
-            "cn": "防护",
-            "kr": "방어",
-            "ru": "Защита"
-          },
-          "name_zh": "防護",
-          "name_en": "Protection"
-        },
-        {
-          "spec_id": 102,
-          "names": {
-            "en": "Balance",
-            "tw": "平衡",
-            "cn": "平衡",
-            "kr": "조화",
-            "ru": "Баланс"
-          },
-          "name_zh": "平衡",
-          "name_en": "Balance"
-        },
-        {
-          "spec_id": 103,
-          "names": {
-            "en": "Feral",
-            "tw": "野性",
-            "cn": "野性",
-            "kr": "야성",
-            "ru": "Сила зверя"
-          },
-          "name_zh": "野性",
-          "name_en": "Feral"
-        },
-        {
-          "spec_id": 104,
-          "names": {
-            "en": "Guardian",
-            "tw": "守護者",
-            "cn": "守护",
-            "kr": "수호",
-            "ru": "Страж"
-          },
-          "name_zh": "守護者",
-          "name_en": "Guardian"
-        },
-        {
-          "spec_id": 105,
-          "names": {
-            "en": "Restoration",
-            "tw": "恢復",
-            "cn": "恢复",
-            "kr": "회복",
-            "ru": "Исцеление"
-          },
-          "name_zh": "恢復",
-          "name_en": "Restoration"
-        },
-        {
-          "spec_id": 250,
-          "names": {
-            "en": "Blood",
-            "tw": "鮮血",
-            "cn": "鲜血",
-            "kr": "혈기",
-            "ru": "Кровь"
-          },
-          "name_zh": "鮮血",
-          "name_en": "Blood"
-        },
-        {
-          "spec_id": 251,
-          "names": {
-            "en": "Frost",
-            "tw": "冰霜",
-            "cn": "冰霜",
-            "kr": "냉기",
-            "ru": "Лед"
-          },
-          "name_zh": "冰霜",
-          "name_en": "Frost"
-        },
-        {
-          "spec_id": 252,
-          "names": {
-            "en": "Unholy",
-            "tw": "邪惡",
-            "cn": "邪恶",
-            "kr": "부정",
-            "ru": "Нечестивость"
-          },
-          "name_zh": "邪惡",
-          "name_en": "Unholy"
-        },
-        {
-          "spec_id": 253,
-          "names": {
-            "en": "Beast Mastery",
-            "tw": "野獸控制",
-            "cn": "野兽控制",
-            "kr": "야수",
-            "ru": "Повелитель зверей"
-          },
-          "name_zh": "野獸控制",
-          "name_en": "Beast Mastery"
-        },
-        {
-          "spec_id": 254,
-          "names": {
-            "en": "Marksmanship",
-            "tw": "射擊",
-            "cn": "射击",
-            "kr": "사격",
-            "ru": "Стрельба"
-          },
-          "name_zh": "射擊",
-          "name_en": "Marksmanship"
-        },
-        {
-          "spec_id": 255,
-          "names": {
-            "en": "Survival",
-            "tw": "生存",
-            "cn": "生存",
-            "kr": "생존",
-            "ru": "Выживание"
-          },
-          "name_zh": "生存",
-          "name_en": "Survival"
-        },
-        {
-          "spec_id": 256,
-          "names": {
-            "en": "Discipline",
-            "tw": "戒律",
-            "cn": "戒律",
-            "kr": "수양",
-            "ru": "Послушание"
-          },
-          "name_zh": "戒律",
-          "name_en": "Discipline"
-        },
-        {
-          "spec_id": 257,
-          "names": {
-            "en": "Holy",
-            "tw": "神聖",
-            "cn": "神圣",
-            "kr": "신성",
-            "ru": "Священность"
-          },
-          "name_zh": "神聖",
-          "name_en": "Holy"
-        },
-        {
-          "spec_id": 258,
-          "names": {
-            "en": "Shadow",
-            "tw": "暗影",
-            "cn": "暗影",
-            "kr": "암흑",
-            "ru": "Тьма"
-          },
-          "name_zh": "暗影",
-          "name_en": "Shadow"
-        },
-        {
-          "spec_id": 259,
-          "names": {
-            "en": "Assassination",
-            "tw": "刺殺",
-            "cn": "奇袭",
-            "kr": "암살",
-            "ru": "Ликвидация"
-          },
-          "name_zh": "刺殺",
-          "name_en": "Assassination"
-        },
-        {
-          "spec_id": 260,
-          "names": {
-            "en": "Outlaw",
-            "tw": "狂徒",
-            "cn": "狂徒",
-            "kr": "무법",
-            "ru": "Головорез"
-          },
-          "name_zh": "狂徒",
-          "name_en": "Outlaw"
-        },
-        {
-          "spec_id": 261,
-          "names": {
-            "en": "Subtlety",
-            "tw": "敏銳",
-            "cn": "敏锐",
-            "kr": "잠행",
-            "ru": "Скрытность"
-          },
-          "name_zh": "敏銳",
-          "name_en": "Subtlety"
-        },
-        {
-          "spec_id": 262,
-          "names": {
-            "en": "Elemental",
-            "tw": "元素",
-            "cn": "元素",
-            "kr": "원소",
-            "ru": "Стихии"
-          },
-          "name_zh": "元素",
-          "name_en": "Elemental"
-        },
-        {
-          "spec_id": 263,
-          "names": {
-            "en": "Enhancement",
-            "tw": "增強",
-            "cn": "增强",
-            "kr": "고양",
-            "ru": "Совершенствование"
-          },
-          "name_zh": "增強",
-          "name_en": "Enhancement"
-        },
-        {
-          "spec_id": 264,
-          "names": {
-            "en": "Restoration",
-            "tw": "恢復",
-            "cn": "恢复",
-            "kr": "복원",
-            "ru": "Исцеление"
-          },
-          "name_zh": "恢復",
-          "name_en": "Restoration"
-        },
-        {
-          "spec_id": 265,
-          "names": {
-            "en": "Affliction",
-            "tw": "痛苦",
-            "cn": "痛苦",
-            "kr": "고통",
-            "ru": "Колдовство"
-          },
-          "name_zh": "痛苦",
-          "name_en": "Affliction"
-        },
-        {
-          "spec_id": 266,
-          "names": {
-            "en": "Demonology",
-            "tw": "惡魔學識",
-            "cn": "恶魔学识",
-            "kr": "악마",
-            "ru": "Демонология"
-          },
-          "name_zh": "惡魔學識",
-          "name_en": "Demonology"
-        },
-        {
-          "spec_id": 267,
-          "names": {
-            "en": "Destruction",
-            "tw": "毀滅",
-            "cn": "毁灭",
-            "kr": "파괴",
-            "ru": "Разрушение"
-          },
-          "name_zh": "毀滅",
-          "name_en": "Destruction"
-        },
-        {
-          "spec_id": 268,
-          "names": {
-            "en": "Brewmaster",
-            "tw": "酒仙",
-            "cn": "酒仙",
-            "kr": "양조",
-            "ru": "Хмелевар"
-          },
-          "name_zh": "酒仙",
-          "name_en": "Brewmaster"
-        },
-        {
-          "spec_id": 269,
-          "names": {
-            "en": "Windwalker",
-            "tw": "踏風",
-            "cn": "踏风",
-            "kr": "풍운",
-            "ru": "Танцующий с ветром"
-          },
-          "name_zh": "踏風",
-          "name_en": "Windwalker"
-        },
-        {
-          "spec_id": 270,
-          "names": {
-            "en": "Mistweaver",
-            "tw": "織霧",
-            "cn": "织雾",
-            "kr": "운무",
-            "ru": "Ткач туманов"
-          },
-          "name_zh": "織霧",
-          "name_en": "Mistweaver"
-        },
-        {
-          "spec_id": 577,
-          "names": {
-            "en": "Havoc",
-            "tw": "浩劫",
-            "cn": "浩劫",
-            "kr": "파멸",
-            "ru": "Истребление"
-          },
-          "name_zh": "浩劫",
-          "name_en": "Havoc"
-        },
-        {
-          "spec_id": 581,
-          "names": {
-            "en": "Vengeance",
-            "tw": "復仇",
-            "cn": "复仇",
-            "kr": "복수",
-            "ru": "Месть"
-          },
-          "name_zh": "復仇",
-          "name_en": "Vengeance"
-        },
-        {
-          "spec_id": 1467,
-          "names": {
-            "en": "Devastation",
-            "tw": "湮滅",
-            "cn": "湮灭",
-            "kr": "황폐",
-            "ru": "Опустошитель"
-          },
-          "name_zh": "湮滅",
-          "name_en": "Devastation"
-        },
-        {
-          "spec_id": 1468,
-          "names": {
-            "en": "Preservation",
-            "tw": "儲存",
-            "cn": "恩赐",
-            "kr": "보존",
-            "ru": "Хранитель"
-          },
-          "name_zh": "儲存",
-          "name_en": "Preservation"
-        },
-        {
-          "spec_id": 1473,
-          "names": {
-            "en": "Augmentation",
-            "tw": "增幅",
-            "cn": "湮灭",
-            "kr": "증강",
-            "ru": "Насыщатель"
-          },
-          "name_zh": "增幅",
-          "name_en": "Augmentation"
-        },
-        {
-          "spec_id": 1480,
-          "names": {
-            "en": "Devourer",
-            "tw": "噬滅",
-            "cn": "噬灭",
-            "kr": "삼키는 자",
-            "ru": "Пожиратель"
-          },
-          "name_zh": "噬滅",
-          "name_en": "Devourer"
-        }
-      ],
-      "hero_trees": {
-        "en": [],
-        "tw": [],
-        "cn": [],
-        "kr": [],
-        "ru": []
-      },
-      "has_aura": false,
-      "aura_texts": null,
-      "descriptions": {
-        "en": "Single-Button Assistant\n30 yd range\n2 sec cast\nCasts damaging abilities for use in combat, rotating through them based on priority.\nThe global cooldown of abilities used through the Single-Button Assistant is 25% longer.",
-        "tw": "單鍵技能輔助\n30 碼範圍\n2​秒 施法時間\n施放在戰鬥中使用的傷害技能，並根據優先順序進行循環。\n使用單鍵技能輔助時，技能的共用冷卻時間延長25%。",
-        "cn": "Однокнопочный помощник\nРадиус действия: 30 м\nПрименение: 2 сек\nПрименяет наносящие урон способности во время боя, чередуя их согласно заданным приоритетам.\nОбщее время восстановления способностей, применяемых \"Однокнопочным помощником\", увеличивается на 25%.",
-        "kr": "Assistente de Rotação\nAlcance de 30m\n2 seg de lançamento\nLança habilidades de dano em combate, rotacionando entre elas com base na prioridade.\nA recarga global de habilidades usadas com o Assistente de Rotação é 25% maior.",
-        "ru": "Ayudante de botón único\nAlcance de 30 m\nHechizo de 2 seg\nLanza facultades dañinas para utilizarlas en combate una tras otra según la prioridad.\nEl tiempo de reutilización global de las facultades usadas con el ayudante de botón único aumenta un 25%."
       }
     },
     {
@@ -32651,20 +32113,7 @@
       "categories": [
         "spec_ability"
       ],
-      "specs": [
-        {
-          "spec_id": 1451,
-          "names": {
-            "en": "Spec 1451",
-            "tw": "Spec 1451",
-            "cn": "Spec 1451",
-            "kr": "Spec 1451",
-            "ru": "Spec 1451"
-          },
-          "name_zh": "專精 1451",
-          "name_en": "Spec 1451"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],
@@ -41527,6 +40976,50 @@
         "cn": "Паладин: защитаТребуется: Паладин\nModifies Effect #1's Value -10:\nГнев карателя\nModifies Effect #2's Value -10:\nГнев карателя\nModifies Effect #3's Value -10:\nГнев карателя\nModifies Damage/Healing Done +150%:\nОбличение, Щит праведника, Щит праведника",
         "kr": "Paladino de ProteçãoRequer Paladino\nModifies Effect #1's Value -10:\nIra Vingativa\nModifies Effect #2's Value -10:\nIra Vingativa\nModifies Effect #3's Value -10:\nIra Vingativa\nModifies Damage/Healing Done +150%:\nCondenar, Escudo do Íntegro, Escudo do Íntegro",
         "ru": "Paladín ProtecciónRequiere Paladín\nModifies Effect #1's Value -10:\nCólera vengativa\nModifies Effect #2's Value -10:\nCólera vengativa\nModifies Effect #3's Value -10:\nCólera vengativa\nModifies Damage/Healing Done +150%:\nAcusar, Escudo del honrado, Escudo del honrado"
+      }
+    },
+    {
+      "spell_id": 1315210,
+      "name": "族母翅膀雕紋",
+      "name_zh": "族母翅膀雕紋",
+      "name_en": "Glyph of Matriarch's Wings",
+      "names": {
+        "en": "Glyph of Matriarch's Wings",
+        "tw": "族母翅膀雕紋",
+        "cn": "Символ крыльев матриарха",
+        "kr": "Glifo de Asas da Matriarca",
+        "ru": "Glifo de las alas de la matriarca"
+      },
+      "icon": "spell_holy_revivechampion",
+      "class_id": 2,
+      "class_names": {
+        "en": "Paladin",
+        "tw": "聖騎士",
+        "cn": "圣骑士",
+        "kr": "성기사",
+        "ru": "Паладин"
+      },
+      "class_name": "聖騎士",
+      "class_name_en": "Paladin",
+      "categories": [
+        "class_ability"
+      ],
+      "specs": [],
+      "hero_trees": {
+        "en": [],
+        "tw": [],
+        "cn": [],
+        "kr": [],
+        "ru": []
+      },
+      "has_aura": false,
+      "aura_texts": null,
+      "descriptions": {
+        "en": "Glyph of Matriarch's WingsRequires Paladin\nYour Avenging Wrath echoes the power of Lady Liadrin.",
+        "tw": "族母翅膀雕紋需要 聖騎士\n你的復仇之怒與莉雅德倫女士的力量相呼應",
+        "cn": "Символ крыльев матриархаТребуется: Паладин\nВаш \"Гнев карателя\" отражает силу леди Лиадрин.",
+        "kr": "Glifo de Asas da MatriarcaRequer Paladino\nSua Ira Vingativa ecoa o poder de Lady Liadrin.",
+        "ru": "Glifo de las alas de la matriarcaRequiere Paladín\nTu Cólera vengativa resuena con el poder de lady Liadrin."
       }
     },
     {
@@ -60279,63 +59772,6 @@
       }
     },
     {
-      "spell_id": 1277548,
-      "name": "火力傾瀉",
-      "name_zh": "火力傾瀉",
-      "name_en": "Unload",
-      "names": {
-        "en": "Unload",
-        "tw": "火力傾瀉",
-        "cn": "Разрядить обойму",
-        "kr": "Descarregar",
-        "ru": "Descargar"
-      },
-      "icon": "ability_hunter_efficiency_brown",
-      "class_id": 3,
-      "class_names": {
-        "en": "Hunter",
-        "tw": "獵人",
-        "cn": "猎人",
-        "kr": "사냥꾼",
-        "ru": "Охотник"
-      },
-      "class_name": "獵人",
-      "class_name_en": "Hunter",
-      "categories": [
-        "spec_talent"
-      ],
-      "specs": [
-        {
-          "spec_id": 254,
-          "names": {
-            "en": "Marksmanship",
-            "tw": "射擊",
-            "cn": "射击",
-            "kr": "사격",
-            "ru": "Стрельба"
-          },
-          "name_zh": "射擊",
-          "name_en": "Marksmanship"
-        }
-      ],
-      "hero_trees": {
-        "en": [],
-        "tw": [],
-        "cn": [],
-        "kr": [],
-        "ru": []
-      },
-      "has_aura": false,
-      "aura_texts": null,
-      "descriptions": {
-        "en": "UnloadTalentRequires Hunter\nWhen Rapid Fire begins and finishes channeling, it releases an Arcane Shot at 100% effectiveness.\nIf your target is below 20% health, Rapid Fire instead releases Kill Shots.",
-        "tw": "火力傾瀉天賦需要 獵人\n當急速射擊開始和結束引導時，它會釋放效果強度為100%的秘法射擊。\n如果你的目標生命力低於20%，急速射擊則會釋放擊殺射擊。",
-        "cn": "Разрядить обоймуТалантТребуется: Охотник\nНачиная и завершая поддержание \"Быстрой стрельбы\", вы применяете \"Чародейский выстрел\" с эффективностью 100%.\nЕсли у цели меньше 20% здоровья, \"Быстрая стрельба\" вместо этого выпускает \"Убийственные выстрелы\".",
-        "kr": "DescarregarTalentoRequer Caçador\nQuando o Tiro Rápido começa e termina a canalização, ele solta um Tiro Arcano com 100% de eficácia.\nSe os pontos de vida do seu alvo estiverem abaixo de 20%, o Tiro Rápido passa a soltar Tiros Mortais em vez do Tiro Arcano.",
-        "ru": "DescargarTalentoRequiere Cazador\nCuando Fuego rápido comienza y termina su canalización, dispara un Disparo Arcano con un 100% de efectividad.\nSi la salud de tu objetivo es inferior al 20%, Fuego rápido dispara en su lugar Disparo mortal."
-      }
-    },
-    {
       "spell_id": 1277565,
       "name": "穿過眼睛",
       "name_zh": "穿過眼睛",
@@ -60640,6 +60076,63 @@
         "cn": "БомбардирТалантТребуется: Охотник\n\"Огнебомба\" наносит на 15% больше урона, ее вероятность критического удара повышается на 15%, а наносимый критический урон – на 15%.",
         "kr": "BombardeiroTalentoRequer Caçador\nDano de Bomba de Fogo Indômito aumentado em 15%, chance de acerto crítico aumentada em 15% e dano crítico causado aumentado em 15%.",
         "ru": "BombarderoTalentoRequiere Cazador\nDaño de Bomba de fuego salvaje aumentado un 15%, probabilidad de golpe crítico aumentada un 15% y daño crítico infligido aumentado un 15%."
+      }
+    },
+    {
+      "spell_id": 1319011,
+      "name": "鮮血箭羽",
+      "name_zh": "鮮血箭羽",
+      "name_en": "Blood Fletching",
+      "names": {
+        "en": "Blood Fletching",
+        "tw": "鮮血箭羽",
+        "cn": "Кровавое оперение",
+        "kr": "Flecha Sangrenta",
+        "ru": "Pluma de flecha de sangre"
+      },
+      "icon": "ability_revendreth_hunter",
+      "class_id": 3,
+      "class_names": {
+        "en": "Hunter",
+        "tw": "獵人",
+        "cn": "猎人",
+        "kr": "사냥꾼",
+        "ru": "Охотник"
+      },
+      "class_name": "獵人",
+      "class_name_en": "Hunter",
+      "categories": [
+        "spec_talent"
+      ],
+      "specs": [
+        {
+          "spec_id": 254,
+          "names": {
+            "en": "Marksmanship",
+            "tw": "射擊",
+            "cn": "射击",
+            "kr": "사격",
+            "ru": "Стрельба"
+          },
+          "name_zh": "射擊",
+          "name_en": "Marksmanship"
+        }
+      ],
+      "hero_trees": {
+        "en": [],
+        "tw": [],
+        "cn": [],
+        "kr": [],
+        "ru": []
+      },
+      "has_aura": false,
+      "aura_texts": null,
+      "descriptions": {
+        "en": "Blood FletchingTalentRequires Hunter\nAimed Shot critical strikes now cause the Master Marksman bleed effect at 20% of damage dealt. For 4 sec after a critical Aimed Shot, the target will take an additional (45% of Attack Power) Bleed damage any time your abilities damage that target.",
+        "tw": "鮮血箭羽天賦需要 獵人\n瞄準射擊產生致命一擊時，現在會造成相當於所造成傷害20%的神射手流血效果。在瞄準射擊造成致命一擊後的4秒內，每當你的技能對該目標造成傷害時，目標都會額外承受(攻擊強度 45%)點流血傷害。",
+        "cn": "Кровавое оперениеТалантТребуется: Охотник\nКритические удары \"Прицельного выстрела\" теперь применяют эффект кровотечения от \"Мастера стрельбы\" с эффективностью 20%. После того как \"Прицельный выстрел\" наносит критический урон, ваши способности наносят цели еще ([45% of Attack Power]) ед. урона от кровотечения. Время действия – 4 сек.",
+        "kr": "Flecha SangrentaTalentoRequer Caçador\nOs acertos críticos do Tiro Certo agora aplicam o efeito de sangramento do Mestre Atirador Perito em 20% do dano causado. Por 4 s após um Tiro Certo crítico, o alvo receberá ([45% of Attack Power]) de dano de sangramento extra sempre que suas habilidades causarem dano a ele.",
+        "ru": "Pluma de flecha de sangreTalentoRequiere Cazador\nAhora los golpes críticos de Disparo de puntería provocan el efecto de sangrado de Maestro tirador al infligir un 20% de daño. Durante 4 s tras un Disparo de puntería crítico, el objetivo recibirá ([45% of Attack Power]) p. de daño de sangrado cada vez que tus facultades le inflijan daño."
       }
     },
     {
@@ -91809,20 +91302,7 @@
       "categories": [
         "spec_ability"
       ],
-      "specs": [
-        {
-          "spec_id": 1452,
-          "names": {
-            "en": "Spec 1452",
-            "tw": "Spec 1452",
-            "cn": "Spec 1452",
-            "kr": "Spec 1452",
-            "ru": "Spec 1452"
-          },
-          "name_zh": "專精 1452",
-          "name_en": "Spec 1452"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],
@@ -127853,20 +127333,7 @@
       "categories": [
         "spec_ability"
       ],
-      "specs": [
-        {
-          "spec_id": 1444,
-          "names": {
-            "en": "Spec 1444",
-            "tw": "Spec 1444",
-            "cn": "Spec 1444",
-            "kr": "Spec 1444",
-            "ru": "Spec 1444"
-          },
-          "name_zh": "專精 1444",
-          "name_en": "Spec 1444"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],
@@ -147537,7 +147004,7 @@
       }
     },
     {
-      "spell_id": 414659,
+      "spell_id": 414658,
       "name": "冰脈鎮體",
       "name_zh": "冰脈鎮體",
       "name_en": "Ice Cold",
@@ -147560,6 +147027,7 @@
       "class_name": "法師",
       "class_name_en": "Mage",
       "categories": [
+        "aura",
         "class_talent"
       ],
       "specs": [],
@@ -147570,14 +147038,20 @@
         "kr": [],
         "ru": []
       },
-      "has_aura": false,
-      "aura_texts": null,
+      "has_aura": true,
+      "aura_texts": {
+        "en": "Ice Cold\nDamage taken reduced by 70%.\n6 seconds remaining",
+        "tw": "冰脈鎮體\n受到的傷害降低70%。\n持續6​秒",
+        "cn": "Ледяной холод\nПолучаемый урон уменьшен на 70%.\nОсталось: 6 сек.",
+        "kr": "Frio Enregelante\nDano recebido reduzido em 70%.\n6 segundos restantes",
+        "ru": "Frío polar\nDaño recibido reducido un 70%.\n6 segundos restantes"
+      },
       "descriptions": {
-        "en": "Ice ColdTalentRequires Mage\nIce Block now reduces all damage taken by 70% for 6 sec but no longer grants Immunity, prevents movement, attacks, or casting spells. Does not incur the Global Cooldown.",
-        "tw": "冰脈鎮體天賦需要 法師\n寒冰屏障現在使受到的所有傷害降低70%，持續6秒，但是不再賦予免疫，且施法者可以移動、攻擊或施法。不會觸發共用冷卻時間。",
-        "cn": "Ледяной холодТалантТребуется: Маг\n\"Ледяная глыба\" теперь уменьшает получаемый урон на 70% на 6 сек., но больше не дает невосприимчивость, не обездвиживает и не лишает возможности атаковать и применять заклинания. Эта способность не подвержена общему времени восстановления.",
-        "kr": "Frio EnregelanteTalentoRequer Mago\nBloco de Gelo agora reduz todo o dano recebido em 70% por 6 s, mas não concede Imunidade e não impede movimento, ataques ou lançamentos. Não aciona a recarga global.",
-        "ru": "Frío polarTalentoRequiere Mago\nAhora, Bloque de hielo reduce todo el daño recibido un 70% durante 6 s, pero ya no otorga Inmunidad ni impide el movimiento, realizar ataques o lanzar hechizos. No se suma al tiempo de reutilización global."
+        "en": "Ice ColdTalentInstant 4 min cooldown\n1 ChargeRequires Mage\nYour blood runs cold, reducing all damage you take by 70% for 6 sec.\nDoes not incur the Global Cooldown.\nCauses Hypothermia, preventing you from recasting Ice Cold for 30 sec.",
+        "tw": "冰脈鎮體天賦瞬發 4​分鐘 冷卻\n1 次充能需要 法師\n你體內的血液變冷，使你受到的所有傷害降低70%，持續6秒。\n不會觸發共用冷卻時間。\n觸發體溫過低，無法在30秒內再次施放冰脈鎮體。",
+        "cn": "Ледяной холодТалантМгновенное действие Восстановление: 4 мин\n1 зарядТребуется: Маг\nВаша кровь стынет, в результате чего получаемый вами урон уменьшается на 70% на 6 сек.\nЭта способность не подвержена общему времени восстановления.\nВызывает гипотермию, не позволяя применять \"Ледяной холод\" в течение 30 сек.",
+        "kr": "Frio EnregelanteTalentoInstantâneo 4 min de recarga\n1 CargaRequer Mago\nSeu sangue gela, reduzindo em 70% todo o dano que você recebe por 6 s.\nNão ativa a recarga global.\nCausa Hipotermia, impedindo você de relançar Frio Enregelante por 30 s.",
+        "ru": "Frío polarTalentoInstante 4 min de reutilización\n1 cargaRequiere Mago\nTu sangre se enfría, lo que reduce todo el daño que sufres un 70% durante 6 s.\nNo se suma al tiempo de reutilización global.\nEsto provoca Hipotermia, lo que te impide volver a lanzar Frío polar durante 30 s."
       }
     },
     {
@@ -182999,20 +182473,7 @@
       "categories": [
         "spec_ability"
       ],
-      "specs": [
-        {
-          "spec_id": 1450,
-          "names": {
-            "en": "Spec 1450",
-            "tw": "Spec 1450",
-            "cn": "Spec 1450",
-            "kr": "Spec 1450",
-            "ru": "Spec 1450"
-          },
-          "name_zh": "專精 1450",
-          "name_en": "Spec 1450"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],
@@ -214267,20 +213728,7 @@
       "categories": [
         "spec_ability"
       ],
-      "specs": [
-        {
-          "spec_id": 1447,
-          "names": {
-            "en": "Spec 1447",
-            "tw": "Spec 1447",
-            "cn": "Spec 1447",
-            "kr": "Spec 1447",
-            "ru": "Spec 1447"
-          },
-          "name_zh": "專精 1447",
-          "name_en": "Spec 1447"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],
@@ -244703,20 +244151,7 @@
       "categories": [
         "spec_ability"
       ],
-      "specs": [
-        {
-          "spec_id": 1456,
-          "names": {
-            "en": "Spec 1456",
-            "tw": "Spec 1456",
-            "cn": "Spec 1456",
-            "kr": "Spec 1456",
-            "ru": "Spec 1456"
-          },
-          "name_zh": "專精 1456",
-          "name_en": "Spec 1456"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],
@@ -244760,20 +244195,7 @@
       "categories": [
         "spec_ability"
       ],
-      "specs": [
-        {
-          "spec_id": 1456,
-          "names": {
-            "en": "Spec 1456",
-            "tw": "Spec 1456",
-            "cn": "Spec 1456",
-            "kr": "Spec 1456",
-            "ru": "Spec 1456"
-          },
-          "name_zh": "專精 1456",
-          "name_en": "Spec 1456"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],
@@ -244835,7 +244257,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -245145,20 +244567,7 @@
       "categories": [
         "spec_ability"
       ],
-      "specs": [
-        {
-          "spec_id": 1465,
-          "names": {
-            "en": "Spec 1465",
-            "tw": "Spec 1465",
-            "cn": "Spec 1465",
-            "kr": "Spec 1465",
-            "ru": "Spec 1465"
-          },
-          "name_zh": "專精 1465",
-          "name_en": "Spec 1465"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],
@@ -245857,7 +245266,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -245965,7 +245374,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -246607,18 +246016,6 @@
       ],
       "specs": [
         {
-          "spec_id": 1465,
-          "names": {
-            "en": "Spec 1465",
-            "tw": "Spec 1465",
-            "cn": "Spec 1465",
-            "kr": "Spec 1465",
-            "ru": "Spec 1465"
-          },
-          "name_zh": "專精 1465",
-          "name_en": "Spec 1465"
-        },
-        {
           "spec_id": 1467,
           "names": {
             "en": "Devastation",
@@ -246635,7 +246032,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -247400,7 +246797,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -250117,7 +249514,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -250402,7 +249799,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -251527,7 +250924,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -251608,7 +251005,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -251690,7 +251087,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -251777,7 +251174,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -252017,7 +251414,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -252104,7 +251501,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -252617,7 +252014,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -252680,7 +252077,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -252737,7 +252134,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -252794,7 +252191,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -252851,7 +252248,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -252908,7 +252305,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -252965,7 +252362,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253110,7 +252507,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253168,7 +252565,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253231,7 +252628,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253289,7 +252686,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253352,7 +252749,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253409,7 +252806,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253466,7 +252863,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253574,7 +252971,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253631,7 +253028,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253688,7 +253085,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253745,7 +253142,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253802,7 +253199,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253859,7 +253256,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253916,7 +253313,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -253973,7 +253370,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254030,7 +253427,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254087,7 +253484,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254144,7 +253541,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254201,7 +253598,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254258,7 +253655,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254315,7 +253712,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254372,7 +253769,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254429,7 +253826,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254486,7 +253883,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254543,7 +253940,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254600,7 +253997,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254657,7 +254054,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254758,7 +254155,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254815,7 +254212,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254872,7 +254269,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -254929,7 +254326,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255158,7 +254555,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255221,7 +254618,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255278,7 +254675,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255335,7 +254732,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255392,7 +254789,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255449,7 +254846,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255506,7 +254903,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255587,7 +254984,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255700,7 +255097,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255779,7 +255176,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255858,7 +255255,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -255937,7 +255334,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256016,7 +255413,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256095,7 +255492,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256174,7 +255571,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256253,7 +255650,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256332,7 +255729,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256411,7 +255808,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256490,7 +255887,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256569,7 +255966,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256648,7 +256045,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256727,7 +256124,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256806,7 +256203,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -256940,7 +256337,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257019,7 +256416,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257098,7 +256495,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257177,7 +256574,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257256,7 +256653,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257335,7 +256732,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257414,7 +256811,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257493,7 +256890,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257572,7 +256969,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257651,7 +257048,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257730,7 +257127,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -257809,7 +257206,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -258780,7 +258177,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -258837,7 +258234,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -258894,7 +258291,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -258951,7 +258348,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -259032,7 +258429,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -259477,7 +258874,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -259762,7 +259159,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -259990,7 +259387,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -260161,7 +259558,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -260218,7 +259615,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -260275,7 +259672,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -260344,7 +259741,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -260423,7 +259820,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -260502,7 +259899,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -260581,7 +259978,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -260660,7 +260057,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -261517,7 +260914,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -261802,7 +261199,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -261871,7 +261268,7 @@
           "names": {
             "en": "Augmentation",
             "tw": "增幅",
-            "cn": "湮灭",
+            "cn": "增辉",
             "kr": "증강",
             "ru": "Насыщатель"
           },
@@ -261990,20 +261387,7 @@
       "categories": [
         "pvp_talent"
       ],
-      "specs": [
-        {
-          "spec_id": 0,
-          "names": {
-            "en": "Spec 0",
-            "tw": "Spec 0",
-            "cn": "Spec 0",
-            "kr": "Spec 0",
-            "ru": "Spec 0"
-          },
-          "name_zh": "專精 0",
-          "name_en": "Spec 0"
-        }
-      ],
+      "specs": [],
       "hero_trees": {
         "en": [],
         "tw": [],

@@ -64,7 +64,7 @@ foreach ($line in Get-Content -LiteralPath $tocPath -Encoding UTF8) {
     }
 }
 if ([string]::IsNullOrWhiteSpace($tocVersion)) {
-    $tocVersion = "EventAlertMod_MN_" + (Get-Date -Format "yyyyMMdd")
+    $tocVersion = "EventAlertMod_MN_Forever_" + (Get-Date -Format "yyyyMMdd")
 }
 
 # 3. 決定 Tag 與 Title (基於原始格式，以 Suffix 作為後綴)
@@ -127,11 +127,11 @@ if ($newPackageZips.Count -eq 0) {
 }
 $rawAddonZip = $newPackageZips[-1]
 
-# 5.2 複製並依 Release 命名格式 (EventAlertMod_MN_yyyyMMdd_HHmmss-<Tag>_AGY.zip)
+# 5.2 複製並依 Release 命名格式 (EventAlertMod_MN_Forever_yyyyMMdd_HHmmss-<Tag>_AGY.zip)
 $releaseTimestamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $suffixFile = if ([string]::IsNullOrWhiteSpace($PackageSuffix)) { "" } else { "_" + $PackageSuffix }
 
-$addonZipName = "EventAlertMod_MN_${releaseTimestamp}-${Tag}${suffixFile}.zip"
+$addonZipName = "EventAlertMod_MN_Forever_${releaseTimestamp}-${Tag}${suffixFile}.zip"
 $addonZip = Join-Path $distRoot $addonZipName
 Copy-Item -LiteralPath $rawAddonZip -Destination $addonZip -Force
 
@@ -239,7 +239,7 @@ $recentChangelog
 ## 📥 安裝說明 (Installation)
 
 1. 下載附加的 **`$addonFileName`** 安裝包。
-2. 解壓縮後將 `EventAlertMod` 資料夾複製至魔獸世界安裝目錄下的 `_retail_\Interface\AddOns\` 中。
+2. 解壓縮後將 `EventAlertMod` 資料夾複製至魔獸世界安裝目錄下的 `_retail_\Interface\AddOns\`（正式服）或 `_forever_\Interface\AddOns\`（永恆／無限）中。
 3. 啟動遊戲即可享受完整功能，遊戲內輸入 `/eam` 即可開啟主設定面板。
 "@
 

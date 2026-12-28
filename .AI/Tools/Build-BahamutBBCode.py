@@ -26,6 +26,7 @@ BADGE_BG_COLORS = {
     "MiliUI%20奇樂-EventAlertMod-00897b": "#00897b",
     "source-GitHub-181717": "#24292f",
     "docs-GitHub%20Pages-blueviolet": "#6f42c1",
+    "release-Alpha%209.2-orange": "#d97706",
     "release-Alpha%209.1-orange": "#d97706",
     "release-Alpha%209.0-orange": "#d97706",
     "WoW-Retail%2012.1.7%20%7C%20Forever%201.60.1-blue": "#0969da",

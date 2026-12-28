@@ -1558,8 +1558,18 @@ local function createFrame()
                 rowVal:SetPoint("RIGHT", row, "RIGHT", -6, 0)
                 row.valText = rowVal
 
-                row:SetScript("OnClick", function()
-                    loadStatToDetail(row.statKey)
+                if row.RegisterForClicks then
+                    row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+                end
+                row:SetScript("OnClick", function(self, button)
+                    if button == "RightButton" then
+                        local builders = EAM.UI and EAM.UI.ContextMenuBuilders
+                        if builders and builders.openStatRowMenu and self.statKey then
+                            builders.openStatRowMenu(self, self.statKey)
+                        end
+                        return
+                    end
+                    loadStatToDetail(self.statKey)
                 end)
 
                 row:SetScript("OnEnter", function(self)
@@ -1741,3 +1751,71 @@ function Panel.hide()
 end
 
 Panel.close = Panel.hide
+
+function Panel.refreshListAndDetail(statKey)
+    if Panel.refreshList then
+        Panel.refreshList()
+    end
+    if statKey and Panel.loadStatToDetail then
+        Panel.loadStatToDetail(statKey)
+    end
+end
+
+function Panel.moveStatOrder(statKey, dir)
+    if not PlayerStatService or not PlayerStatService.getOrder then return end
+    local order = PlayerStatService.getOrder()
+    if type(order) ~= "table" then return end
+    local idx = nil
+    for i = 1, #order do
+        if order[i] == statKey then
+            idx = i
+            break
+        end
+    end
+    if not idx then return end
+    local target = idx
+    if dir == "top" then
+        target = 1
+    elseif dir == "bottom" then
+        target = #order
+    elseif type(dir) == "number" then
+        target = math.max(1, math.min(#order, idx + dir))
+    end
+    if target == idx then return end
+    table.remove(order, idx)
+    table.insert(order, target, statKey)
+    if EAM.Modules and EAM.Modules.SavedVariables and EAM.Modules.SavedVariables.markRevisionChanged then
+        EAM.Modules.SavedVariables.markRevisionChanged()
+    end
+    if PlayerStatService.update then PlayerStatService.update() end
+    if Panel.buildList then Panel.buildList() end
+    Panel.refreshListAndDetail(statKey)
+end
+
+function Panel.resetStatOrder()
+    local statsCfg = PlayerStatService and PlayerStatService.getPlayerStatsConfig and PlayerStatService.getPlayerStatsConfig()
+    if statsCfg then
+        statsCfg.order = nil
+    end
+    if EAM.db and EAM.db.config and EAM.db.config.playerStats then
+        EAM.db.config.playerStats.order = nil
+    end
+    if EAM.Modules and EAM.Modules.SavedVariables and EAM.Modules.SavedVariables.markRevisionChanged then
+        EAM.Modules.SavedVariables.markRevisionChanged()
+    end
+    if PlayerStatService and PlayerStatService.update then PlayerStatService.update() end
+    if Panel.buildList then Panel.buildList() end
+    if Panel.refreshList then Panel.refreshList() end
+end
+
+function Panel.resetSingleStatDefault(statKey)
+    local statsCfg = PlayerStatService and PlayerStatService.getPlayerStatsConfig and PlayerStatService.getPlayerStatsConfig()
+    if statsCfg and statKey then
+        statsCfg[statKey] = nil
+    end
+    if EAM.Modules and EAM.Modules.SavedVariables and EAM.Modules.SavedVariables.markRevisionChanged then
+        EAM.Modules.SavedVariables.markRevisionChanged()
+    end
+    if PlayerStatService and PlayerStatService.update then PlayerStatService.update() end
+    Panel.refreshListAndDetail(statKey)
+end

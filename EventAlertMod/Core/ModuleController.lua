@@ -43,6 +43,9 @@ local validKeys = freeze({
     tooltipMonitor = true,
     petAlert = true,
     weaponEnchant = true,
+    synergyFocus = true,
+    executeAlert = true,
+    groupCapAura = true,
 })
 
 local moduleOptions = {
@@ -56,6 +59,10 @@ local moduleOptions = {
     freeze({ key = Keys.playerStat, labelKey = "EAM_MODULE_PLAYER_STAT" }),
     freeze({ key = Keys.tooltipMonitor, labelKey = "EAM_MODULE_TOOLTIP_MONITOR" }),
     freeze({ key = Keys.petAlert, labelKey = "EAM_MODULE_PET_ALERT" }),
+    freeze({ key = Keys.weaponEnchant, labelKey = "EAM_MODULE_WEAPON_ENCHANT" }),
+    freeze({ key = Keys.synergyFocus, labelKey = "EAM_MODULE_SYNERGY_FOCUS" }),
+    freeze({ key = Keys.executeAlert, labelKey = "EAM_MODULE_EXECUTE_ALERT" }),
+    freeze({ key = Keys.groupCapAura, labelKey = "EAM_MODULE_GROUP_CAP_AURA" }),
 }
 ModuleController.ModuleOptions = freeze(moduleOptions)
 
@@ -70,6 +77,9 @@ local frameModules = freeze({
     playerStat = Keys.playerStat,
     petAlert = Keys.petAlert,
     weaponEnchant = Keys.weaponEnchant,
+    synergyFocus = Keys.synergyFocus,
+    executeAlert = Keys.executeAlert,
+    groupCapAura = Keys.groupCapAura,
 })
 
 local serviceNames = freeze({
@@ -81,6 +91,9 @@ local serviceNames = freeze({
     playerStat = "PlayerStatService",
     tooltipMonitor = "TooltipMonitorService",
     weaponEnchant = "WeaponEnchantService",
+    synergyFocus = "SynergyFocusService",
+    executeAlert = "ExecuteAlertService",
+    groupCapAura = "GroupCapAuraService",
 })
 
 function ModuleController.isValidKey(key)

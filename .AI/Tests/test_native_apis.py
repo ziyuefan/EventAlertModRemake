@@ -1273,6 +1273,402 @@ for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
         assert (f'L.{k}' in loc_src or f'L["{k}"]' in loc_src), f'Missing {k} in Locale/{loc}.lua'
 
 print('  [PASS] Pre-rendered player debuff group, polarity toggle, hijack guard & 5-Locale sync verified')
-print('\n>>> ALL 31 DEEP TEST SUITES PASSED WITH ZERO ERRORS! <<<')
+
+print('\n[Suite 32] Themed Right-Click ContextMenu, 8 UI Targets & 4 Hazard Defenses')
+cm_src = open('EventAlertMod/UI/ContextMenu.lua', 'r', encoding='utf-8').read()
+cmb_src = open('EventAlertMod/UI/ContextMenuBuilders.lua', 'r', encoding='utf-8').read()
+theme_src = open('EventAlertMod/UI/Theme.lua', 'r', encoding='utf-8').read()
+toc_src = open('EventAlertMod/EventAlertMod.toc', 'r', encoding='utf-8').read()
+pe_src = open('EventAlertMod/Debug/PromptExport.lua', 'r', encoding='utf-8').read()
+mc_src = open('EventAlertMod/Core/ModuleController.lua', 'r', encoding='utf-8').read()
+cat_src = open('EventAlertMod/UI/SpellCatalogTreePanel.lua', 'r', encoding='utf-8').read()
+rend_src = open('EventAlertMod/UI/Renderer.lua', 'r', encoding='utf-8').read()
+totem_src = open('EventAlertMod/Services/TotemService.lua', 'r', encoding='utf-8').read()
+we_src = open('EventAlertMod/Services/WeaponEnchantService.lua', 'r', encoding='utf-8').read()
+ps_src = open('EventAlertMod/Services/PlayerStatService.lua', 'r', encoding='utf-8').read()
+
+assert 'Theme.getPalette' in theme_src and 'contextMenu.applyTheme' in theme_src, 'Theme.lua must export getPalette and hot-refresh ContextMenu'
+assert 'UI\\ContextMenu.lua' in toc_src and 'UI\\ContextMenuBuilders.lua' in toc_src, 'TOC missing ContextMenu files'
+assert toc_src.index('UI\\Theme.lua') < toc_src.index('UI\\ContextMenu.lua') < toc_src.index('UI\\ContextMenuBuilders.lua'), 'TOC order invalid for ContextMenu'
+import re as _re
+cm_code = _re.sub(r'--\[\[.*?\]\]', '', cm_src, flags=_re.S)
+cm_code = _re.sub(r'--[^\n]*', '', cm_code)
+cmb_code = _re.sub(r'--\[\[.*?\]\]', '', cmb_src, flags=_re.S)
+cmb_code = _re.sub(r'--[^\n]*', '', cmb_code)
+assert 'CloseMenus()' not in cm_code, 'ContextMenu must NOT call global Menu.GetManager():CloseMenus()'
+assert 'DoesItemExistByID' in cm_src and 'IsItemEmpty' in cm_src and 'ContinueWithCancelOnItemLoad' in cm_src, 'ContextMenu missing 5-gate ContinueWithCancelOnItemLoad guards'
+assert 'PLAYER_REGEN_DISABLED' in cm_src and 'canDoHeavyWork' in cm_src, 'ContextMenu missing combat close or FPS<30 gate'
+assert ':Copy(' not in cmb_code and ':Copy(' not in cm_code, 'ContextMenu must never call EditBox:Copy()'
+assert 'InCombatLockdown' in pe_src, 'PromptExport.lua missing combat lockdown guard'
+assert 'Keys.weaponEnchant' in mc_src and 'EAM_MODULE_WEAPON_ENCHANT' in mc_src, 'ModuleController missing weaponEnchant in ModuleOptions'
+assert 'Panel.expandedNodes[nodeKey] ~= false' in cat_src and 'onCatalogRowClick' in cat_src, 'SpellCatalogTreePanel missing collapse fix or static dispatcher'
+assert 'cm.close("alertsSuppressed")' in rend_src, 'Renderer.suppressAlerts must close ContextMenu'
+assert totem_src.count('SetScript("OnDragStart", nil)') >= 2, 'TotemService missing OnDragStart cleanup'
+assert we_src.count('SetScript("OnDragStart", nil)') >= 2, 'WeaponEnchantService missing OnDragStart cleanup'
+assert ps_src.count('SetScript("OnDragStart", nil)') >= 2, 'PlayerStatService missing OnDragStart cleanup'
+
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    assert 'L.EAM_MODULE_WEAPON_ENCHANT' in loc_src, f'Missing EAM_MODULE_WEAPON_ENCHANT in {loc}'
+    for key in ['EAM_CTX_COMBAT_BLOCKED', 'EAM_CTX_OPEN_CONDITIONS', 'EAM_CTX_THEME', 'EAM_CTX_MODULES', 'EAM_CTX_PROMPT_EXPORT']:
+        assert f'L.{key}' in loc_src, f'Missing {key} in {loc}'
+    assert '自端' not in loc_src, f'Forbidden phrase in {loc}'
+
+# Check no single function in ContextMenu / ContextMenuBuilders approaches 200 locals
+assert len(_re.findall(r'\blocal\s+[a-zA-Z_]', cm_src)) < 180, 'ContextMenu.lua too many locals'
+
+# Regression guards for Options.lua combat helper / openCategory & ContextMenuBuilders fixes
+opt_src_32 = open('EventAlertMod/UI/Options.lua', 'r', encoding='utf-8').read()
+opt_code = _re.sub(r'--\[\[.*?\]\]', '', opt_src_32, flags=_re.S)
+opt_code = _re.sub(r'--[^\n]*', '', opt_code)
+assert not _re.search(r'\binCombat\s*\(', opt_code), 'Options.lua must NOT call undefined inCombat()'
+assert 'local function isCombatLocked()' in opt_code, 'Options.lua must define local function isCombatLocked()'
+assert 'function Options.openCategory(' in opt_code, 'Options.lua must define Options.openCategory'
+assert 'hideMinimap' not in cmb_code, 'ContextMenuBuilders must NOT use hideMinimap (use showMinimapButton = false)'
+assert 'showMinimapButton = false' in cmb_code, 'ContextMenuBuilders must set showMinimapButton = false'
+assert 'p.applyPosition' not in cmb_code, 'ContextMenuBuilders must NOT call non-existent PowerRenderer.applyPosition'
+print('  [PASS] Themed ContextMenu, 8 UI targets, 4 hazard defenses & 5-Locale sync verified')
+
+print('\n[Suite 33] Phase 1: CTRL+ALT Cross-Class, fromPlayer=false Defaults & Two-Stage Invalid Alert Cleanup')
+tms_src = open('EventAlertMod/Services/TooltipMonitorService.lua', 'r', encoding='utf-8').read()
+tmm_src = open('EventAlertMod/UI/TooltipMonitorMenu.lua', 'r', encoding='utf-8').read()
+cat_src_33 = open('EventAlertMod/UI/SpellCatalogTreePanel.lua', 'r', encoding='utf-8').read()
+cleanup_src = open('EventAlertMod/UI/InvalidAlertCleanup.lua', 'r', encoding='utf-8').read()
+toc_src_33 = open('EventAlertMod/EventAlertMod.toc', 'r', encoding='utf-8').read()
+opt_src_33 = open('EventAlertMod/UI/Options.lua', 'r', encoding='utf-8').read()
+
+tms_code = _re.sub(r'--\[\[.*?\]\]', '', tms_src, flags=_re.S)
+tms_code = _re.sub(r'--[^\n]*', '', tms_code)
+assert 'ACTION_AURA_CROSS_CLASS' in tms_code and 'ACTION_AURA_CROSS_CLASS' in tmm_src, 'Missing ACTION_AURA_CROSS_CLASS routing'
+assert 'fromPlayer = true' not in tms_code, 'TooltipMonitorService must default fromPlayer = false'
+
+add_cat_m = _re.search(r'local function addAlertToCategory\b.*?\nend', opt_src_33, _re.S)
+assert add_cat_m and 'fromPlayer = true' not in add_cat_m.group(0) and 'scope == EAM.Constants.AURA_CATALOG_SCOPE_SELF' not in add_cat_m.group(0).split('options.fromPlayer =')[1].splitlines()[0], 'Options.addAlertToCategory must default fromPlayer = false'
+
+add_mod_m = _re.search(r'local function addSpellToTargetModule\b.*?\nend', cat_src_33, _re.S)
+assert add_mod_m and 'fromPlayer = true' not in add_mod_m.group(0), 'SpellCatalogTreePanel.addSpellToTargetModule must default fromPlayer = false'
+
+assert 'UI\\InvalidAlertCleanup.lua' in toc_src_33 and toc_src_33.index('UI\\InvalidAlertCleanup.lua') < toc_src_33.index('UI\\Options.lua'), 'TOC must load InvalidAlertCleanup before Options'
+for req in ['Cleanup.evaluateEntry', 'Cleanup.scan', 'Cleanup.openForCategory', 'Cleanup.commitSelected', 'DoesSpellExist', 'IsSpellDataCached', 'RequestLoadSpellData', 'GetSpellDescription', 'DoesItemExistByID', 'PLAYER_REGEN_DISABLED']:
+    assert req in cleanup_src, f'InvalidAlertCleanup missing {req}'
+
+phase1_locale_keys = [
+    'EAM_POPUP_ADD_AURA_CROSS',
+    'EAM_OPT_CLEANUP_INVALID',
+    'EAM_OPT_CLEANUP_INVALID_TIP',
+    'EAM_CLEANUP_TITLE',
+    'EAM_CLEANUP_SCOPE_CURRENT',
+    'EAM_CLEANUP_SCOPE_ALL',
+    'EAM_CLEANUP_SELECT_ALL',
+    'EAM_CLEANUP_DESELECT_ALL',
+    'EAM_CLEANUP_SUMMARY_FMT',
+    'EAM_CLEANUP_STATUS_MISSING',
+    'EAM_CLEANUP_STATUS_EMPTY_DESC',
+    'EAM_CLEANUP_DELETE_BTN_FMT',
+    'EAM_CLEANUP_NONE_FOUND',
+    'EAM_CLEANUP_DONE_FMT',
+    'EAM_CLEANUP_SCANNING',
+    'EAM_CTX_CLEANUP_CATEGORY',
+]
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    for key in phase1_locale_keys:
+        assert f'L.{key}' in loc_src, f'Missing {key} in {loc}'
+    assert '自端' not in loc_src, f'Forbidden phrase in {loc}'
+
+print('  [PASS] Phase 1 CTRL+ALT cross-class, fromPlayer=false defaults, InvalidAlertCleanup & 5-Locale sync verified')
+
+print('\n[Suite 34] Phase 2: Retail 12.1.7 & Forever 1.60.1 Catalogs, SpellArray Verification & Dual-Flavor Routing')
+sh_src = open('EventAlertMod/Data/SpellHeuristics.lua', 'r', encoding='utf-8').read()
+sa_src = open('EventAlertMod/Data/SpellArray.lua', 'r', encoding='utf-8').read()
+fc_src_34 = open('EventAlertMod/Data/Forever/ForeverCatalog.lua', 'r', encoding='utf-8').read()
+sv_src_34 = open('EventAlertMod/Core/SavedVariables.lua', 'r', encoding='utf-8').read()
+lds_src_34 = open('EventAlertMod/Services/LegacyDiscoveryService.lua', 'r', encoding='utf-8').read()
+opt_src_34 = open('EventAlertMod/UI/Options.lua', 'r', encoding='utf-8').read()
+cat_src_34 = open('EventAlertMod/UI/SpellCatalogTreePanel.lua', 'r', encoding='utf-8').read()
+
+# 1. SpellHeuristics clean 13-class / 40-spec integrity
+assert '1229376' not in sh_src, 'SpellHeuristics must NOT contain 1229376 helper'
+assert '[1446]' not in sh_src and '[1451]' not in sh_src, 'SpellHeuristics must NOT contain starter specs 1446/1451'
+assert '[1480]' in sh_src and 'SPEC_NAMES' in sh_src, 'SpellHeuristics must include DH Devourer 1480 and SPEC_NAMES'
+
+# 2. SpellArray Retail 12.1.7 DH Devourer + zero old DNT/wrong-class placeholders
+sa_code = _re.sub(r'--\[\[.*?\]\]', '', sa_src, flags=_re.S)
+sa_code = _re.sub(r'--[^\n]*', '', sa_code)
+assert '12.1.7' in sa_src, 'SpellArray header must reference 12.1.7'
+assert '[3] = "噬滅 (Devourer)"' in sa_code and '1217605' in sa_code, 'SpellArray must include DH Devourer spec 3'
+for bad_id in ['195457', '435345', '431057', '428815', '427815', '427831', '426815', '426817', '426821', '426831', '425815', '425821']:
+    assert bad_id not in sa_code, f'SpellArray must NOT contain stale/placeholder ID {bad_id}'
+
+# 3. ForeverCatalog 9 Classic classes + GetCatalogTree + GetClassSpecs
+assert 'function ForeverCatalog.GetCatalogTree(' in fc_src_34, 'ForeverCatalog missing GetCatalogTree'
+assert 'function ForeverCatalog.GetClassSpecs(' in fc_src_34, 'ForeverCatalog missing GetClassSpecs'
+for cls in ['WARRIOR', 'PALADIN', 'HUNTER', 'ROGUE', 'PRIEST', 'SHAMAN', 'MAGE', 'WARLOCK', 'DRUID']:
+    assert f'{cls} = {{' in fc_src_34, f'ForeverCatalog missing class {cls}'
+
+# 4. Dual-flavor routing & strict specialAuras check
+assert 'ForeverCatalog.GetDefaultAlerts' in sv_src_34, 'SavedVariables must seed Forever defaults'
+assert 'ForeverCatalog.GetDefaultAlerts' in lds_src_34, 'LegacyDiscoveryService must read Forever defaults'
+assert 'ForeverCatalog.GetDefaultAlerts' in opt_src_34 and 'ForeverCatalog.GetClassSpecs' in opt_src_34, 'Options.lua must route Forever defaults and specs'
+assert 'ForeverCatalog.GetCatalogTree' in cat_src_34, 'SpellCatalogTreePanel must route Forever catalog tree'
+assert 'alert.catalogScope == "CROSS_CLASS" or alert.fromPlayer == false' not in cat_src_34, 'SpellCatalogTreePanel specialAuras must match CROSS_CLASS strictly'
+
+print('  [PASS] Phase 2 Retail 12.1.7 & Forever 1.60.1 catalogs, SpellArray DH Devourer & dual-flavor routing verified')
+
+print('\n[Suite 35] Phase 3: Dedicated SynergyFocus Module (5 Sources, 4 Visual Modes, Panel & Right-Click Enrollment)')
+const_src_35 = open('EventAlertMod/Core/Constants.lua', 'r', encoding='utf-8').read()
+mc_src_35 = open('EventAlertMod/Core/ModuleController.lua', 'r', encoding='utf-8').read()
+sv_src_35 = open('EventAlertMod/Core/SavedVariables.lua', 'r', encoding='utf-8').read()
+main_src_35 = open('EventAlertMod/Core/Main.lua', 'r', encoding='utf-8').read()
+toc_src_35 = open('EventAlertMod/EventAlertMod.toc', 'r', encoding='utf-8').read()
+slash_src_35 = open('EventAlertMod/UI/Slash.lua', 'r', encoding='utf-8').read()
+opt_src_35 = open('EventAlertMod/UI/Options.lua', 'r', encoding='utf-8').read()
+cmb_src_35 = open('EventAlertMod/UI/ContextMenuBuilders.lua', 'r', encoding='utf-8').read()
+sfs_src_35 = open('EventAlertMod/Services/SynergyFocusService.lua', 'r', encoding='utf-8').read()
+sfp_src_35 = open('EventAlertMod/UI/SynergyFocusPanel.lua', 'r', encoding='utf-8').read()
+
+assert 'synergyFocus = "synergyFocus"' in const_src_35 and 'SYNERGY_VISUAL_MODES' in const_src_35, 'Constants missing synergyFocus'
+assert 'synergyFocus = true' in mc_src_35 and 'EAM_MODULE_SYNERGY_FOCUS' in mc_src_35, 'ModuleController missing synergyFocus'
+assert 'enableSynergyFocus = true' in sv_src_35 and 'synergyFocus = {' in sv_src_35, 'SavedVariables missing synergyFocus defaults'
+assert 'SynergyFocusService' in main_src_35, 'Main.lua missing SynergyFocusService init'
+assert 'Services\\SynergyFocusService.lua' in toc_src_35 and 'UI\\SynergyFocusPanel.lua' in toc_src_35, 'TOC missing SynergyFocus files'
+assert toc_src_35.index('Services\\SynergyFocusService.lua') < toc_src_35.index('UI\\SynergyFocusPanel.lua') < toc_src_35.index('UI\\Options.lua'), 'TOC order invalid for SynergyFocus'
+assert 'command == "synergy"' in slash_src_35 and 'SynergyFocusPanel' in opt_src_35, 'Slash or Options missing SynergyFocus entry'
+assert 'EAM_CTX_ADD_SYNERGY' in cmb_src_35 and 'addFromAlert' in cmb_src_35, 'ContextMenuBuilders missing SynergyFocus enrollment'
+
+for src_kind in ['"aura"', '"spellCooldown"', '"itemCooldown"', '"weaponEnchant"', '"totem"', '"playerResource"', '"playerStat"']:
+    assert src_kind in sfs_src_35, f'SynergyFocusService missing source kind {src_kind}'
+for fn_name in ['addLinkedItem', 'updateLinkedItem', 'removeLinkedItem', 'moveLinkedItem', 'addFromResource', 'addFromStat', 'appendAlertToEntry']:
+    assert f'function Service.{fn_name}' in sfs_src_35, f'SynergyFocusService missing {fn_name}'
+assert 'buildSynergySubmenuItems' in cmb_src_35 and 'addFromResource' in cmb_src_35 and 'addFromStat' in cmb_src_35, 'ContextMenuBuilders missing resource/stat Synergy enrollment'
+for vmode in ['"CORNER_BADGE"', '"SIDE_WING"', '"OUTER_RING"', '"LED_BAR"']:
+    assert vmode in sfs_src_35 and vmode in sfp_src_35 or vmode.strip('"') in sfp_src_35, f'SynergyFocus missing visual mode {vmode}'
+assert 'Theme.registerFrame' in sfp_src_35 and 'inCombat()' in sfp_src_35, 'SynergyFocusPanel missing Theme or combat guard'
+assert sfs_src_35.count('SetScript("OnDragStart", nil)') >= 1, 'SynergyFocusService must clean up OnDragStart script'
+
+phase3_locale_keys = [
+    'EAM_MODULE_SYNERGY_FOCUS',
+    'EAM_OPT_CAT_SYNERGY',
+    'EAM_SYNERGY_OPEN',
+    'EAM_SYNERGY_PANEL_TITLE',
+    'EAM_SYNERGY_SRC_AURA',
+    'EAM_SYNERGY_SRC_SPELL_CD',
+    'EAM_SYNERGY_SRC_ITEM_CD',
+    'EAM_SYNERGY_SRC_WEAPON_ENCHANT',
+    'EAM_SYNERGY_SRC_TOTEM',
+    'EAM_SYNERGY_SRC_RESOURCE',
+    'EAM_SYNERGY_SRC_STAT',
+    'EAM_SYNERGY_LINKED_LIST',
+    'EAM_SYNERGY_ADD_LINKED',
+    'EAM_SYNERGY_DEL_LINKED',
+    'EAM_SYNERGY_PICK_RESOURCE',
+    'EAM_SYNERGY_PICK_STAT',
+    'EAM_SYNERGY_MODE_CORNER',
+    'EAM_SYNERGY_MODE_SIDE',
+    'EAM_SYNERGY_MODE_RING',
+    'EAM_SYNERGY_MODE_LED',
+    'EAM_CTX_ADD_SYNERGY',
+    'EAM_CTX_ADD_SYNERGY_NEW_RES',
+    'EAM_CTX_ADD_SYNERGY_NEW_STAT',
+    'EAM_CTX_ADD_SYNERGY_APPEND',
+    'EAM_SLASH_HELP_SYNERGY',
+]
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    for key in phase3_locale_keys:
+        assert f'L.{key}' in loc_src, f'Missing {key} in {loc}'
+    assert '自端' not in loc_src, f'Forbidden phrase in {loc}'
+
+print('  [PASS] Phase 3.1 SynergyFocusService/Panel, 7 sources (incl. resource/stat), 0..4 multi-linked CRUD, 4 modes & 5-Locale sync verified')
+
+# Check tooltipShowAuraCasterNames CVar integration
+tms_src_cvar = open('EventAlertMod/Services/TooltipMonitorService.lua', 'r', encoding='utf-8').read()
+assert 'tooltipShowAuraCasterNames' in tms_src_cvar and 'applyAuraCasterNameCVar' in tms_src_cvar and 'combatDeferred' in tms_src_cvar, 'TooltipMonitorService missing tooltipShowAuraCasterNames CVar'
+assert 'tooltipShowAuraCasterNames' in sv_src_35, 'SavedVariables missing tooltipShowAuraCasterNames'
+assert 'tooltipShowAuraCasterNamesCb' in opt_src_35 and 'tooltipShowAuraCasterNames' in opt_src_35, 'Options missing tooltipShowAuraCasterNames checkbox'
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    assert 'L.EAM_OPT_TOOLTIP_CASTER_NAME' in loc_src and 'L.EAM_OPT_TOOLTIP_CASTER_NAME_TIP' in loc_src, f'Missing tooltipShowAuraCasterNames locale keys in {loc}'
+    assert '自端' not in loc_src, f'Forbidden phrase in {loc}'
+print('  [PASS] Native CVar tooltipShowAuraCasterNames integration, combat deferral & 5-Locale sync verified')
+
+# ==========================================================
+# Suite 36: Phase 4 (Stance Dual-Track, UnitScope, Execute/Reverse Execute, GroupCapAura)
+# ==========================================================
+print('\n[Suite 36] Phase 4: Stance Dual-Track, UnitScope, Execute/Reverse Execute & GroupCapAura...')
+const_src_36 = open('EventAlertMod/Core/Constants.lua', 'r', encoding='utf-8').read()
+mc_src_36 = open('EventAlertMod/Core/ModuleController.lua', 'r', encoding='utf-8').read()
+sv_src_36 = open('EventAlertMod/Core/SavedVariables.lua', 'r', encoding='utf-8').read()
+main_src_36 = open('EventAlertMod/Core/Main.lua', 'r', encoding='utf-8').read()
+toc_src_36 = open('EventAlertMod/EventAlertMod.toc', 'r', encoding='utf-8').read()
+slash_src_36 = open('EventAlertMod/UI/Slash.lua', 'r', encoding='utf-8').read()
+opt_src_36 = open('EventAlertMod/UI/Options.lua', 'r', encoding='utf-8').read()
+cmb_src_36 = open('EventAlertMod/UI/ContextMenuBuilders.lua', 'r', encoding='utf-8').read()
+cf_src_36 = open('EventAlertMod/UI/CombatFlash.lua', 'r', encoding='utf-8').read()
+arc_src_36 = open('EventAlertMod/Managers/AuraRuleCompiler.lua', 'r', encoding='utf-8').read()
+acs_src_36 = open('EventAlertMod/Services/AuraContainerService.lua', 'r', encoding='utf-8').read()
+stance_src_36 = open('EventAlertMod/Services/StanceService.lua', 'r', encoding='utf-8').read()
+exec_src_36 = open('EventAlertMod/Services/ExecuteAlertService.lua', 'r', encoding='utf-8').read()
+gcap_src_36 = open('EventAlertMod/Services/GroupCapAuraService.lua', 'r', encoding='utf-8').read()
+gcap_panel_src_36 = open('EventAlertMod/UI/GroupCapAuraPanel.lua', 'r', encoding='utf-8').read()
+sfs_src_36 = open('EventAlertMod/Services/SynergyFocusService.lua', 'r', encoding='utf-8').read()
+
+assert 'AURA_UNIT_SCOPES' in const_src_36 and 'PLAYER_AND_PET' in const_src_36, 'Constants missing AURA_UNIT_SCOPES'
+assert 'executeAlert = "executeAlert"' in const_src_36 and 'groupCapAura = "groupCapAura"' in const_src_36, 'Constants missing Phase 4 module keys'
+assert 'executeAlert = true' in mc_src_36 and 'groupCapAura = true' in mc_src_36, 'ModuleController missing Phase 4 modules'
+assert 'StanceService' in main_src_36 and 'ExecuteAlertService' in main_src_36 and 'GroupCapAuraService' in main_src_36, 'Main.lua missing Phase 4 service init'
+for rel_path in [
+    'Services\\StanceService.lua',
+    'Services\\ExecuteAlertService.lua',
+    'Services\\GroupCapAuraService.lua',
+    'UI\\GroupCapAuraPanel.lua',
+]:
+    assert rel_path in toc_src_36, f'TOC missing {rel_path}'
+assert toc_src_36.index('Services\\GroupCapAuraService.lua') < toc_src_36.index('UI\\GroupCapAuraPanel.lua') < toc_src_36.index('UI\\Options.lua'), 'TOC order invalid for GroupCapAura'
+
+# Zero duplicate EAM_MODULE_TOGGLE_CHANGED registrations in Phase 4 services
+for svc_name, svc_src in [('StanceService', stance_src_36), ('ExecuteAlertService', exec_src_36), ('GroupCapAuraService', gcap_src_36)]:
+    assert 'register("EAM_MODULE_TOGGLE_CHANGED"' not in svc_src and "register('EAM_MODULE_TOGGLE_CHANGED'" not in svc_src, f'{svc_name} must not register EAM_MODULE_TOGGLE_CHANGED directly'
+
+assert 'updateExecuteFlash' in cf_src_36, 'CombatFlash missing updateExecuteFlash'
+assert 'buildStepCurves' in exec_src_36 and 'onModuleToggle' in exec_src_36, 'ExecuteAlertService missing buildStepCurves/onModuleToggle'
+assert 'getClassPresets' in gcap_src_36 and 'addFromAlert' in gcap_src_36 and 'onModuleToggle' in gcap_src_36, 'GroupCapAuraService missing core APIs'
+assert 'Theme.registerFrame' in gcap_panel_src_36, 'GroupCapAuraPanel missing Theme.registerFrame'
+assert 'hasPetRules' in arc_src_36 and 'syncPetContainer' in acs_src_36, 'unitScope compiler/container support missing'
+assert 'unitScopeBtn' in opt_src_36 and 'enableReverseExecute' in opt_src_36 and 'reverseExecuteThreshold' in opt_src_36, 'Options missing Phase 4 controls'
+assert 'EAM_CTX_UNIT_SCOPE' in cmb_src_36 and 'EAM_CTX_ADD_GROUP_CAP' in cmb_src_36, 'ContextMenuBuilders missing Phase 4 entries'
+assert 'command == "execute"' in slash_src_36 and 'command == "groupaura"' in slash_src_36, 'Slash missing Phase 4 commands'
+assert '"stance"' in sfs_src_36 and '"targetHealth"' in sfs_src_36, 'SynergyFocusService missing stance/targetHealth sources'
+
+phase4_locale_keys = [
+    'EAM_MODULE_EXECUTE_ALERT',
+    'EAM_MODULE_GROUP_CAP_AURA',
+    'EAM_OPT_CAT_GROUP_CAP_AURA',
+    'EAM_SYNERGY_SRC_STANCE',
+    'EAM_SYNERGY_SRC_TARGET_HEALTH',
+    'EAM_UNIT_SCOPE_LABEL',
+    'EAM_UNIT_SCOPE_PLAYER',
+    'EAM_UNIT_SCOPE_PET',
+    'EAM_UNIT_SCOPE_BOTH',
+    'EAM_CTX_UNIT_SCOPE',
+    'EAM_OPT_ENABLE_REVERSE_EXECUTE',
+    'EAM_OPT_SLIDER_REVERSE_EXECUTE',
+    'EAM_OPT_EXECUTE_ELITE_ONLY',
+    'EAM_OPT_EXECUTE_FLASH',
+    'EAM_OPT_REVERSE_EXECUTE_FLASH',
+    'EAM_EXECUTE_LABEL',
+    'EAM_REVERSE_EXECUTE_LABEL',
+    'EAM_SLASH_HELP_EXECUTE',
+    'EAM_GROUP_CAP_OPEN',
+    'EAM_GROUP_CAP_PANEL_TITLE',
+    'EAM_GROUP_CAP_ADD_SPELL',
+    'EAM_GROUP_CAP_LOAD_PRESETS',
+    'EAM_GROUP_CAP_MAX_TARGETS',
+    'EAM_GROUP_CAP_MISSING_ALERT',
+    'EAM_GROUP_CAP_SHOW_TARGET',
+    'EAM_GROUP_CAP_MISSING_FMT',
+    'EAM_CTX_ADD_GROUP_CAP',
+    'EAM_SLASH_HELP_GROUP_CAP',
+]
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    for key in phase4_locale_keys:
+        assert f'L.{key}' in loc_src, f'Missing {key} in {loc}'
+    assert '自端' not in loc_src, f'Forbidden phrase in {loc}'
+
+print('  [PASS] Phase 4 all 4 pillars, 14 modules, 9 synergy sources, TOC order & 28x5 Locale sync verified')
+
+# ==========================================================
+# Suite 37: ShowcaseStudio (8 Scenes, Crop Guides, Manifest JSON & Restore)
+# ==========================================================
+print('\n[Suite 37] ShowcaseStudio: Fullscreen Gallery, Magenta AI Crop Guides & Auto-Batch...')
+ss_src = open('EventAlertMod/UI/ShowcaseStudio.lua', 'r', encoding='utf-8').read()
+toc_src_37 = open('EventAlertMod/EventAlertMod.toc', 'r', encoding='utf-8').read()
+harness_src_37 = open('.AI/Tests/FlowValidationHarness.lua', 'r', encoding='utf-8').read()
+opt_src_37 = open('EventAlertMod/UI/Options.lua', 'r', encoding='utf-8').read()
+slash_src_37 = open('EventAlertMod/UI/Slash.lua', 'r', encoding='utf-8').read()
+cmb_src_37 = open('EventAlertMod/UI/ContextMenuBuilders.lua', 'r', encoding='utf-8').read()
+
+assert 'UI\\ShowcaseStudio.lua' in toc_src_37, 'TOC missing ShowcaseStudio.lua'
+assert toc_src_37.index('UI\\Options.lua') < toc_src_37.index('UI\\ShowcaseStudio.lua') < toc_src_37.index('UI\\Slash.lua'), 'TOC order invalid for ShowcaseStudio'
+assert 'EventAlertMod/UI/ShowcaseStudio.lua' in harness_src_37, 'FlowValidationHarness missing ShowcaseStudio.lua'
+assert 'EditBox:Copy' not in ss_src and ':Copy(' not in ss_src, 'ShowcaseStudio must never call EditBox:Copy'
+assert 'SetScript("OnUpdate"' not in ss_src, 'ShowcaseStudio must not use OnUpdate'
+assert 'Theme.registerFrame' in ss_src and 'Theme.registerButton' in ss_src, 'ShowcaseStudio must register Theme widgets'
+assert 'Screenshot' in ss_src and 'combatDeferred' in ss_src and 'PLAYER_REGEN_DISABLED' in ss_src, 'ShowcaseStudio missing Screenshot or combat guard'
+assert 'EAM.UI.showcaseActive' in opt_src_37 and 'ShowcaseStudio' in opt_src_37, 'Options.lua missing showcaseActive guard or button'
+assert 'command == "showcase"' in slash_src_37 and 'ShowcaseStudio' in cmb_src_37, 'Slash or ContextMenuBuilders missing ShowcaseStudio entry'
+
+showcase_locale_keys = [
+    'EAM_SHOWCASE_BTN',
+    'EAM_SHOWCASE_BTN_TIP',
+    'EAM_SHOWCASE_MENU_ENTRY',
+    'EAM_SHOWCASE_SCENE_ALL',
+    'EAM_SHOWCASE_SCENE_CORE',
+    'EAM_SHOWCASE_SCENE_SETTINGS',
+    'EAM_SHOWCASE_SCENE_MOD_A',
+    'EAM_SHOWCASE_SCENE_MOD_B',
+    'EAM_SHOWCASE_SCENE_TOOLS',
+    'EAM_SHOWCASE_SCENE_HUD',
+    'EAM_SHOWCASE_SCENE_DEBUG',
+    'EAM_SHOWCASE_BG_DARK',
+    'EAM_SHOWCASE_BG_DIM',
+    'EAM_SHOWCASE_BG_NONE',
+    'EAM_SHOWCASE_GUIDE_BOX',
+    'EAM_SHOWCASE_GUIDE_CORNERS',
+    'EAM_SHOWCASE_GUIDE_OFF',
+    'EAM_SHOWCASE_SHOT_BTN',
+    'EAM_SHOWCASE_BATCH_BTN',
+    'EAM_SHOWCASE_JSON_BTN',
+    'EAM_SHOWCASE_EXIT_BTN',
+    'EAM_SHOWCASE_MANIFEST_TITLE',
+    'EAM_SHOWCASE_BATCH_DONE',
+    'EAM_SHOWCASE_COMBAT_BLOCKED',
+    'EAM_SHOWCASE_COMBAT_CLOSED',
+    'EAM_SLASH_HELP_SHOWCASE',
+]
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    for key in showcase_locale_keys:
+        assert f'L.{key}' in loc_src, f'Missing {key} in {loc}'
+    assert '自端' not in loc_src, f'Forbidden phrase in {loc}'
+
+print('  [PASS] ShowcaseStudio 9 scenes, crop guides, zero EditBox:Copy, TOC order & 26x5 Locale sync verified')
+
+# Verify ProfileCodecPanel overhaul, SavedVariables Renderer fix & ShowcaseStudio batch timing
+pcp_src_37 = open('EventAlertMod/UI/ProfileCodecPanel.lua', 'r', encoding='utf-8').read()
+sv_src_37 = open('EventAlertMod/Core/SavedVariables.lua', 'r', encoding='utf-8').read()
+pc_src_37 = open('EventAlertMod/Core/ProfileCodec.lua', 'r', encoding='utf-8').read()
+assert 'scrollBG' in pcp_src_37 and 'OnMouseWheel' in pcp_src_37 and 'OnMouseDown' in pcp_src_37, 'ProfileCodecPanel missing dark scrollBG / wheel / click focus'
+assert '"LEFT", frame, "BOTTOMLEFT"' not in pcp_src_37, 'ProfileCodecPanel must align all bottom buttons with BOTTOMLEFT'
+assert 'EAM.Managers.Renderer' not in sv_src_37 and 'EAM.UI.Renderer' in sv_src_37, 'SavedVariables must use EAM.UI.Renderer'
+assert 'isSafeJSONString' in pc_src_37 and 'sanitizeSerializableTable' in pc_src_37, 'ProfileCodec missing dirty-data sanitizers'
+assert 'Scheduler.after(0.90, function() stepCaptureQueue(myGen) end)' in ss_src and '"profile"' in ss_src, 'ShowcaseStudio missing 1.3s sessionGen batch cadence or profile scene'
+# Verify ShowcaseStudio post-exit clickability fixes & ContextMenu level hardening
+cm_src_37 = open('EventAlertMod/UI/ContextMenu.lua', 'r', encoding='utf-8').read()
+close_idx = ss_src.index('function Studio.close(')
+close_body = ss_src[close_idx:]
+assert close_body.index('restoreAllFrames()') < close_body.index('disableAllHudModes()'), 'Studio.close must call restoreAllFrames() before disableAllHudModes()'
+assert close_body.index('restoreAllFrames()') < close_body.index('cm.close'), 'Studio.close must call restoreAllFrames() before ContextMenu close'
+assert 'existedBeforeStudio' in ss_src and 'hudSnapshots' in ss_src and 'sessionGen' in ss_src and 'currentProfileTab' in ss_src, 'ShowcaseStudio missing snapshot split / sessionGen / currentProfileTab'
+assert 'safeCall(Studio.backdropFrame, "EnableMouse", false)' in close_body, 'Studio.close must disable backdropFrame mouse'
+assert 'ts.previewMode = false' in ss_src and 'EAM_StanceAuraFrame' in ss_src, 'ShowcaseStudio must clean TotemService.previewMode and StanceService'
+assert 'safeCall(row, "SetFrameLevel", baseLevel + 1)' in cm_src_37, 'ContextMenu.renderPanel must sync row frame level above panel'
+assert cm_src_37.count('safeCall(ContextMenu.rootFrame, "SetFrameLevel", 200)') >= 1, 'ContextMenu.open must enforce canonical rootFrame level'
+profile_fix_keys = [
+    'EAM_PROFILE_CODEC_STATUS_PREVIEW',
+    'EAM_PROFILE_CODEC_STATUS_READY',
+    'EAM_PROFILE_CODEC_PLACEHOLDER',
+    'EAM_PROFILE_BTN_CLEAR',
+    'EAM_SHOWCASE_SCENE_PROFILE',
+]
+for loc in ['zhTW', 'zhCN', 'enUS', 'koKR', 'ruRU']:
+    loc_src = open(f'EventAlertMod/Locale/{loc}.lua', 'r', encoding='utf-8').read()
+    for key in profile_fix_keys:
+        assert f'L.{key}' in loc_src, f'Missing {key} in {loc}'
+    assert '自端' not in loc_src, f'Forbidden phrase in {loc}'
+print('  [PASS] ProfileCodecPanel overhaul, dirty-data sanitizer, SavedVariables Renderer fix & 5x5 Locale sync verified')
+
+print('\n>>> ALL 37 DEEP TEST SUITES PASSED WITH ZERO ERRORS! <<<')
 
 

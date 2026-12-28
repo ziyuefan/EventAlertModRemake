@@ -1024,6 +1024,9 @@ function TotemService.setActiveAnchors(enable)
             end
             parent.moverHUD:Show()
 
+            parent:SetScript("OnDragStart", nil)
+            parent:SetScript("OnDragStop", nil)
+            parent:SetScript("OnMouseUp", nil)
             parent:SetScript("OnDragStart", parent.StartMoving)
             parent:SetScript("OnDragStop", function(self)
                 self:StopMovingOrSizing()
@@ -1043,8 +1046,13 @@ function TotemService.setActiveAnchors(enable)
                 end
                 print("|cff00ff96EAM|r " .. string.format("圖騰監控框架已儲存: X: %.1f, Y: %.1f", rx, ry))
             end)
-            parent:SetScript("OnMouseUp", function(_, button)
+            parent:SetScript("OnMouseUp", function(self, button)
                 if button == "RightButton" and TotemService.isMoving then
+                    local isShift = (_G.IsShiftKeyDown and _G.IsShiftKeyDown()) == true
+                    if isShift and EAM.UI.ContextMenuBuilders and EAM.UI.ContextMenuBuilders.openMoverMenu then
+                        EAM.UI.ContextMenuBuilders.openMoverMenu(self, "totem", "totem")
+                        return
+                    end
                     TotemService.setActiveAnchors(false)
                     print("|cff00ff96EAM|r 已關閉圖騰監控移動模式。")
                 end
@@ -1055,6 +1063,9 @@ function TotemService.setActiveAnchors(enable)
             TotemService.parentFrame:SetMovable(false)
             TotemService.parentFrame:EnableMouse(false)
             TotemService.parentFrame:SetFrameStrata("MEDIUM")
+            TotemService.parentFrame:SetScript("OnDragStart", nil)
+            TotemService.parentFrame:SetScript("OnDragStop", nil)
+            TotemService.parentFrame:SetScript("OnMouseUp", nil)
             if TotemService.parentFrame.moverHUD then
                 TotemService.parentFrame.moverHUD:Hide()
             end

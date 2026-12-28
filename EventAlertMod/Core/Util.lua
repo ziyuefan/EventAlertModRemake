@@ -791,7 +791,12 @@ function Util.compressString(str, method, level)
     if encoding then
         if type(encoding.CompressString) == "function" then
             local compMethod = method or (Enum and Enum.CompressionMethod and Enum.CompressionMethod.Deflate or 1)
-            local ok, compressed = pcall(encoding.CompressString, str, compMethod, level)
+            local ok, compressed
+            if level ~= nil then
+                ok, compressed = pcall(encoding.CompressString, str, compMethod, level)
+            else
+                ok, compressed = pcall(encoding.CompressString, str, compMethod)
+            end
             if ok and type(compressed) == "string" then
                 return compressed, "native"
             end
