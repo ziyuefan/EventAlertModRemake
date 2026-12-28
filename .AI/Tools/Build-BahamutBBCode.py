@@ -11,7 +11,7 @@ Build-BahamutBBCode.py
    徹底避免表格上方出現一大片無意義空白。
 2. SVG 徽章圖檔限制：巴哈的 [img] 僅可靠支援點陣圖檔（.jpg / .png / .gif），shields.io 動態 SVG 會破圖；
    因此頂部徽章列自動改以巴哈支援的 [url=...][bgcolor=...][color=#ffffff][b]...[/b][/color][/bgcolor][/url] 膠囊標籤呈現。
-3. 圖床直接對接 GitHub Raw：將 README.md 中 14 張截圖直接轉為 [img=<GitHub Raw URL> width=...]，
+3. 圖床直接對接 GitHub Raw：將 README.md 中 30 張精選截圖直接轉為 [img=<GitHub Raw URL> width=...]，
    並依 3 欄展示 (width=225) 與 2 欄展示 (width=340) 自動縮放，適配巴哈文章版心 (~730px) 不破版。
 4. 雙主題可讀性：標題文字採用高對比琥珀金/深海藍配色，表格表頭明確配深藍底 (#2b4c7e) + 純白字 (#ffffff)，
    表格資料格與內文維持跟隨巴哈頁面主題預設顏色（不寫死黑字或白底），確保深色/淺色模式都清楚可讀。
@@ -302,7 +302,15 @@ def convert_readme_to_bbcode(md_text):
             i += 1
             continue
 
-        # 8. Regular text or blank line
+        # 8. Standalone pure <img ... /> hero line (outside tables)
+        if re.match(r"^<img\s+[^>]*?src=\"([^\"]+)\"[^>]*?/?>$", stripped):
+            src_m = re.search(r'src="([^"]+)"', stripped)
+            if src_m:
+                out.append(f"[div align=center][img={src_m.group(1).strip()} width=680][/div]")
+                i += 1
+                continue
+
+        # 9. Regular text or blank line
         if stripped == "":
             out.append("")
         else:
@@ -337,7 +345,9 @@ def validate_bbcode(bbcode_text):
         assert forbidden not in bbcode_text, f"Raw HTML tag leaked into BBCode: {forbidden}"
 
     github_imgs = re.findall(r"\[img=https://raw\.githubusercontent\.com/ziyuefan/EventAlertModRemake/main/\.AI/ScreenShot/[^\]]+\]", bbcode_text)
-    assert len(github_imgs) == 14, f"Expected 14 GitHub screenshot [img=...] tags, got {len(github_imgs)}"
+    unique_imgs = set(re.findall(r"\[img=(https://raw\.githubusercontent\.com/ziyuefan/EventAlertModRemake/main/\.AI/ScreenShot/[^\s\]]+)", bbcode_text))
+    assert len(github_imgs) >= 30, f"Expected >= 30 GitHub screenshot [img=...] tags, got {len(github_imgs)}"
+    assert len(unique_imgs) == 30, f"Expected 30 unique GitHub screenshot URLs, got {len(unique_imgs)}"
     return len(github_imgs)
 
 

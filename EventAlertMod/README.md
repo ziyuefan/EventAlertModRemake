@@ -28,9 +28,9 @@
 
 ---
 
-## ✨ 十大獨立告警模組 (10 Independent Alert Modules)
+## ✨ 十三大獨立告警模組 (13 Independent Alert Modules)
 
-EAM 擁有 10 個完全解耦、獨立排版、自由拖曳的專業監控模組：
+EAM 擁有 13 個完全解耦、獨立排版、自由拖曳的專業監控模組：
 
 1. 🔮 **自身光環 (Player Buff / Debuff)**：監控自身增益與減益，支援堆疊層數、高精度倒數，以及全域＋單技能三態「脫戰後隱藏光環」控制。
 2. 🎯 **目標光環 (Target Buff / Debuff)**：精確監控當前目標之光環、控制與 Debuff 狀態，支援脫戰自動隱藏設定。
@@ -42,6 +42,9 @@ EAM 擁有 10 個完全解耦、獨立排版、自由拖曳的專業監控模組
 8. 📊 **角色屬性與吸收量 (Player Stats & Absorbs)**：全方位即時監控角色數值（正式服 18+ 種核心屬性、四合一速度、護甲值、總吸收盾量與治療吸收量；永恆服經典五大魔法抗性、11 大實機校準屬性公式與原生 Tooltip 知識引擎、法力屬性與精神 5 秒回魔規則 MP5/HP5 三態醒目提醒、全螢幕持續柔和暗角藍色泛光 `EAM_SpiritActiveGlowFrame`、防禦技能 440 免暴、寵物快樂度與遠程彈藥等）。
 9. 🗡️ **武器臨時附魔 (Weapon Enchant)**：獨立專屬服務 (`WeaponEnchantService`) 與獨立設定視窗 (`WeaponEnchantPanel` / `/eam enchant`)，優先串接 `C_PaperDollInfo.GetTemporaryEnchantmentInfo` 與 `C_Item.GetWeaponEnchantInfo`（含 `GetWeaponEnchantInfo()` 備援），即時追蹤主手 (`Slot 16`)、副手 (`Slot 17`) 與遠程 (`Slot 18`) 磨刀石／毒藥／油類／薩滿灌注與聖騎士神聖儀式；支援「框外附魔小圖示」防 Glow 遮擋、並排武器介紹＋附魔內容雙重 Tooltip、缺附魔／到期亮框＋節流音效與自由定位。
 10. 🗿 **圖騰狀態監控 (Totem)**：獨立專屬服務 (`TotemService`) 與獨立設定面板 (`TotemPanel` / `/eam totem`)，預先建構戰鬥安全槽位框體 (`Slot 1..4` 火／地／水／風)，相容正式服 `DurationObject` 與永恆服 `GetTotemInfo`；支援四槽位獨立開關、作用中／到期發光高亮、倒數門檻、節流音效、原生 `SetTotem` Tooltip 與 15 秒一鍵模擬預覽。
+11. 🔗 **聯動焦點監控 (Synergy Focus)**：支援 9 大來源（自身／目標光環、技能 CD、物品 CD、武器附魔、圖騰、職業資源、角色屬性、姿態、目標血量）、每組 0~4 項自由增刪與 4 種視覺模式（角落／側邊／外環／燈號細條），支援 `/eam synergy [move|test]` 與清單右鍵一鍵加入。
+12. 🛡️ **隊友定額光環追蹤 (Group Cap Aura)**：追蹤全隊僅限 1~4 個的關鍵友善光環（如生命之花、癒合禱言、信標、大地之盾），內建雙版本職業預設、缺額即時高亮提醒與 `/eam groupaura [move|test]`。
+13. ⚔️ **斬殺與反斬殺提醒 (Execute & Reverse Execute)**：透過原生 Step Curve 安全偵測目標高低血量區間，支援獨立圖示、全螢幕閃爍、聯動焦點來源與 `/eam execute [move|test]`。
 
 ---
 
@@ -70,45 +73,89 @@ EAM 擁有 10 個完全解耦、獨立排版、自由拖曳的專業監控模組
 
 ## 📸 介面圖文導覽與功能展示 (Feature & UI Showcase)
 
-### 1. 主設定與系統選單 (Main Options & System Preferences)
+<img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/27_hud_widgets_showcase.jpg" width="100%" alt="HUD 實戰模組 2x2 總覽卡" />
 
-| 主設定面板 (Main Options) | 功能模組開關 (Module Options) | 關於插件資訊 (About Panel) |
-| :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/01_%E4%B8%BB%E8%A8%AD%E5%AE%9A%E9%9D%A2%E6%9D%BF_MainOptions.jpg" width="100%" alt="EAM 主設定面板" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/02_%E5%8A%9F%E8%83%BD%E6%A8%A1%E7%B5%84%E9%96%8B%E9%97%9C_ModuleOptions.jpg" width="100%" alt="功能模組開關" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/03_%E9%97%9C%E6%96%BC%E6%8F%92%E4%BB%B6%E8%B3%87%E8%A8%8A_AboutPanel.jpg" width="100%" alt="關於插件資訊" /> |
-| 整合主題/音效/語系選單、光環後端切換與全域開關 | 8 大功能模組獨立事件監聽與資源開關 | 插件版本、作者資訊、API 基準 (12.1.0 PTR) 與專案連結 |
+### 1. 核心介面與即時預覽 (Core UI & Live Preview)
 
-| 11 套主題樣式 (Theme Dropdown) | 12 種經典音效 (Sound Dropdown) | 6 大多國語系 (Locale Dropdown) |
-| :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/04_%E4%B8%BB%E9%A1%8C%E6%A8%A3%E5%BC%8F%E4%B8%8B%E6%8B%89%E9%81%B8%E5%96%AE_ThemeDropdown.jpg" width="100%" alt="主題樣式下拉選單" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/05_%E6%8F%90%E7%A4%BA%E9%9F%B3%E6%95%88%E4%B8%8B%E6%8B%89%E9%81%B8%E5%96%AE_SoundDropdown.jpg" width="100%" alt="提示音效下拉選單" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/06_%E5%A4%9A%E5%9C%8B%E8%AA%9E%E7%B3%BB%E4%B8%8B%E6%8B%89%E9%81%B8%E5%96%AE_LocaleDropdown.jpg" width="100%" alt="多國語系下拉選單" /> |
-| 內建魔獸經典、FF7、WinXP、Borland 等 11 套風格 | 內建 ShayBell、Netherwind、PolyMorphCow 等音效 | 自動偵測、繁體中文 (台灣官方術語)、簡中、英文、韓文、俄文 |
+| 主設定面板 (Main Options) | 監控法術清單 (Monitored Alert List) |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/01_main_options.jpg" width="100%" alt="主設定面板" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/02_spell_list.jpg" width="100%" alt="監控法術清單" /> |
+| 整合 11 套主題、音效、語系選單、光環後端切換與 13 大模組快速入口 | 支援搜尋、專精篩選、右鍵選單、批次輸入與無效項目清理 |
+
+| 法術進階條件 (Spell Conditions) | 即時效果預覽 (Live Preview Window) |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/03_spell_conditions.jpg" width="100%" alt="法術進階條件" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/04_live_preview.jpg" width="100%" alt="即時效果預覽" /> |
+| 層數／高亮／紅字限制、自訂簡稱、極性與單位範圍 (`unitScope`) 覆寫 | 免進戰鬥即時測試光效、扇形倒數、資源充能與屬性變化 |
 
 ---
 
-### 2. 法術清單、細部條件與階層吸附 (Alert Lists, Conditions & Docking)
+### 2. 全域設定 5 大分頁 (Global Settings - 5 Tabs)
 
-| 自身光環與奶牛頭預覽 (Self Aura & Preview) | 技能冷卻與行為覆寫 (Spell Cooldown Overrides) |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/07_%E8%87%AA%E8%BA%AB%E5%85%89%E7%92%B0%E6%B8%85%E5%96%AE%E8%88%87%E7%B4%B0%E9%83%A8%E6%A2%9D%E4%BB%B6%E8%A8%AD%E5%AE%9A_SelfAuraConditions.jpg" width="100%" alt="自身光環清單與細部條件設定" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/08_%E6%8A%80%E8%83%BD%E5%86%B7%E5%8D%BB%E7%9B%A3%E6%8E%A7%E8%88%87%E8%A1%8C%E7%82%BA%E8%A6%86%E5%AF%AB%E8%A8%AD%E5%AE%9A_SpellCooldownOptions.jpg" width="100%" alt="技能冷卻監控與行為覆寫設定" /> |
-| 自身法術清單、奶牛頭排版預覽、層數/高亮/紅字限制、12.1 光環事件音效與自訂圖示 | 技能冷卻清單、完成後移除/非戰鬥顯示/可用時高亮三態覆寫與自訂替代圖示 |
+| 一般設定 (General) | 框架排版 (Layout) | 字型與文字 (Fonts & Text) |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/05_settings_t1_general.jpg" width="100%" alt="一般設定" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/06_settings_t2_layout.jpg" width="100%" alt="框架排版" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/07_settings_t3_text.jpg" width="100%" alt="字型與文字" /> |
+| 全域開關、脫戰隱藏與原生效能設定 | 尺寸、間距、邊框色、成長方向與充能列 | SharedMedia 字型熱套用與施法者名稱開關 |
 
-| 物品冷卻設定 (Item Cooldown) | 三級階層吸附與地面效果 (Ground Effect Docking) |
+| 冷卻與充能 (Cooldown & Charges) | 視覺與警示 (Visuals & Alerts) |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/09_%E7%89%A9%E5%93%81%E5%86%B7%E5%8D%BB%E7%9B%A3%E6%8E%A7%E8%88%87%E7%B4%B0%E9%83%A8%E6%A2%9D%E4%BB%B6%E8%A8%AD%E5%AE%9A_ItemCooldownOptions.jpg" width="100%" alt="物品冷卻監控設定" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/10_%E5%9C%B0%E9%9D%A2%E6%95%88%E6%9E%9C%E7%93%A3%E6%8E%A7%E8%88%87%E4%B8%89%E7%B4%9A%E9%9A%8E%E5%B1%A4%E5%90%B8%E9%99%84_GroundEffectDocking.jpg" width="100%" alt="地面效果監控與三級階層吸附" /> |
-| 裝備與飾品冷卻清單、層數閾值、優先級與自訂圖示 | 主選單 ➔ 清單 ➔ 細部條件無縫平滑貼合 (APPEND Docking) 與動態 Tooltip 擷取 |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/08_settings_t4_cooldown.jpg" width="100%" alt="冷卻與充能" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/09_settings_t5_fx.jpg" width="100%" alt="視覺與警示" /> |
+| 獨立光環／冷卻陰影開關、掃描指針與調色盤 | 戰鬥紅框閃爍、瀕死呼吸脈動與斬殺／反斬殺門檻 |
 
 ---
 
-### 3. 職業資源、角色屬性與排版設定 (Resources, Stats & Layout)
+### 3. 主題選單、下拉與系統介面 (Themed Menus, Dropdowns & System)
 
-| 玩家職業資源設定 (Player Resource Panel) | 角色屬性與吸收量監控 (Player Stats & Absorbs) |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/11_%E7%8E%A9%E5%AE%B6%E8%81%B7%E6%A5%AD%E8%B3%87%E6%BA%90%E8%A8%AD%E5%AE%9A%E9%9D%A2%E6%9D%BF_PlayerResourcePanel.jpg" width="100%" alt="玩家職業資源設定面板" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/12_%E8%A7%92%E8%89%B2%E5%B1%AC%E6%80%A7%E8%88%87%E5%90%B8%E6%94%B6%E9%87%8F%E7%9B%A3%E6%8E%A7%E9%9D%A2%E6%9D%BF_PlayerStatsPanel.jpg" width="100%" alt="角色屬性與吸收量監控面板" /> |
-| 符文/符能與各專精能量條、顯示模式、錨點定位、16 項細部滑桿與 Secret 原生保護 | 18 項核心屬性取值、跑速/泳速/飛速/飛龍速度、圖示/進度條開關與警戒值設定 |
+| 功能模組開關 (Module Toggles) | 關於插件資訊 (About Panel) | Tooltip 加入監控彈窗 (Quick-Add Popup) |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/10_module_toggles.jpg" width="100%" alt="功能模組開關" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/11_about_panel.jpg" width="100%" alt="關於插件資訊" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/30_tooltip_popup.jpg" width="100%" alt="Tooltip 加入監控彈窗" /> |
+| 獨立切換各監控模組之事件監聽與資源 | 動態客戶端版號、API 基準與專案連結 | 滑鼠懸停 `Ctrl + Alt` 秒加光環／冷卻／跨職業清單 |
 
-| 告警框架排版與懸停提示 (Layout & Tooltips) | 職業 Profile 分享與匯入匯出 (Profile Codec) |
+| 小地圖右鍵快捷選單 (Minimap Menu) | 法術清單右鍵選單 (Alert Row Menu) | 主題樣式下拉選單 (11 Themes) |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/12_minimap_context_menu.jpg" width="100%" alt="小地圖右鍵快捷選單" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/34_context_menu_spell_row.jpg" width="100%" alt="法術清單右鍵選單" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/31_dropdown_theme.jpg" width="100%" alt="主題樣式下拉選單" /> |
+| 同步主題色之快捷入口與模組切換選單 | 一鍵編輯條件、加入聯動焦點與快速管理 | 經典石板金、FF7、WinXP、Win7、DOS 等 11 套 |
+
+| 提示音效下拉選單 (Alert Sound Dropdown) | 多國語系下拉選單 (5 Locales) |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/13_%E5%91%8A%E8%AD%A6%E6%A1%86%E6%9E%B6%E4%BD%8D%E7%BD%AE%E6%8E%92%E7%89%88%E8%88%87%E6%87%B8%E5%81%9C%E6%8F%90%E7%A4%BA_LayoutPositionOptions.jpg" width="100%" alt="告警框架位置排版與懸停提示" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/14_%E8%81%B7%E6%A5%ADProfile%E5%88%86%E4%BA%AB%E8%88%87%E5%8C%AF%E5%85%A5%E5%8C%AF%E5%87%BA%E9%9D%A2%E6%9D%BF_ProfileCodecPanel.jpg" width="100%" alt="職業Profile分享與匯入匯出面板" /> |
-| 尺寸/間距/字型/透明度滑桿、7 大框架成長方向、充能列設定與控制項懸停 Tooltip 指引 | 8 大自選項勾選、快捷按鈕與 EAMAP1 Base64 字串匯出/預覽/合併套用/取代套用 |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/32_dropdown_sound.jpg" width="100%" alt="提示音效下拉選單" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/33_dropdown_locale.jpg" width="100%" alt="多國語系下拉選單" /> |
+| 內建經典音效與 SharedMedia 第三方音效庫 | 自動偵測、繁中、簡中、英文、韓文、俄文即時切換 |
+
+---
+
+### 4. 獨立專業監控模組 (Dedicated Monitoring Modules)
+
+| 職業資源設定 (Player Resources) | 角色屬性與吸收量 (Player Stats) | 聯動焦點監控 (Synergy Focus) |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/13_player_resource.jpg" width="100%" alt="職業資源設定" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/14_player_stat.jpg" width="100%" alt="角色屬性與吸收量" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/15_synergy_focus.jpg" width="100%" alt="聯動焦點監控" /> |
+| 雙版本職業資源拓樸、動態格數與漸層警戒 | 18+ 屬性／抗性／5SR 回魔與四合一飛龍速度 | 9 大來源自由組合、4 種視覺模式與集中監控 |
+
+| 隊友定額光環追蹤 (Group Cap Aura) | 武器臨時附魔 (Weapon Enchants) | 圖騰狀態監控 (Totem Monitor) |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/16_group_cap_aura.jpg" width="100%" alt="隊友定額光環追蹤" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/17_weapon_enchant.jpg" width="100%" alt="武器臨時附魔" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/18_totem_panel.jpg" width="100%" alt="圖騰狀態監控" /> |
+| 追蹤生命之花／癒合禱言／信標等缺額高亮提醒 | 主／副／遠程臨時附魔、框外小圖示與雙 Tooltip | 火／地／水／風戰鬥安全槽位、發光與 15s 預覽 |
+
+---
+
+### 5. 法術庫、群組、Profile 與清理工具 (Catalog, Groups, Profile & Cleanup)
+
+| 全量法術庫與智慧預設 (Spell Catalog) | 群組分類與標籤管理 (Group Manager) |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/19_spell_catalog.jpg" width="100%" alt="全量法術庫與智慧預設" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/20_group_manager.jpg" width="100%" alt="群組分類與標籤管理" /> |
+| 雙版本專精樹狀目錄、天賦智慧同步與懸停說明 | 多對多戰術群組（爆發／減傷／控場／地面）與自訂標籤 |
+
+| 職業 Profile 匯出／分享 (Profile Export) | 清理無效法術／物品 (Invalid Cleanup) |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/21_profile_codec_export.jpg" width="100%" alt="職業 Profile 匯出分享" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/22_invalid_cleanup.jpg" width="100%" alt="清理無效法術與物品" /> |
+| 8 大分類自選匯出／匯入、`EAMAP2` 壓縮與向下相容 `EAMAP1` | 兩階段掃描並批次移除空白說明或失效 ID 監控項目 |
+
+---
+
+### 6. 遊戲內實戰 HUD 與診斷驗證 (In-Game HUD & Diagnostics)
+
+| HUD 實戰模組 2x2 總覽卡 (HUD Showcase) | 除錯與測試診斷中心 (Debug Center) | 流程驗證與開發回灌 (Flow Test Runner) |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/27_hud_widgets_showcase.jpg" width="100%" alt="HUD 實戰模組總覽" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/28_debug_center.jpg" width="100%" alt="除錯與測試診斷中心" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/29_flow_test.jpg" width="100%" alt="流程驗證與開發回灌" /> |
+| 技能冷卻、職業資源條、斬殺提醒與定額光環 | 一鍵匯出精簡 AI 除錯報告、環境狀態與效能指標 | 遊戲內自動化流程驗證套件與結構化回報輸出 |
 
 ---
 
@@ -133,6 +180,10 @@ EAM 提供豐富完整的斜線命令，主入口為 `/eam` 或 `/eventalertmod`
 | `/eam profile` | `/eam profile export`, `/eam profile import` | 開啟 Profile 設定檔匯出／匯入與字串分享面板 |
 | `/eam enchant` | `/eam weapon`, `/eam we` | 開啟武器臨時附魔設定面板（加 `move` 切換移動模式） |
 | `/eam totem` | `/eam totems [move/test]` | 開啟圖騰狀態監控設定面板（支援 `move` 拖曳與 `test` 15 秒預覽） |
+| `/eam synergy` | `/eam synergy [move/test]` | 開啟聯動焦點監控設定面板（支援 `move` 拖曳與 `test` 模擬預覽） |
+| `/eam groupaura` | `/eam groupaura [move/test]` | 開啟隊友定額光環追蹤設定面板（支援 `move` 拖曳與 `test` 15 秒預覽） |
+| `/eam execute` | `/eam execute [move/test]` | 開啟斬殺與反斬殺提醒設定（支援 `move` 拖曳與 `test` 模擬預覽） |
+| `/eam showcase` | `/eam showcase [scene]` | 開啟一鍵全螢幕展示截圖攝影棚（9 大場景與裁切參考線） |
 | `/eam rune` | `/eam runes`, `/eam probe rune` | 開啟死亡騎士 6 格符文槽位即時狀態、充能秒數與診斷 JSON 視窗 |
 | `/eam unitpower background <KEY>` | 無 | 標記指定背景資源缺少事件，啟動 0.5s demand-driven 共用取樣器 |
 | `/eam doctor` | `/eam validate` | 執行客戶端 API 邊界與運行環境診斷報告 |

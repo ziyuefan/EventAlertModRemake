@@ -23,9 +23,9 @@
 
 ---
 
-## ✨ 10 Independent Alert Modules
+## ✨ 13 Independent Alert Modules
 
-EAM features 10 completely decoupled, independently positioned, and freely draggable alert modules:
+EAM features 13 completely decoupled, independently positioned, and freely draggable alert modules:
 
 1. 🔮 **Player Buff / Debuff**: Self buffs & debuffs with stack counts, remaining shield absorb amount, high-precision timers, and Global + Per-Spell tri-state "Hide Auras Outside Combat".
 2. 🎯 **Target Buff / Debuff**: Precise tracking of target auras, CC, and debuff states with out-of-combat visibility control.
@@ -37,6 +37,9 @@ EAM features 10 completely decoupled, independently positioned, and freely dragg
 8. 📊 **Player Stats & Absorbs**: Per-class customizable profiles with 18+ core stats in Retail, plus Forever 1.60.1 classic stat tracking (Five Magic Resistances, 11 calibrated stats with native GameTooltip knowledge formulas such as `14 AP = 1 DPS`, `440` Defense boss crit immunity, `75%` Armor mitigation cap, `+33%` sit/sleep regen; `mana` & Spirit 5SR three-state alerts + `EAM_SpiritActiveGlowFrame` continuous soft blue screen vignette; Pet Happiness/Loyalty, Ranged Ammo Status).
 9. 🗡️ **Weapon Enchant**: Dedicated `WeaponEnchantService` and standalone `WeaponEnchantPanel` (`/eam enchant`), prioritizing `C_PaperDollInfo.GetTemporaryEnchantmentInfo` and Forever `C_Item.GetWeaponEnchantInfo` (with `GetWeaponEnchantInfo()` fallback) for Main Hand (`Slot 16`), Off Hand (`Slot 17`), and Ranged (`Slot 18`) enchants; features outer-frame sub-icon badge (`badgeOutside`, raised above `LibButtonGlow`), side-by-side Equipped Weapon & Enchant Spell Dual Tooltips, missing/expiring glow & audio alerts, and standalone HUD mover mode.
 10. 🗿 **Totem Status Monitor**: Dedicated `TotemService` and standalone `TotemPanel` (`/eam totem`) with pre-warmed combat-safe slot frames (`Slot 1..4` Fire/Earth/Water/Air), full 12.x `DurationObject` & Forever `GetTotemInfo` support, per-element toggles, active/expiring glow, audio alerts, native `SetTotem` tooltips, and a 15s test preview (`/eam totem test`).
+11. 🔗 **Synergy Focus**: Pairs up to 9 sources (self/target auras, spell/item CDs, weapon enchants, totems, resources, stats, stances, target health) with 0–4 editable linked items across 4 visual modes (Corner Badge, Side Wing, Outer Ring, Indicator Bar), supporting `/eam synergy [move|test]` and right-click enrollment.
+12. 🛡️ **Group Cap Aura Tracker**: Tracks key friendly HoTs/shields capped at 1–4 targets (Lifebloom, Prayer of Mending, Beacon, Earth Shield) with dual-flavor class presets, missing-target highlights, and `/eam groupaura [move|test]`.
+13. ⚔️ **Execute & Reverse Execute Alerts**: Secret-safe native Step Curve target health threshold detection with standalone icons, fullscreen flash warnings, Synergy Focus linking, and `/eam execute [move|test]`.
 
 ---
 
@@ -59,45 +62,89 @@ EAM features 10 completely decoupled, independently positioned, and freely dragg
 
 ## 📸 Feature & UI Showcase
 
-### 1. Main Options & System Preferences
+<img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/27_hud_widgets_showcase.jpg" width="100%" alt="HUD Widgets 2x2 Showcase Card" />
 
-| Main Options Panel | Module Toggles | About Panel |
-| :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/01_%E4%B8%BB%E8%A8%AD%E5%AE%9A%E9%9D%A2%E6%9D%BF_MainOptions.jpg" width="100%" alt="EAM Main Options" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/02_%E5%8A%9F%E8%83%BD%E6%A8%A1%E7%B5%84%E9%96%8B%E9%97%9C_ModuleOptions.jpg" width="100%" alt="Module Toggles" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/03_%E9%97%9C%E6%96%BC%E6%8F%92%E4%BB%B6%E8%B3%87%E8%A8%8A_AboutPanel.jpg" width="100%" alt="About Panel" /> |
-| Theme/Sound/Locale menus, Aura backend switch & global options | Independent event listener toggles for 8 modules | Version info, author, API baseline (12.1.0 PTR), and project links |
+### 1. Core UI & Live Preview
 
-| 11 Theme Styles | 12 Classic Sound Effects | 5 Locales (Auto Detect) |
-| :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/04_%E4%B8%BB%E9%A1%8C%E6%A8%A3%E5%BC%8F%E4%B8%8B%E6%8B%89%E9%81%B8%E5%96%AE_ThemeDropdown.jpg" width="100%" alt="Theme Dropdown" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/05_%E6%8F%90%E7%A4%BA%E9%9F%B3%E6%95%88%E4%B8%8B%E6%8B%89%E9%81%B8%E5%96%AE_SoundDropdown.jpg" width="100%" alt="Sound Dropdown" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/06_%E5%A4%9A%E5%9C%8B%E8%AA%9E%E7%B3%BB%E4%B8%8B%E6%8B%89%E9%81%B8%E5%96%AE_LocaleDropdown.jpg" width="100%" alt="Locale Dropdown" /> |
-| Classic, FF7, WinXP, Borland, Dark, Cyberpunk styles | ShayBell, Netherwind, PolyMorphCow, and SharedMedia audio | Auto Detect, Traditional Chinese, Simplified Chinese, English, Korean, Russian |
+| Main Options Panel | Monitored Alert List |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/01_main_options.jpg" width="100%" alt="Main Options Panel" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/02_spell_list.jpg" width="100%" alt="Monitored Alert List" /> |
+| 11 themes, sound/locale menus, aura backend switch & shortcuts to all 13 modules | Search, spec filter, right-click menus, batch entry & invalid alert cleanup |
+
+| Spell Conditions | Live Preview Window |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/03_spell_conditions.jpg" width="100%" alt="Spell Conditions" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/04_live_preview.jpg" width="100%" alt="Live Preview Window" /> |
+| Stack/glow/red-timer limits, short names, aura polarity & `unitScope` overrides | Test glows, cooldown swipes, resource bars & stats without entering combat |
 
 ---
 
-### 2. Alert Lists, Conditions & Docking
+### 2. Global Settings - 5 Tabs
 
-| Self Aura & Cow Head Preview | Spell Cooldown & Behavior Overrides |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/07_%E8%87%AA%E8%BA%AB%E5%85%89%E7%92%B0%E6%B8%85%E5%96%AE%E8%88%87%E7%B4%B0%E9%83%A8%E6%A2%9D%E4%BB%B6%E8%A8%AD%E5%AE%9A_SelfAuraConditions.jpg" width="100%" alt="Self Aura Conditions" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/08_%E6%8A%80%E8%83%BD%E5%86%B7%E5%8D%BB%E7%9B%A3%E6%8E%A7%E8%88%87%E8%A1%8C%E7%82%BA%E8%A6%86%E5%AF%AB%E8%A8%AD%E5%AE%9A_SpellCooldownOptions.jpg" width="100%" alt="Spell Cooldown Options" /> |
-| Spell list, Cow Head layout preview, stack/glow/timer limits, 12.1 sound triggers | Cooldown list, remove-on-complete, out-of-combat display, usable glow overrides |
+| General | Layout | Fonts & Text |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/05_settings_t1_general.jpg" width="100%" alt="Settings - General" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/06_settings_t2_layout.jpg" width="100%" alt="Settings - Layout" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/07_settings_t3_text.jpg" width="100%" alt="Settings - Fonts & Text" /> |
+| Global toggles, OOC hide & native performance | Icon sizing, border color, growth direction & charges | SharedMedia live font swap & caster name toggle |
 
-| Item Cooldown Settings | 3-Level Docking & Ground Effects |
+| Cooldown & Charges | Visuals & Alerts |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/09_%E7%89%A9%E5%93%81%E5%86%B7%E5%8D%BB%E7%9B%A3%E6%8E%A7%E8%88%87%E7%B4%B0%E9%83%A8%E6%A2%9D%E4%BB%B6%E8%A8%AD%E5%AE%9A_ItemCooldownOptions.jpg" width="100%" alt="Item Cooldown Settings" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/10_%E5%9C%B0%E9%9D%A2%E6%95%88%E6%9E%9C%E7%93%A3%E6%8E%A7%E8%88%87%E4%B8%89%E7%B4%9A%E9%9A%8E%E5%B1%A4%E5%90%B8%E9%99%84_GroundEffectDocking.jpg" width="100%" alt="Ground Effect & 3-Level Docking" /> |
-| Equipment & trinket cooldown list, stack thresholds, priorities & custom icons | Main Options ➔ List ➔ Conditions seamless APPEND Docking & dynamic Tooltip probe |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/08_settings_t4_cooldown.jpg" width="100%" alt="Settings - Cooldown & Charges" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/09_settings_t5_fx.jpg" width="100%" alt="Settings - Visuals & Alerts" /> |
+| Independent aura/CD swipe toggles, needle & color picker | Combat flash, low-HP pulse & execute/reverse-execute thresholds |
 
 ---
 
-### 3. Resources, Stats & Layout
+### 3. Themed Menus, Dropdowns & System
 
-| Player Resource Panel | Player Stats & Absorbs Monitor |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/11_%E7%8E%A9%E5%AE%B6%E8%81%B7%E6%A5%AD%E8%B3%87%E6%BA%90%E8%A8%AD%E5%AE%9A%E9%9D%A2%E6%9D%BF_PlayerResourcePanel.jpg" width="100%" alt="Player Resource Panel" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/12_%E8%A7%92%E8%89%B2%E5%B1%AC%E6%80%A7%E8%88%87%E5%90%B8%E6%94%B6%E9%87%8F%E7%9B%A3%E6%8E%A7%E9%9D%A2%E6%9D%BF_PlayerStatsPanel.jpg" width="100%" alt="Player Stats Panel" /> |
-| Runes, Power Bars, display modes, anchor positioning, sliders & Secret protection | 18 core stats, run/swim/fly/gliding speed, icon/bar toggles & threshold warnings |
+| Module Toggles | About EventAlertMod | Tooltip Quick-Add Popup |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/10_module_toggles.jpg" width="100%" alt="Module Toggles" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/11_about_panel.jpg" width="100%" alt="About EventAlertMod" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/30_tooltip_popup.jpg" width="100%" alt="Tooltip Quick-Add Popup" /> |
+| Independent event listeners for each alert module | Live client patch version, API baseline & project links | Hover + `Ctrl + Alt` to add auras, CDs & cross-class alerts |
 
-| Layout Positioning & Tooltips | Profile Sharing & Import/Export |
+| Minimap Context Menu | Alert Row Right-Click Menu | Theme Dropdown (11 Themes) |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/12_minimap_context_menu.jpg" width="100%" alt="Minimap Context Menu" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/34_context_menu_spell_row.jpg" width="100%" alt="Alert Row Right-Click Menu" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/31_dropdown_theme.jpg" width="100%" alt="Theme Dropdown" /> |
+| Theme-synced quick launcher & module toggles | One-click conditions, Synergy Focus link & management | Classic, FF7, WinXP, Win7, DOS CRT & more (11 themes) |
+
+| Alert Sound Dropdown | Language Dropdown (5 Locales) |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/13_%E5%91%8A%E8%AD%A6%E6%A1%86%E6%9E%B6%E4%BD%8D%E7%BD%AE%E6%8E%92%E7%89%88%E8%88%87%E6%87%B8%E5%81%9C%E6%8F%90%E7%A4%BA_LayoutPositionOptions.jpg" width="100%" alt="Layout Options & Tooltips" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/14_%E8%81%B7%E6%A5%ADProfile%E5%88%86%E4%BA%AB%E8%88%87%E5%8C%AF%E5%85%A5%E5%8C%AF%E5%87%BA%E9%9D%A2%E6%9D%BF_ProfileCodecPanel.jpg" width="100%" alt="Profile Codec Panel" /> |
-| Size/spacing/font/alpha sliders, 7 frame growth directions, tooltips on all controls | 8 selective categories, one-click export/preview/merge/replace via EAMAP1 Base64 |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/32_dropdown_sound.jpg" width="100%" alt="Alert Sound Dropdown" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/33_dropdown_locale.jpg" width="100%" alt="Language Dropdown" /> |
+| Built-in classic sounds plus SharedMedia third-party packs | Auto-detect plus `zhTW`, `zhCN`, `enUS`, `koKR`, and `ruRU` |
+
+---
+
+### 4. Dedicated Monitoring Modules
+
+| Player Resources | Player Stats & Absorbs | Synergy Focus |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/13_player_resource.jpg" width="100%" alt="Player Resources" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/14_player_stat.jpg" width="100%" alt="Player Stats & Absorbs" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/15_synergy_focus.jpg" width="100%" alt="Synergy Focus" /> |
+| Dual-flavor resource topology, segments & gradient alerts | 18+ stats, resistances, 5SR regen & 4-in-1 skyriding speed | 9 source types, 4 visual modes & focused grouping |
+
+| Group Cap Aura Tracking | Weapon Enchants | Totem Monitor |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/16_group_cap_aura.jpg" width="100%" alt="Group Cap Aura Tracking" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/17_weapon_enchant.jpg" width="100%" alt="Weapon Enchants" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/18_totem_panel.jpg" width="100%" alt="Totem Monitor" /> |
+| Tracks Lifebloom, Prayer of Mending, Beacon & missing stacks | Main/Off/Ranged enchants, outer badge & dual tooltips | Fire/Earth/Water/Air combat-safe slots, glow & 15s preview |
+
+---
+
+### 5. Catalog, Groups, Profile & Cleanup
+
+| Spell Catalog & Smart Presets | Group & Tag Manager |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/19_spell_catalog.jpg" width="100%" alt="Spell Catalog & Smart Presets" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/20_group_manager.jpg" width="100%" alt="Group & Tag Manager" /> |
+| Dual-flavor spec trees, smart talent sync & hover tooltips | Many-to-many tactical groups (Burst/Mitigation/CC/Ground) & tags |
+
+| Profile Export / Share | Invalid Alert Cleanup |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/21_profile_codec_export.jpg" width="100%" alt="Profile Export / Share" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/22_invalid_cleanup.jpg" width="100%" alt="Invalid Alert Cleanup" /> |
+| 8 selective categories, `EAMAP2` compression & `EAMAP1` compat | Two-stage scanner removing empty-description or invalid IDs |
+
+---
+
+### 6. In-Game HUD & Diagnostics
+
+| HUD Widgets 2x2 Showcase Card | Debug & Diagnostics Center | Flow Validation Runner |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/27_hud_widgets_showcase.jpg" width="100%" alt="HUD Widgets 2x2 Showcase Card" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/28_debug_center.jpg" width="100%" alt="Debug & Diagnostics Center" /> | <img src="https://raw.githubusercontent.com/ziyuefan/EventAlertModRemake/main/.AI/ScreenShot/29_flow_test.jpg" width="100%" alt="Flow Validation Runner" /> |
+| Cooldowns, resource bar, execute alert & group cap auras | One-click AI debug export, runtime state & engine metrics | In-game automated flow validation & structured reports |
 
 ---
 
@@ -121,6 +168,10 @@ EAM provides a rich suite of slash commands via `/eam` or `/eventalertmod` (case
 | `/eam profile` | `/eam profile export`, `/eam profile import` | Open Profile Export/Import and string sharing panel |
 | `/eam enchant` | `/eam weapon`, `/eam we` | Open Weapon Enchant panel (append `move` to toggle anchor) |
 | `/eam totem` | `/eam totems [move/test]` | Open Totem Monitor panel (`move` anchor / `test` 15s preview) |
+| `/eam synergy` | `/eam synergy [move/test]` | Open Synergy Focus panel (`move` anchor / `test` preview) |
+| `/eam groupaura` | `/eam groupaura [move/test]` | Open Group Cap Aura panel (`move` anchor / `test` 15s preview) |
+| `/eam execute` | `/eam execute [move/test]` | Open Execute / Reverse Execute settings (`move` anchor / `test` preview) |
+| `/eam showcase` | `/eam showcase [scene]` | Launch fullscreen Showcase Studio (9 scenes + crop guides) |
 | `/eam rune` | `/eam runes`, `/eam probe rune` | Open Death Knight 6-slot rune dashboard, charge status & diagnostic JSON |
 | `/eam unitpower background <KEY>` | None | Mark background resource missing event, triggering 0.5s demand-driven sampler |
 | `/eam doctor` | `/eam validate` | Run client API boundary and environment diagnostic report |
